@@ -16,6 +16,7 @@ Formula și datele folosite sunt explicate în [MODEL.md](MODEL.md).
 
 | Componentă | Rol | Port local Docker implicit |
 |---|---|---|
+| [Web UI](WEB-UI.md) | Interfața web (nginx, aceeași origine cu API-ul) | 3000 |
 | [Web Backend](WEB-BACKEND.md) | Intrare HTTP: [Auth](AUTH-SERVICE.md), [Portfolio](PORTFOLIO-SERVICE.md), [Screener](SCREENER-SERVICE.md) ca pachete | 18080 |
 | [Market Data Producer](MARKET-DATA-PRODUCER.md) | Colectare de prețuri și raportări, plus procesarea canonică | 18084 |
 | [Database Migrations](DATABASE-MIGRATIONS.md) | Aplică schema Flyway, apoi se oprește | Fără HTTP |
@@ -36,7 +37,8 @@ flowchart LR
     Producer --> DB["PostgreSQL: surse, jurnal, date canonice, scoruri publicate"]
     Research["Research Engine: model, publicare, cercetare"] --> DB
     DB --> Web["Web Backend: auth, portfolio, screener"]
-    Client --> Web
+    Browser --> UI["Web UI (nginx)"]
+    UI --> Web
 ```
 
 1. Se importă listele datate ale indicilor, identitățile instrumentelor și calendarul.
@@ -95,8 +97,8 @@ docker compose -f infrastructure/docker-compose.yml -f infrastructure/docker-com
 docker compose -f infrastructure/docker-compose.yml -f infrastructure/docker-compose.local.yml --profile application ps -a
 ```
 
-Profilul `application` pornește 4 containere: PostgreSQL, migrările (se opresc după
-aplicare), colectorul și backend-ul web. Publicarea scorurilor rulează la cerere, din Python.
+Profilul `application` pornește 5 containere: PostgreSQL, migrările (se opresc după
+aplicare), colectorul, backend-ul web și interfața (`http://127.0.0.1:3000`). Publicarea scorurilor rulează la cerere, din Python.
 Construirea imaginilor și pornirea serviciilor nu înlocuiesc importul de referințe,
 configurarea furnizorilor și publicarea unui scor. Începe cu
 [catalogul endpointurilor](ENDPOINTS.md) pentru register, login și rankings.
