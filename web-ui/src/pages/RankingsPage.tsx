@@ -183,9 +183,9 @@ function Results({ rows, loading, runId }: { rows: RankingRow[]; loading: boolea
             <th scope="col" className="hide-mobile">Sector</th>
             <th scope="col">Stare</th>
             <th scope="col">Compozit</th>
-            <th scope="col" className="hide-mobile">Value</th>
-            <th scope="col" className="hide-mobile">Quality</th>
-            <th scope="col" className="hide-mobile">Momentum</th>
+            <th scope="col" className="hide-mobile num">Value</th>
+            <th scope="col" className="hide-mobile num">Quality</th>
+            <th scope="col" className="hide-mobile num">Momentum</th>
             <th scope="col">Percentilă</th>
           </tr>
         </thead>
@@ -205,9 +205,9 @@ function Results({ rows, loading, runId }: { rows: RankingRow[]; loading: boolea
                   {!row.eligible && row.exclusions[0] && <div className="faint">{f.reason(row.exclusions[0].reason_code)}</div>}
                 </td>
                 <td><ZScore value={row.compositeScore} label="Compozit" /></td>
-                <td className="hide-mobile"><ZScore value={row.valueScore} label="Value" /></td>
-                <td className="hide-mobile"><ZScore value={row.qualityScore} label="Quality" /></td>
-                <td className="hide-mobile"><ZScore value={row.momentumScore} label="Momentum" /></td>
+                <td className="hide-mobile num"><ZScore value={row.valueScore} label="Value" compact /></td>
+                <td className="hide-mobile num"><ZScore value={row.qualityScore} label="Quality" compact /></td>
+                <td className="hide-mobile num"><ZScore value={row.momentumScore} label="Momentum" compact /></td>
                 <td><PercentileBar value={row.percentile} /></td>
               </tr>
             );

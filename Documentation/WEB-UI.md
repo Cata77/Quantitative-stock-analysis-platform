@@ -68,5 +68,13 @@ trimis la login și revine la aceeași adresă, cu filtrele păstrate.
   cu filtre și excluși, pagina companiei, sectorul Financials, adăugarea și editarea unei dețineri.
   Verificarea live a găsit și a corectat trei probleme: `Host` fără port (403 la POST), coliziunea
   rutei `/portfolio` cu API-ul și butonul de meniu vizibil pe desktop.
-- Nu a fost verificat într-un browser real: layoutul pe mobil (fereastra nu a putut fi
-  redimensionată) și ștergerea din UI (dialog de confirmare; acoperită de test).
+- 2026-11-24, după redesignul cu sidebar și coloană de rezumat, în Chrome pe `bead056b` prin
+  containerul nginx (tema închisă a sistemului): clasament (518 instrumente, `runId` fixat),
+  instrumentele excluse și pagina WBD cu motivele și scorurile lipsă „—”, sectorul Financials
+  (76 de membri, 13 în grupul de normalizare, avertismente `SMALL_SAMPLE` și fallback), adăugarea,
+  editarea și **ștergerea** unei dețineri din UI (dialogul de confirmare acceptat prin script).
+  Corectate pe loc: coloana de rezumat trece sub panou sub 1400px, ca tabelul să încapă (la
+  1280px tabelul are exact lățimea containerului); scorurile pe familii din tabel sunt numerice,
+  fără bare; contrastul butonului principal în tema închisă.
+- Nu a fost verificat într-un browser real: layoutul pe mobil. Fereastra maximizată nu a putut fi
+  redimensionată, iar încărcarea într-un iframe este blocată corect de CSP (`frame-ancestors`).

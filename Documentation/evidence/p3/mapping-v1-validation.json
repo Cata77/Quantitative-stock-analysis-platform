@@ -1,0 +1,207 @@
+{
+  "reproduction": {
+    "identical": true,
+    "storedSha256": "94200f16f86ea33dcf5f15b5c8ed56204a242e6891a9e7071f1b759883164d1c",
+    "rebuiltSha256": "94200f16f86ea33dcf5f15b5c8ed56204a242e6891a9e7071f1b759883164d1c"
+  },
+  "mappingVersion": "536743a3-0b00-48bf-b65f-f05ecefac9a5",
+  "rulesChecksum": "3275ee733bc189bfa810ba99d09f6b7aa573af2f8643fd722f46ba2b7c276c5d",
+  "profilesBefore": {
+    "GENERAL": 411,
+    "EQUITY_REIT": 27,
+    "INSURER": 23,
+    "UNKNOWN": 8,
+    "FINANCIAL": 49
+  },
+  "profilesAfter": {
+    "GENERAL": 412,
+    "EQUITY_REIT": 28,
+    "INSURER": 23,
+    "UNKNOWN": 7,
+    "FINANCIAL": 48
+  },
+  "changes": [
+    {
+      "symbol": "AZO",
+      "before": [
+        "UNKNOWN",
+        "NO_SUPPORTED_FILINGS",
+        null
+      ],
+      "after": [
+        "GENERAL",
+        null,
+        "Consumer Discretionary"
+      ]
+    },
+    {
+      "symbol": "C",
+      "before": [
+        "FINANCIAL",
+        "NO_MAPPED_FACTS",
+        null
+      ],
+      "after": [
+        "FINANCIAL",
+        "REQUIRES_VERIFIED_BUSINESS_PROFILE_AND_REGULATORY_ANCHOR",
+        null
+      ]
+    },
+    {
+      "symbol": "CB",
+      "before": [
+        "INSURER",
+        "NO_MAPPED_FACTS",
+        null
+      ],
+      "after": [
+        "INSURER",
+        "NO_VALIDATED_PARENT_SOLVENCY_AND_OPERATING_FACTS",
+        null
+      ]
+    },
+    {
+      "symbol": "DLR",
+      "before": [
+        "EQUITY_REIT",
+        "NO_MAPPED_FACTS",
+        null
+      ],
+      "after": [
+        "EQUITY_REIT",
+        "NO_VALIDATED_FFO_AFFO_RECONCILIATION",
+        null
+      ]
+    },
+    {
+      "symbol": "FRT",
+      "before": [
+        "EQUITY_REIT",
+        "NO_MAPPED_FACTS",
+        null
+      ],
+      "after": [
+        "EQUITY_REIT",
+        "NO_VALIDATED_FFO_AFFO_RECONCILIATION",
+        null
+      ]
+    },
+    {
+      "symbol": "HBAN",
+      "before": [
+        "FINANCIAL",
+        "NO_MAPPED_FACTS",
+        null
+      ],
+      "after": [
+        "FINANCIAL",
+        "REQUIRES_VERIFIED_BUSINESS_PROFILE_AND_REGULATORY_ANCHOR",
+        null
+      ]
+    },
+    {
+      "symbol": "HUM",
+      "before": [
+        "INSURER",
+        "NO_MAPPED_FACTS",
+        null
+      ],
+      "after": [
+        "INSURER",
+        "NO_VALIDATED_PARENT_SOLVENCY_AND_OPERATING_FACTS",
+        null
+      ]
+    },
+    {
+      "symbol": "INVH",
+      "before": [
+        "FINANCIAL",
+        "REQUIRES_VERIFIED_BUSINESS_PROFILE_AND_REGULATORY_ANCHOR",
+        null
+      ],
+      "after": [
+        "EQUITY_REIT",
+        "NO_VALIDATED_FFO_AFFO_RECONCILIATION",
+        null
+      ]
+    },
+    {
+      "symbol": "MAA",
+      "before": [
+        "EQUITY_REIT",
+        "NO_MAPPED_FACTS",
+        null
+      ],
+      "after": [
+        "EQUITY_REIT",
+        "NO_VALIDATED_FFO_AFFO_RECONCILIATION",
+        null
+      ]
+    },
+    {
+      "symbol": "PFG",
+      "before": [
+        "INSURER",
+        "NO_MAPPED_FACTS",
+        null
+      ],
+      "after": [
+        "INSURER",
+        "NO_VALIDATED_PARENT_SOLVENCY_AND_OPERATING_FACTS",
+        null
+      ]
+    },
+    {
+      "symbol": "PLD",
+      "before": [
+        "EQUITY_REIT",
+        "NO_MAPPED_FACTS",
+        null
+      ],
+      "after": [
+        "EQUITY_REIT",
+        "NO_VALIDATED_FFO_AFFO_RECONCILIATION",
+        null
+      ]
+    },
+    {
+      "symbol": "REG",
+      "before": [
+        "EQUITY_REIT",
+        "NO_MAPPED_FACTS",
+        null
+      ],
+      "after": [
+        "EQUITY_REIT",
+        "NO_VALIDATED_FFO_AFFO_RECONCILIATION",
+        null
+      ]
+    },
+    {
+      "symbol": "UDR",
+      "before": [
+        "EQUITY_REIT",
+        "NO_MAPPED_FACTS",
+        null
+      ],
+      "after": [
+        "EQUITY_REIT",
+        "NO_VALIDATED_FFO_AFFO_RECONCILIATION",
+        null
+      ]
+    },
+    {
+      "symbol": "WELL",
+      "before": [
+        "EQUITY_REIT",
+        "NO_MAPPED_FACTS",
+        null
+      ],
+      "after": [
+        "EQUITY_REIT",
+        "NO_VALIDATED_FFO_AFFO_RECONCILIATION",
+        null
+      ]
+    }
+  ]
+}

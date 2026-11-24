@@ -35,6 +35,14 @@ UUID-urile sunt cele din `infrastructure/.env` (`SCORING_MODEL_RAW_DATASET`,
 Publicațiile 1.2–1.4 rămân reproductibile din documentele stocate
 (`quant_research.publication_audit`).
 
+`--profile-mapping <uuid>` (opțional, P3) alege o versiune din
+`reference.profile_mapping_versions` (V027; prima: `sec-sic-profiles-v1`). Profilul contabil
+urmează atunci SIC-ul ultimului raport SEC acceptat înainte de cutoff, cu reguli explicite pe
+emitent și pe intervale SIC, iar o stare de colectare ulterioară nu îl mai suprascrie. Versiunea
+este scrisă în cererea runului (`profileMapping`). Fără argument, regula rămâne cea veche
+(ultima observație de profil), iar cererile stocate fără câmp se reproduc identic
+([dovezi P3](evidence/p3/README.md)).
+
 `CURRENT_SNAPSHOT_V1` cere ultima sesiune închisă la cutoff și aceeași dată New York
 pentru întreaga istorie ajustată; cutofful este reutilizat la retry. Acceptă absența
 unei sesiuni confirmată prin tentativa, checkpointul și răspunsul furnizorului păstrate

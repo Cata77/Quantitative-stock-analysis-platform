@@ -1,0 +1,363 @@
+# P3 — audit al profilurilor contabile, 2026-11-24
+
+Primul punct P3: auditul clasificărilor GENERAL, FINANCIAL, INSURER, EQUITY_REIT și UNKNOWN pe
+publicația reală `bead056b-eb58-4e18-aa5b-6e7815d6f8e9` (model 1.5.0, data scorului 2026-10-30,
+cutoff 2026-11-01T20:00Z). Auditul a citit numai baza de date (tranzacții `READ ONLY`). Nu am
+schimbat modelul, publicația sau datele. Singura modificare de cod este corecția colectorului
+descrisă la constatarea 1.
+
+- Interogarea: [profiles-query.sql](profiles-query.sql). Pentru fiecare instrument non-GENERAL
+  sau din sectoarele Financials și Real Estate, extrage profilul publicat, SIC-ul ultimului raport
+  SEC înainte de cutoff, sectorul, motivul ultimei observații de profil și emitentul.
+- Rezultatul: [bead056b-profiles.psv](bead056b-profiles.psv), 121 de rânduri.
+
+## Regula actuală
+
+`FundamentalDataStore` atribuie profilul din SIC-ul fiecărui raport SEC acceptat:
+
+| SIC | Profil | Motiv stocat |
+|---|---|---|
+| 6798 | `EQUITY_REIT` | `NO_VALIDATED_FFO_AFFO_RECONCILIATION` |
+| 6300–6399 | `INSURER` | `NO_VALIDATED_PARENT_SOLVENCY_AND_OPERATING_FACTS` |
+| restul 6000–6999 | `FINANCIAL` | `REQUIRES_VERIFIED_BUSINESS_PROFILE_AND_REGULATORY_ANCHOR` |
+| lipsă, sau stare de colectare diferită de `COLLECTED`/`NOT_APPLICABLE` | `UNKNOWN` | starea colectării |
+| oricare altul | `GENERAL` | — |
+
+Pregătirea datelor (`scoring-inputs.sql`) folosește ultima observație de profil disponibilă
+înainte de cutoff. Toate profilurile diferite de GENERAL sunt scorate numai pe momentum.
+
+Pe `bead056b`: GENERAL 411, FINANCIAL 49, EQUITY_REIT 27, INSURER 23, UNKNOWN 8.
+
+## Constatări
+
+### 1. AutoZone (AZO) scorată greșit ca UNKNOWN — defect corectat
+
+AZO are SIC 5531 (magazine de piese auto) și 36 de rapoarte 10-K/10-Q acceptate, toate cu profil
+GENERAL. Colectarea SEC din 2026-10-24 (`fe858bc1`) a fost incrementală: configurația jobului avea
+`startDate` = 2026-07-01. Anul fiscal AutoZone se încheie la sfârșitul lui august, deci ultimul
+raport era din 2026-06-12, iar 10-K-ul urma abia după 2026-10-24. Fereastra nu conținea niciun
+raport, colectorul a emis `NO_SUPPORTED_FILINGS`, iar acesta a scris o observație de profil
+`UNKNOWN`, mai nouă decât cele GENERAL. În `bead056b`, AZO a fost scorată numai pe momentum.
+Pachetul SEC primit era complet (8,1 MB, 34 de rapoarte periodice în catalog), deci problema nu
+a venit de la sursă.
+
+Singurul emitent afectat este AZO. Ceilalți 7 cu `NO_SUPPORTED_FILINGS` nu au avut niciodată
+rapoarte acceptate.
+
+**Corecție** (`market-data-producer`, `FundamentalDataStore`): `NO_SUPPORTED_FILINGS` nu mai scrie
+`UNKNOWN` când emitentul are deja rapoarte disponibile la momentul observației. O fereastră
+incrementală goală nu spune nimic despre natura afacerii. Starea rămâne în jurnalul de observații.
+`NO_CIK` și emitenții fără niciun raport primesc în continuare `UNKNOWN`. Testul
+`emptyIncrementalWindowKeepsTheProfileDerivedFromEarlierFilings` acoperă ambele cazuri.
+
+Observația greșită din 2026-10-24 rămâne în jurnal, care este imuabil, la fel ca publicația
+`bead056b`. Profilul AZO se corectează la următoarea colectare care preia 10-K-ul AZO, pentru că
+observația GENERAL rezultată va fi mai nouă. Până atunci, o publicație nouă ar repeta eroarea.
+
+### 2. UNKNOWN amestecă două situații diferite
+
+Cei 7 emitenți rămași (ARM, ASML, CCEP, FER, NBIS, PDD, TRI) sunt emitenți privați străini care
+depun 20-F/40-F și 6-K, nu 10-K/10-Q. Afacerea lor nu este necunoscută: toți sunt companii
+operaționale de tip GENERAL. Lipsește suportul pentru formularele străine (IFRS sau US GAAP în
+20-F). Propunere: o stare explicită, de exemplu `FOREIGN_FILER_FORMS_UNSUPPORTED`, separată de
+„clasificare lipsă”, cu colectarea 20-F/40-F legată de P6.
+
+### 3. Intervalul SIC 6000–6999 (FINANCIAL) este eterogen
+
+Cele 49 de instrumente FINANCIAL au modele de afaceri care cer tratamente diferite:
+
+| Grup | Instrumente | SIC | Formulele GENERAL se potrivesc? |
+|---|---|---|---|
+| Bănci și emitenți de carduri | BAC, C, COF, HBAN, JPM, KEY, PNC, RF, TFC, USB, WFC, BNY, CFG, FITB, MTB, NTRS, STT, AXP, SYF | 6021, 6022, 6199 | Nu: EV, FCF și profitul brut nu au sens pentru o bancă. Necesită model bancar (P/B, ROE, capital) cu date de reglementare (colectorul FFIEC există deja). |
+| Brokeri și bănci de investiții | GS, MS, SCHW, IBKR, HOOD, RJF | 6211 | Nu: bilanț de tip bancar. |
+| Burse | CME, ICE, NDAQ, CBOE | 6200 | Probabil da, pentru că sunt afaceri pe comisioane. Atenție: depozitele membrilor caselor de compensare umflă activele și numerarul. |
+| Administratori tradiționali de active | BLK, TROW, BEN, IVZ | 6211, 6282 | Probabil da (comisioane). |
+| Administratori alternativi | APO, KKR, BX, ARES, AMP | 6282 | Incert: APO și KKR consolidează asigurători (Athene, Global Atlantic), BX și ARES consolidează fonduri, iar AMP are bancă și anuități. |
+| Brokeri de asigurări | AJG, AON, BRO, MRSH, WTW, ERIE | 6411 | Probabil da: sunt firme de servicii, nu își asumă risc de asigurare. Atenție: numerarul fiduciar umflă activele. |
+| Cripto | COIN, MSTR | 6199 | MSTR are sectorul Information Technology, dar valoarea ei este dominată de deținerile de bitcoin. Nu se potrivesc formulele standard. |
+| Imobiliare non-REIT | CBRE | 6500 | Da: servicii imobiliare. |
+| REIT cu alt SIC | INVH | 6510 | INVH este REIT (locuințe unifamiliale), dar SIC-ul 6510 o pune la FINANCIAL. Ar trebui să fie `EQUITY_REIT`. |
+| Redevențe din terenuri | TPL | 6792 | Probabil da. Sectorul ei este Energy. |
+
+### 4. INSURER include afaceri de alt tip
+
+- Managed care (UNH, ELV, CI, CNC, HUM, SIC 6324), în sectorul Health Care: sunt companii
+  operaționale, iar EBIT și FCF au sens. Profitul brut nu este raportat ca atare. Sunt candidate
+  la formulele GENERAL, cu verificarea metricilor Quality.
+- Conglomerate cu activitate de asigurare: BRK.B și L (Loews, prin CNA). Nu se potrivesc nici
+  formulele de asigurător, nici cele GENERAL fără ajustări.
+- Asigurători propriu-ziși: P&C (ACGL, AIG, ALL, CB, CINF, EG, HIG, PGR, TRV, WRB, AIZ) și
+  viață/sănătate (GL, MET, PRU, AFL, PFG). Au nevoie de un model de asigurător (P/B, ROE,
+  rezultat tehnic).
+
+### 5. Alte anomalii de date
+
+- **BNY**: CIK-ul `0001390777` este corect (Bank of New York Mellon), dar numele legal din
+  `reference.issuers` este „BLACKROCK NEW YORK MUNICIPAL INCOME TRUST”, adică alt emitent, care a
+  folosit în trecut simbolul BNY. Căutarea după nume în UI nu găsește banca. Sursa numelui trebuie
+  urmărită și corectată, cu proveniență.
+- **VMRK** (CIK `0000906107`, Equity Residential) și **MRSH** (CIK `0000062709`, Marsh &
+  McLennan): CIK-urile corespund emitenților, dar simbolurile diferă de cele pe care le cunosc
+  (EQR, MMC). Nu am verificat dacă simbolurile s-au schimbat recent.
+- **Motivul afișat** pentru unele REIT-uri (DLR, FRT, MAA, PLD, REG, UDR, WELL), pentru C, HBAN,
+  CB, HUM, PFG și pentru SPGI, PYPL, V este `NO_MAPPED_FACTS`. Vine din ultima observație de
+  profil, adică dintr-un raport fără fapte mapate, și ascunde motivul real (de exemplu,
+  `NO_VALIDATED_FFO_AFFO_RECONCILIATION` pentru un REIT). Profilul este corect, doar diagnosticul
+  e înșelător.
+
+## Impact estimat al unei mapări revizuite (propunere, neimplementată)
+
+Dacă bursele, administratorii tradiționali, brokerii de asigurări, CBRE, TPL și managed care ar
+trece la formulele GENERAL (21 de instrumente), grupul de normalizare Financials ar crește de la
+13 la 27 de companii, peste pragul de eșantion mic (20). Health Care ar câștiga 5 companii.
+INVH ar trece la `EQUITY_REIT`.
+
+Este o schimbare de model: cere o versiune nouă de model și de pregătire, manifest, fixture-uri,
+reproducere și compararea rangurilor (P5). Nu o adopt fără validare. Corecția AZO nu schimbă
+modelul, ci doar oprește o observație de profil greșită la sursă.
+
+## Maparea explicită, versiunea `sec-sic-profiles-v1` (2026-11-24)
+
+Al doilea punct P3. Intervalele SIC fixate în cod devin o politică versionată în bază
+(migrația V027), aleasă de cererea de publicare:
+
+- `reference.profile_mapping_rules` conține reguli pe emitent (CIK) sau pe un interval SIC
+  inclusiv. Prioritatea: regula de emitent, apoi intervalul cel mai îngust. Fiecare regulă are
+  `model_profile` (ce vede modelul: GENERAL, FINANCIAL, INSURER sau EQUITY_REIT), un
+  `business_profile` explicativ (BANK, MARKET_INFRASTRUCTURE, ASSET_MANAGER, INSURANCE_BROKER,
+  MANAGED_CARE, PROPERTY_CASUALTY_INSURER etc.), motivul nesuportării și justificarea.
+  Versiunea are suma de control a regulilor.
+- **v1 păstrează tratamentul din model.** Cele 26 de reguli reproduc intervalele vechi. Singura
+  corectură de profil este INVH → EQUITY_REIT. Nicio companie nu trece la formulele GENERAL;
+  candidații sunt marcați în justificare și rămân pentru P5.
+- Pregătirea (`scoring-inputs.sql`) aplică maparea numai când cererea are `profileMapping`.
+  Atunci SIC-ul vine din ultimul raport acceptat înainte de cutoff, iar stările de colectare nu
+  mai suprascriu profilul. Pentru GENERAL, starea faptelor vine tot din observația raportului.
+  Fără mapare, interogarea dă exact rezultatul anterior.
+- `scoring-inputs.sql` este un artefact înghețat: `freeze.json` înregistrează actualizarea
+  (`implementation_revision.input_query_update`). Versiunea veche și freeze-ul anterior sunt în
+  [model-v1.5-p3-profile-mapping-archive](../../../research-engine/fixtures/model-v1.5-p3-profile-mapping-archive).
+  Modelul, manifestul, pregătirea și fixture-urile nu se schimbă.
+
+### Validare pe date reale
+
+[validate_mapping.py](validate_mapping.py) rulează totul într-o singură tranzacție pe baza
+locală, anulată la final: aplică V027, reconstruiește documentul `bead056b` cu noua interogare,
+apoi încarcă aceeași cerere cu maparea. Rezultat: [mapping-v1-validation.json](mapping-v1-validation.json).
+
+- **Reproducere identică:** SHA-256 `94200f16f86ea33dcf5f15b5c8ed56204a242e6891a9e7071f1b759883164d1c`
+  pentru documentul stocat și pentru cel reconstruit, cu fusul original `Europe/Bucharest`.
+- **Cu maparea se schimbă 14 instrumente, toate intenționat:**
+  - AZO: UNKNOWN → GENERAL (formulele contabile, sectorul Consumer Discretionary);
+  - INVH: FINANCIAL → EQUITY_REIT;
+  - C, CB, DLR, FRT, HBAN, HUM, MAA, PFG, PLD, REG, UDR, WELL: motivul `NO_MAPPED_FACTS` devine
+    motivul real al profilului.
+
+  Profiluri: GENERAL 411 → 412, EQUITY_REIT 27 → 28, FINANCIAL 49 → 48, UNKNOWN 8 → 7, INSURER 23.
+
+Teste: `test_profile_mapping_follows_the_filing_sic_not_a_later_collection_status` (bază reală
+migrată, cazurile AZO, REIT și regula de emitent INVH) și
+`test_profile_mapping_is_optional_and_absent_from_former_requests`.
+
+**Aplicare pe baza locală (2026-11-24):** după backupul verificat
+`local-backups/p3-v027-20261124/` (dump 2,47 GB, `pg_restore --list`, SHA-256 verificat după
+copiere; fără restaurare de probă completă), serviciul `database-migrations` a aplicat V027 ca
+`quant_migrator`. Versiunea `sec-sic-profiles-v1` are id-ul
+`864a49b3-1818-457b-bcc1-ed0f68f4caec`, 26 de reguli și suma de control
+`3275ee733bc189bfa810ba99d09f6b7aa573af2f8643fd722f46ba2b7c276c5d`, identică cu cea din
+validare. Rolurile `quant_scoring`, `quant_research`, `quant_web` și `quant_ingestion` au
+drept de citire. Nu s-a publicat încă niciun run cu maparea.
+
+## Inventarul datelor pentru bănci, asigurători și REIT (2026-11-24)
+
+Începutul punctului P3.3. Formulele acestor profiluri există în motorul înghețat 1.2
+(`research-engine/src/quant_research/model/engine.py`, contractele din `manifest.json`). Modelul
+publicat 1.5 le scorează însă numai pe momentum. Întrebarea este dacă datele cerute de formule
+există. [xbrl-inventory.sql](xbrl-inventory.sql) caută, numai citire, în cel mai recent răspuns
+SEC stocat al fiecărui emitent din `bead056b` conceptele `us-gaap` relevante. Rezultatul
+complet: [xbrl-inventory.psv](xbrl-inventory.psv). „Recent” înseamnă o valoare cu perioada
+încheiată după 2025-06-30.
+
+| Profil (emitenți) | Ce cer formulele 1.2 | Ce raportează SEC în XBRL | Concluzie |
+|---|---|---|---|
+| BANK (19: bănci 6021/6022, AXP, SYF) | Value: profit către acționarii comuni, capital tangibil, dividende și răscumpărări. Quality: ROA, CET1/RWA, credite neperformante. Ancoră: CET1 față de cerința de capital, la nivelul grupului listat (`PUBLIC_PARENT`). | Capitaluri proprii, goodwill și profit pentru acționarii comuni: 19/19. Răscumpărări: 18/19. Dividende: 12/19 cu `PaymentsOfDividendsCommonStock`. CET1: 3–4/19 recent. Indicatori ponderați la risc: 4–6/19 recent. Credite neperformante: 7/19 recent. | Partea Value se poate calcula din SEC. Capitalul (ancora) **nu**: necesită FR Y-9C (FFIEC/NIC, public). Importul FFIEC existent acceptă doar Call Report, la nivel de bancă subsidiară, și are 0 fapte încărcate. |
+| PC_INSURER (10) și LIFE_INSURER (5) | Value ca la bănci. Quality: ROE operațional, combined ratio sau ROA operațional, stabilitate pe 12 trimestre. Ancoră: RBC statutar. | Prime câștigate: 10/10 și 5/5. Daune: 9/10 și 5/5. Capital statutar: 5/10 recent. Raportul RBC: absent. | Ancora RBC **nu există** în surse publice prelucrabile (date NAIC, licențiate). Fie se licențiază datele, fie se schimbă ancora, ceea ce e o schimbare de model. |
+| EQUITY_REIT (28, inclusiv INVH) | FFO, AFFO (capex de întreținere, îmbunătățiri pentru chiriași, comisioane), EBITDAre, NOI same-store, reconcilierea FFO/AFFO. | Amortizarea imobiliară (Schedule III): 21/28 recent. Depreciere: 11/28. Dobândă plătită: 28/28. Datorie: 22/28. Componentele AFFO și NOI same-store sunt non-GAAP: practic absente. | Contractul 1.2 (AFFO, same-store) **nu se poate alimenta** din XBRL. Un FFO aproximat NAREIT din XBRL ar fi o formulă nouă, de versionat și validat. |
+
+Niciun profil nu poate fi activat doar cu date noi mapate din SEC fără o decizie:
+
+- **Bănci:** o sursă nouă (FR Y-9C), cu colector sau import, mapare pe emitent (RSSD ↔ CIK)
+  și disponibilitate în timp. Formula rămâne cea din contractul 1.2.
+- **Asigurători:** o licență de date sau o ancoră alternativă (schimbare de model).
+- **REIT:** o formulă simplificată, cu FFO din XBRL (schimbare de model).
+
+## Bănci: import FR Y-9C, etapa datelor (2026-11-24)
+
+Decizia utilizatorului: băncile se activează prin FR Y-9C. Etapa aceasta pregătește doar
+**importul datelor**. Inputurile BANK din pregătire și versiunea de model cu contractul BANK
+urmează după ce datele reale sunt încărcate și verificate.
+
+### Verificarea codurilor în sursa oficială
+
+Sursa: formularul curent FR Y-9C al Federal Reserve (OMB 7100-0128, „Approval expires
+December 31, 2028”, 73 de pagini), descărcat de pe
+[pagina FR Y-9C](https://www.federalreserve.gov/apps/reportingforms/Report/Index/FR_Y-9C)
+(linkul „Current” al formularului; SHA-256
+`f80f4d4734a67976906f8249f9e9ed713b8336085564914fa61f04aaff4e253a`). Prefixul de coloană vine
+din antetul fiecărei secțiuni: BHCA pentru coloana A (abordarea standardizată), BHCW pentru
+coloana B (abordarea avansată, numai holdingurile care au ieșit din parallel run) și BHCK pentru
+sumele consolidate.
+
+| Cod | Formular | Metrică | Unitate sursă → canonică |
+|---|---|---|---|
+| BHCAP859 / BHCWP859 | HC-R I item 19, col. A / B | `CET1_CAPITAL` / `_ADVANCED` | mii USD → USD |
+| BHCAA223 / BHCWA223 | HC-R I item 46.a / 46.b | `RISK_WEIGHTED_ASSETS` / `_ADVANCED` | mii USD → USD |
+| BHCAP793 / BHCWP793 | HC-R I item 47, col. A / B | `CET1_RATIO` / `_ADVANCED` | procent → fracție |
+| BHCA7204 | HC-R I item 31 | `TIER1_LEVERAGE_RATIO` | procent → fracție |
+| BHCALE85/86/87, BHCWLE85/86/87 | HC-R I item 60.a/b/c (holdingurile sub capital plan rule) | `STRESS_CAPITAL_BUFFER`, `GSIB_SURCHARGE`, `COUNTERCYCLICAL_BUFFER` (+ `_ADVANCED`) | procent → fracție |
+| BHCK1406 / 1407 / 1403 | HC-N item 9 (Total loans and leases), col. A / B / C | `PAST_DUE_30_89_LOANS`, `PAST_DUE_90_LOANS`, `NONACCRUAL_LOANS` | mii USD → USD |
+| BHCK2122 | HC-C item 12 | `GROSS_LOANS` | mii USD → USD |
+
+Formularul cere explicit raportarea fiecărui raport și buffer „as a percentage, rounded to four
+decimal places, e.g., 12.3456”. Sumele sunt „Dollar Amounts in Thousands”.
+
+Formatul fișierului, confirmat pe fișierul real `BHCF20260930.txt` (descărcat manual de
+utilizator; pagina NIC întoarce 403 clienților automați): text separat prin `^`, terminații
+CRLF, un singur rând de antet (fără rând de descriere), 2.247 de coloane unice, 456 de
+holdinguri, toate cu `RSSD9999` = 20260930. **Fișierul nu este UTF-8** (octetul `0xD4` într-un
+câmp text), așa că formatul Y-9C se citește ca ISO-8859-1, o decodare fără pierderi.
+
+### Implementare
+
+- `RegulatoryReport` (ingestion-contract) acceptă versiunea de mapare `ffiec-y9c-v1`.
+- `FfiecBulkCollector` alege formatul din manifest (`"report": "FR_Y9C"`; implicit Call
+  Report, neschimbat). Pentru Y-9C cere sursa `https://www.ffiec.gov/npw/`, separatorul `^`,
+  identificatorul `RSSD9001` și refuză orice rând al cărui `RSSD9999` diferă de trimestrul din
+  manifest. Valorile rămân cum sunt raportate; conversia unităților aparține mapării.
+- `FundamentalDataStore.regulatory()` scrie unitatea sursă din mapare (înainte era fixată
+  `pure`, greșit pentru sume).
+- Migrația V028 adaugă cele 15 metrici și cele 17 mapări `ffiec-y9c-v1`.
+- Teste: parserul (formatul, proveniența, trimestrul greșit, formatul necunoscut) și persistența
+  reală (conversia mii USD → USD și procent → fracție, unitățile sursă, disponibilitatea la
+  cutoff).
+
+### Constatare: maparea Call Report existentă
+
+Maparea `ffiec-call-v1` (V010) tratează `RCOAP793` și celelalte rapoarte CET1 ca fracții
+(multiplicator 1, „Reported ratio as a fraction”). Formularele FFIEC raportează însă rapoartele
+în procente. Nu există niciun fapt Call Report încărcat, deci nimic nu e afectat. Corecția ar
+trebui făcută printr-o versiune nouă (`ffiec-call-v2`) înainte de orice import Call Report.
+
+### Importul trimestrului 2026-09-30 (2026-11-24)
+
+- Fișierul: `BHCF20260930.ZIP` (SHA-256 `a55f435d…094f`), cu un singur fișier text, extras într-un
+  director separat. Originalul rămâne în `local-backups/y9c/`, ignorat de Git.
+- Manifestul ([y9c-20260930/manifest.json](y9c-20260930/manifest.json)) leagă cele 19 CIK-uri de
+  holdingul de vârf: numele legal NIC (`RSSD9017`) și orașul corespund emitentului SEC.
+  Holdingurile intermediare din aceleași grupuri sunt excluse (JPMorgan Chase Holdings LLC, PNC
+  Bancorp, Fifth Third Financial Corp., American Express Travel Related Services). La BNY numele
+  SEC stocat este greșit (constatarea 5), dar CIK-ul `0001390777` corespunde BNY Mellon.
+  `availableAt` = 2026-11-24T14:27:35Z, momentul în care fișierul a fost salvat local.
+- O rulare de probă a parserului real (`realBulkFileParsesWithItsReviewedManifest`, activată
+  numai cu `FFIEC_DRY_RUN_FILE`) a citit cele 19 rapoarte înainte de orice scriere.
+- V028 aplicată, apoi colectorul a rulat o singură dată (`sync-and-exit`), numai cu importul
+  FFIEC activ (SEC, prețuri și acțiuni corporative dezactivate pentru această rulare; `.env`
+  neschimbat). Rularea `6161f19f-814a-4b71-868f-042365a9d3d0`: COMPLETE, 518/518 acceptate.
+- Rezultat ([verification.txt](y9c-20260930/verification.txt)): 231 de fapte `VALID`
+  (121 de sume în `USD_THOUSANDS`, 110 rapoarte/buffere în `percent`), 19 entități, 19 legături.
+  Rata CET1 raportată este egală, la toate cele 19 bănci, cu capitalul CET1 / activele ponderate
+  la risc recalculat din fapte. Asta confirmă conversia unităților și semantica coloanelor.
+
+Observații pentru etapa de model:
+
+- Holdingurile pe abordarea avansată (JPM, BAC, C, WFC, BNY, NTRS, STT) raportează capitalul
+  CET1 numai în coloana B (`CET1_CAPITAL_ADVANCED`). Formularul cere asta: rata standardizată
+  folosește „item 19, column A or B, as applicable”. Capitalul CET1 = coloana aplicabilă.
+- Cerința CET1 = minimul de 4,5% plus bufferul de stres, suprataxa GSIB și bufferul anticiclic
+  raportate (item 60). Minimul este o regulă, nu un fapt raportat, și trebuie versionat în model.
+- `regulatory()` a scris 19 observații de profil BANK. Cu maparea `sec-sic-profiles-v1` profilul
+  rămâne cel din SIC; fără mapare, eticheta publicată devine BANK, fără efect asupra scorului.
+
+### Inputurile BANK și modelul 1.6.0 (2026-11-24, candidat nepublicat)
+
+Deciziile utilizatorului: cohorta BANK = toate băncile eligibile, minimum 10; emitenții BANK = cei
+19 (inclusiv AXP și SYF); cerința CET1 = minimul de 4,5% plus bufferele raportate (fără buffere
+raportate: 4,5% + 2,5% buffer de conservare); 1.6.0 se lansează ca candidat comparat cu 1.5.0
+înaintea oricărei publicări.
+
+- **Maparea `sec-sic-profiles-v2`** (V029): copiază v1, dar SIC 6020–6029, AXP și SYF devin
+  `BANK` (profil cu formule). v1 rămâne neschimbată.
+- **Interogarea de intrare**: cu o mapare, rândurile BANK primesc blocul `regulatory` (faptele
+  Y-9C ale holdingului listat, disponibile la cutoff, prin `regulatory_facts_as_of`). Fără fapte,
+  rândul rămâne `MODEL_NOT_SUPPORTED:MISSING_REGULATORY_ANCHOR`. Celelalte rânduri și cererile
+  fără mapare produc același document.
+- **Pregătirea `canonical-preparation-v5`** (`model/bank.py`) = v4 plus, pentru BANK: capitalul
+  CET1 (coloana A, altfel B), activele ponderate la risc standardizate, creditele neperformante,
+  restante 90+ și totale, componentele cerinței CET1 cu fereastră de 180 de zile, perimetrul
+  `PUBLIC_PARENT` și capitalul propriu comun derivat ca la GENERAL. Trimestrul de reglementare
+  urmează data bilanțului SEC. Politica e repetată în manifest și verificată de un test.
+- **Modelul 1.6.0** (`flexible_v16`): 1.5.0 plus formulele BANK din contractul 1.2.0 (Value:
+  earnings yield, tangible book, net payout; Quality: ROA, CET1/RWA, calitatea creditului).
+  Cohorta BANK are minimum 10. Sub cerința CET1, rândul e exclus. Fără ancoră (capital sau
+  cerință), banca rămâne numai pe momentum, cu `LIMITATION:PRICE_ONLY_MISSING_BANK_CAPITAL_ANCHOR`.
+  Versiunile 1.3–1.5 nu se schimbă (fixture-urile lor trec neschimbate).
+- **Certificare**: fixture-ul `fixtures/model-v1.6` (scriptul `build_fixture.py`, din rândurile
+  1.5 cu 12 bănci sintetice: 10 scorate în `PROFILE:BANK`, una exclusă sub cerință, una numai pe
+  momentum). Freeze-ul înregistrează revizia (`implementation_revision.model_1_6_0`), cu freeze-ul
+  anterior și versiunile vechi în `fixtures/model-v1.6-freeze-archive`.
+- **Teste**: `test_bank_model.py` (pregătirea, politica, fixture-ul și comparația cu 1.5 pe
+  aceleași rânduri) și testul SQL cu bază reală pentru maparea v2 și blocul de reglementare.
+
+**Comparația pe date reale nu se poate face încă.** În baza locală, prețurile ajung la sesiunea
+2026-10-30, iar rapoartele SEC ale băncilor la trimestrul 2026-06-30 (ultima colectare SEC:
+2026-10-24). Datele Y-9C sunt pentru 2026-09-30 și disponibile din 2026-11-24. O cerere cu
+cutoff după 2026-11-24 are nevoie de prețuri pentru ultima sesiune, iar motorul cere ca bilanțul
+de reglementare să fie în același trimestru cu cel SEC. Fără o colectare nouă (prețuri recente
+și rapoartele 10-Q pentru T3), 1.6.0 ar lăsa toate băncile numai pe momentum.
+
+**Colectarea și prima încercare de comparație (2026-11-24, după-amiaza).**
+
+- Colectarea completă (`sync-and-exit`, SEC și prețuri brute și ajustate pentru 27.10–23.11) a
+  eșuat întâi din lipsă de memorie (`Java heap space` la serializarea unui răspuns SEC; heap-ul
+  local e limitat la 384 MB în `docker-compose.local.yml`). Cu `-Xmx2g`, numai pentru acea
+  rulare: SEC `COMPLETE` 518/518, inclusiv 10-Q pe T3 pentru majoritatea băncilor. Prețurile pe
+  20 de sesiuni au câte 1–2 elemente `MISSING_SESSION`: WBD (delistat la 06.10) și KVUE (fără bare
+  de la 02.11; probabil delistată, neverificat, universul de referință nu reflectă încă asta).
+- Comparația (tranzacție anulată, `compare_v16.py`) a arătat 0 eligibili atât în 1.5.0, cât și
+  în 1.6.0: istoricul ajustat trebuie să aibă vintage-ul datei cutoff-ului (252 de sesiuni), iar
+  colectarea a adus doar sesiunile noi. A arătat și două defecte în implementarea 1.6, corectate:
+  - băncile mapate pe BANK primeau statutul observației de raport scrise de colector cu regula
+    SIC veche (FINANCIAL, nesuportat). Acum statutul vine din existența ancorei; se păstrează doar
+    `NO_MAPPED_FACTS`. Testul SQL acoperă cazul real;
+  - regula 1.2 excludea banca (`NON_POSITIVE_TANGIBLE_COMMON_EQUITY`) și când capitalul tangibil
+    **lipsea** (JPM fără fapt de acțiuni preferențiale; intangibile neunice la JPM și WFC). În 1.6,
+    lipsa dezactivează doar `tangible_book`; o valoare calculată ≤ 0 exclude în continuare.
+    Regula e în manifest (`bank_policy.missing_tangible_equity`) și în fixture.
+- Citigroup nu are fapte mapate în rapoartele din 2026 (ultimul bilanț utilizabil: 2025-12-31),
+  deci rămâne fără scor contabil până la o corecție de mapare SEC.
+- Reîncărcarea istoricului ajustat (mod `backfill`, 14.11.2025–23.11.2026, numai seria ajustată)
+  a fost oprită de sesiune pentru că sistemul rămăsese aproape fără memorie; containerul a fost
+  oprit, rulările planificate (257) sunt reluabile.
+
+Publicarea 1.6.0 mai cere: înregistrarea versiunii de model în `research.model_versions`,
+acceptarea ei în `publish.py` și alegerea pregătirii v5 pentru ea. Acestea se fac după comparație.
+
+### Ce rămâne (reluare din 2026-11-25)
+
+1. Reîncărcarea istoricului ajustat cu vintage-ul zilei (mod `backfill`, numai seria ajustată,
+   sfârșit = ultima sesiune închisă), cu heap ~1 GB, apoi comparația 1.5.0 vs 1.6.0 cu
+   [compare_v16.py](compare_v16.py) (tranzacție anulată; aplică V029 numai în tranzacție),
+   cu un cutoff după reîncărcare și înainte de închiderea pieței din acea zi.
+2. Dacă rezultatul e acceptat: activarea publicării 1.6.0.
+3. Trimestrele următoare: același import, cu un fișier și un manifest nou pe trimestru.
+
+Notă: `regulatory()` scrie și o observație de profil BANK (`MODEL_NOT_SUPPORTED`). Cu maparea
+`sec-sic-profiles-v1` profilul rămâne cel din SIC; fără mapare, eticheta publicată devine BANK.
+Scorul nu se schimbă, pentru că ambele profiluri primesc numai momentum.
+
+## Următorii pași P3 propuși
+
+1. ~~Maparea explicită a profilurilor (P3.2)~~: făcută, vezi mai sus.
+2. Stare separată pentru emitenții străini (constatarea 2).
+3. Corectarea numelui legal BNY și verificarea simbolurilor VMRK și MRSH.
+4. Modelele pentru bănci, asigurători și REIT (P3.3), după maparea explicită.

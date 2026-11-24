@@ -43,6 +43,8 @@ def main() -> None:
     current.add_argument("--adjusted-dataset", type=UUID, required=True)
     current.add_argument("--classification", type=UUID, required=True)
     current.add_argument("--mapping-version", required=True)
+    current.add_argument("--profile-mapping", type=UUID, default=None,
+                         help="profile mapping version id (P3); omit for the former rule")
     current.add_argument("--model-version", default="1.5.0")
     again = commands.add_parser("republish")
     again.add_argument("--from-run", type=UUID, required=True)
@@ -66,7 +68,8 @@ def main() -> None:
                                     raw_dataset=args.raw_dataset,
                                     adjusted_dataset=args.adjusted_dataset,
                                     classification=args.classification,
-                                    mapping_version=args.mapping_version)
+                                    mapping_version=args.mapping_version,
+                                    profile_mapping=args.profile_mapping)
             if built is None:
                 print(json.dumps({"published": False, "reason": "INPUTS_NOT_READY"}))
                 sys.exit(2)
