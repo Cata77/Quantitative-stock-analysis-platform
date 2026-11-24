@@ -2,8 +2,9 @@ import type { Run } from "../api/types";
 import * as f from "../format";
 
 /** Bar for a z-score clipped to ±3; a missing score shows "—", never an empty bar meaning zero. */
-export function ZScore({ value, label }: { value: number | null | undefined; label: string }) {
+export function ZScore({ value, label, compact = false }: { value: number | null | undefined; label: string; compact?: boolean }) {
   if (f.isMissing(value)) return <span className="faint" aria-label={`${label}: lipsește`}>{f.MISSING}</span>;
+  if (compact) return <span className={`mono ${value >= 0 ? "z-pos" : "z-neg"}`} aria-label={`${label}: ${f.score(value)}`}>{f.score(value)}</span>;
   const width = Math.min(Math.abs(value), 3) / 3 * 50;
   return (
     <span className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
@@ -70,7 +71,7 @@ export function PublicationContext({ run, freshness, ageDays, maximumAgeDays }: 
         <p className="summary-note">din {f.count(run.expectedCount)} în univers · {f.count(run.excludedCount)} excluse</p>
       </div>
       <div className="summary-block">
-        <div className="summary-row"><span>Statutul modelului</span><span>{f.modelStatus(run.modelStatus)}</span></div>
+        <div className="summary-row stacked"><span>Statutul modelului</span><span>{f.modelStatus(run.modelStatus)}</span></div>
         <p className="summary-note">
           Scorurile sunt rezultate de cercetare, nu recomandări de investiții. ID publicație: <span className="mono">{run.id}</span>
         </p>

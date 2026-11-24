@@ -44,7 +44,8 @@ def due_dates(connection, now: datetime) -> list[date]:
 
 
 def month_end_request(connection, score_date: date, *, raw_dataset: UUID, adjusted_dataset: UUID,
-                      classification: UUID, mapping_version: str, now: datetime | None = None
+                      classification: UUID, mapping_version: str,
+                      profile_mapping: UUID | None = None, now: datetime | None = None
                       ) -> tuple[ScoringRequest, datetime] | None:
     """Pre-open request of a month end (MonthEndScoringCoordinator.calculate), or None if early.
 
@@ -83,12 +84,14 @@ def month_end_request(connection, score_date: date, *, raw_dataset: UUID, adjust
         sp500_snapshot=sp, nasdaq100_snapshot=nq, raw_dataset=raw_dataset,
         adjusted_dataset=adjusted_dataset, adjustment_basis=decision.astimezone(NEW_YORK).date(),
         classification_version=classification, mapping_version=mapping_version,
+        profile_mapping=profile_mapping,
         required_metrics=("TOTAL_ASSETS",), timing_policy=PRE_OPEN)
     return request, opening
 
 
 def current_request(connection, score_date: date, decision: datetime, *, raw_dataset: UUID,
                     adjusted_dataset: UUID, classification: UUID, mapping_version: str,
+                    profile_mapping: UUID | None = None,
                     now: datetime | None = None) -> tuple[ScoringRequest, datetime] | None:
     """Request and effective time of a current snapshot, or None when not yet possible."""
     now = now or datetime.now(UTC)
@@ -123,5 +126,6 @@ def current_request(connection, score_date: date, decision: datetime, *, raw_dat
         adjusted_dataset=adjusted_dataset,
         adjustment_basis=decision.astimezone(NEW_YORK).date(),
         classification_version=classification, mapping_version=mapping_version,
+        profile_mapping=profile_mapping,
         required_metrics=("TOTAL_ASSETS",), timing_policy=CURRENT)
     return request, opening

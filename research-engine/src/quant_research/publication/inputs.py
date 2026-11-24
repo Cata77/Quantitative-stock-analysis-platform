@@ -69,6 +69,9 @@ class ScoringRequest:
     mapping_version: str
     required_metrics: tuple[str, ...]
     timing_policy: str = CLOSE
+    # P3: explicit SIC/issuer profile mapping version; None keeps the latest profile observation,
+    # so requests stored before the mapping existed rebuild the same document.
+    profile_mapping: UUID | None = None
 
     def __post_init__(self):
         validate_timing(self.market_cutoff, self.knowledge_cutoff, self.timing_policy)
@@ -100,6 +103,8 @@ class ScoringRequest:
             mapping_version=data["mappingVersion"],
             required_metrics=tuple(data["requiredMetrics"]),
             timing_policy=data.get("timingPolicy", CLOSE),
+            profile_mapping=(UUID(data["profileMapping"]) if data.get("profileMapping")
+                             else None),
         )
 
     def to_json(self) -> dict:
@@ -117,6 +122,7 @@ class ScoringRequest:
             "mappingVersion": self.mapping_version,
             "requiredMetrics": list(self.required_metrics),
             "timingPolicy": self.timing_policy,
+            **({"profileMapping": str(self.profile_mapping)} if self.profile_mapping else {}),
         }
 
     def parameters(self) -> dict:
@@ -132,6 +138,7 @@ class ScoringRequest:
             "classification": self.classification_version,
             "mapping": self.mapping_version,
             "timingPolicy": self.timing_policy,
+            "profileMapping": self.profile_mapping,
             "requiredMetrics": "{" + ",".join(self.required_metrics) + "}",
         }
 
@@ -157,6 +164,12 @@ _FACT = {
     "parserVersion": "str",
 }
 _PRICE = {"date": "date", "mode": "str", "observationKey": "str", "sourceArtifactId": "uuid"}
+# P3: FR Y-9C facts of mapped BANK rows; absent on every other row (documents stay identical).
+_REGULATORY = {
+    "factId": "uuid", "regulatedEntityId": "uuid", "metric": "str", "concept": "str",
+    "periodEnd": "date", "value": _DECIMAL, "unit": "str", "availableAt": "instant",
+    "observedAt": "instant", "sourceArtifactId": "uuid", "mappingVersion": "str",
+}
 _REASON = {"code": "str", "detail": "str"}
 
 
@@ -193,6 +206,8 @@ def project_input(data: dict) -> dict:
     row["facts"] = [_project(f, _FACT) for f in data.get("facts") or []]
     row["priceLineage"] = [_project(p, _PRICE) for p in data.get("priceLineage") or []]
     row["reasons"] = [_project(r, _REASON) for r in data.get("reasons") or []]
+    if data.get("regulatory") is not None:
+        row["regulatory"] = [_project(f, _REGULATORY) for f in data["regulatory"]]
     return row
 
 

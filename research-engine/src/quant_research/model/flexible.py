@@ -26,7 +26,12 @@ SOFT_V15 = {
     "NON_PRIMARY_SHARE_CLASS", "INACTIVE_OR_UNSUPPORTED_SECURITY:DEPOSITARY_RECEIPT",
     "MULTI_CLASS_ISSUER_CAPITALIZATION_UNAVAILABLE",
 }
-DIRECTORIES = {"1.3.0": "flexible", "1.4.0": "flexible_v14", "1.5.0": "flexible_v15"}
+DIRECTORIES = {"1.3.0": "flexible", "1.4.0": "flexible_v14", "1.5.0": "flexible_v15",
+               "1.6.0": "flexible_v16"}
+# Version 1.6 = 1.5 plus BANK formulas anchored on FR Y-9C capital (P3). A bank whose CET1
+# anchor or requirement is unavailable keeps price momentum only; a requirement breach blocks.
+V15_POLICY = {"1.5.0", "1.6.0"}
+BANK_ANCHOR = {"MISSING_PROFILE_ANCHOR", "MISSING_CET1_REQUIREMENT"}
 
 
 def manifest(version="1.3.0"):
@@ -40,9 +45,11 @@ def manifest(version="1.3.0"):
 
 
 def soft(reason, version="1.3.0"):
-    if version in {"1.4.0", "1.5.0"} and reason == "STALE_OR_MISSING_FILING":
+    if version in {"1.4.0", *V15_POLICY} and reason == "STALE_OR_MISSING_FILING":
         return True
-    if version == "1.5.0" and reason in SOFT_V15:
+    if version in V15_POLICY and reason in SOFT_V15:
+        return True
+    if version == "1.6.0" and reason in BANK_ANCHOR:
         return True
     return reason in SOFT or reason.startswith((
         "MODEL_NOT_SUPPORTED", "MISSING_SESSION:", "MISSING_RISK_INPUT:",
@@ -78,13 +85,20 @@ def score(rows, *, as_of, candidate="primary", version="1.3.0"):
     contract = manifest(version)
     if candidate != "primary":
         raise ValueError("Flexible model supports only primary")
-    if version == "1.5.0":
+    if version in V15_POLICY:
         rows = issuer_capitalization(rows)
     report = legacy_score(rows, as_of=as_of, candidate=candidate)
     inputs = {str(UUID(r["instrument_id"])): r for r in rows}
     for row in report["rows"]:
         source = inputs[row["instrument_id"]]
         original = row["reasons"]
+        if (version == "1.6.0" and source["profile"] == "BANK"
+                and "NON_POSITIVE_TANGIBLE_COMMON_EQUITY" in original
+                and row["derived"].get("tce") is None):
+            # Missing is not zero: an unavailable tangible equity disables tangible_book only;
+            # a computed non-positive value still blocks.
+            original = [r for r in original if r != "NON_POSITIVE_TANGIBLE_COMMON_EQUITY"]
+            row["warnings"].append("LIMITATION:MISSING_TANGIBLE_COMMON_EQUITY")
         row["reasons"] = [r for r in original if not soft(r, version)]
         row["warnings"] = [w for w in row["warnings"] if not w.startswith("PEER_FALLBACK:")]
         row["warnings"] += ["LIMITATION:" + r for r in original if soft(r, version)]
@@ -93,7 +107,11 @@ def score(rows, *, as_of, candidate="primary", version="1.3.0"):
         row["effective_weights"] = dict.fromkeys(FAMILIES, 0.0)
         # Unsupported accounting profiles may expose price momentum only. Never
         # apply industrial-company formulas to a bank or infer a solvency anchor.
-        financial_supported = source["profile_supported"] and source["profile"] == "GENERAL"
+        scored = contract.get("scored_profiles", ["GENERAL"])
+        financial_supported = source["profile_supported"] and source["profile"] in scored
+        if source["profile"] == "BANK" and any(r in BANK_ANCHOR for r in original):
+            financial_supported = False
+            row["warnings"].append("LIMITATION:PRICE_ONLY_MISSING_BANK_CAPITAL_ANCHOR")
         if not financial_supported:
             row["metrics"] = {"momentum": {
                 "family": "momentum", "raw": row["derived"].get("momentum"),
@@ -107,7 +125,7 @@ def score(rows, *, as_of, candidate="primary", version="1.3.0"):
             if metric["family"] == "value" and "STALE_SHARES" in original:
                 reason = "STALE_SHARES"
             if metric["family"] != "momentum" and ("STALE" in original or (
-                version in {"1.4.0", "1.5.0"} and "STALE_OR_MISSING_FILING" in original
+                version in {"1.4.0", *V15_POLICY} and "STALE_OR_MISSING_FILING" in original
             )):
                 reason = "STALE_FILING"
             if metric["family"] == "momentum" and (
@@ -127,15 +145,16 @@ def score(rows, *, as_of, candidate="primary", version="1.3.0"):
         for name, metric in row["metrics"].items():
             if metric["raw"] is None:
                 continue
-            price_cohort = version in {"1.4.0", "1.5.0"} and name == "momentum"
+            price_cohort = version in {"1.4.0", *V15_POLICY} and name == "momentum"
             compatible = [r for r in base if (price_cohort or r["profile"] == row["profile"])
                           and r["metrics"].get(name, {}).get("raw") is not None]
-            if version == "1.5.0":
+            if version in V15_POLICY:
                 compatible = representatives(compatible, inputs)
             primary = [r for r in compatible if r["peer_group"] == row["peer_group"]]
             if row["peer_group"] and len(primary) >= 10:
                 cohort, label = primary, "PRIMARY:" + row["peer_group"]
-            elif len(compatible) >= 20:
+            elif len(compatible) >= contract["preprocessing"].get("profile_minimum", {}).get(
+                    row["profile"], 20):
                 cohort, label = compatible, (
                     "PRICE_UNIVERSE" if price_cohort else "PROFILE:" + row["profile"]
                 )

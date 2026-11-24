@@ -26,6 +26,13 @@ BEGIN
     IF to_regprocedure('operations.validate_input_review()') IS NOT NULL THEN
         ALTER FUNCTION operations.validate_input_review() OWNER TO quant_migrator;
     END IF;
+    -- V027 (P3 profile mapping) likewise, when applied by the administrator.
+    IF to_regclass('reference.profile_mapping_versions') IS NOT NULL THEN
+        ALTER TABLE reference.profile_mapping_versions OWNER TO quant_migrator;
+    END IF;
+    IF to_regclass('reference.profile_mapping_rules') IS NOT NULL THEN
+        ALTER TABLE reference.profile_mapping_rules OWNER TO quant_migrator;
+    END IF;
 END $$;
 
 COMMIT;

@@ -10,7 +10,8 @@ public record RegulatoryReport(String cik,String rssd,String legalName,LocalDate
     public RegulatoryReport {
         if(cik==null||!cik.matches("[0-9]{10}")||rssd==null||!rssd.matches("[0-9]{1,20}")
                 ||legalName==null||legalName.isBlank()||evidenceUri==null||!evidenceUri.matches("https://[^\\s]+")
-                ||!Set.of("SAME_LEGAL_ENTITY","SUBSIDIARY_ONLY").contains(scope)||!"ffiec-call-v1".equals(mappingVersion))
+                ||!Set.of("SAME_LEGAL_ENTITY","SUBSIDIARY_ONLY").contains(scope)
+                ||!Set.of("ffiec-call-v1","ffiec-y9c-v1").contains(mappingVersion))
             throw new IllegalArgumentException("invalid regulatory identity/link/mapping");
         Objects.requireNonNull(periodEnd);Objects.requireNonNull(availableAt);Objects.requireNonNull(effectiveFrom);
         if(effectiveFrom.isAfter(periodEnd)||effectiveTo!=null&&!effectiveTo.isAfter(periodEnd)

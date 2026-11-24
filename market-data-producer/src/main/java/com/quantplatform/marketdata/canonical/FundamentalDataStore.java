@@ -36,7 +36,11 @@ public class FundamentalDataStore {
             String cik=Objects.toString(event.payload().get("cik"),"");
             if(!cik.isBlank()&&!cik.equals(identity.cik()))throw new MarketDataValidationException("collection CIK mismatch");
             String status=event.payload().get("status").toString();
-            if(!Set.of("COLLECTED","NOT_APPLICABLE").contains(status)) profile(identity.id(),event,artifact,observed,"UNKNOWN","MODEL_NOT_SUPPORTED",status);
+            if(Set.of("COLLECTED","NOT_APPLICABLE").contains(status)) return;
+            // An incremental window without periodic filings (e.g. a fiscal year ending in August) says
+            // nothing about the business: keep the profile derived from filings already available.
+            if(status.equals("NO_SUPPORTED_FILINGS")&&hasFilings(identity.id(),observed)) return;
+            profile(identity.id(),event,artifact,observed,"UNKNOWN","MODEL_NOT_SUPPORTED",status);
             return;
         }
         var filing=filing(event);
@@ -117,6 +121,10 @@ public class FundamentalDataStore {
         if(validFacts==0){status="MODEL_NOT_SUPPORTED";reason="NO_MAPPED_FACTS";}
         profile(identity.id(),event,artifact,observed,profile,status,reason);
     }
+    private boolean hasFilings(UUID issuer,Instant observed) {
+        return jdbc.sql("SELECT EXISTS (SELECT 1 FROM fundamentals.filings WHERE issuer_id=:issuer AND available_at<=:observed)")
+            .param("issuer",issuer).param("observed",offset(observed)).query(Boolean.class).single();
+    }
     private void profile(UUID issuer,ObservationEvent event,UUID artifact,Instant observed,String profile,String status,String reason) {
         jdbc.sql("""
             INSERT INTO fundamentals.profile_observations VALUES (:issuer,:key,:profile,:status,:reason,:observed,:artifact)
@@ -165,9 +173,11 @@ public class FundamentalDataStore {
             jdbc.sql("""
                 INSERT INTO fundamentals.regulatory_facts (regulated_entity_id,link_id,period_end,source_concept,metric_code,
                     mapping_version,source_value,numeric_value,source_unit,quality_state,available_at,observed_at,source_artifact_id,revision_hash)
-                VALUES (:entity,:link,:period,:concept,:metric,:mapping,:source,:value,'pure',:quality,:available,:observed,:artifact,:hash)
+                VALUES (:entity,:link,:period,:concept,:metric,:mapping,:source,:value,:unit,:quality,:available,:observed,:artifact,:hash)
                 ON CONFLICT DO NOTHING
                 """).param("entity",entity).param("link",link).param("period",report.periodEnd()).param("concept",fact.getKey())
+                // The source unit comes from the mapping: Y-9C amounts are thousands of USD, ratios percentages.
+                .param("unit",mapping==null?"pure":mapping.unit())
                 .param("metric",mapping==null?null:mapping.metric()).param("mapping",report.mappingVersion()).param("source",fact.getValue())
                 .param("value",quality.equals("VALID")?fact.getValue().multiply(mapping.multiplier()):null)
                 .param("quality",quality).param("available",offset(observed)).param("observed",offset(observed))

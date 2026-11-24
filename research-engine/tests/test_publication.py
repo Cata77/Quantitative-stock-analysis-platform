@@ -75,6 +75,15 @@ def test_request_validates_cutoffs_vintage_and_round_trips():
             request(**bad)
 
 
+def test_profile_mapping_is_optional_and_absent_from_former_requests():
+    former = request()
+    assert "profileMapping" not in former.to_json()
+    assert former.parameters()["profileMapping"] is None
+    mapped = request(profile_mapping=UUID(int=9))
+    assert mapped.to_json()["profileMapping"] == str(UUID(int=9))
+    assert ScoringRequest.from_json(mapped.to_json()) == mapped
+
+
 def test_input_projection_keeps_record_components_and_java_defaults():
     row = project_input({"instrumentId": str(UUID(int=7)).upper(), "historyCount": None,
                          "rawClose": 12.50, "unknown": 1,

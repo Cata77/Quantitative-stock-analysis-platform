@@ -109,6 +109,63 @@ profiles_ranked AS (
     FROM fundamentals.profile_observations f JOIN issuers USING(issuer_id) CROSS JOIN p
     WHERE f.available_at<=p.knowledge_cutoff
 ),
+-- With an explicit profile mapping (P3), the profile follows the SIC of the latest accepted filing:
+-- collection statuses no longer override it. Without one, the latest observation is used as before.
+filing_profiles_ranked AS (
+    SELECT f.issuer_id, f.status, f.reason, o.payload->>'sic' sic, row_number() OVER (
+        PARTITION BY f.issuer_id ORDER BY f.available_at DESC,f.observation_key) r
+    FROM fundamentals.profile_observations f JOIN issuers USING(issuer_id)
+    JOIN market_data.observations o ON o.observation_key=f.observation_key CROSS JOIN p
+    WHERE CAST(:profileMapping AS uuid) IS NOT NULL AND o.event_type='FILING_FACTS'
+      AND f.available_at<=p.knowledge_cutoff
+),
+-- FR Y-9C facts of the listed holding company known at the cutoff (P3 banks). Only computed for
+-- mapped requests; a BANK row without them is not supported (no anchor is ever inferred).
+regulatory AS (
+    SELECT i.issuer_id, jsonb_agg(jsonb_build_object(
+        'factId',f.regulatory_fact_id,'regulatedEntityId',f.regulated_entity_id,'metric',f.metric_code,
+        'concept',f.source_concept,'periodEnd',f.period_end,'value',f.numeric_value,'unit',d.unit,
+        'availableAt',f.available_at,'observedAt',f.observed_at,'sourceArtifactId',f.source_artifact_id,
+        'mappingVersion',f.mapping_version)
+        ORDER BY f.period_end,f.metric_code,f.regulatory_fact_id) facts
+    FROM issuers i CROSS JOIN p
+    CROSS JOIN LATERAL fundamentals.regulatory_facts_as_of(i.issuer_id,p.knowledge_cutoff) f
+    JOIN fundamentals.metric_definitions d ON d.metric_code=f.metric_code
+    WHERE CAST(:profileMapping AS uuid) IS NOT NULL
+    GROUP BY i.issuer_id
+),
+mapped_profiles AS (
+    -- A filing observation records the collector's own SIC rule; for BANK only its fact
+    -- availability (NO_MAPPED_FACTS) carries over, never its former unsupported status.
+    SELECT fp.issuer_id, m.model_profile profile,
+        CASE WHEN m.model_profile='GENERAL' THEN fp.status
+            WHEN m.model_profile='BANK' AND rg.facts IS NOT NULL THEN
+                CASE WHEN fp.reason='NO_MAPPED_FACTS' THEN fp.status ELSE 'FACTS_AVAILABLE' END
+            ELSE 'MODEL_NOT_SUPPORTED' END status,
+        CASE WHEN m.model_profile='GENERAL' THEN fp.reason
+            WHEN m.model_profile='BANK' AND rg.facts IS NOT NULL THEN
+                CASE WHEN fp.reason='NO_MAPPED_FACTS' THEN fp.reason
+                    ELSE 'BANK_REGULATORY_ANCHOR_AVAILABLE' END
+            WHEN m.model_profile='BANK' THEN 'MISSING_REGULATORY_ANCHOR'
+            ELSE m.unsupported_reason END reason
+    FROM filing_profiles_ranked fp JOIN reference.issuers e USING(issuer_id)
+    LEFT JOIN regulatory rg USING(issuer_id)
+    CROSS JOIN LATERAL (
+        SELECT r.model_profile, r.unsupported_reason FROM reference.profile_mapping_rules r
+        WHERE r.profile_mapping_version_id=CAST(:profileMapping AS uuid)
+          AND (r.cik=e.cik OR (r.cik IS NULL AND fp.sic ~ '^[0-9]{4}$'
+              AND CAST(fp.sic AS integer) BETWEEN r.sic_from AND r.sic_to))
+        ORDER BY r.cik IS NULL, r.sic_to-r.sic_from, r.sic_from LIMIT 1
+    ) m
+    WHERE fp.r=1
+),
+profiles_effective AS (
+    SELECT DISTINCT ON (issuer_id) issuer_id, profile, status, reason FROM (
+        SELECT issuer_id, profile, status, reason, 0 preference FROM mapped_profiles
+        UNION ALL
+        SELECT issuer_id, profile, status, reason, 1 FROM profiles_ranked WHERE r=1
+    ) candidates ORDER BY issuer_id, preference
+),
 filing_versions AS MATERIALIZED (
     SELECT l.*, dense_rank() OVER (PARTITION BY l.issuer_id,l.accession,l.mapping_version
         ORDER BY l.observed_at DESC) vintage
@@ -253,7 +310,7 @@ rows AS (
                 (CASE WHEN NOT i.primary_class OR i.primary_conflict OR i.primary_ambiguous THEN 'NON_PRIMARY_SHARE_CLASS' END,NULL),
                 (CASE WHEN s.symbol IS NULL THEN 'MISSING_EFFECTIVE_SYMBOL' END,NULL),
                 (CASE WHEN c.mapped_sector IS NULL THEN 'MISSING_SECTOR' END,NULL),
-                (CASE WHEN pr.profile IS DISTINCT FROM 'GENERAL' OR
+                (CASE WHEN pr.profile IS NULL OR pr.profile NOT IN ('GENERAL','BANK') OR
                     (pr.status IS DISTINCT FROM 'FACTS_AVAILABLE' AND NOT
                         (pr.reason='NO_MAPPED_FACTS' AND coalesce('TOTAL_ASSETS'=ANY(f.recent_metrics),false)))
                     THEN 'MODEL_NOT_SUPPORTED' END,pr.reason),
@@ -273,11 +330,14 @@ rows AS (
             FROM unnest(CAST(:requiredMetrics AS text[])) m
             WHERE NOT (m=ANY(coalesce(f.recent_metrics,ARRAY[]::varchar[])))
         )
-    ) data
+    -- The regulatory block exists only on mapped BANK rows, so other documents are unchanged.
+    ) || CASE WHEN pr.profile='BANK' AND rg.facts IS NOT NULL
+        THEN jsonb_build_object('regulatory',rg.facts) ELSE '{}'::jsonb END data
     FROM instruments i CROSS JOIN p
     LEFT JOIN symbols_ranked s ON s.instrument_id=i.instrument_id AND s.r=1
     LEFT JOIN sectors_ranked c ON c.issuer_id=i.issuer_id AND c.r=1
-    LEFT JOIN profiles_ranked pr ON pr.issuer_id=i.issuer_id AND pr.r=1
+    LEFT JOIN profiles_effective pr ON pr.issuer_id=i.issuer_id
+    LEFT JOIN regulatory rg ON rg.issuer_id=i.issuer_id
     LEFT JOIN fact_bundles f ON f.issuer_id=i.issuer_id
     LEFT JOIN filing_recency fr ON fr.issuer_id=i.issuer_id
     LEFT JOIN shares_ranked sh ON sh.instrument_id=i.instrument_id AND sh.r=1

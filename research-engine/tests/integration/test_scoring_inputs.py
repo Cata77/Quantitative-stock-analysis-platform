@@ -301,6 +301,88 @@ def test_empty_latest_filing_does_not_erase_known_general_coverage(fx):
     assert "MODEL_NOT_SUPPORTED" in reasons(fx.row())
 
 
+def test_profile_mapping_follows_the_filing_sic_not_a_later_collection_status(fx):
+    db = fx.db
+    version = one(db, "SELECT profile_mapping_version_id FROM reference.profile_mapping_versions "
+                      "WHERE version='sec-sic-profiles-v1'")
+    mapped = fx.request(profile_mapping=version)
+    db.execute("""UPDATE market_data.observations SET payload='{"sic":"5531"}'
+                  WHERE event_type='FILING_FACTS'""")
+    # An empty incremental collection later recorded UNKNOWN (the AZO case of the P3 audit).
+    db.execute("""
+        INSERT INTO market_data.observations(observation_key,dataset_id,instrument_id,event_type,
+            economic_time,adjustment_mode,payload,source_artifact_id,observed_at,ingested_at)
+        SELECT repeat('e',64),%(d)s,instrument_id,'FUNDAMENTAL_COLLECTION_STATUS','2026-08-15',
+            'NONE','{"status":"NO_SUPPORTED_FILINGS"}',%(a)s,'2026-08-15','2026-08-15'
+        FROM reference.instruments""", {"d": fx.dataset, "a": fx.artifact})
+    db.execute("""
+        INSERT INTO fundamentals.profile_observations
+        SELECT issuer_id,repeat('e',64),'UNKNOWN','MODEL_NOT_SUPPORTED','NO_SUPPORTED_FILINGS',
+            '2026-08-15',%(a)s FROM reference.instruments""", {"a": fx.artifact})
+    assert fx.row()["profile"] == "UNKNOWN"
+    row = fx.row(mapped)
+    assert row["profile"] == "GENERAL" and "MODEL_NOT_SUPPORTED" not in reasons(row)
+
+    db.execute("""UPDATE market_data.observations SET payload='{"sic":"6798"}'
+                  WHERE event_type='FILING_FACTS'""")
+    row = fx.row(mapped)
+    assert row["profile"] == "EQUITY_REIT" and row["peerGroup"] is None
+    assert {"code": "MODEL_NOT_SUPPORTED",
+            "detail": "NO_VALIDATED_FFO_AFFO_RECONCILIATION"} in row["reasons"]
+
+    # An issuer rule wins over the SIC range: INVH files under 6510 but is an equity REIT.
+    db.execute("""UPDATE market_data.observations SET payload='{"sic":"6510"}'
+                  WHERE event_type='FILING_FACTS'""")
+    assert fx.row(mapped)["profile"] == "FINANCIAL"
+    db.execute("UPDATE reference.issuers SET cik='0001687229'")
+    assert fx.row(mapped)["profile"] == "EQUITY_REIT"
+
+
+def test_bank_mapping_v2_needs_its_regulatory_anchor_and_adds_it_only_to_mapped_banks(fx):
+    db = fx.db
+    v2 = one(db, "SELECT profile_mapping_version_id FROM reference.profile_mapping_versions "
+                 "WHERE version='sec-sic-profiles-v2'")
+    mapped = fx.request(profile_mapping=v2)
+    db.execute("""UPDATE market_data.observations SET payload='{"sic":"6021"}'
+                  WHERE event_type='FILING_FACTS'""")
+    # As the collector records it: the former SIC rule marked the bank filing unsupported.
+    db.execute("UPDATE fundamentals.profile_observations SET profile='FINANCIAL',"
+               "status='MODEL_NOT_SUPPORTED',"
+               "reason='REQUIRES_VERIFIED_BUSINESS_PROFILE_AND_REGULATORY_ANCHOR'")
+    row = fx.row(mapped)
+    assert row["profile"] == "BANK" and "regulatory" not in row and row["peerGroup"] is None
+    assert {"code": "MODEL_NOT_SUPPORTED", "detail": "MISSING_REGULATORY_ANCHOR"} in row["reasons"]
+    entity = one(db, "INSERT INTO fundamentals.regulated_entities (rssd_id,legal_name) "
+                     "VALUES ('1039502','Fixture HC') RETURNING regulated_entity_id")
+    link = one(db, """
+        INSERT INTO fundamentals.issuer_regulated_entity_links (issuer_id,regulated_entity_id,
+            effective_from,scope,evidence_uri,available_at,source_artifact_id,revision_hash)
+        SELECT issuer_id,%(e)s,'2026-01-01','SAME_LEGAL_ENTITY','https://example.test/link',
+            '2026-08-20',%(a)s,repeat('a',64) FROM reference.instruments
+        RETURNING link_id""", {"e": entity, "a": fx.artifact})
+    for metric, value, available in (("CET1_CAPITAL", 60, "2026-08-20"),
+                                     ("RISK_WEIGHTED_ASSETS", 500, "2026-08-20"),
+                                     ("GROSS_LOANS", 400, "2026-09-02")):
+        db.execute("""
+            INSERT INTO fundamentals.regulatory_facts (regulated_entity_id,link_id,period_end,
+                source_concept,metric_code,mapping_version,source_value,numeric_value,source_unit,
+                quality_state,available_at,observed_at,source_artifact_id,revision_hash)
+            VALUES (%(e)s,%(l)s,'2026-06-30',%(m)s,%(m)s,'ffiec-y9c-v1',%(v)s,%(v)s,'USD','VALID',
+                %(t)s,%(t)s,%(a)s,repeat('b',64))""",
+                   {"e": entity, "l": link, "m": metric, "v": value, "t": available,
+                    "a": fx.artifact})
+    row = fx.row(mapped)
+    assert row["profile"] == "BANK" and "MODEL_NOT_SUPPORTED" not in reasons(row)
+    # GROSS_LOANS became available after the 2026-09-01 cutoff and is not part of the block.
+    assert [(f["metric"], f["value"], f["unit"]) for f in row["regulatory"]] == [
+        ("CET1_CAPITAL", Decimal("60"), "USD"), ("RISK_WEIGHTED_ASSETS", Decimal("500"), "USD")]
+    assert "regulatory" not in fx.row()
+    v1 = one(db, "SELECT profile_mapping_version_id FROM reference.profile_mapping_versions "
+                 "WHERE version='sec-sic-profiles-v1'")
+    row = fx.row(fx.request(profile_mapping=v1))
+    assert row["profile"] == "FINANCIAL" and "regulatory" not in row
+
+
 def test_foreign_unit_cannot_poison_valid_canonical_unit_but_invalid_usd_still_blocks(fx):
     fx.db.execute("""
         INSERT INTO fundamentals.fundamental_facts(issuer_id,filing_id,metric_code,mapping_version,

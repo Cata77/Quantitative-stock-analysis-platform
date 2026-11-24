@@ -18,7 +18,13 @@ universul datat S&P 500 / Nasdaq-100 și, din P2s (etapa B, 2026-11-06), le tran
 Prețurile brute servesc lichidității și capitalizării; seria ajustată servește
 momentumului și păstrează data reală a ajustării. Reviziile se adaugă cu proveniență.
 Raportările SEC păstrează datele de publicare și observare; valorile lipsă sau
-profilurile nesuportate rămân explicite. Suplimentele FFIEC se pot importa din
+profilurile nesuportate rămân explicite. Profilul vine din SIC-ul fiecărui raport acceptat;
+o colectare fără rapoarte (`NO_SUPPORTED_FILINGS`) marchează emitentul `UNKNOWN` numai dacă
+nu are deja rapoarte disponibile, astfel că o fereastră incrementală goală nu anulează un
+profil stabilit ([audit P3](evidence/p3/README.md)). Pe lângă Call Report, importul FFIEC
+acceptă FR Y-9C (fișierele NIC BHCF, `"report": "FR_Y9C"` în manifest, maparea `ffiec-y9c-v1`
+din V028: capital CET1, active ponderate la risc, bufferele de capital, credite restante și
+neperformante). Suplimentele FFIEC se pot importa din
 fișier și manifest verificat, dar nu completează toate profilurile financiare.
 
 ## Procesarea canonică (fostul `scoring-service`)

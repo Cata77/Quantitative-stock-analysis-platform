@@ -261,9 +261,10 @@ Filtrul API `sector` există, dar nu recalculează scorurile sau rangul global.
   eligibilii grupului de comparație, înainte de paginare, în ordinea globală publicată;
   percentila cu rangul mediu al egalităților pe compozitul nerotunjit. Scorul publicat nu
   se schimbă. Verificat pe `bead056b`: toate cele 11 sectoare reconciliate cu auditul.
-- [ ] Afișarea grupului real de comparație și avertizarea pentru eșantioane mici:
-  API-ul le expune (`population`, `groups`, `warnings`, inclusiv
-  `PUBLISHED_SCORES_NOT_RECALCULATED` și `SMALL_SAMPLE`); afișarea în UI rămâne în P2c.
+- [x] Afișarea grupului real de comparație și avertizarea pentru eșantioane mici
+  (2026-11-24): pagina de sector din UI arată membrii, grupul de normalizare, profilurile,
+  avertismentele (`PUBLISHED_SCORES_NOT_RECALCULATED`, `SMALL_SAMPLE`, fallback) și normalizarea
+  pe metrică; verificat în Chrome pe `bead056b` (Financials: 76 membri, 13 în grup).
 - [ ] În P5, compararea normalizării pe sector cu cea pe industrie unde există
   clasificări și suficiente date. Evaluarea acoperirii, stabilității rangurilor
   și performanței istorice înaintea unei schimbări de model versionate.
@@ -418,14 +419,17 @@ integrare ale colectorului au crescut, fiindcă includ acum procesarea canonică
 
 ### P2c — Interfață web: prima versiune utilizabilă
 
+Încheiat la 2026-11-24 ([Web UI](WEB-UI.md)). Limitare rămasă: layoutul pe mobil neverificat în browser.
+
 Planificată după lista completă P1, endpointul financiar P2b și simplificarea
 P2s, înaintea deploymentului. Designul și integrarea API-urilor existente pot începe mai devreme;
 prima versiune nu depinde de finalizarea pilotului european sau a backtestingului.
 Alegerea frameworkului și a stilului vizual se stabilește la începutul etapei.
 
 Început la 2026-11-06 ([Web UI](WEB-UI.md)): React 18 + TypeScript + Vite, servit de nginx pe
-aceeași origine cu API-ul; stil propriu, cerut de utilizator, inspirat de paginile de produs
-JetBrains (fundal închis, gradienți, tipografie mare), fără elementele mărcii.
+aceeași origine cu API-ul; stil propriu. Redesign la 2026-11-24, la cererea utilizatorului, după o
+imagine de referință de tip spațiu de lucru: temă deschisă (variantă închisă după sistem), sidebar,
+breadcrumb, panou pe secțiuni și coloană de rezumat; fără elementele vreunei mărci.
 
 - [x] Navigația și ecranele: autentificare, clasament, companie, sectoare, portofoliu,
   „Despre scoruri”. Etichete, focus vizibil, link de salt la conținut, contrast AA, meniu
@@ -450,9 +454,10 @@ JetBrains (fundal închis, gradienți, tipografie mare), fără elementele mărc
   cu RSI rămâne CLI-ul P1.
 - [x] Integrare numai prin backend-ul web, pe aceeași origine (nginx; proxy Vite în
   dezvoltare); tokenul în `sessionStorage`; fără secrete în browser; CSP strict.
-- [ ] Verificări ale fluxurilor principale: 17 teste automate și verificare în Chrome pe
-  date reale (login → clasament → companie, excluși, sector, adăugare/editare deținere). Rămân
-  de verificat într-un browser real: layoutul pe mobil și ștergerea din UI.
+- [x] Verificări ale fluxurilor principale: 17 teste automate și verificare în Chrome pe
+  date reale (login → clasament → companie, excluși, sector, adăugare/editare/ștergere
+  deținere, ultima la 2026-11-24, după redesign). Închis la cererea utilizatorului; layoutul
+  pe mobil nu a fost verificat într-un browser real (acoperit doar de regulile CSS).
 
 Criteriu de finalizare: utilizatorul poate explora datele reale local, poate
 înțelege scorurile/excluderile și își poate gestiona deținerile fără Postman sau
@@ -462,11 +467,39 @@ backtesting este CLI. Filtrele europene vin odată cu P6.
 
 ### P3 — Acoperirea profilurilor financiare și REIT
 
-- [ ] Audit al clasificărilor GENERAL, FINANCIAL, INSURER, EQUITY_REIT și UNKNOWN.
-- [ ] Mapare explicită către profilurile pe care modelul le poate calcula.
+- [x] Audit al clasificărilor GENERAL, FINANCIAL, INSURER, EQUITY_REIT și UNKNOWN
+  (2026-11-24, [dovezi](evidence/p3/README.md)), pe `bead056b`, numai citire. Constatări: AZO
+  (SIC 5531) a devenit UNKNOWN după o colectare incrementală fără rapoarte (defect corectat în
+  `FundamentalDataStore`; datele se repară la următoarea colectare a 10-K-ului); cei 7 UNKNOWN
+  rămași sunt emitenți străini (20-F/40-F), nu afaceri necunoscute; intervalul SIC 60–69 amestecă
+  bănci, burse, administratori de active, brokeri de asigurări și cripto; INSURER include managed
+  care și conglomerate; INVH este REIT cu SIC 6510; numele legal BNY este al altui emitent.
+- [x] Mapare explicită către profilurile pe care modelul le poate calcula (2026-11-24,
+  [dovezi](evidence/p3/README.md#maparea-explicită-versiunea-sec-sic-profiles-v1-2026-11-24)):
+  V027 `reference.profile_mapping_rules`, versiunea `sec-sic-profiles-v1` (reguli pe CIK și
+  intervale SIC, profil de model și profil de afaceri), aplicată de `scoring-inputs.sql` numai
+  cu `--profile-mapping`. v1 păstrează tratamentul din model (doar INVH → EQUITY_REIT; AZO
+  revine la GENERAL prin SIC-ul raportului). `bead056b` se reproduce identic. Trecerea
+  burselor, administratorilor de active, brokerilor de asigurări sau managed care la GENERAL
+  rămâne o schimbare de model pentru P5. V027 aplicată pe baza locală după backup verificat.
 - [ ] Colectare și normalizare a datelor suplimentare pentru bănci, asigurători
-  și REIT; activare în adaptor numai după validarea datelor necesare.
-- [ ] Validare pe exemple reale și verificare de paritate Java/Python.
+  și REIT; activare în adaptor numai după validarea datelor necesare. Inventarul XBRL
+  (2026-11-24, [dovezi](evidence/p3/README.md#inventarul-datelor-pentru-bănci-asigurători-și-reit-2026-11-24))
+  arată că niciun profil nu se poate activa doar din SEC: băncile au partea Value, dar
+  capitalul CET1 cere FR Y-9C (importul FFIEC existent acceptă doar Call Report); asigurătorii
+  nu au RBC public (date NAIC licențiate); REIT-urile nu au AFFO și NOI same-store în XBRL.
+  Necesită decizii: sursa Y-9C, licența sau ancora alternativă pentru asigurători, formula REIT.
+  - [ ] Bănci prin FR Y-9C (ales la 2026-11-24). Gata: codurile verificate în formularul oficial,
+    parserul NIC BHCF, maparea `ffiec-y9c-v1` (V028), teste și importul real al trimestrului
+    2026-09-30 (19 holdinguri, 231 de fapte, rata CET1 reconciliată pentru toate;
+    [dovezi](evidence/p3/README.md#importul-trimestrului-2026-09-30-2026-11-24)). Rămân:
+    inputurile BANK în pregătire și versiunea de model cu contractul BANK, validată.
+    Gata (2026-11-24): maparea `sec-sic-profiles-v2` (V029), blocul de reglementare în
+    interogare, pregătirea v5 și candidatul de model 1.6.0, certificat pe fixture și testat.
+    Rămân: colectarea datelor recente (prețuri, 10-Q T3), comparația 1.5 vs 1.6 pe date reale
+    și, dacă e acceptată, activarea publicării 1.6.0.
+- [ ] Validare pe exemple reale și reproducerea publicației în Python (modelul există numai
+  în Python din P2s; paritatea Java/Python nu mai este aplicabilă).
 
 Criteriu de finalizare: fiecare profil activat are date, formule și cazuri
 verificate; profilurile încă nesuportate sunt vizibile și explicate.

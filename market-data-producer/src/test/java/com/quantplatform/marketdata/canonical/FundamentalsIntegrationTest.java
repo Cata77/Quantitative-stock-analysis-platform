@@ -174,6 +174,44 @@ class FundamentalsIntegrationTest extends DurableDeliveryFixture {
         assertThat(count("fundamentals.fundamental_facts")).isEqualTo(2);
     }
 
+    @Test void emptyIncrementalWindowKeepsTheProfileDerivedFromEarlierFilings() {
+        stagePayload("FUNDAMENTAL_COLLECTION_STATUS",LocalDate.parse("2026-01-15"),
+            "{\"cik\":\""+CIK+"\",\"status\":\"NO_SUPPORTED_FILINGS\"}","2026-01-15T12:00:00Z");
+        acceptStaged();
+        assertThat(text("SELECT profile FROM fundamentals.profile_observations")).isEqualTo("UNKNOWN");
+        stage(filing("0000866787-26-000010","10-Q","2026-05-09","2026-06-12","5531",null,
+            List.of(fact("Assets",null,"2026-05-09","100","USD"))),"2026-06-13T12:00:00Z");
+        stagePayload("FUNDAMENTAL_COLLECTION_STATUS",LocalDate.parse("2026-10-24"),
+            "{\"cik\":\""+CIK+"\",\"status\":\"NO_SUPPORTED_FILINGS\"}","2026-10-24T12:00:00Z");
+        acceptStaged();
+        assertThat(jdbc.sql("SELECT profile FROM fundamentals.profile_observations ORDER BY available_at").query(String.class).list())
+            .containsExactly("UNKNOWN","GENERAL");
+    }
+
+    @Test void holdingCompanyY9cFactsAreConvertedToCanonicalUnitsAtTheirCutoff() {
+        var y9c=new RegulatoryReport(CIK,"1039502","Fixture holding company",LocalDate.of(2026,9,30),
+            Instant.parse("2026-11-20T12:00:00Z"),LocalDate.of(2026,1,1),null,"SAME_LEGAL_ENTITY",
+            "https://www.ffiec.gov/npw/Institution/Profile/1039502","ffiec-y9c-v1",Map.of(
+                "BHCAP859",new BigDecimal("290000000"),"BHCAA223",new BigDecimal("1800000000"),
+                "BHCAP793",new BigDecimal("16.1111"),"BHCALE85",new BigDecimal("2.5000"),
+                "BHCK1403",new BigDecimal("7500000"),"BHCK2122",new BigDecimal("1350000000")));
+        stagePayload("REGULATORY_FACTS",y9c.periodEnd(),CanonicalJson.MAPPER.writeValueAsString(y9c),"2026-11-21T12:00:00Z");
+        acceptStaged();
+        assertThat(regulatoryCount("2026-11-21T00:00:00Z")).isZero();
+        var facts=new HashMap<String,BigDecimal>();
+        jdbc.sql("SELECT metric_code,numeric_value FROM fundamentals.regulatory_facts_as_of(:issuer,:cutoff)")
+            .param("issuer",issuer).param("cutoff",OffsetDateTime.parse("2026-11-22T00:00:00Z"))
+            .query((rs,row)->facts.put(rs.getString(1),rs.getBigDecimal(2))).list();
+        assertThat(facts.get("CET1_CAPITAL")).isEqualByComparingTo("290000000000");
+        assertThat(facts.get("RISK_WEIGHTED_ASSETS")).isEqualByComparingTo("1800000000000");
+        assertThat(facts.get("CET1_RATIO")).isEqualByComparingTo("0.161111");
+        assertThat(facts.get("STRESS_CAPITAL_BUFFER")).isEqualByComparingTo("0.025");
+        assertThat(facts.get("NONACCRUAL_LOANS")).isEqualByComparingTo("7500000000");
+        assertThat(facts.get("GROSS_LOANS")).isEqualByComparingTo("1350000000000");
+        assertThat(jdbc.sql("SELECT DISTINCT source_unit FROM fundamentals.regulatory_facts ORDER BY 1").query(String.class).list())
+            .containsExactly("USD_THOUSANDS","percent");
+    }
+
     @Test void bankEntityLinksAndReportedApproachesRemainSeparateAndPointInTime() {
         var subsidiary=report("852218","SUBSIDIARY_ONLY",new BigDecimal("0.15"));
         stageReport(subsidiary,"2026-08-16T12:00:00Z");acceptStaged();

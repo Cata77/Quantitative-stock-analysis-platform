@@ -88,7 +88,10 @@ originale indicate de freeze-urile lor. Nu se modifică formula fără versionar
 Paritatea verifică valorile nerotunjite la toleranță absolută 1e-9 și rezultatele
 serializate la șase zecimale. Ea demonstrează consistența implementărilor,
 nu performanța predictivă. Profilurile BANK, PC_INSURER, LIFE_INSURER și EQUITY_REIT
-există pentru inputuri pregătite; adaptorul canonic activează deocamdată GENERAL.
+există pentru inputuri pregătite; adaptorul canonic activează GENERAL, iar din pregătirea
+`canonical-preparation-v5` și BANK, ancorat pe capitalul FR Y-9C al holdingului listat. Modelul
+1.6.0 (`flexible_v16`, candidat de cercetare nepublicat) scorează BANK; detaliile, deciziile și
+limitele sunt în [dovezile P3](evidence/p3/README.md).
 
 ## Rulare din rădăcina repo-ului
 

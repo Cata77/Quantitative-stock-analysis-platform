@@ -27,6 +27,52 @@ class FfiecBulkCollectorTest {
         String duplicate=raw+"852218\t0.16\t0.15\n";
         assertThatThrownBy(()->FfiecBulkCollector.parse(duplicate,manifest(duplicate))).hasMessageContaining("duplicate");
     }
+    // FR Y-9C (NIC BHCF): caret-delimited, RSSD9001 identity, RSSD9999 report date (yyyyMMdd).
+    final String bhcf="RSSD9001^RSSD9017^RSSD9999^BHCAP859^BHCAA223^BHCAP793^BHCK1403^BHCK2122^BHCK9999\n"
+        +"1039502^JPMORGAN CHASE & CO.^20260930^ 290000000 ^1800000000^16.1111^7500000^1350000000^1\n"
+        +"9999999^OTHER HC^20260930^1^2^3^4^5^6\n";
+    String y9c(String data,String source) {
+        return CanonicalJson.write(Map.of("report","FR_Y9C","sha256",CanonicalJson.sha256(data),
+            "sourceUri",source,"periodEnd","2026-09-30","availableAt","2026-11-24T12:00:00Z",
+            "entities",List.of(Map.of("cik","0000019617","rssd","1039502","legalName","JPMORGAN CHASE & CO.",
+                "effectiveFrom","2026-01-01","scope","SAME_LEGAL_ENTITY",
+                "evidenceUri","https://www.ffiec.gov/npw/Institution/Profile/1039502"))));
+    }
+    @Test void importsHoldingCompanyY9cItemsAsReportedWithTheirOwnMapping() {
+        var reports=FfiecBulkCollector.parse(bhcf,y9c(bhcf,"https://www.ffiec.gov/npw/FinancialReport/FinancialDataDownload"));
+        assertThat(reports).hasSize(1);
+        var report=reports.getFirst();
+        assertThat(report.mappingVersion()).isEqualTo("ffiec-y9c-v1");
+        assertThat(report.scope()).isEqualTo("SAME_LEGAL_ENTITY");
+        // Values stay as reported (thousands, percent); unit conversion belongs to the mapping.
+        assertThat(report.facts()).containsOnlyKeys("BHCAP859","BHCAA223","BHCAP793","BHCK1403","BHCK2122");
+        assertThat(report.facts().get("BHCAP859")).isEqualByComparingTo("290000000");
+        assertThat(report.facts().get("BHCAP793")).isEqualByComparingTo("16.1111");
+    }
+    @Test void y9cRequiresNicProvenanceAndTheManifestQuarter() {
+        assertThatThrownBy(()->FfiecBulkCollector.parse(bhcf,y9c(bhcf,"https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx")))
+            .hasMessageContaining("provenance");
+        String otherQuarter=bhcf.replace("1039502^JPMORGAN CHASE & CO.^20260930","1039502^JPMORGAN CHASE & CO.^20260630");
+        assertThatThrownBy(()->FfiecBulkCollector.parse(otherQuarter,y9c(otherQuarter,
+            "https://www.ffiec.gov/npw/FinancialReport/FinancialDataDownload"))).hasMessageContaining("period");
+        assertThatThrownBy(()->FfiecBulkCollector.parse(bhcf,CanonicalJson.write(Map.of("report","FR_Y9X"))))
+            .hasMessageContaining("layout");
+    }
+    /** Operator dry run on a real NIC file before importing it: FFIEC_DRY_RUN_FILE and FFIEC_DRY_RUN_MANIFEST. */
+    @Test @org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable(named="FFIEC_DRY_RUN_FILE",matches=".+")
+    void realBulkFileParsesWithItsReviewedManifest() throws Exception {
+        var manifest=java.nio.file.Files.readString(java.nio.file.Path.of(System.getenv("FFIEC_DRY_RUN_MANIFEST")));
+        var raw=new String(java.nio.file.Files.readAllBytes(java.nio.file.Path.of(System.getenv("FFIEC_DRY_RUN_FILE"))),
+            FfiecBulkCollector.Format.of(CanonicalJson.readObject(manifest)).charset());
+        var reports=FfiecBulkCollector.parse(raw,manifest);
+        assertThat(reports).hasSize(((List<?>)CanonicalJson.readObject(manifest).get("entities")).size());
+        for(var report:reports) {
+            assertThat(report.facts()).as(report.legalName()).containsKeys("BHCAP793","BHCAA223","BHCK2122","BHCK1403");
+            assertThat(report.facts().containsKey("BHCAP859")||report.facts().containsKey("BHCWP859")).as(report.legalName()).isTrue();
+            System.out.println("DRY-RUN "+report.rssd()+" "+report.cik()+" "+report.legalName()+" "+report.facts().size()
+                +" CET1%="+report.facts().get("BHCAP793"));
+        }
+    }
     @Test void missingAndNonNumericValuesAreNotFabricated() {
         String missing="IDRSSD\tRCOAP793\n852218\t\n";
         assertThatThrownBy(()->FfiecBulkCollector.parse(missing,manifest(missing))).hasMessageContaining("no mapped");

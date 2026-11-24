@@ -1,5 +1,23 @@
 # Database Migrations
 
+## Maparea profilurilor contabile (V027, P3)
+
+V027 adaugă `reference.profile_mapping_versions` și `reference.profile_mapping_rules`:
+politici versionate SIC/emitent → profil (`model_profile` pentru model, `business_profile`
+explicativ, motivul nesuportării) și versiunea `sec-sic-profiles-v1` cu suma de control a
+regulilor. Tabelele sunt numai pentru citire pentru rolurile aplicației; o versiune nouă se
+adaugă printr-o migrație nouă, nu prin modificarea uneia existente. Instalările ale căror
+migrații au fost aplicate de administrator folosesc `infrastructure/repair-migration-ownership.sql`,
+care acoperă și aceste tabele. Pe baza locală, V027 s-a aplicat la 2026-11-24, după backupul
+verificat `local-backups/p3-v027-20261124/` ([dovezi](evidence/p3/README.md)).
+
+## Maparea FR Y-9C (V028, P3)
+
+V028 adaugă 15 metrici de reglementare (capital CET1, active ponderate la risc, rata de levier,
+bufferele de capital, credite restante, neperformante și totale) și maparea `ffiec-y9c-v1`
+pentru codurile FR Y-9C (mii USD → USD, procente → fracții). Pe baza locală s-a aplicat la
+2026-11-24, după V027 și în aceeași zi cu backupul `p3-v027-20261124`.
+
 ## Roluri după P2s (V026, 2026-11-06)
 
 V026 reduce identitățile aplicației la procesele rămase. Drepturile curente sunt în
