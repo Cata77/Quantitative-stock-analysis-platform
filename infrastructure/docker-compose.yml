@@ -130,5 +130,17 @@ services:
         condition: service_completed_successfully
     restart: unless-stopped
 
+  # P2c: static UI (nginx) on the same origin as the API; nginx proxies /auth, /screener and /portfolio.
+  web-ui:
+    profiles: [application]
+    build:
+      context: ../web-ui
+    ports:
+      - "127.0.0.1:${WEB_UI_HOST_PORT:-3000}:80"
+    depends_on:
+      web-backend:
+        condition: service_started
+    restart: unless-stopped
+
 volumes:
   pgdata:

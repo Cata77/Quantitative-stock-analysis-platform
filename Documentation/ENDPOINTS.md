@@ -1,7 +1,8 @@
 # Endpointurile aplicației
 
 Baza URL locală, [backend-ul web](WEB-BACKEND.md): **http://127.0.0.1:18080**
-(același port și aceleași rute ca vechiul Gateway; P2s, 2026-11-06).
+(același port și aceleași rute ca vechiul Gateway; P2s, 2026-11-06). Interfața
+[Web UI](WEB-UI.md) le apelează pe aceeași origine, prin nginx, la `http://127.0.0.1:3000`.
 Pentru POST/PUT se trimite `Content-Type: application/json`.
 Pentru rutele protejate: `Authorization: Bearer <accessToken>`.
 Porturile de mai jos sunt valorile implicite din Docker Compose.

@@ -423,35 +423,36 @@ P2s, înaintea deploymentului. Designul și integrarea API-urilor existente pot 
 prima versiune nu depinde de finalizarea pilotului european sau a backtestingului.
 Alegerea frameworkului și a stilului vizual se stabilește la începutul etapei.
 
-- [ ] Definirea navigației și a ecranelor: autentificare, clasament, detaliu
-  companie și portofoliu. Layout adaptat pentru desktop și mobil, controale
-  accesibile din tastatură, contrast și etichete clare.
-- [ ] Înregistrare/login prin backend-ul web (fostul Gateway, același port), rute protejate și gestionarea expirării
-  sesiunii. API-ul actual nu are refresh/logout; deconectarea locală elimină
-  sesiunea din client, fără promisiunea revocării tokenului pe server.
-- [ ] Pagina de clasament: căutare, filtrele disponibile în API, sortare,
-  paginare și selecție între întregul univers, eligibili și excluși. Păstrarea
-  aceluiași `runId` la navigarea între pagini și detaliile unei publicații.
-- [ ] Afișarea scorului compozit, Value/Quality/Momentum, eligibilității,
-  motivelor excluderii și acoperirii. Scorurile absente nu apar ca zero;
-  rangul și percentila au explicația populației de comparație.
-- [ ] Pagina companiei: datele financiare și indicatorii din P2b, perioade,
-  unități/monede și surse, alături de scoruri și contribuțiile disponibile.
-  Companiile excluse rămân accesibile, cu lipsurile explicate.
-- [ ] Contextul rezultatelor: data economică, publicarea, actualitatea și
-  statutul de cercetare al modelului, exprimate pe înțelesul utilizatorului.
-- [ ] Portofoliu: listare, adăugare, editare și ștergere a deținerilor prin
-  API-ul existent. Profit/pierdere, tranzacții la broker și randamente istorice
-  nu sunt funcționalități ale primei versiuni fără backend dedicat.
-- [ ] Stări de încărcare, lipsă publicație, rezultate goale, date incomplete,
-  sesiune expirată și servicii indisponibile; păstrarea filtrelor în navigație.
-- [ ] Export al universului prin utilitarul/contractul stabilizat în P1;
-  dacă exportul există numai ca CLI, planificarea unui API sau a unui flux client
-  paginat, cu limite explicite, înaintea adăugării butonului de descărcare.
-- [ ] Integrare numai prin backend-ul web, configurare CORS pentru originile permise,
-  strategie explicită de păstrare a sesiunii și fără secrete de furnizor în browser.
-- [ ] Verificări ale fluxurilor principale: login → clasament → companie,
-  instrument exclus, portofoliu, expirare sesiune și navigare pe mobil.
+Început la 2026-11-06 ([Web UI](WEB-UI.md)): React 18 + TypeScript + Vite, servit de nginx pe
+aceeași origine cu API-ul; stil propriu, cerut de utilizator, inspirat de paginile de produs
+JetBrains (fundal închis, gradienți, tipografie mare), fără elementele mărcii.
+
+- [x] Navigația și ecranele: autentificare, clasament, companie, sectoare, portofoliu,
+  „Despre scoruri”. Etichete, focus vizibil, link de salt la conținut, contrast AA, meniu
+  pentru ecrane înguste (layoutul pe mobil nu a fost verificat încă într-un browser real).
+- [x] Înregistrare/login, rute protejate, expirarea la `expiresAt` sau la primul 401, cu
+  revenire la aceeași adresă. Deconectarea uită tokenul local, fără revocare pe server.
+- [x] Clasament: căutare, filtre (instrumente, indice, sector, profil), sortare, paginare;
+  `runId` fixat în URL după primul răspuns și folosit în toate paginile și detaliile.
+- [x] Compozit, Value/Quality/Momentum, eligibilitate, motivele excluderii și acoperirea;
+  lipsurile apar „—”, cu motiv. Rangul are populația explicată, iar scorurile numai pe momentum
+  sunt marcate (pe `bead056b`, NBIS e pe locul 1 global cu un scor doar de momentum).
+- [x] Pagina companiei: indicatorii P2b cu unități și perioade, factorii cu grupul de
+  comparație și contribuția, excluderile; companiile excluse rămân accesibile.
+- [x] Contextul publicației: data economică, cutoffurile, publicarea, actualitatea și
+  statutul de cercetare al modelului, în limbaj obișnuit.
+- [x] Portofoliu (`/holdings`): listare, adăugare, editare, ștergere prin API-ul existent;
+  fără profit/pierdere sau tranzacții.
+- [x] Stări: încărcare, fără publicație, rezultate goale, date incomplete, sesiune
+  expirată, serviciu indisponibil; filtrele păstrate în URL.
+- [x] Export CSV printr-un flux client paginat: toate paginile filtrului, același `runId`,
+  maximum 1.000 de rânduri, oprire la schimbarea publicației. Fără RSI; exportul complet
+  cu RSI rămâne CLI-ul P1.
+- [x] Integrare numai prin backend-ul web, pe aceeași origine (nginx; proxy Vite în
+  dezvoltare); tokenul în `sessionStorage`; fără secrete în browser; CSP strict.
+- [ ] Verificări ale fluxurilor principale: 17 teste automate și verificare în Chrome pe
+  date reale (login → clasament → companie, excluși, sector, adăugare/editare deținere). Rămân
+  de verificat într-un browser real: layoutul pe mobil și ștergerea din UI.
 
 Criteriu de finalizare: utilizatorul poate explora datele reale local, poate
 înțelege scorurile/excluderile și își poate gestiona deținerile fără Postman sau

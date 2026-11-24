@@ -30,6 +30,15 @@ jobs:
       - run: python -m pytest research-engine/archive/p0_p2_audits/tests
       - run: python -m ruff check research-engine
       - run: bash gradlew test bootJar
+      # P2c web UI: locked install, unit/component tests, typecheck and production build.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: web-ui/package-lock.json
+      - run: npm ci --prefix web-ui
+      - run: npm test --prefix web-ui
+      - run: npm run build --prefix web-ui
       - run: docker compose -f infrastructure/docker-compose.yml config --quiet
       - run: docker compose -f infrastructure/docker-compose.yml -f infrastructure/docker-compose.local.yml config --quiet
       - name: Validate operational overlays
@@ -43,7 +52,7 @@ jobs:
         run: |
           docker run --rm --entrypoint promtool -v "$GITHUB_WORKSPACE/infrastructure/monitoring:/etc/prometheus:ro" prom/prometheus:v3.5.0 check rules /etc/prometheus/alerts.yml
           docker run --rm --entrypoint promtool -v "$GITHUB_WORKSPACE/infrastructure/monitoring:/etc/prometheus:ro" prom/prometheus:v3.5.0 test rules /etc/prometheus/alerts.test.yml
-      - run: git diff --exit-code -- '**/gradle.lockfile' research-engine/uv.lock
+      - run: git diff --exit-code -- '**/gradle.lockfile' research-engine/uv.lock web-ui/package-lock.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

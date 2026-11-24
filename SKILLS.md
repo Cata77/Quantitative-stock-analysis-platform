@@ -27,6 +27,7 @@ deployment. Do not create subagents unless the user explicitly requests delegati
 |---|---|---|
 | Collection, universe, sources, canonical data, inbox, DLQ | `market-data-producer` | [Market Data](Documentation/MARKET-DATA-PRODUCER.md) |
 | Python model, score publication, provenance, historical validation | `research-engine` | [Research](Documentation/RESEARCH-ENGINE.md), [Publication](Documentation/SCORE-PUBLICATION.md), [Model](Documentation/MODEL.md) |
+| Browser UI | `web-ui` (React, Vite, nginx) | [Web UI](Documentation/WEB-UI.md) |
 | HTTP entry point and authorization | `web-backend` (`com.quantplatform.web`) | [Web Backend](Documentation/WEB-BACKEND.md) |
 | Rankings and search | `web-backend` (`com.quantplatform.screener`) | [Screener](Documentation/SCREENER-SERVICE.md) |
 | Accounts and JWT | `web-backend` (`com.quantplatform.auth`) | [Auth](Documentation/AUTH-SERVICE.md) |
@@ -112,6 +113,10 @@ PowerShell examples from the repository root:
 # For changes to the Python model or data preparation.
 .\research-engine\.venv\Scripts\python.exe -m pytest research-engine/tests
 .\research-engine\.venv\Scripts\python.exe -m ruff check research-engine
+
+# For changes to the web UI.
+npm test --prefix web-ui
+npm run build --prefix web-ui
 
 # Validate the local configuration structure without starting containers.
 docker compose -f infrastructure/docker-compose.yml -f infrastructure/docker-compose.local.yml config --quiet
