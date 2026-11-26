@@ -20,6 +20,7 @@ class CommonEquityReconciliationTest {
         var derived=CommonEquityReconciliation.derive(filing(base(),"sec-us-gaap-v2"));
         assertThat(derived).hasSize(1);assertThat(derived.getFirst().value()).isEqualByComparingTo("100");
         assertThat((List<?>)derived.getFirst().context().get("sourceFactHashes")).hasSize(3);
+        assertThat(CommonEquityReconciliation.derive(filing(base(),"sec-us-gaap-v3"))).isEqualTo(derived);
     }
     @Test void absentNonzeroConflictingAndDirectEvidenceNeverGetsSubstituted() {
         for(int remove=0;remove<3;remove++){var facts=base();facts.remove(remove);assertThat(CommonEquityReconciliation.derive(filing(facts,"sec-us-gaap-v2"))).isEmpty();}

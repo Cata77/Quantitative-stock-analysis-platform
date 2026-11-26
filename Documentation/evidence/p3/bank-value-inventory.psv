@@ -1,0 +1,225 @@
+sym|concept|q3
+BAC|AmortizationOfIntangibleAssets|2026-01-01..2026-09-30=56000000 ; 2026-07-01..2026-09-30=18000000
+BNY|AmortizationOfIntangibleAssets|2026-01-01..2026-09-30=28000000 ; 2026-07-01..2026-09-30=9000000
+COF|AmortizationOfIntangibleAssets|2026-01-01..2026-09-30=1500000000 ; 2026-07-01..2026-09-30=508000000
+FITB|AmortizationOfIntangibleAssets|2026-01-01..2026-09-30=171000000 ; 2026-07-01..2026-09-30=63000000
+HBAN|AmortizationOfIntangibleAssets|2026-01-01..2026-09-30=144000000 ; 2026-07-01..2026-09-30=49000000
+MTB|AmortizationOfIntangibleAssets|2026-01-01..2026-09-30=23000000 ; 2026-07-01..2026-09-30=7000000
+STT|AmortizationOfIntangibleAssets|2026-01-01..2026-09-30=164000000 ; 2026-07-01..2026-09-30=52000000
+TFC|AmortizationOfIntangibleAssets|2026-01-01..2026-09-30=189000000 ; 2026-07-01..2026-09-30=62000000
+USB|AmortizationOfIntangibleAssets|2026-01-01..2026-09-30=351000000 ; 2026-07-01..2026-09-30=127000000
+MTB|AmortizationOfMortgageServicingRightsMSRs|2026-01-01..2026-09-30=29000000
+CFG|DividendsCommonStock|2026-01-01..2026-09-30=593000000 ; 2026-07-01..2026-09-30=197000000
+COF|DividendsCommonStock|2026-07-01..2026-09-30=490000000
+NTRS|DividendsCommonStock|2026-07-01..2026-09-30=161900000
+STT|DividendsCommonStock|2026-01-01..2026-09-30=715000000 ; 2026-07-01..2026-09-30=251000000
+USB|DividendsCommonStock|2026-01-01..2026-09-30=2475000000 ; 2026-07-01..2026-09-30=847000000
+AXP|DividendsCommonStockCash|2026-01-01..2026-09-30=1938000000 ; 2026-07-01..2026-09-30=641000000
+BAC|DividendsCommonStockCash|2026-01-01..2026-09-30=6262000000 ; 2026-07-01..2026-09-30=2246000000
+CFG|DividendsCommonStockCash|2026-01-01..2026-09-30=593000000 ; 2026-07-01..2026-09-30=197000000
+FITB|DividendsCommonStockCash|2026-01-01..2026-09-30=1122000000 ; 2026-07-01..2026-09-30=388000000
+HBAN|DividendsCommonStockCash|2026-01-01..2026-09-30=954000000 ; 2026-07-01..2026-09-30=317000000
+KEY|DividendsCommonStockCash|2026-01-01..2026-09-30=661000000 ; 2026-07-01..2026-09-30=216000000
+MTB|DividendsCommonStockCash|2026-01-01..2026-09-30=660000000 ; 2026-07-01..2026-09-30=217000000
+PNC|DividendsCommonStockCash|2026-01-01..2026-09-30=2196000000 ; 2026-07-01..2026-09-30=809000000
+STT|DividendsCommonStockCash|2026-07-01..2026-09-30=251000000
+SYF|DividendsCommonStockCash|2026-07-01..2026-09-30=110000000
+TFC|DividendsCommonStockCash|2026-01-01..2026-09-30=1910000000 ; 2026-07-01..2026-09-30=629000000
+BNY|FiniteLivedIntangibleAssetsAccumulatedAmortization|..2026-09-30=1123000000
+COF|FiniteLivedIntangibleAssetsAccumulatedAmortization|..2026-09-30=3075000000
+FITB|FiniteLivedIntangibleAssetsAccumulatedAmortization|..2026-09-30=463000000
+HBAN|FiniteLivedIntangibleAssetsAccumulatedAmortization|..2026-09-30=251000000
+STT|FiniteLivedIntangibleAssetsAccumulatedAmortization|..2026-09-30=3253000000
+TFC|FiniteLivedIntangibleAssetsAccumulatedAmortization|..2026-09-30=2523000000
+COF|FiniteLivedIntangibleAssetsAmortizationExpenseAfterYearFive|..2026-09-30=2742000000
+BNY|FiniteLivedIntangibleAssetsAmortizationExpenseNextTwelveMonths|..2026-09-30=31000000
+COF|FiniteLivedIntangibleAssetsAmortizationExpenseNextTwelveMonths|..2026-09-30=1843000000
+FITB|FiniteLivedIntangibleAssetsAmortizationExpenseNextTwelveMonths|..2026-09-30=222000000
+BNY|FiniteLivedIntangibleAssetsAmortizationExpenseRemainderOfFiscalYear|..2026-09-30=37000000
+COF|FiniteLivedIntangibleAssetsAmortizationExpenseRemainderOfFiscalYear|..2026-09-30=507000000
+FITB|FiniteLivedIntangibleAssetsAmortizationExpenseRemainderOfFiscalYear|..2026-09-30=63000000
+COF|FiniteLivedIntangibleAssetsAmortizationExpenseYearFive|..2026-09-30=1095000000
+FITB|FiniteLivedIntangibleAssetsAmortizationExpenseYearFive|..2026-09-30=113000000
+BNY|FiniteLivedIntangibleAssetsAmortizationExpenseYearFour|..2026-09-30=19000000
+COF|FiniteLivedIntangibleAssetsAmortizationExpenseYearFour|..2026-09-30=1281000000
+FITB|FiniteLivedIntangibleAssetsAmortizationExpenseYearFour|..2026-09-30=137000000
+BNY|FiniteLivedIntangibleAssetsAmortizationExpenseYearThree|..2026-09-30=24000000
+COF|FiniteLivedIntangibleAssetsAmortizationExpenseYearThree|..2026-09-30=1468000000
+FITB|FiniteLivedIntangibleAssetsAmortizationExpenseYearThree|..2026-09-30=167000000
+BNY|FiniteLivedIntangibleAssetsAmortizationExpenseYearTwo|..2026-09-30=27000000
+COF|FiniteLivedIntangibleAssetsAmortizationExpenseYearTwo|..2026-09-30=1655000000
+FITB|FiniteLivedIntangibleAssetsAmortizationExpenseYearTwo|..2026-09-30=194000000
+STT|FiniteLivedIntangibleAssetsForeignCurrencyTranslationGainLoss|2026-01-01..2026-09-30=-8000000
+COF|FiniteLivedIntangibleAssetsGross|..2026-09-30=13666000000
+FITB|FiniteLivedIntangibleAssetsGross|..2026-09-30=1653000000
+HBAN|FiniteLivedIntangibleAssetsGross|..2026-09-30=1117000000
+STT|FiniteLivedIntangibleAssetsGross|..2026-09-30=4016000000
+TFC|FiniteLivedIntangibleAssetsGross|..2026-09-30=3590000000
+COF|FiniteLivedIntangibleAssetsNet|..2026-09-30=10591000000
+FITB|FiniteLivedIntangibleAssetsNet|..2026-09-30=1190000000
+HBAN|FiniteLivedIntangibleAssetsNet|..2026-09-30=866000000
+MTB|FiniteLivedIntangibleAssetsNet|..2026-09-30=41000000
+STT|FiniteLivedIntangibleAssetsNet|..2026-09-30=763000000
+SYF|FiniteLivedIntangibleAssetsNet|..2026-09-30=147000000
+TFC|FiniteLivedIntangibleAssetsNet|..2026-09-30=1067000000
+BAC|Goodwill|..2026-09-30=69021000000
+BNY|Goodwill|..2026-09-30=16728000000
+CFG|Goodwill|..2026-09-30=8220000000
+COF|Goodwill|..2026-09-30=31880000000
+FITB|Goodwill|..2026-09-30=9984000000
+HBAN|Goodwill|..2026-09-30=9527000000
+JPM|Goodwill|..2026-09-30=52717000000
+KEY|Goodwill|..2026-09-30=2803000000
+MTB|Goodwill|..2026-09-30=8465000000
+NTRS|Goodwill|..2026-09-30=707800000
+PNC|Goodwill|..2026-09-30=13317000000
+RF|Goodwill|..2026-09-30=5748000000
+STT|Goodwill|..2026-09-30=8094000000
+SYF|Goodwill|..2026-09-30=1363000000
+TFC|Goodwill|..2026-09-30=17125000000
+USB|Goodwill|..2026-09-30=13232000000
+WFC|Goodwill|..2026-09-30=24963000000
+COF|IndefiniteLivedIntangibleAssetsExcludingGoodwill|..2026-09-30=4978000000
+BNY|IntangibleAssetsGrossExcludingGoodwill|..2026-09-30=3914000000
+COF|IntangibleAssetsGrossExcludingGoodwill|..2026-09-30=18644000000
+BAC|IntangibleAssetsNetExcludingGoodwill|..2026-09-30=1800000000
+BNY|IntangibleAssetsNetExcludingGoodwill|..2026-09-30=2791000000
+COF|IntangibleAssetsNetExcludingGoodwill|..2026-09-30=15569000000
+FITB|IntangibleAssetsNetExcludingGoodwill|..2026-09-30=1190000000
+KEY|IntangibleAssetsNetExcludingGoodwill|..2026-09-30=11000000
+RF|IntangibleAssetsNetExcludingGoodwill|..2026-09-30=120000000
+USB|IntangibleAssetsNetExcludingGoodwill|..2026-09-30=5310000000
+COF|IntangibleAssetsNetIncludingGoodwill|..2026-09-30=47449000000
+CFG|OtherIntangibleAssetsNet|..2026-09-30=100000000
+HBAN|OtherIntangibleAssetsNet|..2026-09-30=1728000000
+AXP|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=5805000000
+BAC|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=19251000000
+BNY|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=3023000000
+CFG|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=650000000
+COF|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=8224000000
+FITB|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=0
+HBAN|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=409000000
+JPM|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=16222000000
+MTB|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=2017000000
+NTRS|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=1061800000
+PNC|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=1984000000
+RF|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=555000000
+STT|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=1200000000
+SYF|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=2878000000
+TFC|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=3534000000
+USB|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=478000000
+WFC|PaymentsForRepurchaseOfCommonStock|2026-01-01..2026-09-30=9515000000
+AXP|PaymentsOfDividends|2026-01-01..2026-09-30=1916000000
+BNY|PaymentsOfDividends|2026-01-01..2026-09-30=1386000000
+FITB|PaymentsOfDividends|2026-01-01..2026-09-30=1113000000
+JPM|PaymentsOfDividends|2026-01-01..2026-09-30=13038000000
+KEY|PaymentsOfDividends|2026-01-01..2026-09-30=769000000
+STT|PaymentsOfDividends|2026-01-01..2026-09-30=873000000
+CFG|PaymentsOfDividendsCommonStock|2026-01-01..2026-09-30=593000000 ; 2026-07-01..2026-09-30=197000000
+COF|PaymentsOfDividendsCommonStock|2026-01-01..2026-09-30=1492000000
+HBAN|PaymentsOfDividendsCommonStock|2026-01-01..2026-09-30=877000000
+MTB|PaymentsOfDividendsCommonStock|2026-01-01..2026-09-30=661000000
+NTRS|PaymentsOfDividendsCommonStock|2026-01-01..2026-09-30=455000000
+PNC|PaymentsOfDividendsCommonStock|2026-01-01..2026-09-30=2196000000
+RF|PaymentsOfDividendsCommonStock|2026-01-01..2026-09-30=684000000
+SYF|PaymentsOfDividendsCommonStock|2026-01-01..2026-09-30=314000000
+TFC|PaymentsOfDividendsCommonStock|2026-01-01..2026-09-30=1910000000
+USB|PaymentsOfDividendsCommonStock|2026-01-01..2026-09-30=2442000000
+WFC|PaymentsOfDividendsCommonStock|2026-01-01..2026-09-30=4261000000
+CFG|PaymentsOfDividendsPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=105000000 ; 2026-07-01..2026-09-30=34000000
+COF|PaymentsOfDividendsPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=187000000
+HBAN|PaymentsOfDividendsPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=124000000
+MTB|PaymentsOfDividendsPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=125000000
+NTRS|PaymentsOfDividendsPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=37100000
+PNC|PaymentsOfDividendsPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=231000000
+RF|PaymentsOfDividendsPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=61000000
+SYF|PaymentsOfDividendsPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=70000000
+TFC|PaymentsOfDividendsPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=253000000
+USB|PaymentsOfDividendsPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=226000000
+WFC|PaymentsOfDividendsPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=743000000
+BAC|PaymentsOfOrdinaryDividends|2026-01-01..2026-09-30=7573000000
+RF|PaymentsToAcquireMortgageServicingRightsMSR|2026-01-01..2026-09-30=184000000
+TFC|PaymentsToAcquireMortgageServicingRightsMSR|2026-01-01..2026-09-30=755000000
+COF|PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount|..2026-09-30=4420000000
+JPM|PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount|..2026-09-30=21040000000
+TFC|PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount|..2026-09-30=5411000000
+USB|PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount|..2026-09-30=6808000000
+AXP|PreferredStockSharesOutstanding|..2026-09-30=1600
+BAC|PreferredStockSharesOutstanding|..2026-09-30=3950961
+BNY|PreferredStockSharesOutstanding|..2026-09-30=43001
+CFG|PreferredStockSharesOutstanding|..2026-09-30=2250000
+COF|PreferredStockSharesOutstanding|..2026-09-30=3980700
+HBAN|PreferredStockSharesOutstanding|..2026-09-30=891900
+MTB|PreferredStockSharesOutstanding|..2026-09-30=10280000
+RF|PreferredStockSharesOutstanding|..2026-09-30=1400000
+SYF|PreferredStockSharesOutstanding|..2026-09-30=1260000
+TFC|PreferredStockSharesOutstanding|..2026-09-30=196000
+USB|PreferredStockSharesOutstanding|..2026-09-30=243510
+AXP|PreferredStockValue|..2026-09-30=0
+BNY|PreferredStockValue|..2026-09-30=4259000000
+CFG|PreferredStockValue|..2026-09-30=2210000000
+COF|PreferredStockValue|..2026-09-30=0
+FITB|PreferredStockValue|..2026-09-30=2182000000
+HBAN|PreferredStockValue|..2026-09-30=2881000000
+KEY|PreferredStockValue|..2026-09-30=1975000000
+MTB|PreferredStockValue|..2026-09-30=3017000000
+PNC|PreferredStockValue|..2026-09-30=0
+SYF|PreferredStockValue|..2026-09-30=1716000000
+WFC|PreferredStockValue|..2026-09-30=17098000000
+HBAN|PreferredStockValueOutstanding|..2026-09-30=2881000000
+RF|PreferredStockValueOutstanding|..2026-09-30=1369000000
+WFC|PreferredStockValueOutstanding|..2026-09-30=17098000000
+FITB|ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital|2026-01-01..2026-09-30=10000000
+AXP|ProceedsFromIssuanceOfCommonStock|2026-01-01..2026-09-30=14000000
+BNY|ProceedsFromIssuanceOfCommonStock|2026-01-01..2026-09-30=15000000
+COF|ProceedsFromIssuanceOfCommonStock|2026-01-01..2026-09-30=366000000
+KEY|ProceedsFromIssuanceOfCommonStock|2026-01-01..2026-09-30=10000000
+USB|ProceedsFromIssuanceOfCommonStock|2026-01-01..2026-09-30=39000000
+AXP|ProceedsFromIssuanceOfPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=1584000000
+BAC|ProceedsFromIssuanceOfPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=0
+BNY|ProceedsFromIssuanceOfPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=990000000
+CFG|ProceedsFromIssuanceOfPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=395000000
+HBAN|ProceedsFromIssuanceOfPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=0
+JPM|ProceedsFromIssuanceOfPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=3000000000
+MTB|ProceedsFromIssuanceOfPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=583000000
+STT|ProceedsFromIssuanceOfPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=496000000
+SYF|ProceedsFromIssuanceOfPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=494000000
+TFC|ProceedsFromIssuanceOfPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=495000000
+WFC|ProceedsFromIssuanceOfPreferredStockAndPreferenceStock|2026-01-01..2026-09-30=3993000000
+NTRS|ProceedsFromSaleOfEquitySecuritiesFvNi|2026-01-01..2026-09-30=534900000
+NTRS|ProceedsFromStockOptionsExercised|2026-01-01..2026-09-30=2800000
+COF|ProceedsFromStockPlans|2026-01-01..2026-09-30=1000000
+WFC|ServicingAsset|..2026-09-30=6069000000
+COF|ServicingAssetAtAmortizedValue|..2026-09-30=278000000
+FITB|ServicingAssetAtAmortizedValue|..2026-09-30=1669000000
+CFG|ServicingAssetAtFairValueAmount|..2026-09-30=1602000000
+HBAN|ServicingAssetAtFairValueAmount|..2026-09-30=837000000
+JPM|ServicingAssetAtFairValueAmount|..2026-09-30=9775000000
+MTB|ServicingAssetAtFairValueAmount|..2026-09-30=572000000
+PNC|ServicingAssetAtFairValueAmount|..2026-09-30=4049000000
+RF|ServicingAssetAtFairValueAmount|..2026-09-30=1195000000
+TFC|ServicingAssetAtFairValueAmount|..2026-09-30=5066000000
+USB|ServicingAssetAtFairValueAmount|..2026-09-30=3419000000
+JPM|ServicingAssetAtFairValueChangesInFairValueResultingFromChangesInValuationInputsOrChangesInAssumptions|2026-01-01..2026-09-30=798000000 ; 2026-07-01..2026-09-30=654000000
+MTB|ServicingAssetAtFairValueChangesInFairValueResultingFromChangesInValuationInputsOrChangesInAssumptions|2026-01-01..2026-09-30=-48000000 ; 2026-07-01..2026-09-30=-15000000
+USB|ServicingAssetAtFairValueOtherChangesInFairValue|2026-01-01..2026-09-30=-223000000 ; 2026-07-01..2026-09-30=-80000000
+CFG|ServicingAssetsAndServicingLiabilitiesAtFairValueAssumptionsUsedToEstimateFairValueDiscountRate|2026-01-01..2026-09-30=0.055
+CFG|ServicingAssetsAndServicingLiabilitiesAtFairValueAssumptionsUsedToEstimateFairValuePrepaymentSpeed|2026-01-01..2026-09-30=0.056
+AXP|StockholdersEquity|..2026-09-30=35797000000
+BAC|StockholdersEquity|..2026-09-30=296749000000
+BNY|StockholdersEquity|..2026-09-30=43575000000
+CFG|StockholdersEquity|..2026-09-30=25162000000
+COF|StockholdersEquity|..2026-09-30=109656000000
+FITB|StockholdersEquity|..2026-09-30=33296000000
+HBAN|StockholdersEquity|..2026-09-30=32179000000
+JPM|StockholdersEquity|..2026-09-30=372368000000
+KEY|StockholdersEquity|..2026-09-30=17809000000
+MTB|StockholdersEquity|..2026-09-30=28159000000
+NTRS|StockholdersEquity|..2026-09-30=13362900000
+PNC|StockholdersEquity|..2026-09-30=62353000000
+RF|StockholdersEquity|..2026-09-30=17847000000
+STT|StockholdersEquity|..2026-09-30=28710000000
+SYF|StockholdersEquity|..2026-09-30=16550000000
+TFC|StockholdersEquity|..2026-09-30=61472000000
+USB|StockholdersEquity|..2026-09-30=66425000000
+WFC|StockholdersEquity|..2026-09-30=175760000000

@@ -79,7 +79,10 @@ de accesul la DB/furnizor. Pentru a opri colectarea prețurilor se folosesc
 SEC folosește `SEC_FUNDAMENTALS_ENABLED` și un `SEC_USER_AGENT` cu identitate/contact real.
 Versiunea `SEC_MAPPING_VERSION` trebuie aliniată cu `--mapping-version` al publicării Python
 (`SCORING_MODEL_MAPPING_VERSION` în `.env`);
-publicația locală din octombrie folosește `sec-us-gaap-v2`.
+publicația locală din octombrie folosește `sec-us-gaap-v2`. Valori acceptate: `sec-us-gaap-v1`,
+`-v2` și `-v3` (V030, P3: rezerve pentru inputurile Value ale băncilor; se parsează ca v2, cu
+parserul `sec-companyfacts-v2`). O mapare nouă înseamnă o configurație nouă de job, deci o
+colectare SEC completă.
 
 Fișierele de referință stau în [infrastructure/reference-data](../infrastructure/reference-data)
 și sunt montate în container la `/reference-data`.

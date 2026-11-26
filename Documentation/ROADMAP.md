@@ -496,8 +496,18 @@ backtesting este CLI. Filtrele europene vin odată cu P6.
     inputurile BANK în pregătire și versiunea de model cu contractul BANK, validată.
     Gata (2026-11-24): maparea `sec-sic-profiles-v2` (V029), blocul de reglementare în
     interogare, pregătirea v5 și candidatul de model 1.6.0, certificat pe fixture și testat.
-    Rămân: colectarea datelor recente (prețuri, 10-Q T3), comparația 1.5 vs 1.6 pe date reale
-    și, dacă e acceptată, activarea publicării 1.6.0.
+    Gata (2026-11-26): colectarea datelor recente și comparația 1.5 vs 1.6 pe date reale
+    ([dovezi](evidence/p3/README.md#comparația-150-vs-160-pe-date-reale-2026-11-26)). Rezultat:
+    513 eligibili în ambele versiuni. Toate cele 19 bănci sunt scorate (C numai pe momentum).
+    Compozitul celor 494 de non-bancari e neschimbat. Value pentru bănci se bazează practic numai pe
+    earnings yield: `net_payout` lipsește la toate băncile (`STOCK_ISSUANCE_TTM` nemapat), iar
+    `tangible_book` la 14. Decizia utilizatorului: întâi corectăm maparea SEC.
+    Gata în cod (2026-11-26, [dovezi](evidence/p3/README.md#maparea-sec-v3-și-regula-emisiunii-2026-11-26-implementat-încă-nerulat-pe-date)):
+    maparea `sec-us-gaap-v3` (V030) și suportul ei în colector. Regula „emisiune neraportată = 0”
+    se aplică numai la BANK și numai pe v3, cu limitare explicită. Fixture-ul și freeze-ul 1.6.0
+    sunt actualizate, iar testele trec. Rămân, altă zi: backupul și aplicarea V030, colectarea
+    SEC pe v3, istoricul ajustat al zilei și comparația 1.5 vs 1.6 pe v3. Publicarea 1.6.0 vine
+    numai după acceptarea comparației.
 - [ ] Validare pe exemple reale și reproducerea publicației în Python (modelul există numai
   în Python din P2s; paritatea Java/Python nu mai este aplicabilă).
 

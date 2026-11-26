@@ -6,6 +6,7 @@ import statistics
 from pathlib import Path
 from uuid import UUID
 
+from .bank import ASSUMED_ZERO_ISSUANCE
 from .engine import percentile
 from .engine import score as legacy_score
 from .manifest import checksum
@@ -99,6 +100,10 @@ def score(rows, *, as_of, candidate="primary", version="1.3.0"):
             # a computed non-positive value still blocks.
             original = [r for r in original if r != "NON_POSITIVE_TANGIBLE_COMMON_EQUITY"]
             row["warnings"].append("LIMITATION:MISSING_TANGIBLE_COMMON_EQUITY")
+        if (version == "1.6.0" and source["profile"] == "BANK"
+                and source["provenance"].get("STOCK_ISSUANCE_TTM", {}).get("derivation")
+                == ASSUMED_ZERO_ISSUANCE):
+            row["warnings"].append("LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE")
         row["reasons"] = [r for r in original if not soft(r, version)]
         row["warnings"] = [w for w in row["warnings"] if not w.startswith("PEER_FALLBACK:")]
         row["warnings"] += ["LIMITATION:" + r for r in original if soft(r, version)]

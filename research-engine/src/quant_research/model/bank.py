@@ -23,7 +23,16 @@ POLICY = {
     "capital_conservation_buffer": 0.025,
     "conservation_buffer_rule": "manifest:1.6.0:bank_policy.capital_conservation_buffer",
     "requirement_window_days": 180,
+    "missing_stock_issuance": "ZERO_WHEN_NO_ISSUANCE_REPORTED_IN_TRAILING_YEAR_AND_DIVIDENDS_AND_"
+                              "REPURCHASES_TTM_AVAILABLE",
+    # Only mappings that read the common issuance concept may treat its absence as zero.
+    "issuance_mappings": ["sec-us-gaap-v3"],
 }
+# Derivation recorded on an assumed zero STOCK_ISSUANCE_TTM (user decision 2026-11-26): most banks
+# have no common issuance line in the cash flow statement. Reported issuance that cannot form a
+# TTM is never replaced; the model adds LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE.
+ASSUMED_ZERO_ISSUANCE = "ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1"
+TRAILING_YEAR_DAYS = 380
 # Regulatory metric -> engine value key; all are balances in USD at the report date.
 BALANCES = {
     "RISK_WEIGHTED_ASSETS": "RISK_WEIGHTED_ASSETS",
@@ -79,11 +88,47 @@ def _common_equity(row: dict, item: dict, cutoff: str) -> None:
         row.setdefault("preparation_diagnostics", {}).pop(key, None)
 
 
-def enrich_bank(row: dict, item: dict, cutoff: str, policy: dict) -> None:
-    """Add capital, credit and CET1 requirement inputs to a BANK row (no-op for other rows)."""
+def _assumed_zero_issuance(row: dict, item: dict, cutoff: str, mapping: str | None,
+                           policy: dict) -> None:
+    """Zero STOCK_ISSUANCE_TTM when no issuance is reported at all in the trailing year."""
+    key = "STOCK_ISSUANCE_TTM"
+    if (key in row["values"] or not row.get("period_end")
+            or mapping not in policy["issuance_mappings"]):
+        return
+    end = row["period_end"]
+    payouts = [row["provenance"].get(k) for k in ("COMMON_DIVIDENDS_TTM", "COMMON_REPURCHASES_TTM")]
+    if not all(p and p["period_end"] == end for p in payouts):
+        return
+    limit = timestamp(cutoff)
+    start = (date.fromisoformat(end) - timedelta(days=TRAILING_YEAR_DAYS)).isoformat()
+    if any(f["metric"] == "STOCK_ISSUANCE" and start < f["end"] <= end
+           and timestamp(f["availableAt"]) <= limit and timestamp(f["observedAt"]) <= limit
+           for f in item["facts"]):
+        return
+    row["values"][key] = 0.0
+    row["provenance"][key] = {
+        "unit": "USD",
+        "source_ids": sorted({s for p in payouts for s in p["source_ids"]}),
+        "available_at": max((p["available_at"] for p in payouts), key=timestamp),
+        "observed_at": max((p["observed_at"] for p in payouts), key=timestamp),
+        "filed_date": max(p["filed_date"] for p in payouts),
+        "period_end": end,
+        "derivation": ASSUMED_ZERO_ISSUANCE,
+    }
+    row.setdefault("preparation_diagnostics", {}).pop(key, None)
+
+
+def enrich_bank(row: dict, item: dict, cutoff: str, policy: dict,
+                mapping: str | None = None) -> None:
+    """Add capital, credit and CET1 requirement inputs to a BANK row (no-op for other rows).
+
+    ``mapping`` is the SEC mapping version of the request; it decides whether an absent
+    issuance concept may count as zero.
+    """
     if row["profile"] != "BANK":
         return
     _common_equity(row, item, cutoff)
+    _assumed_zero_issuance(row, item, cutoff, mapping, policy)
     limit = timestamp(cutoff)
     facts = [f for f in item.get("regulatory") or []
              if f["value"] is not None and timestamp(f["availableAt"]) <= limit

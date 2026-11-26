@@ -18644,7 +18644,7 @@
         "INTANGIBLES_PRIOR": 400,
         "COMMON_DIVIDENDS_TTM": 200,
         "COMMON_REPURCHASES_TTM": 100,
-        "STOCK_ISSUANCE_TTM": 50,
+        "STOCK_ISSUANCE_TTM": 0.0,
         "CET1_CAPITAL": 1803.4000000000003,
         "RISK_WEIGHTED_ASSETS": 14200.000000000002,
         "NONACCRUAL_LOANS": 28.62,
@@ -19030,14 +19030,14 @@
         },
         "STOCK_ISSUANCE_TTM": {
           "unit": "USD",
-          "effective_from": "2026-01-01",
-          "effective_to": "2027-01-01",
-          "period_end": "2026-06-30",
+          "source_ids": [
+            "fixture:COMMON_DIVIDENDS_TTM",
+            "fixture:COMMON_REPURCHASES_TTM"
+          ],
           "available_at": "2026-08-01T00:00:00Z",
           "observed_at": "2026-08-01T00:00:00Z",
-          "source_ids": [
-            "fixture:STOCK_ISSUANCE_TTM"
-          ]
+          "period_end": "2026-06-30",
+          "derivation": "ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1"
         },
         "CET1_CAPITAL": {
           "unit": "USD",

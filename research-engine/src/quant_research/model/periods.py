@@ -245,5 +245,6 @@ def from_cross_section(
         # v5 = v4 plus FR Y-9C inputs for BANK rows (P3, model 1.6.0).
         for row, item in zip(rows, section["inputs"], strict=True):
             enrich_v4(row, item, request["knowledgeCutoff"])
-            enrich_bank(row, item, request["knowledgeCutoff"], POLICY)
+            enrich_bank(row, item, request["knowledgeCutoff"], POLICY,
+                        request.get("mappingVersion"))
     return request["knowledgeCutoff"], rows

@@ -344,7 +344,7 @@ acceptarea ei în `publish.py` și alegerea pregătirii v5 pentru ea. Acestea se
 
 ### Ce rămâne (reluare din 2026-11-25)
 
-1. Reîncărcarea istoricului ajustat cu vintage-ul zilei (mod `backfill`, numai seria ajustată,
+1. ~~Făcut la 2026-11-26, vezi secțiunea următoare.~~ Reîncărcarea istoricului ajustat cu vintage-ul zilei (mod `backfill`, numai seria ajustată,
    sfârșit = ultima sesiune închisă), cu heap ~1 GB, apoi comparația 1.5.0 vs 1.6.0 cu
    [compare_v16.py](compare_v16.py) (tranzacție anulată; aplică V029 numai în tranzacție),
    cu un cutoff după reîncărcare și înainte de închiderea pieței din acea zi.
@@ -354,6 +354,103 @@ acceptarea ei în `publish.py` și alegerea pregătirii v5 pentru ea. Acestea se
 Notă: `regulatory()` scrie și o observație de profil BANK (`MODEL_NOT_SUPPORTED`). Cu maparea
 `sec-sic-profiles-v1` profilul rămâne cel din SIC; fără mapare, eticheta publicată devine BANK.
 Scorul nu se schimbă, pentru că ambele profiluri primesc numai momentum.
+
+### Comparația 1.5.0 vs 1.6.0 pe date reale (2026-11-26)
+
+**Colectare.** Istoricul ajustat cu vintage 2026-11-26 (mod `backfill`, 18.11.2025–25.11.2026,
+257 de sesiuni, univers la 2026-11-25, numai seria ajustată; logurile în `local-backups/`):
+132.797 itemi COMPLETE și 329 de absențe explicite `MISSING_SESSION`, fără erori terminale.
+Absențele: FDXF și HONA înainte de listare, WBD după 06.10, KVUE de la 02.11. Prima pornire a fost
+oprită de sesiune din lipsă de memorie și reluată pe aceleași rulări. Prețurile brute și acțiunile
+corporative pentru 24–25.11 s-au colectat separat (516/518 pe sesiune; lipsesc WBD și KVUE).
+Colectarea acțiunilor corporative a lăsat 69 de itemi `STAGED` pe fiecare zi, iar colectorul a rămas
+în bucla de reconciliere. Am oprit colectorul. Aceeași stare există pe rularea de acțiuni corporative
+din 2026-09-26 (448/518), deci nu e un defect nou; rămâne de investigat separat.
+
+**Rulare.** [compare_v16.py](compare_v16.py) (tranzacție anulată), cutoff `2026-11-26T10:16:23Z`,
+data scorului 2026-11-25, acoperire `CURRENT_COLLECTION_OUTCOMES_V1`. Rezultatul complet:
+[comparison-20261126.json](comparison-20261126.json). Scriptul a fost corectat: pregătirea
+trebuie recitită ca JSON, ca în `publish.py`. Altfel prețurile rămâneau `Decimal` și erau tratate
+ca lipsă (prima rulare dădea 0 eligibili).
+
+| | 1.5.0 | 1.6.0 |
+|---|---|---|
+| Eligibili / excluși | 513 / 5 | 513 / 5 |
+| Profiluri | FINANCIAL 48 | BANK 19, FINANCIAL 29 |
+| Non-bancari eligibili în ambele | 494 | compozit identic la toți 494, Spearman 1,0 |
+| Deplasarea rangului non-bancar | — | mediană 2, maximum 3 (doar din reinserția băncilor) |
+
+Toate cele 19 bănci sunt eligibile, cu statusul `PARTIAL`. CET1/RWA, ROA și calitatea creditului
+sunt calculate pentru toate. Excepțiile: lipsește ROA la TFC și PNC, iar C are numai momentum,
+pentru că ultimul bilanț SEC utilizabil e din 2025-12-31. Ranguri 1.5 → 1.6: SYF 400 → 16, COF 427 → 144,
+BAC 420 → 203, WFC 424 → 269, STT 35 → 250, BNY 64 → 374, FITB 136 → 490.
+
+**Limitări de date care afectează familia Value a băncilor:**
+
+- `net_payout` nu se calculează la nicio bancă: `STOCK_ISSUANCE_TTM` lipsește la toate 19
+  (`NO_SELECTED_CANONICAL_FACT`), iar lipsa nu e tratată ca zero. La 8 bănci lipsesc și dividendele
+  comune sau răscumpărările TTM.
+- `tangible_book` lipsește la 14 bănci: `INTANGIBLES` e absent sau neunic (`NO_UNIQUE_COMPARABLE_BALANCE`
+  la JPM, WFC, CFG, RF, AXP), iar `COMMON_EQUITY` lipsește la JPM, BAC, USB, NTRS, STT, TFC, RF.
+  La celelalte 5 bănci, cohorta nu atinge minimul de 10, deci `NO_COMPATIBLE_COHORT`.
+- Ca urmare, Value pentru bănci se bazează efectiv doar pe earnings yield.
+- AXP are ROA tăiat la limita +3 (emitent de carduri în cohorta BANK).
+
+Aceste lipsuri vin din maparea SEC (`sec-us-gaap-v2`) și din regula „lipsa nu e zero”.
+Corectarea cere o mapare nouă sau o decizie de formulă, deci o versiune nouă.
+
+### Maparea SEC v3 și regula emisiunii (2026-11-26, implementat, încă nerulat pe date)
+
+Decizia utilizatorului (2026-11-26): întâi corectăm maparea SEC, apoi refacem comparația. Lipsa
+emisiunii de acțiuni la bănci se tratează ca zero printr-o regulă explicită; dividendele declarate
+servesc drept rezervă. Rulările grele (recolectarea SEC și istoricul ajustat) se fac în altă zi.
+
+**Inventar** ([bank-value-inventory.sql](bank-value-inventory.sql), numai citire, pe cel mai recent
+răspuns SEC stocat; rezultat: [bank-value-inventory.psv](bank-value-inventory.psv)). Conceptele cu
+valoare la 2026-09-30 în 10-Q, pe cele 18 bănci cu raport T3 (C nu are fapte în 2026):
+
+| Metrică | v2 (prioritatea 1) | Alternative găsite | Bănci acoperite în plus |
+|---|---|---|---|
+| `PREFERRED_EQUITY` | `PreferredStockValue` (11) | `PreferredStockValueOutstanding` (HBAN, RF, WFC), `PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount` (COF, JPM, TFC, USB) | JPM, TFC, USB, RF primesc capitalul comun (capital total minus preferențiale). BAC, NTRS, STT nu au niciun concept de preferențiale la T3, deci rămân fără. |
+| `INTANGIBLES` | `FiniteLivedIntangibleAssetsNet` (7) | `IntangibleAssetsNetExcludingGoodwill` (7, totalul fără goodwill) | AXP, BAC, BNY, KEY, RF, USB; totalul e deducerea corectă pentru capitalul tangibil. JPM nu raportează niciunul. |
+| `STOCK_ISSUANCE` | `ProceedsFromStockIssuance` (0) | `ProceedsFromIssuanceOfCommonStock` (AXP, BNY, COF, KEY, USB) | 5. Celelalte 13 nu au o linie de emisiune comună. |
+| `COMMON_DIVIDENDS` | `PaymentsOfDividendsCommonStock` (11) | `DividendsCommonStockCash` (declarate) | AXP, BAC, FITB, KEY, STT. JPM și BNY au doar `PaymentsOfDividends`, care include preferențialele, deci nu îl folosim. |
+
+**Implementare.**
+
+- **V030** — maparea `sec-us-gaap-v3`, adică v2 plus cele cinci concepte. Totalul imobilizărilor
+  necorporale și emisiunea comună trec pe prioritatea 1. v1 și v2 rămân neschimbate.
+- **Colector** — acceptă v3 (`FilingFacts.SEC_MAPPINGS`) și o parsează ca v2: parserul
+  `sec-companyfacts-v2`, cu reconcilierea capitalului comun.
+- **Pregătirea v5** — la o bancă se ia `STOCK_ISSUANCE_TTM` = 0 dacă sunt îndeplinite toate condițiile:
+  - cererea folosește o mapare din `bank_policy.issuance_mappings`, adică `sec-us-gaap-v3`;
+  - dividendele și răscumpărările TTM există la data bilanțului;
+  - niciun fapt `STOCK_ISSUANCE` cunoscut la cutoff nu are perioada încheiată în ultimele 380 de zile.
+
+  Proveniența păstrează sursele dividendelor și răscumpărărilor și derivarea
+  `ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1`. Restricția la v3 contează: pe datele v2, COF și USB
+  ar fi primit zero, deși raportează emisiuni sub conceptul nemapat în v2.
+- **Modelul 1.6.0** (tot nepublicat) adaugă `LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE`. Manifestul are
+  `bank_policy.missing_stock_issuance`, `issuance_mappings`, `assumed_zero_issuance` și `sec_mapping`.
+- **Fixture și freeze** — banca 8 din fixture acoperă regula. La non-bancari se schimbă doar rangul și
+  percentila, pentru că se mută banca. Freeze-ul are revizia `model_1_6_0_bank_value`, iar freeze-ul
+  anterior e arhivat în `model-v1.6-freeze-archive/freeze-before-bank-value.json`.
+- [compare_v16.py](compare_v16.py) primește maparea SEC a lui 1.6.0 ca al patrulea argument.
+
+**Verificat.** Comparația pe v2 cu același cutoff iese identică cu
+[comparison-20261126.json](comparison-20261126.json); doar UUID-ul maparii V029, regenerat în
+tranzacția anulată, diferă. Teste: Python 277 (inclusiv cele cu DB), migrații 20, colector și
+contract 107, ruff.
+
+**Pașii rămași (altă zi):**
+
+1. Backup verificat, apoi aplicarea V030 pe baza locală.
+2. Colectarea SEC cu `SEC_MAPPING_VERSION=sec-us-gaap-v3` (518 emitenți, configurație nouă de job;
+   heap ~1–2 GB, cu alte aplicații închise).
+3. În aceeași zi din New York: istoricul ajustat cu vintage-ul zilei și prețurile brute ale ultimelor
+   sesiuni, apoi `compare_v16.py <repo> <out> <cutoff> sec-us-gaap-v3`.
+4. Prezentarea comparației; publicarea 1.6.0 numai după acceptare. La publicare, cererea 1.6.0 trebuie
+   să folosească `sec-us-gaap-v3`.
 
 ## Următorii pași P3 propuși
 

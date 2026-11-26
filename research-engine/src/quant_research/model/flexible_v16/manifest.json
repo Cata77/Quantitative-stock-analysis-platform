@@ -349,6 +349,12 @@
     "below_requirement": "CET1_REQUIREMENT_BREACH_BLOCKING",
     "missing_anchor": "PRICE_MOMENTUM_ONLY; NO_ACCOUNTING_FORMULAS_WITHOUT_CET1_ANCHOR",
     "missing_tangible_equity": "TANGIBLE_BOOK_MISSING_ROW_STAYS_SCORED; COMPUTED_NON_POSITIVE_TANGIBLE_EQUITY_BLOCKS",
-    "anchor_status": "Mapped BANK rows with FR Y-9C facts are FACTS_AVAILABLE unless the latest filing had no mapped facts"
+    "anchor_status": "Mapped BANK rows with FR Y-9C facts are FACTS_AVAILABLE unless the latest filing had no mapped facts",
+    "missing_stock_issuance": "ZERO_WHEN_NO_ISSUANCE_REPORTED_IN_TRAILING_YEAR_AND_DIVIDENDS_AND_REPURCHASES_TTM_AVAILABLE",
+    "assumed_zero_issuance": "Only for requests with an SEC mapping in issuance_mappings; derivation ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1 with the dividend and repurchase sources; LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE; reported issuance without a TTM combination stays missing",
+    "sec_mapping": "sec-us-gaap-v3",
+    "issuance_mappings": [
+      "sec-us-gaap-v3"
+    ]
   }
 }
