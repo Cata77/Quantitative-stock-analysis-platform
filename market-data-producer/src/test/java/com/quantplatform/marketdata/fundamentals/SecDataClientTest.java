@@ -88,6 +88,11 @@ class SecDataClientTest {
         var v2=parser.parse(CIK,raw,List.of(catalog()),LocalDate.of(2023,1,1),LocalDate.of(2023,12,31),"3571",Set.of(),"sec-us-gaap-v2").getFirst();
         assertThat(v2.mappingVersion()).isEqualTo("sec-us-gaap-v2");
         assertThat(v2.facts()).hasSize(1);assertThat(v2.facts().getFirst().value()).isZero();
+        var v3=parser.parse(CIK,raw,List.of(catalog()),LocalDate.of(2023,1,1),LocalDate.of(2023,12,31),"3571",Set.of(),"sec-us-gaap-v3").getFirst();
+        assertThat(v3.mappingVersion()).isEqualTo("sec-us-gaap-v3");assertThat(v3.facts()).isEqualTo(v2.facts());
+        assertThat(FilingFacts.parserVersion("sec-us-gaap-v3")).isEqualTo("sec-companyfacts-v2");
+        assertThatThrownBy(()->parser.parse(CIK,raw,List.of(catalog()),LocalDate.of(2023,1,1),LocalDate.of(2023,12,31),"3571",Set.of(),"sec-us-gaap-v4"))
+            .hasMessageContaining("unknown mapping");
     }
 
     @Test void enabledClientRequiresAnIdentifiableContact() {

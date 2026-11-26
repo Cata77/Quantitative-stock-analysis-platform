@@ -13,7 +13,7 @@ public class SecCompanyFactsParser {
     }
     public List<FilingFacts> parse(String cik, Map<String,Object> company, List<Map<String,Object>> catalogs,
             LocalDate from, LocalDate through, String sic, Set<String> concepts, String mappingVersion) {
-        if (!Set.of("sec-us-gaap-v1","sec-us-gaap-v2").contains(mappingVersion)) throw new IllegalArgumentException("unknown mapping");
+        if (!FilingFacts.SEC_MAPPINGS.contains(mappingVersion)) throw new IllegalArgumentException("unknown mapping");
         if (!String.format("%010d",Long.parseLong(company.get("cik").toString())).equals(cik))
             throw new IllegalArgumentException("SEC companyfacts CIK differs from request");
         var metadata=new TreeMap<String,Map<String,Object>>();
@@ -32,7 +32,7 @@ public class SecCompanyFactsParser {
         }
         var byAccession=new TreeMap<String,List<FilingFacts.Fact>>();
         map(company.get("facts")).forEach((taxonomy,rawConcepts)->map(rawConcepts).forEach((concept,rawDefinition)->{
-            if(!concepts.contains(taxonomy+":"+concept) && !(mappingVersion.equals("sec-us-gaap-v2") && taxonomy.equals("us-gaap") && concept.startsWith("PreferredStock")))return;
+            if(!concepts.contains(taxonomy+":"+concept) && !(FilingFacts.preferredAware(mappingVersion) && taxonomy.equals("us-gaap") && concept.startsWith("PreferredStock")))return;
             map(map(rawDefinition).get("units")).forEach((unit,rawValues)->{
                 if(!(rawValues instanceof List<?> values))throw new IllegalArgumentException("invalid SEC unit facts");
                 for(var raw:values) {

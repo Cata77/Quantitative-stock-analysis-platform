@@ -7,10 +7,19 @@ import java.util.*;
 public record FilingFacts(String cik, String accession, String form, LocalDate filedDate,
         Instant acceptedAt, LocalDate fiscalPeriodEnd, String amendsAccession, String primaryDocument,
         String sic, String mappingVersion, List<Fact> facts) {
+    /** Supported SEC mappings. v3 (P3) adds bank Value fallbacks; it parses like v2. */
+    public static final Set<String> SEC_MAPPINGS = Set.of("sec-us-gaap-v1","sec-us-gaap-v2","sec-us-gaap-v3");
+    /** v2 and later keep every PreferredStock* concept and derive zero-preferred common equity. */
+    public static boolean preferredAware(String mappingVersion) {
+        return SEC_MAPPINGS.contains(mappingVersion) && !mappingVersion.equals("sec-us-gaap-v1");
+    }
+    public static String parserVersion(String mappingVersion) {
+        return preferredAware(mappingVersion) ? "sec-companyfacts-v2" : "sec-companyfacts-v1";
+    }
     public FilingFacts {
         if (cik == null || !cik.matches("[0-9]{10}") || accession == null || !accession.matches("[0-9]{10}-[0-9]{2}-[0-9]{6}")
                 || !Set.of("10-K","10-Q","10-K/A","10-Q/A").contains(form)
-                || !Set.of("sec-us-gaap-v1","sec-us-gaap-v2").contains(mappingVersion))
+                || !SEC_MAPPINGS.contains(mappingVersion))
             throw new IllegalArgumentException("unsupported filing identity, form or mapping");
         Objects.requireNonNull(filedDate); Objects.requireNonNull(acceptedAt); Objects.requireNonNull(fiscalPeriodEnd);
         if (fiscalPeriodEnd.isAfter(filedDate) || primaryDocument == null || primaryDocument.isBlank()

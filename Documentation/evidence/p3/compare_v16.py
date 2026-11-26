@@ -1,8 +1,12 @@
-"""Rolled-back comparison of model 1.5.0 (mapping v1, preparation v4) and 1.6.0 (mapping v2,
-preparation v5) on the same current request over the local database. Nothing is persisted:
-V029 is applied inside the transaction and everything is rolled back at the end.
+"""Rolled-back comparison of model 1.5.0 (profile mapping v1, preparation v4) and 1.6.0 (profile
+mapping v2, preparation v5) on the same current request over the local database. Nothing is
+persisted: V029 is applied inside the transaction and everything is rolled back at the end.
 
-Usage: python -I compare_v16.py <repo root> <output json> [<knowledge cutoff ISO>]
+The SEC mapping of 1.5.0 is SCORING_MODEL_MAPPING_VERSION from .env. 1.6.0 uses the optional
+fourth argument (default: the same value); pass sec-us-gaap-v3 once V030 is applied and an SEC
+collection with that mapping has finished.
+
+Usage: python -I compare_v16.py <repo root> <output json> [<knowledge cutoff ISO> [<1.6 SEC mapping>]]
 """
 import json
 import statistics
@@ -18,6 +22,7 @@ OUT = Path(sys.argv[2])
 sys.path.insert(0, str(ROOT / "research-engine/src"))
 from quant_research.model.bank import VERSION as V5  # noqa: E402
 from quant_research.model.flexible import score  # noqa: E402
+from quant_research.publication import canonical_json  # noqa: E402
 from quant_research.publication.document import coverage, prepare  # noqa: E402
 from quant_research.publication.inputs import load  # noqa: E402
 from quant_research.publication.requests import current_request  # noqa: E402
@@ -26,9 +31,11 @@ env = dict(line.split("=", 1) for line in (ROOT / "infrastructure/.env").read_te
            if "=" in line and not line.lstrip().startswith("#"))
 decision = (datetime.fromisoformat(sys.argv[3]) if len(sys.argv) > 3
             else datetime.now(UTC).replace(microsecond=0))
+SEC_V15 = env["SCORING_MODEL_MAPPING_VERSION"]
+SEC_V16 = sys.argv[4] if len(sys.argv) > 4 else SEC_V15
 conn = psycopg.connect(host="127.0.0.1", port=6543, dbname=env.get("TIMESCALEDB_DB", "quant_platform"),
                        user=env.get("TIMESCALEDB_USER", "postgres"), password=env["TIMESCALEDB_PASSWORD"])
-result = {"knowledgeCutoff": decision.isoformat()}
+result = {"knowledgeCutoff": decision.isoformat(), "secMapping": {"1.5.0": SEC_V15, "1.6.0": SEC_V16}}
 try:
     with conn.cursor() as cur:
         cur.execute((ROOT / "database-migrations/src/main/resources/db/migration/"
@@ -41,18 +48,20 @@ try:
     common = dict(raw_dataset=UUID(env["SCORING_MODEL_RAW_DATASET"]),
                   adjusted_dataset=UUID(env["SCORING_MODEL_ADJUSTED_DATASET"]),
                   classification=UUID(env["SCORING_MODEL_CLASSIFICATION_VERSION"]),
-                  mapping_version=env["SCORING_MODEL_MAPPING_VERSION"], now=decision)
+                  now=decision)
     runs = {}
-    for label, mapping, preparation, model in (
-            ("1.5.0", "sec-sic-profiles-v1", "canonical-preparation-v4", "1.5.0"),
-            ("1.6.0", "sec-sic-profiles-v2", V5, "1.6.0")):
-        built = current_request(conn, score_date, decision, profile_mapping=versions[mapping], **common)
+    for label, mapping, sec, preparation, model in (
+            ("1.5.0", "sec-sic-profiles-v1", SEC_V15, "canonical-preparation-v4", "1.5.0"),
+            ("1.6.0", "sec-sic-profiles-v2", SEC_V16, V5, "1.6.0")):
+        built = current_request(conn, score_date, decision, profile_mapping=versions[mapping],
+                                mapping_version=sec, **common)
         if built is None:
             raise SystemExit("INPUTS_NOT_READY for " + label)
         request, _ = built
         evidence = coverage(conn, request)
         section = load(conn, request)
-        prepared = prepare(section, {}, version=preparation)
+        # Re-read as JSON like publish.py does, so prices become doubles (not Decimal).
+        prepared = json.loads(canonical_json.write(prepare(section, {}, version=preparation)))
         report = score(prepared["rows"], as_of=prepared["as_of"], version=model)
         symbols = {i["instrumentId"]: i["symbol"] for i in section["inputs"]}
         runs[label] = {"request": request.to_json(), "coverage": evidence.get("policy"),
@@ -74,6 +83,9 @@ def metric_view(row):
             for k, m in row["metrics"].items()}
 
 
+BANK_VALUE_INPUTS = ("NET_INCOME_COMMON_TTM", "COMMON_EQUITY", "GOODWILL", "INTANGIBLES",
+                     "COMMON_DIVIDENDS_TTM", "COMMON_REPURCHASES_TTM", "STOCK_ISSUANCE_TTM",
+                     "SHARES_OUTSTANDING")
 banks = []
 for key, row in n.items():
     if row["profile"] != "BANK":
@@ -88,6 +100,8 @@ for key, row in n.items():
         "sec_period_end": p["period_end"], "regulatory_period_end": p.get("regulatory_period_end"),
         "capital_approach": p.get("capital_approach"),
         "requirement_components": p.get("capital_requirement_components"),
+        "value_inputs_missing": [k for k in BANK_VALUE_INPUTS if p["values"].get(k) is None],
+        "preparation_diagnostics": p.get("preparation_diagnostics"),
         "metrics": metric_view(row)})
 common_ids = [k for k in n if n[k]["eligible"] and o[k]["eligible"] and n[k]["profile"] != "BANK"]
 

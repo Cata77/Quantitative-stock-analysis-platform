@@ -9,7 +9,7 @@ public final class CommonEquityReconciliation {
     private CommonEquityReconciliation() {}
     public static final String VERSION = "common-equity-zero-preferred-v1";
     public static List<FilingFacts.Fact> derive(FilingFacts filing) {
-        if (!filing.mappingVersion().equals("sec-us-gaap-v2")) return List.of();
+        if (!FilingFacts.preferredAware(filing.mappingVersion())) return List.of();
         var result = new ArrayList<FilingFacts.Fact>();
         var dates = new TreeSet<LocalDate>();
         filing.facts().forEach(f -> dates.add(f.end()));

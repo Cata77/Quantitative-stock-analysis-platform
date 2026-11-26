@@ -19,7 +19,7 @@ public class SecFilingsCollector {
     private final Clock clock;
     @org.springframework.beans.factory.annotation.Value("${fundamentals.mapping-version:sec-us-gaap-v1}")
     private String mappingVersion="sec-us-gaap-v1";
-    private String parserVersion(){return mappingVersion.equals("sec-us-gaap-v2")?"sec-companyfacts-v2":"sec-companyfacts-v1";}
+    private String parserVersion(){return FilingFacts.parserVersion(mappingVersion);}
     public SecFilingsCollector(DataSource source,SecDataClient client,FundamentalProperties properties,
             IngestionProperties ingestion,IngestionRunStore store,Clock clock) {
         jdbc=JdbcClient.create(source);this.client=client;this.properties=properties;

@@ -91,7 +91,11 @@ nu performanța predictivă. Profilurile BANK, PC_INSURER, LIFE_INSURER și EQUI
 există pentru inputuri pregătite; adaptorul canonic activează GENERAL, iar din pregătirea
 `canonical-preparation-v5` și BANK, ancorat pe capitalul FR Y-9C al holdingului listat. Modelul
 1.6.0 (`flexible_v16`, candidat de cercetare nepublicat) scorează BANK; detaliile, deciziile și
-limitele sunt în [dovezile P3](evidence/p3/README.md).
+limitele sunt în [dovezile P3](evidence/p3/README.md). Pentru cererile pe maparea `sec-us-gaap-v3`,
+pregătirea v5 ia `STOCK_ISSUANCE_TTM` = 0 la o bancă fără nicio emisiune raportată în ultimul an,
+dacă dividendele și răscumpărările TTM există. Proveniența poartă derivarea
+`ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1`, iar rândul primește
+`LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE`. O emisiune raportată care nu formează un TTM rămâne lipsă.
 
 ## Rulare din rădăcina repo-ului
 

@@ -3,8 +3,10 @@
 Twelve FINANCIAL rows become BANK rows prepared as canonical-preparation-v5 does: FR Y-9C
 capital, risk-weighted assets and credit balances at the SEC balance date, the manifest CET1
 minimum and a reported stress capital buffer, no peer group (banks use the BANK profile cohort,
-minimum 10). Bank 9 has no intangibles (tangible_book missing, still scored), bank 10 breaches
-its CET1 requirement (blocking) and bank 11 has no CET1 capital (price momentum only).
+minimum 10). Bank 8 reports no stock issuance (zero assumed by preparation v5,
+LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE), bank 9 has no intangibles (tangible_book missing,
+still scored), bank 10 breaches its CET1 requirement (blocking) and bank 11 has no CET1
+capital (price momentum only).
 All other rows are unchanged, so GENERAL results match 1.5.0.
 """
 import copy
@@ -14,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'research-engine/src'))
-from quant_research.model.bank import POLICY  # noqa: E402
+from quant_research.model.bank import ASSUMED_ZERO_ISSUANCE, POLICY  # noqa: E402
 from quant_research.model.flexible import score  # noqa: E402
 
 prepared = json.loads((ROOT / 'research-engine/fixtures/model-v1.5/prepared.json').read_text())
@@ -51,6 +53,15 @@ for number, row in enumerate(banks):
     }
     if number == 11:
         del regulatory['CET1_CAPITAL']  # missing anchor
+    if number == 8:
+        # No issuance reported in the trailing year: preparation v5 records an assumed zero.
+        payouts = [row['provenance'][k] for k in ('COMMON_DIVIDENDS_TTM', 'COMMON_REPURCHASES_TTM')]
+        row['values']['STOCK_ISSUANCE_TTM'] = 0.0
+        row['provenance']['STOCK_ISSUANCE_TTM'] = {
+            'unit': 'USD', 'source_ids': sorted({s for p in payouts for s in p['source_ids']}),
+            'available_at': max(p['available_at'] for p in payouts),
+            'observed_at': max(p['observed_at'] for p in payouts),
+            'period_end': period, 'derivation': ASSUMED_ZERO_ISSUANCE}
     if number == 9:
         # Unavailable tangible equity: tangible_book is missing, the bank stays scored.
         for key in ('INTANGIBLES', 'INTANGIBLES_PRIOR'):

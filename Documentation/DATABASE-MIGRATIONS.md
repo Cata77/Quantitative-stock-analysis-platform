@@ -18,6 +18,18 @@ bufferele de capital, credite restante, neperformante și totale) și maparea `f
 pentru codurile FR Y-9C (mii USD → USD, procente → fracții). Pe baza locală s-a aplicat la
 2026-11-24, după V027 și în aceeași zi cu backupul `p3-v027-20261124`.
 
+## Maparea SEC pentru Value la bănci (V030, P3)
+
+V030 adaugă maparea `sec-us-gaap-v3`: copia lui `sec-us-gaap-v2` plus concepte us-gaap standard
+pentru inputurile Value ale băncilor, găsite în rapoartele 10-Q din 2026-09-30:
+`IntangibleAssetsNetExcludingGoodwill` (prioritatea 1; `FiniteLivedIntangibleAssetsNet` trece pe 2),
+`PreferredStockValueOutstanding` și `PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount`
+(rezerve pentru `PREFERRED_EQUITY`), `ProceedsFromIssuanceOfCommonStock` (prioritatea 1;
+`ProceedsFromStockIssuance` trece pe 2) și `DividendsCommonStockCash` (rezervă: dividende declarate,
+nu plătite). v1 și v2 nu se schimbă. Faptele v3 apar numai după o colectare SEC cu
+`SEC_MAPPING_VERSION=sec-us-gaap-v3`. V030 **nu este încă aplicată pe baza locală**: aplicarea urmează
+procedura de backup, înaintea recolectării ([dovezi](evidence/p3/README.md)).
+
 ## Roluri după P2s (V026, 2026-11-06)
 
 V026 reduce identitățile aplicației la procesele rămase. Drepturile curente sunt în

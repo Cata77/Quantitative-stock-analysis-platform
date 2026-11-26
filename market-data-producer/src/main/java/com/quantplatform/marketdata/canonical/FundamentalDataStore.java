@@ -60,7 +60,7 @@ public class FundamentalDataStore {
             .param("form",filing.form()).param("period",filing.fiscalPeriodEnd()).param("filed",filing.filedDate())
             .param("accepted",offset(filing.acceptedAt())).param("observed",offset(observed))
             .param("amends",filing.amendsAccession()).param("document",filing.primaryDocument())
-            .param("parser",filing.mappingVersion().equals("sec-us-gaap-v2")?"sec-companyfacts-v2":"sec-companyfacts-v1")
+            .param("parser",FilingFacts.parserVersion(filing.mappingVersion()))
             .param("mapping",filing.mappingVersion()).param("artifact",artifact).param("key",event.observationKey())
             .query(UUID.class).optional().orElse(null);
         if(id==null)return;

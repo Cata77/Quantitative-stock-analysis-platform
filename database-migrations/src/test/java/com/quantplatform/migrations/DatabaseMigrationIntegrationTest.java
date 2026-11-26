@@ -36,7 +36,7 @@ class DatabaseMigrationIntegrationTest {
 
         var firstRun = flyway.migrate();
 
-        assertThat(firstRun.migrationsExecuted).isEqualTo(33);
+        assertThat(firstRun.migrationsExecuted).isEqualTo(34);
         assertThat(flyway.validateWithResult().validationSuccessful).isTrue();
         assertThat(flyway.migrate().migrationsExecuted).isZero();
         try (var connection = DriverManager.getConnection(jdbcUrl(database), "postgres", "postgres")) {
@@ -100,6 +100,21 @@ class DatabaseMigrationIntegrationTest {
                         'source_artifacts', 'outbox_events', 'ingestion_item_events', 'ingestion_item_artifacts', 'kafka_inbox'
                     )
                     """)).isEqualTo(16);
+            // V030: sec-us-gaap-v3 = v2 plus five bank Value fallbacks; v2 itself is unchanged.
+            assertThat(queryInt(connection, """
+                    SELECT (SELECT count(*) FROM fundamentals.source_metric_mappings WHERE mapping_version='sec-us-gaap-v3')
+                         - (SELECT count(*) FROM fundamentals.source_metric_mappings WHERE mapping_version='sec-us-gaap-v2')
+                    """)).isEqualTo(5);
+            assertThat(queryInt(connection, """
+                    SELECT count(*) FROM fundamentals.source_metric_mappings
+                    WHERE (mapping_version,source_concept,priority) IN (
+                        ('sec-us-gaap-v3','IntangibleAssetsNetExcludingGoodwill',1),
+                        ('sec-us-gaap-v3','FiniteLivedIntangibleAssetsNet',2),
+                        ('sec-us-gaap-v3','ProceedsFromIssuanceOfCommonStock',1),
+                        ('sec-us-gaap-v3','ProceedsFromStockIssuance',2),
+                        ('sec-us-gaap-v2','FiniteLivedIntangibleAssetsNet',1),
+                        ('sec-us-gaap-v2','ProceedsFromStockIssuance',1))
+                    """)).isEqualTo(6);
         }
     }
 
@@ -114,7 +129,7 @@ class DatabaseMigrationIntegrationTest {
         }
 
         var upgraded = flyway(database, null);
-        assertThat(upgraded.migrate().migrationsExecuted).isEqualTo(19);
+        assertThat(upgraded.migrate().migrationsExecuted).isEqualTo(20);
         assertThat(upgraded.validateWithResult().validationSuccessful).isTrue();
         try (var connection = DriverManager.getConnection(jdbcUrl(database), "postgres", "postgres")) {
             assertThat(queryInt(connection, "SELECT count(*) FROM research.model_versions WHERE semantic_version IN ('1.0.0','1.1.0') AND approval_state='FROZEN_RESEARCH_HYPOTHESIS'"))
@@ -138,7 +153,7 @@ class DatabaseMigrationIntegrationTest {
                     """);
         }
         var upgraded = flyway(database, null);
-        assertThat(upgraded.migrate().migrationsExecuted).isEqualTo(15);
+        assertThat(upgraded.migrate().migrationsExecuted).isEqualTo(16);
         assertThat(upgraded.validateWithResult().validationSuccessful).isTrue();
         assertThat(upgraded.migrate().migrationsExecuted).isZero();
         try (var connection = DriverManager.getConnection(jdbcUrl(database), "postgres", "postgres")) {
