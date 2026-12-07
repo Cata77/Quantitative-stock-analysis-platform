@@ -6,7 +6,12 @@ from pathlib import Path
 
 from test_model_periods import fact, section
 
-from quant_research.model.bank import ASSUMED_ZERO_ISSUANCE, POLICY, VERSION
+from quant_research.model.bank import (
+    ASSUMED_ZERO_ISSUANCE,
+    FLOORED_NEGATIVE_ISSUANCE,
+    POLICY,
+    VERSION,
+)
 from quant_research.model.flexible import manifest, score
 from quant_research.model.periods import from_cross_section
 
@@ -45,7 +50,7 @@ def test_manifest_repeats_the_preparation_policy():
     assert contract["scored_profiles"] == ["GENERAL", "BANK"]
     assert contract["preprocessing"]["profile_minimum"] == {"BANK": 10}
     for key in ("cet1_minimum", "capital_conservation_buffer", "requirement_window_days",
-                "missing_stock_issuance", "issuance_mappings"):
+                "missing_stock_issuance", "issuance_mappings", "negative_stock_issuance"):
         assert contract["bank_policy"][key] == POLICY[key]
 
 
@@ -135,6 +140,26 @@ def test_reported_issuance_is_never_replaced_by_zero():
     assert "STOCK_ISSUANCE_TTM" not in prepare(doc)["values"]
 
 
+def test_negative_reported_issuance_is_floored_at_zero_for_every_profile():
+    for profile in ("BANK", "GENERAL"):
+        row = prepare(payout_section(fact("2025-07-01", "2026-06-30", -7, "STOCK_ISSUANCE"),
+                                     profile=profile))
+        assert row["values"]["STOCK_ISSUANCE_TTM"] == 0
+        evidence = row["provenance"]["STOCK_ISSUANCE_TTM"]
+        assert evidence["derivation"] == FLOORED_NEGATIVE_ISSUANCE
+        assert evidence["reported_value"] == -7
+        assert evidence["source_ids"] == ["STOCK_ISSUANCE:2025-07-01:2026-06-30"]
+    # Positive and zero reported values are kept as reported.
+    for value in (0, 5):
+        row = prepare(payout_section(fact("2025-07-01", "2026-06-30", value, "STOCK_ISSUANCE")))
+        assert row["values"]["STOCK_ISSUANCE_TTM"] == value
+        assert "derivation" not in row["provenance"]["STOCK_ISSUANCE_TTM"]
+    # Preparation v4 (model 1.5.0) keeps the reported negative value.
+    doc = payout_section(fact("2025-07-01", "2026-06-30", -7, "STOCK_ISSUANCE"), profile="GENERAL")
+    older = from_cross_section(doc, preprocessing_version="canonical-preparation-v4")[1][0]
+    assert older["values"]["STOCK_ISSUANCE_TTM"] == -7
+
+
 def test_v16_golden_and_earlier_versions_unchanged():
     prepared = json.loads((FIXTURE / "prepared.json").read_text())
     expected = json.loads((FIXTURE / "expected.json").read_text())
@@ -152,6 +177,12 @@ def test_v16_golden_and_earlier_versions_unchanged():
     assert missing[0]["metrics"]["tangible_book"]["clipped_z"] is None
     assumed = [r for r in banks if "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE" in r["warnings"]]
     assert len(assumed) == 1 and assumed[0]["metrics"]["net_payout"]["raw"] is not None
+    floored = [r for r in expected["rows"]
+               if "LIMITATION:NEGATIVE_STOCK_ISSUANCE_FLOORED" in r["warnings"]]
+    assert [r["profile"] for r in floored] == ["BANK"] and floored[0]["eligible"]
+    source = {r["instrument_id"]: r for r in prepared["rows"]}[floored[0]["instrument_id"]]
+    assert source["values"]["STOCK_ISSUANCE_TTM"] == 0
+    assert source["provenance"]["STOCK_ISSUANCE_TTM"]["reported_value"] < 0
     # The same rows under 1.5.0 keep banks on price momentum only.
     old = score(copy.deepcopy(prepared["rows"]), as_of=prepared["as_of"], version="1.5.0")
     assert all(set(r["metrics"]) <= {"momentum"} for r in old["rows"] if r["profile"] == "BANK")

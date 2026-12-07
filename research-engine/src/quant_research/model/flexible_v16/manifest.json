@@ -355,6 +355,8 @@
     "sec_mapping": "sec-us-gaap-v3",
     "issuance_mappings": [
       "sec-us-gaap-v3"
-    ]
+    ],
+    "negative_stock_issuance": "FLOOR_AT_ZERO_REPORTED_VALUE_KEPT_IN_PROVENANCE",
+    "floored_negative_issuance": "Every profile in preparation v5: a negative reported STOCK_ISSUANCE_TTM (issuance tagged net of taxes withheld on share-based awards) becomes 0 with derivation NEGATIVE_REPORTED_ISSUANCE_FLOORED_AT_ZERO_V1 and the reported amount in provenance; LIMITATION:NEGATIVE_STOCK_ISSUANCE_FLOORED on profiles whose Value family uses net_payout"
   }
 }

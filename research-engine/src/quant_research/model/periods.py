@@ -108,7 +108,7 @@ def from_cross_section(
     The SQL already ranks source revisions before this boundary. No profile unsupported
     by that query is enabled here. Jurisdiction must be supplied explicitly by issuer ID.
     """
-    from .bank import POLICY, enrich_bank
+    from .bank import POLICY, enrich_bank, floor_negative_issuance
     from .bank import VERSION as BANK_VERSION
     from .preparation import CURRENT_VERSION, PREVIOUS_VERSION, enrich, enrich_v4
 
@@ -245,6 +245,7 @@ def from_cross_section(
         # v5 = v4 plus FR Y-9C inputs for BANK rows (P3, model 1.6.0).
         for row, item in zip(rows, section["inputs"], strict=True):
             enrich_v4(row, item, request["knowledgeCutoff"])
+            floor_negative_issuance(row)
             enrich_bank(row, item, request["knowledgeCutoff"], POLICY,
                         request.get("mappingVersion"))
     return request["knowledgeCutoff"], rows

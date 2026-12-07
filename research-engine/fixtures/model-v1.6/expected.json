@@ -1,6 +1,6 @@
 {
   "model_version": "1.6.0",
-  "manifest_sha256": "1aa15a94f880b191a05f1766c962e781640dc25c101e68b4ad85cd9d1abaeed6",
+  "manifest_sha256": "34027687083c5dc6bd6274fd25bcfa0546ea4cc4649d62d4e4df4aa45f1359d9",
   "candidate": "primary",
   "as_of": "2026-09-30T20:00:00Z",
   "expected_count": 60,
@@ -7317,8 +7317,8 @@
         "STATUTORY_TAX_FALLBACK:us-federal-corporate-2018-v1"
       ],
       "eligible": true,
-      "rank": 39,
-      "percentile": 26.923076923076923,
+      "rank": 38,
+      "percentile": 28.846153846153847,
       "composite": -0.5719772477001325,
       "families": {
         "value": -0.4937536429803366,
@@ -8527,8 +8527,8 @@
         "STATUTORY_TAX_FALLBACK:us-federal-corporate-2018-v1"
       ],
       "eligible": true,
-      "rank": 35,
-      "percentile": 34.61538461538461,
+      "rank": 33,
+      "percentile": 38.46153846153846,
       "composite": -0.4155434779665349,
       "families": {
         "value": -0.37031523223525137,
@@ -9737,8 +9737,8 @@
         "STATUTORY_TAX_FALLBACK:us-federal-corporate-2018-v1"
       ],
       "eligible": true,
-      "rank": 30,
-      "percentile": 44.23076923076923,
+      "rank": 29,
+      "percentile": 46.15384615384615,
       "composite": -0.2591097082329399,
       "families": {
         "value": -0.24687682149016874,
@@ -15182,8 +15182,8 @@
         "STATUTORY_TAX_FALLBACK:us-federal-corporate-2018-v1"
       ],
       "eligible": true,
-      "rank": 15,
-      "percentile": 73.07692307692308,
+      "rank": 14,
+      "percentile": 75.0,
       "composite": 0.44484225556824575,
       "families": {
         "value": 0.30859602686271087,
@@ -16997,8 +16997,8 @@
         "STATUTORY_TAX_FALLBACK:us-federal-corporate-2018-v1"
       ],
       "eligible": true,
-      "rank": 10,
-      "percentile": 82.6923076923077,
+      "rank": 11,
+      "percentile": 80.76923076923077,
       "composite": 0.6794929101686411,
       "families": {
         "value": 0.49375364298033747,
@@ -17602,8 +17602,8 @@
         "STATUTORY_TAX_FALLBACK:us-federal-corporate-2018-v1"
       ],
       "eligible": true,
-      "rank": 9,
-      "percentile": 84.61538461538461,
+      "rank": 10,
+      "percentile": 82.6923076923077,
       "composite": 0.7357330802087427,
       "families": {
         "value": 0.5276992059352353,
@@ -18589,14 +18589,14 @@
           "winsorized": 0.025,
           "cohort": "PROFILE:BANK",
           "lower": 0.025,
-          "upper": 0.028875,
-          "mean": 0.0253875,
-          "sigma": 0.0011625,
-          "z": -0.3333333333333325,
-          "clipped_z": -0.3333333333333325,
+          "upper": 0.03,
+          "mean": 0.026000000000000002,
+          "sigma": 0.001999999999999999,
+          "z": -0.5000000000000007,
+          "clipped_z": -0.5000000000000007,
           "cohort_count": 10,
           "effective_weight": 0.25,
-          "contribution": -0.08333333333333312
+          "contribution": -0.12500000000000017
         },
         "roa": {
           "family": "quality",
@@ -19197,14 +19197,14 @@
       "eligible": true,
       "rank": 42,
       "percentile": 21.153846153846153,
-      "composite": -0.7193721656300676,
+      "composite": -0.7610388322967345,
       "families": {
-        "value": -0.8311495724301345,
+        "value": -0.9144829057634686,
         "quality": -0.44190577182812035,
         "momentum": -0.8561282393328207
       },
       "contributions": {
-        "value": -0.41557478621506727,
+        "value": -0.4572414528817343,
         "quality": -0.1325717315484361,
         "momentum": -0.17122564786656413
       },
@@ -19267,14 +19267,14 @@
           "winsorized": 0.025,
           "cohort": "PROFILE:BANK",
           "lower": 0.025,
-          "upper": 0.028875,
-          "mean": 0.0253875,
-          "sigma": 0.0011625,
-          "z": -0.3333333333333325,
-          "clipped_z": -0.3333333333333325,
+          "upper": 0.03,
+          "mean": 0.026000000000000002,
+          "sigma": 0.001999999999999999,
+          "z": -0.5000000000000007,
+          "clipped_z": -0.5000000000000007,
           "cohort_count": 10,
           "effective_weight": 0.25,
-          "contribution": -0.08333333333333312
+          "contribution": -0.12500000000000017
         },
         "roa": {
           "family": "quality",
@@ -19873,16 +19873,16 @@
         "PEER_FALLBACK:roa"
       ],
       "eligible": true,
-      "rank": 28,
-      "percentile": 48.07692307692308,
-      "composite": -0.22748830188836164,
+      "rank": 30,
+      "percentile": 44.23076923076923,
+      "composite": -0.2691549685550287,
       "families": {
-        "value": 0.09754771025815101,
+        "value": 0.014214376924816918,
         "quality": -0.45119239209080986,
         "momentum": -0.704522196950971
       },
       "contributions": {
-        "value": 0.048773855129075505,
+        "value": 0.007107188462408459,
         "quality": -0.13535771762724294,
         "momentum": -0.1409044393901942
       },
@@ -19945,14 +19945,14 @@
           "winsorized": 0.025,
           "cohort": "PROFILE:BANK",
           "lower": 0.025,
-          "upper": 0.028875,
-          "mean": 0.0253875,
-          "sigma": 0.0011625,
-          "z": -0.3333333333333325,
-          "clipped_z": -0.3333333333333325,
+          "upper": 0.03,
+          "mean": 0.026000000000000002,
+          "sigma": 0.001999999999999999,
+          "z": -0.5000000000000007,
+          "clipped_z": -0.5000000000000007,
           "cohort_count": 10,
           "effective_weight": 0.25,
-          "contribution": -0.08333333333333312
+          "contribution": -0.12500000000000017
         },
         "roa": {
           "family": "quality",
@@ -20551,16 +20551,16 @@
         "PEER_FALLBACK:roa"
       ],
       "eligible": true,
-      "rank": 38,
-      "percentile": 28.846153846153847,
-      "composite": -0.5481406117707708,
+      "rank": 39,
+      "percentile": 26.923076923076923,
+      "composite": -0.589807278437438,
       "families": {
-        "value": -0.6454101158924772,
+        "value": -0.7287434492258114,
         "quality": -0.3828410763690326,
         "momentum": -0.5529161545691121
       },
       "contributions": {
-        "value": -0.3227050579462386,
+        "value": -0.3643717246129057,
         "quality": -0.11485232291070976,
         "momentum": -0.11058323091382244
       },
@@ -20623,14 +20623,14 @@
           "winsorized": 0.025,
           "cohort": "PROFILE:BANK",
           "lower": 0.025,
-          "upper": 0.028875,
-          "mean": 0.0253875,
-          "sigma": 0.0011625,
-          "z": -0.3333333333333325,
-          "clipped_z": -0.3333333333333325,
+          "upper": 0.03,
+          "mean": 0.026000000000000002,
+          "sigma": 0.001999999999999999,
+          "z": -0.5000000000000007,
+          "clipped_z": -0.5000000000000007,
           "cohort_count": 10,
           "effective_weight": 0.25,
-          "contribution": -0.08333333333333312
+          "contribution": -0.12500000000000017
         },
         "roa": {
           "family": "quality",
@@ -21229,16 +21229,16 @@
         "PEER_FALLBACK:roa"
       ],
       "eligible": true,
-      "rank": 23,
-      "percentile": 57.69230769230769,
-      "composite": -0.052919217862827134,
+      "rank": 24,
+      "percentile": 55.76923076923077,
+      "composite": -0.09458588452949418,
       "families": {
-        "value": 0.28328716679580834,
+        "value": 0.19995383346247425,
         "quality": -0.38100259607759607,
         "momentum": -0.4013101121872624
       },
       "contributions": {
-        "value": 0.14164358339790417,
+        "value": 0.09997691673123713,
         "quality": -0.11430077882327881,
         "momentum": -0.0802620224374525
       },
@@ -21301,14 +21301,14 @@
           "winsorized": 0.025,
           "cohort": "PROFILE:BANK",
           "lower": 0.025,
-          "upper": 0.028875,
-          "mean": 0.0253875,
-          "sigma": 0.0011625,
-          "z": -0.3333333333333325,
-          "clipped_z": -0.3333333333333325,
+          "upper": 0.03,
+          "mean": 0.026000000000000002,
+          "sigma": 0.001999999999999999,
+          "z": -0.5000000000000007,
+          "clipped_z": -0.5000000000000007,
           "cohort_count": 10,
           "effective_weight": 0.25,
-          "contribution": -0.08333333333333312
+          "contribution": -0.12500000000000017
         },
         "roa": {
           "family": "quality",
@@ -21907,16 +21907,16 @@
         "PEER_FALLBACK:roa"
       ],
       "eligible": true,
-      "rank": 33,
-      "percentile": 38.46153846153846,
-      "composite": -0.3820143269991789,
+      "rank": 35,
+      "percentile": 34.61538461538461,
+      "composite": -0.423680993665846,
       "families": {
-        "value": -0.4596706593548204,
+        "value": -0.5430039926881545,
         "quality": -0.3407939445356248,
         "momentum": -0.24970406980540663
       },
       "contributions": {
-        "value": -0.2298353296774102,
+        "value": -0.27150199634407723,
         "quality": -0.10223818336068743,
         "momentum": -0.049940813961081326
       },
@@ -21979,14 +21979,14 @@
           "winsorized": 0.025,
           "cohort": "PROFILE:BANK",
           "lower": 0.025,
-          "upper": 0.028875,
-          "mean": 0.0253875,
-          "sigma": 0.0011625,
-          "z": -0.3333333333333325,
-          "clipped_z": -0.3333333333333325,
+          "upper": 0.03,
+          "mean": 0.026000000000000002,
+          "sigma": 0.001999999999999999,
+          "z": -0.5000000000000007,
+          "clipped_z": -0.5000000000000007,
           "cohort_count": 10,
           "effective_weight": 0.25,
-          "contribution": -0.08333333333333312
+          "contribution": -0.12500000000000017
         },
         "roa": {
           "family": "quality",
@@ -22585,16 +22585,16 @@
         "PEER_FALLBACK:roa"
       ],
       "eligible": true,
-      "rank": 14,
-      "percentile": 75.0,
-      "composite": 0.4674919393056507,
+      "rank": 15,
+      "percentile": 73.07692307692308,
+      "composite": 0.4258252726389836,
       "families": {
-        "value": 0.4690266233334656,
+        "value": 0.38569329000013153,
         "quality": 0.8419941104120955,
         "momentum": -0.09809802742355389
       },
       "contributions": {
-        "value": 0.2345133116667328,
+        "value": 0.19284664500006576,
         "quality": 0.2525982331236286,
         "momentum": -0.01961960548471078
       },
@@ -22657,14 +22657,14 @@
           "winsorized": 0.025,
           "cohort": "PROFILE:BANK",
           "lower": 0.025,
-          "upper": 0.028875,
-          "mean": 0.0253875,
-          "sigma": 0.0011625,
-          "z": -0.3333333333333325,
-          "clipped_z": -0.3333333333333325,
+          "upper": 0.03,
+          "mean": 0.026000000000000002,
+          "sigma": 0.001999999999999999,
+          "z": -0.5000000000000007,
+          "clipped_z": -0.5000000000000007,
           "cohort_count": 10,
           "effective_weight": 0.25,
-          "contribution": -0.08333333333333312
+          "contribution": -0.12500000000000017
         },
         "roa": {
           "family": "quality",
@@ -23263,16 +23263,16 @@
         "PEER_FALLBACK:roa"
       ],
       "eligible": true,
-      "rank": 27,
-      "percentile": 50.0,
-      "composite": -0.21588804222758662,
+      "rank": 28,
+      "percentile": 48.07692307692308,
+      "composite": -0.25755470889425364,
       "families": {
-        "value": -0.2739312028171631,
+        "value": -0.3572645361504972,
         "quality": -0.2987468127022161,
         "momentum": 0.05350801495829885
       },
       "contributions": {
-        "value": -0.13696560140858155,
+        "value": -0.1786322680752486,
         "quality": -0.08962404381066483,
         "momentum": 0.010701602991659771
       },
@@ -23329,20 +23329,20 @@
         },
         "net_payout": {
           "family": "value",
-          "raw": 0.025,
-          "directed": 0.025,
+          "raw": 0.03,
+          "directed": 0.03,
           "reason": null,
-          "winsorized": 0.025,
+          "winsorized": 0.03,
           "cohort": "PROFILE:BANK",
           "lower": 0.025,
-          "upper": 0.028875,
-          "mean": 0.0253875,
-          "sigma": 0.0011625,
-          "z": -0.3333333333333325,
-          "clipped_z": -0.3333333333333325,
+          "upper": 0.03,
+          "mean": 0.026000000000000002,
+          "sigma": 0.001999999999999999,
+          "z": 1.9999999999999991,
+          "clipped_z": 1.9999999999999991,
           "cohort_count": 10,
           "effective_weight": 0.25,
-          "contribution": -0.08333333333333312
+          "contribution": 0.4999999999999998
         },
         "roa": {
           "family": "quality",
@@ -23443,12 +23443,12 @@
         "avg_tce": 8600.0,
         "COMMON_DIVIDENDS_TTM": 200.0,
         "COMMON_REPURCHASES_TTM": 100.0,
-        "STOCK_ISSUANCE_TTM": 50.0,
-        "payout": 250.0,
+        "STOCK_ISSUANCE_TTM": 0.0,
+        "payout": 300.0,
         "NET_INCOME_COMMON_TTM": 720.0000000000001,
         "earnings_yield": 0.07200000000000001,
         "tangible_book": 0.9,
-        "net_payout": 0.025,
+        "net_payout": 0.03,
         "NET_INCOME_TTM": 720.0000000000001,
         "roa": 0.037894736842105266,
         "CET1_CAPITAL": 1697.4,
@@ -23850,7 +23850,9 @@
           "observed_at": "2026-08-01T00:00:00Z",
           "source_ids": [
             "fixture:STOCK_ISSUANCE_TTM"
-          ]
+          ],
+          "reported_value": -50,
+          "derivation": "NEGATIVE_REPORTED_ISSUANCE_FLOORED_AT_ZERO_V1"
         },
         "CET1_CAPITAL": {
           "unit": "USD",
@@ -23932,6 +23934,7 @@
         "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
         "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
         "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE",
+        "LIMITATION:NEGATIVE_STOCK_ISSUANCE_FLOORED",
         "PARTIAL_SCORE:AVAILABLE_COMPONENTS_ONLY",
         "PEER_FALLBACK:cet1",
         "PEER_FALLBACK:credit_quality",
@@ -23941,16 +23944,16 @@
         "PEER_FALLBACK:roa"
       ],
       "eligible": true,
-      "rank": 11,
-      "percentile": 80.76923076923077,
-      "composite": 0.6043642596725632,
+      "rank": 4,
+      "percentile": 94.23076923076923,
+      "composite": 1.1876975930058962,
       "families": {
-        "value": 0.6129747021501504,
+        "value": 1.779641368816816,
         "quality": 0.856180323764855,
         "momentum": 0.20511405734015772
       },
       "contributions": {
-        "value": 0.3064873510750752,
+        "value": 0.889820684408408,
         "quality": 0.2568540971294565,
         "momentum": 0.04102281146803155
       },
@@ -24010,17 +24013,17 @@
           "raw": 0.03,
           "directed": 0.03,
           "reason": null,
-          "winsorized": 0.028875,
+          "winsorized": 0.03,
           "cohort": "PROFILE:BANK",
           "lower": 0.025,
-          "upper": 0.028875,
-          "mean": 0.0253875,
-          "sigma": 0.0011625,
-          "z": 3.0000000000000013,
-          "clipped_z": 3,
+          "upper": 0.03,
+          "mean": 0.026000000000000002,
+          "sigma": 0.001999999999999999,
+          "z": 1.9999999999999991,
+          "clipped_z": 1.9999999999999991,
           "cohort_count": 10,
           "effective_weight": 0.25,
-          "contribution": 0.75
+          "contribution": 0.4999999999999998
         },
         "roa": {
           "family": "quality",
@@ -24620,16 +24623,16 @@
         "PEER_FALLBACK:roa"
       ],
       "eligible": true,
-      "rank": 5,
-      "percentile": 92.3076923076923,
-      "composite": 1.1046064117062322,
+      "rank": 7,
+      "percentile": 88.46153846153847,
+      "composite": 0.8546064117062319,
       "families": {
-        "value": 1.57847492038716,
+        "value": 1.0784749203871595,
         "quality": 0.8134164385608332,
         "momentum": 0.35672009972201046
       },
       "contributions": {
-        "value": 0.78923746019358,
+        "value": 0.5392374601935798,
         "quality": 0.24402493156824995,
         "momentum": 0.07134401994440209
       },
@@ -24692,14 +24695,14 @@
           "winsorized": 0.025,
           "cohort": "PROFILE:BANK",
           "lower": 0.025,
-          "upper": 0.028875,
-          "mean": 0.0253875,
-          "sigma": 0.0011625,
-          "z": -0.3333333333333325,
-          "clipped_z": -0.3333333333333325,
+          "upper": 0.03,
+          "mean": 0.026000000000000002,
+          "sigma": 0.001999999999999999,
+          "z": -0.5000000000000007,
+          "clipped_z": -0.5000000000000007,
           "cohort_count": 10,
           "effective_weight": 0.25,
-          "contribution": -0.08333333333333312
+          "contribution": -0.12500000000000017
         },
         "roa": {
           "family": "quality",
@@ -25281,16 +25284,16 @@
         "PEER_FALLBACK:roa"
       ],
       "eligible": true,
-      "rank": 32,
-      "percentile": 40.38461538461539,
-      "composite": -0.3784420415346095,
+      "rank": 34,
+      "percentile": 36.53846153846154,
+      "composite": -0.42010870820127644,
       "families": {
-        "value": -0.8311495724301345,
+        "value": -0.9144829057634686,
         "quality": -0.21510827913438282,
         "momentum": 0.5083261421038632
       },
       "contributions": {
-        "value": -0.41557478621506727,
+        "value": -0.4572414528817343,
         "quality": -0.06453248374031484,
         "momentum": 0.10166522842077264
       },
@@ -26508,8 +26511,8 @@
         "PEER_FALLBACK:momentum"
       ],
       "eligible": true,
-      "rank": 8,
-      "percentile": 86.53846153846153,
+      "rank": 9,
+      "percentile": 84.61538461538461,
       "composite": 0.8115382268675748,
       "families": {
         "value": null,
@@ -26971,8 +26974,8 @@
         "PARTIAL_SCORE:AVAILABLE_COMPONENTS_ONLY"
       ],
       "eligible": true,
-      "rank": 7,
-      "percentile": 88.46153846153847,
+      "rank": 8,
+      "percentile": 86.53846153846153,
       "composite": 0.8237878512522124,
       "families": {
         "value": null,
@@ -27897,8 +27900,8 @@
         "PARTIAL_SCORE:AVAILABLE_COMPONENTS_ONLY"
       ],
       "eligible": true,
-      "rank": 4,
-      "percentile": 94.23076923076923,
+      "rank": 5,
+      "percentile": 92.3076923076923,
       "composite": 1.1270471232074921,
       "families": {
         "value": null,
@@ -32527,8 +32530,8 @@
         "PARTIAL_SCORE:AVAILABLE_COMPONENTS_ONLY"
       ],
       "eligible": true,
-      "rank": 34,
-      "percentile": 36.53846153846154,
+      "rank": 32,
+      "percentile": 40.38461538461539,
       "composite": -0.38924923656891813,
       "families": {
         "value": null,
@@ -32990,8 +32993,8 @@
         "PARTIAL_SCORE:AVAILABLE_COMPONENTS_ONLY"
       ],
       "eligible": true,
-      "rank": 29,
-      "percentile": 46.15384615384615,
+      "rank": 27,
+      "percentile": 50.0,
       "composite": -0.23761960059127837,
       "families": {
         "value": null,
@@ -33453,8 +33456,8 @@
         "PARTIAL_SCORE:AVAILABLE_COMPONENTS_ONLY"
       ],
       "eligible": true,
-      "rank": 24,
-      "percentile": 55.76923076923077,
+      "rank": 23,
+      "percentile": 57.69230769230769,
       "composite": -0.08598996461363856,
       "families": {
         "value": null,

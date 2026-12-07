@@ -505,8 +505,20 @@ backtesting este CLI. Filtrele europene vin odată cu P6.
     Gata în cod (2026-11-26, [dovezi](evidence/p3/README.md#maparea-sec-v3-și-regula-emisiunii-2026-11-26-implementat-încă-nerulat-pe-date)):
     maparea `sec-us-gaap-v3` (V030) și suportul ei în colector. Regula „emisiune neraportată = 0”
     se aplică numai la BANK și numai pe v3, cu limitare explicită. Fixture-ul și freeze-ul 1.6.0
-    sunt actualizate, iar testele trec. Rămân, altă zi: backupul și aplicarea V030, colectarea
-    SEC pe v3, istoricul ajustat al zilei și comparația 1.5 vs 1.6 pe v3. Publicarea 1.6.0 vine
+    sunt actualizate, iar testele trec. Gata (2026-12-02): backupul, aplicarea V029/V030, colectarea
+    SEC pe v3 (518/518) și prețurile brute până la 01.12. Istoricul ajustat al zilei a fost oprit
+    din lipsă de memorie. Gata (2026-12-07): istoricul ajustat (vintage 07.12) și comparația pe v3
+    ([dovezi](evidence/p3/README.md)). Pentru bănci, valoarea contabilă tangibilă și payout-ul net
+    intră acum în Value (6 bănci COMPLETE din 19). Cu 1.5 și 1.6 pe v3, non-băncile sunt identice
+    (492/492), deci modelul 1.6 schimbă numai băncile. Datele SEC v3 schimbă însă 257 din 492 de
+    non-bănci față de v2. Analiza non-băncilor arată în principal corecturi (intangibile totale, dividende, capital comun).
+    Dividendele NVDA sunt reale, verificate în 10-Q. Emisiunea negativă se plafonează la zero în
+    pregătirea v5, cu limitare explicită (freeze `model_1_6_0_negative_issuance`). Comparația a fost
+    acceptată de utilizator (2026-12-07). Publicarea 1.6.0 este conectată în cod: V031 înregistrează
+    modelul; publicarea folosește pregătirea v5 și cere SEC v3 plus profilurile v2; UI-ul afișează
+    profilul BANK. Testele trec. V031 este aplicată local, după backupul verificat
+    `p3-v031-20261207`. Prima publicație 1.6.0, `950bea6b…` (04.12), se reproduce identic.
+    Publicarea 1.6.0 vine
     numai după acceptarea comparației.
 - [ ] Validare pe exemple reale și reproducerea publicației în Python (modelul există numai
   în Python din P2s; paritatea Java/Python nu mai este aplicabilă).

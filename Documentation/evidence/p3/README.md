@@ -452,6 +452,121 @@ contract 107, ruff.
 4. Prezentarea comparației; publicarea 1.6.0 numai după acceptare. La publicare, cererea 1.6.0 trebuie
    să folosească `sec-us-gaap-v3`.
 
+**Progres 2026-12-02.** Pașii 1 și 2 sunt făcuți. Backupul verificat este în `local-backups/p3-v030-20261202/`,
+iar V029 și V030 sunt aplicate. Colectarea SEC pe v3 are rularea `faa6c3ae-def2-43b9-b67a-0f88dc303deb`,
+COMPLETE 518/518. Pentru pasul 3 s-au colectat prețurile brute ale sesiunilor 27.11, 30.11 și 01.12,
+fără acțiuni corporative: câte 516/518 pe sesiune, cu WBD și KVUE `MISSING_SESSION`. Istoricul ajustat
+cu vintage 2026-12-02 (21.11.2025–01.12.2026) a fost oprit după aproximativ 101 din 257 de sesiuni,
+din lipsă de memorie pe mașină. Rulările rămase `PLANNED` sunt păstrate și nu sunt folosite. Pașii 3–4
+se reiau altă zi, cu un vintage nou pe toată fereastra, după închiderea altor aplicații, astfel încât
+comparația să ruleze înainte de 21:00 UTC.
+
+**Comparația pe v3 (2026-12-07, [comparison-20261207.json](comparison-20261207.json)).** Pregătirea:
+- Prețurile brute pentru 02–04.12, fără acțiuni corporative: 514–515/518 pe sesiune. Pe lângă WBD și
+  KVUE, apar `MISSING_SESSION` și pentru AES (02–04.12) și TECH (03–04.12); cauza nu este investigată.
+- Istoricul ajustat cu vintage 2026-12-07, pentru 21.11.2025–04.12.2026 și universul din 04.12: 260 de
+  sesiuni, 134.340/134.680 de elemente; cele 340 rămase sunt toate `MISSING_SESSION`.
+- Pentru memoria mașinii, `shared_buffers` a fost redus temporar la 512 MB, iar cache-ul WSL a fost
+  golit periodic. Setarea a revenit apoi la 1911 MB, prin `ALTER SYSTEM RESET`.
+
+Rulare: `compare_v16.py <repo> <out> 2026-12-07T10:41:52+00:00 sec-us-gaap-v3`, cu scoreDate 2026-12-04.
+1.5.0 folosește `sec-us-gaap-v2`, iar 1.6.0 folosește `sec-us-gaap-v3`.
+
+| | 26.11 (v2/v2) | 07.12 (v2/v3) |
+|---|---|---|
+| Bănci COMPLETE / PARTIAL | 0 / 19 | 6 / 13 |
+| `tangible_book` calculat (din 19) | 0 | 10 |
+| `net_payout` calculat (din 19) | 0 | 13 |
+| `earnings_yield` / `cet1` / `credit_quality` | 18 / 18 / 18 | 18 / 18 / 18 |
+| `ASSUMED_ZERO_STOCK_ISSUANCE` | — | 10 |
+| Non-bănci: compozit identic | 494/494 | 235/492 |
+| Non-bănci: Spearman pe ranguri / deplasare maximă | 1,0 / 3 | 0,998 / 131 |
+| Bănci în top 20 pentru 1.6 | SYF (16) | niciuna; SYF 38 |
+
+Componenta Value a băncilor nu mai înseamnă doar earnings yield: valoarea contabilă tangibilă și
+payout-ul net intră la majoritatea băncilor. Au rămas 8 bănci fără capital comun tangibil
+(`MISSING_TANGIBLE_COMMON_EQUITY`) și 5 fără payout.
+
+**Problemă deschisă: v3 schimbă și non-băncile.** Conceptele noi din V030 se aplică tuturor emitenților,
+nu doar profilului BANK: `ProceedsFromIssuanceOfCommonStock` are acum prioritatea 1 pentru
+`STOCK_ISSUANCE`, iar `DividendsCommonStockCash` devine fallback pentru dividende. Se schimbă și
+`INTANGIBLES` și `PREFERRED_EQUITY`. În plus, colectarea v3 din 02.12 este mai nouă decât datele v2.
+
+**Control: 1.5.0 și 1.6.0, ambele pe v3 (2026-12-07, [comparison-20261207-v3v3.json](comparison-20261207-v3v3.json)).**
+Rularea a folosit același cutoff (10:41:52Z) și al cincilea argument nou al `compare_v16.py`
+(`sec-us-gaap-v3`). Toate cele 492 de non-bănci au compozitul identic, cu Spearman 1,0 și deplasare
+maximă de 5 ranguri. Deplasarea vine din reinserarea băncilor în ordine, la fel ca pe 26.11. Băncile
+au aceleași rezultate ca în rularea v2/v3. Concluzie: profilurile v2 și pregătirea v5, adică modelul
+1.6.0, nu modifică non-băncile. Diferența de la non-bănci vine numai din trecerea datelor SEC de la v2
+la v3: conceptele noi din V030 și colectarea mai nouă din 02.12. Rularea nu separă cele două surse. La
+publicarea 1.6.0 pe v3, scorurile non-băncilor se schimbă față de o publicație 1.5.0 pe v2, deci trebuie
+decis dacă v3 se acceptă pentru toți emitenții sau dacă se face o mapare limitată la bănci.
+
+**Non-băncile mutate de v3 (2026-12-07, [nonbank_v2_v3.py](nonbank_v2_v3.py),
+[rezultat](nonbank-v2-v3-20261207.json)).** Rularea compară 1.5.0 pe v2 cu 1.5.0 pe v3, cu același
+cutoff. Din 492 de non-bănci, 257 își schimbă compozitul:
+- 160 se schimbă numai prin conceptele noi din V030;
+- 19 au schimbări mixte;
+- 1 are numai alte inputuri schimbate;
+- 77 nu au niciun input schimbat și se mută doar prin renormalizarea cohortei.
+
+Separarea efectelor:
+- **Maparea.** `INTANGIBLES` se schimbă la 135 de emitenți, dintre care 87 nu aveau valoare înainte. v2 lua
+  numai intangibilele cu viață finită. v3 ia totalul fără goodwill, deci include mărcile cu viață
+  nedefinită. Exemple: STZ ×192, MNST ×30, GIS ×28, MDLZ ×21, KHC ×10. Pentru capitalul tangibil este o
+  corectură.
+- **Dividendele.** `COMMON_DIVIDENDS_TTM` apare la 19 emitenți prin fallback-ul `DividendsCommonStockCash`,
+  adică dividende declarate. Exemple: ABBV 12,3 mld, JNJ 12,7 mld, PFE 9,8 mld, CSCO 6,6 mld USD.
+- **Acțiunile preferențiale.** Prin fallback-urile `PREFERRED_EQUITY`, `COMMON_EQUITY` devine calculabil la
+  8 emitenți: HSIC, EIX, NVDA, DXCM, LOW, HPE, GDDY, FICO. EIX scade de la 1645 la 83 mil. USD în filinguri.
+- **Prospețimea datelor.** 13 emitenți au o perioadă SEC mai nouă în colectarea din 02.12, de exemplu LOW,
+  MRVL, NTAP, COR, TGT și BDX.
+
+Cele două probleme găsite au fost rezolvate pe 07.12:
+1. **Emisiunea negativă.** `ProceedsFromIssuanceOfCommonStock` este negativ la TRMB (TTM −16,2 mil.) și COP
+   (−83 mil.), pentru că emitenții raportează net de taxele reținute la decontarea pe acțiuni. O valoare
+   negativă ar crește artificial payout-ul net. Decizia utilizatorului din 07.12 este plafonarea la zero.
+   Detaliile sunt în secțiunea următoare.
+2. **NVDA, verificat.** `DividendsCommonStockCash` are 6047 mil. în trimestrul 27.04–26.07.2026, față de
+   ~243 mil. înainte. Valoarea este reală. Același 10-Q (0001045810-26-000075, depus pe 26.08.2026) are
+   `CommonStockDividendsPerShareDeclared`: 0,25 USD față de 0,01 USD, iar `PaymentsOfDividends` este
+   6290 mil. pe semestru. NVDA și-a mărit dividendul, iar fallback-ul raportează corect.
+
+**Regula emisiunii negative (2026-12-07, implementată).** Pregătirea v5, folosită numai de candidatul
+1.6.0, aplică regula la orice profil:
+- un `STOCK_ISSUANCE_TTM` raportat negativ devine 0, cu derivarea
+  `NEGATIVE_REPORTED_ISSUANCE_FLOORED_AT_ZERO_V1`;
+- valoarea raportată rămâne în provenance, ca `reported_value`;
+- modelul 1.6.0 adaugă `LIMITATION:NEGATIVE_STOCK_ISSUANCE_FLOORED` numai pe profilurile a căror familie
+  Value folosește `net_payout`. Astăzi este doar BANK; la GENERAL emisiunea nu intră în formule.
+
+Manifestul 1.6.0 are `bank_policy.negative_stock_issuance` și `floored_negative_issuance`. Banca 7 din
+fixture acoperă regula, iar compozitele GENERAL rămân neschimbate. Freeze-ul are revizia
+`model_1_6_0_negative_issuance`; cel anterior este în
+`model-v1.6-freeze-archive/freeze-before-negative-issuance.json`. Pregătirea v4 și modelele 1.3.0–1.5.0
+nu se schimbă.
+
+Teste: Python 278, inclusiv cele pe DB, și ruff. Pe datele reale (cutoff 10:41:52Z) comparația este
+identică cu `comparison-20261207.json`: nicio bancă nu are emisiune negativă, deci regula este acum
+o protecție.
+
+**Publicarea 1.6.0 (2026-12-07).** Utilizatorul a acceptat comparația, iar publicarea a fost conectată:
+- **Codul:** V031 înregistrează modelul și îl adaugă în setul flexibil din `guard_scoring_run`.
+  `publish.py` citește pregătirea din manifest și cere `sec-us-gaap-v3` plus `sec-sic-profiles-v2`.
+  Reproducerea folosește `preprocessingVersion` din cererea stocată. UI-ul afișează profilul BANK și
+  metricile bancare.
+- **Aplicarea:** după backupul verificat `local-backups/p3-v031-20261207/` (3,68 GB, SHA-256 OK,
+  `pg_restore --list`), V031 a fost aplicată local la 12:57Z.
+- **Prima publicație 1.6.0:** rularea `950bea6b-b794-410c-bb66-d2c19e2e3db7`, cu scoreDate 2026-12-04 și
+  același cutoff ca în comparație (10:41:52Z). Execuția este la 14:30Z; pregătirea este v5, maparea SEC
+  v3 și implementarea `python-flexible-1.6.0`. Sunt 511 eligibile și 7 excluse, iar toate cele 19 bănci
+  sunt eligibile.
+- **Verificare:** `reproduce` reconstruiește documentul de input identic (SHA `fde38877…`, 136 MB).
+  `compare` rescorează și obține toate tabelele identice (518 scoruri, 3098 factori, 1529 excluderi).
+  Rangurile băncilor coincid cu `comparison-20261207.json`.
+
+Reproducerea nu demonstrează performanța predictivă: acceptarea istorică rămâne `NOT_EVALUATED`.
+
 ## Următorii pași P3 propuși
 
 1. ~~Maparea explicită a profilurilor (P3.2)~~: făcută, vezi mai sus.

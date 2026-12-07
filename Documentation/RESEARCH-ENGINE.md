@@ -96,6 +96,11 @@ pregătirea v5 ia `STOCK_ISSUANCE_TTM` = 0 la o bancă fără nicio emisiune rap
 dacă dividendele și răscumpărările TTM există. Proveniența poartă derivarea
 `ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1`, iar rândul primește
 `LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE`. O emisiune raportată care nu formează un TTM rămâne lipsă.
+Pentru orice profil, pregătirea v5 transformă în 0 un `STOCK_ISSUANCE_TTM` raportat negativ. Valoarea
+negativă apare când emisiunea este raportată net de taxele reținute la decontarea pe acțiuni. Derivarea
+este `NEGATIVE_REPORTED_ISSUANCE_FLOORED_AT_ZERO_V1`, iar valoarea raportată rămâne în proveniență
+(`reported_value`). Modelul 1.6.0 adaugă `LIMITATION:NEGATIVE_STOCK_ISSUANCE_FLOORED` pe profilurile
+care folosesc `net_payout`.
 
 ## Rulare din rădăcina repo-ului
 

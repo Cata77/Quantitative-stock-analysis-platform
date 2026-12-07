@@ -6,7 +6,7 @@ import statistics
 from pathlib import Path
 from uuid import UUID
 
-from .bank import ASSUMED_ZERO_ISSUANCE
+from .bank import ASSUMED_ZERO_ISSUANCE, FLOORED_NEGATIVE_ISSUANCE
 from .engine import percentile
 from .engine import score as legacy_score
 from .manifest import checksum
@@ -104,6 +104,12 @@ def score(rows, *, as_of, candidate="primary", version="1.3.0"):
                 and source["provenance"].get("STOCK_ISSUANCE_TTM", {}).get("derivation")
                 == ASSUMED_ZERO_ISSUANCE):
             row["warnings"].append("LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE")
+        if (version == "1.6.0"
+                and "net_payout" in contract["profiles"].get(source["profile"], {}).get("value", [])
+                and source["provenance"].get("STOCK_ISSUANCE_TTM", {}).get("derivation")
+                == FLOORED_NEGATIVE_ISSUANCE):
+            # Only profiles whose Value family uses the net payout carry the limitation.
+            row["warnings"].append("LIMITATION:NEGATIVE_STOCK_ISSUANCE_FLOORED")
         row["reasons"] = [r for r in original if not soft(r, version)]
         row["warnings"] = [w for w in row["warnings"] if not w.startswith("PEER_FALLBACK:")]
         row["warnings"] += ["LIMITATION:" + r for r in original if soft(r, version)]

@@ -4,9 +4,10 @@ Twelve FINANCIAL rows become BANK rows prepared as canonical-preparation-v5 does
 capital, risk-weighted assets and credit balances at the SEC balance date, the manifest CET1
 minimum and a reported stress capital buffer, no peer group (banks use the BANK profile cohort,
 minimum 10). Bank 8 reports no stock issuance (zero assumed by preparation v5,
-LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE), bank 9 has no intangibles (tangible_book missing,
-still scored), bank 10 breaches its CET1 requirement (blocking) and bank 11 has no CET1
-capital (price momentum only).
+LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE), bank 7 reports a negative issuance (floored at zero by
+preparation v5, LIMITATION:NEGATIVE_STOCK_ISSUANCE_FLOORED), bank 9 has no intangibles
+(tangible_book missing, still scored), bank 10 breaches its CET1 requirement (blocking) and
+bank 11 has no CET1 capital (price momentum only).
 All other rows are unchanged, so GENERAL results match 1.5.0.
 """
 import copy
@@ -16,7 +17,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'research-engine/src'))
-from quant_research.model.bank import ASSUMED_ZERO_ISSUANCE, POLICY  # noqa: E402
+from quant_research.model.bank import (  # noqa: E402
+    ASSUMED_ZERO_ISSUANCE,
+    POLICY,
+    floor_negative_issuance,
+)
 from quant_research.model.flexible import score  # noqa: E402
 
 prepared = json.loads((ROOT / 'research-engine/fixtures/model-v1.5/prepared.json').read_text())
@@ -62,6 +67,10 @@ for number, row in enumerate(banks):
             'available_at': max(p['available_at'] for p in payouts),
             'observed_at': max(p['observed_at'] for p in payouts),
             'period_end': period, 'derivation': ASSUMED_ZERO_ISSUANCE}
+    if number == 7:
+        # Issuance tagged net of withheld taxes: preparation v5 floors the negative TTM at zero.
+        row['values']['STOCK_ISSUANCE_TTM'] = -abs(row['values']['STOCK_ISSUANCE_TTM'])
+        floor_negative_issuance(row)
     if number == 9:
         # Unavailable tangible equity: tangible_book is missing, the bank stays scored.
         for key in ('INTANGIBLES', 'INTANGIBLES_PRIOR'):

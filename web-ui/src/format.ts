@@ -60,12 +60,19 @@ export const METRIC_LABELS: Record<string, string> = {
   gross_profitability: "Profit brut / active",
   roic: "ROIC",
   momentum: "Momentum 12-1",
+  earnings_yield: "Randamentul profitului",
+  tangible_book: "Capital tangibil / market",
+  net_payout: "Distribuire netă / market",
+  roa: "ROA",
+  cet1: "Rata CET1",
+  credit_quality: "Calitatea creditelor",
 };
 
 export const FAMILY_LABELS: Record<string, string> = { value: "Value", quality: "Quality", momentum: "Momentum" };
 
 export const PROFILE_LABELS: Record<string, string> = {
   GENERAL: "General",
+  BANK: "Bancă",
   FINANCIAL: "Financiar",
   INSURER: "Asigurări",
   EQUITY_REIT: "REIT",
@@ -122,10 +129,13 @@ export function profileLabel(profile: string | null | undefined): string {
   return profile ? (PROFILE_LABELS[profile] ?? profile) : MISSING;
 }
 
+/** Profiles with Value/Quality formulas: GENERAL, and BANK from model 1.6.0 (FR Y-9C capital). */
+export const SCORED_PROFILES = new Set(["GENERAL", "BANK"]);
+
 /** A row scored on momentum only (unsupported accounting profile): its rank compares a different score. */
 export function isMomentumOnly(row: { profile: string; eligible: boolean; effectiveWeights?: Record<string, number> | null }): boolean {
   if (!row.eligible) return false;
-  if (row.profile !== "GENERAL") return true;
+  if (!SCORED_PROFILES.has(row.profile)) return true;
   const w = row.effectiveWeights;
   return !!w && w.momentum === 1 && !w.value && !w.quality;
 }

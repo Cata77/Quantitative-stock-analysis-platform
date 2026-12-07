@@ -16,7 +16,7 @@ from uuid import UUID
 import psycopg
 
 from . import canonical_json
-from .document import build
+from .document import PREPROCESSING_VERSION, build
 from .inputs import ScoringRequest
 
 
@@ -44,7 +44,8 @@ def reproduce_document(connection, run_id: UUID, session_time_zone: str = "UTC")
     stored_request = json.loads(request_json)
     request = ScoringRequest.from_json(stored_request["inputs"])
     rebuilt, _ = build(connection, request, stored_request.get("jurisdictions", {}),
-                       session_time_zone)
+                       session_time_zone,
+                       stored_request.get("preprocessingVersion", PREPROCESSING_VERSION))
     return {"runId": str(run_id), "storedSha256": digest,
             "rebuiltSha256": canonical_json.sha256(rebuilt),
             "identical": rebuilt == stored, "bytes": len(rebuilt.encode()),

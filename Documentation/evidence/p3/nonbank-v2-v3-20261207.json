@@ -1,0 +1,6955 @@
+{
+ "summary": {
+  "scoreDate": "2026-12-04",
+  "changed": 257,
+  "kinds": {
+   "MIXED": 19,
+   "NO_INPUT_DIFF": 77,
+   "NEW_CONCEPTS_ONLY": 160,
+   "OTHER_INPUTS_ONLY": 1
+  },
+  "period_end_changed": 13,
+  "inputs_changed": [
+   [
+    "INTANGIBLES",
+    135
+   ],
+   [
+    "INTANGIBLES_PRIOR",
+    135
+   ],
+   [
+    "STOCK_ISSUANCE_TTM",
+    48
+   ],
+   [
+    "COMMON_DIVIDENDS_TTM",
+    30
+   ],
+   [
+    "CAPEX_TTM",
+    13
+   ],
+   [
+    "COMMON_REPURCHASES_TTM",
+    13
+   ],
+   [
+    "NET_INCOME_TTM",
+    13
+   ],
+   [
+    "TAX_EXPENSE_TTM",
+    13
+   ],
+   [
+    "TOTAL_ASSETS",
+    13
+   ],
+   [
+    "TOTAL_ASSETS_PRIOR",
+    13
+   ],
+   [
+    "COST_OF_REVENUE_TTM",
+    12
+   ],
+   [
+    "OPERATING_CASH_FLOW_TTM",
+    12
+   ],
+   [
+    "OPERATING_INCOME_TTM",
+    12
+   ],
+   [
+    "PRETAX_INCOME_TTM",
+    12
+   ],
+   [
+    "SHARES_OUTSTANDING",
+    12
+   ],
+   [
+    "COMMON_EQUITY",
+    12
+   ],
+   [
+    "REVENUE_TTM",
+    11
+   ],
+   [
+    "CASH",
+    11
+   ],
+   [
+    "CASH_PRIOR",
+    11
+   ],
+   [
+    "GOODWILL",
+    11
+   ],
+   [
+    "DEBT_NONCURRENT_PRIOR",
+    9
+   ],
+   [
+    "COMMON_EQUITY_PRIOR",
+    8
+   ],
+   [
+    "GOODWILL_PRIOR",
+    8
+   ],
+   [
+    "GROSS_PROFIT_TTM",
+    8
+   ],
+   [
+    "PREFERRED_EQUITY",
+    8
+   ],
+   [
+    "PREFERRED_EQUITY_PRIOR",
+    8
+   ],
+   [
+    "DEBT_NONCURRENT",
+    8
+   ],
+   [
+    "ANNUAL_PRETAX_1",
+    3
+   ],
+   [
+    "ANNUAL_PRETAX_2",
+    3
+   ],
+   [
+    "ANNUAL_PRETAX_3",
+    3
+   ],
+   [
+    "ANNUAL_TAX_1",
+    3
+   ],
+   [
+    "ANNUAL_TAX_2",
+    3
+   ],
+   [
+    "ANNUAL_TAX_3",
+    3
+   ],
+   [
+    "DEBT_CURRENT",
+    3
+   ],
+   [
+    "NET_INCOME_COMMON_TTM",
+    2
+   ],
+   [
+    "MINORITY_INTEREST",
+    2
+   ],
+   [
+    "MINORITY_INTEREST_PRIOR",
+    2
+   ],
+   [
+    "DEBT_CURRENT_PRIOR",
+    2
+   ],
+   [
+    "INTEREST_EXPENSE_TTM",
+    1
+   ]
+  ],
+  "metrics_changed": [
+   [
+    "cash_earnings",
+    12
+   ],
+   [
+    "book_market",
+    12
+   ],
+   [
+    "fcf_yield",
+    11
+   ],
+   [
+    "gross_profitability",
+    10
+   ]
+  ]
+ },
+ "movers": [
+  {
+   "symbol": "HSIC",
+   "profile": "GENERAL",
+   "rank_v2": 323,
+   "rank_v3": 195,
+   "shift": -128,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-09-26",
+    "2026-09-26"
+   ],
+   "inputs": {
+    "COMMON_EQUITY": [
+     null,
+     3159000000.0
+    ],
+    "COMMON_EQUITY_PRIOR": [
+     null,
+     3361000000.0
+    ],
+    "INTANGIBLES": [
+     null,
+     921000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1046000000.0
+    ],
+    "PREFERRED_EQUITY": [
+     null,
+     0.0
+    ],
+    "PREFERRED_EQUITY_PRIOR": [
+     null,
+     0.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     0.0
+    ]
+   },
+   "metrics": {
+    "book_market": [
+     [
+      null,
+      "NOT_REPORTED"
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "EIX",
+   "profile": "GENERAL",
+   "rank_v2": 165,
+   "rank_v3": 63,
+   "shift": -102,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_EQUITY": [
+     null,
+     17806000000.0
+    ],
+    "COMMON_EQUITY_PRIOR": [
+     null,
+     15510000000.0
+    ],
+    "PREFERRED_EQUITY": [
+     null,
+     83000000.0
+    ],
+    "PREFERRED_EQUITY_PRIOR": [
+     null,
+     1645000000.0
+    ]
+   },
+   "metrics": {
+    "book_market": [
+     [
+      null,
+      "NOT_REPORTED"
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "NVDA",
+   "profile": "GENERAL",
+   "rank_v2": 371,
+   "rank_v3": 443,
+   "shift": 72,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-07-26",
+    "2026-07-26"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     6776000000.0
+    ],
+    "COMMON_EQUITY": [
+     null,
+     228984000000.0
+    ],
+    "PREFERRED_EQUITY": [
+     null,
+     0.0
+    ],
+    "PREFERRED_EQUITY_PRIOR": [
+     null,
+     0.0
+    ]
+   },
+   "metrics": {
+    "book_market": [
+     [
+      null,
+      "NOT_REPORTED"
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "DXCM",
+   "profile": "GENERAL",
+   "rank_v2": 198,
+   "rank_v3": 251,
+   "shift": 53,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_EQUITY": [
+     null,
+     2535400000.0
+    ],
+    "INTANGIBLES": [
+     null,
+     89400000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     79000000.0
+    ],
+    "PREFERRED_EQUITY": [
+     null,
+     0.0
+    ],
+    "PREFERRED_EQUITY_PRIOR": [
+     null,
+     0.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     24700000.0
+    ]
+   },
+   "metrics": {
+    "book_market": [
+     [
+      null,
+      "NOT_REPORTED"
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "LOW",
+   "profile": "GENERAL",
+   "rank_v2": 307,
+   "rank_v3": 262,
+   "shift": -45,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-07-31",
+    "2026-10-30"
+   ],
+   "inputs": {
+    "CAPEX_TTM": [
+     2263000000.0,
+     2267000000.0
+    ],
+    "CASH": [
+     3172000000.0,
+     3428000000.0
+    ],
+    "CASH_PRIOR": [
+     4860000000.0,
+     621000000.0
+    ],
+    "COMMON_DIVIDENDS_TTM": [
+     2692000000.0,
+     2721000000.0
+    ],
+    "COMMON_EQUITY": [
+     null,
+     -6408000000.0
+    ],
+    "COMMON_EQUITY_PRIOR": [
+     null,
+     -10382000000.0
+    ],
+    "COMMON_REPURCHASES_TTM": [
+     464000000.0,
+     368000000.0
+    ],
+    "COST_OF_REVENUE_TTM": [
+     60515000000.0,
+     62077000000.0
+    ],
+    "GOODWILL": [
+     3957000000.0,
+     4099000000.0
+    ],
+    "GOODWILL_PRIOR": [
+     691000000.0,
+     3982000000.0
+    ],
+    "GROSS_PROFIT_TTM": [
+     29917000000.0,
+     30298000000.0
+    ],
+    "INTANGIBLES": [
+     5575000000.0,
+     5446000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     842000000.0,
+     5994000000.0
+    ],
+    "NET_INCOME_COMMON_TTM": [
+     6625000000.0,
+     6681000000.0
+    ],
+    "NET_INCOME_TTM": [
+     6643000000.0,
+     6699000000.0
+    ],
+    "OPERATING_CASH_FLOW_TTM": [
+     9263000000.0,
+     10257000000.0
+    ],
+    "OPERATING_INCOME_TTM": [
+     10292000000.0,
+     10386000000.0
+    ],
+    "PREFERRED_EQUITY": [
+     null,
+     0.0
+    ],
+    "PREFERRED_EQUITY_PRIOR": [
+     null,
+     0.0
+    ],
+    "PRETAX_INCOME_TTM": [
+     8763000000.0,
+     8850000000.0
+    ],
+    "REVENUE_TTM": [
+     90432000000.0,
+     92375000000.0
+    ],
+    "SHARES_OUTSTANDING": [
+     561054019,
+     561047916
+    ],
+    "TAX_EXPENSE_TTM": [
+     2120000000.0,
+     2151000000.0
+    ],
+    "TOTAL_ASSETS": [
+     55881000000.0,
+     56635000000.0
+    ],
+    "TOTAL_ASSETS_PRIOR": [
+     46614000000.0,
+     53453000000.0
+    ]
+   },
+   "metrics": {
+    "fcf_yield": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "book_market": [
+     [
+      null,
+      "NOT_REPORTED"
+     ],
+     [
+      null,
+      "INVALID_DENOMINATOR"
+     ]
+    ],
+    "gross_profitability": [
+     [
+      0.5837748182838187,
+      null
+     ],
+     [
+      0.5504323813676332,
+      null
+     ]
+    ],
+    "cash_earnings": [
+     [
+      0.051124445094882676,
+      null
+     ],
+     [
+      0.06463919773272292,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "MRVL",
+   "profile": "GENERAL",
+   "rank_v2": 374,
+   "rank_v3": 340,
+   "shift": -34,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-08-01",
+    "2026-10-31"
+   ],
+   "inputs": {
+    "CAPEX_TTM": [
+     470200000.0,
+     578200000.0
+    ],
+    "CASH": [
+     3932800000.0,
+     3922000000.0
+    ],
+    "CASH_PRIOR": [
+     1224400000.0,
+     2714500000.0
+    ],
+    "COMMON_EQUITY": [
+     18531600000.0,
+     19065200000.0
+    ],
+    "COMMON_REPURCHASES_TTM": [
+     1900100000.0,
+     800100000.0
+    ],
+    "COST_OF_REVENUE_TTM": [
+     4516200000.0,
+     4999400000.0
+    ],
+    "DEBT_NONCURRENT": [
+     4962900000.0,
+     4964700000.0
+    ],
+    "DEBT_NONCURRENT_PRIOR": [
+     3967900000.0,
+     3969400000.0
+    ],
+    "GOODWILL": [
+     13873900000.0,
+     13978900000.0
+    ],
+    "GROSS_PROFIT_TTM": [
+     4934100000.0,
+     5531600000.0
+    ],
+    "INTANGIBLES": [
+     1049600000.0,
+     2153100000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     1885200000.0,
+     1978300000.0
+    ],
+    "NET_INCOME_TTM": [
+     2639900000.0,
+     1431700000.0
+    ],
+    "OPERATING_CASH_FLOW_TTM": [
+     2200300000.0,
+     2393500000.0
+    ],
+    "OPERATING_INCOME_TTM": [
+     1561300000.0,
+     1847400000.0
+    ],
+    "REVENUE_TTM": [
+     9450300000.0,
+     10531000000.0
+    ],
+    "SHARES_OUTSTANDING": [
+     876900000,
+     878200000
+    ],
+    "TAX_EXPENSE_TTM": [
+     418700000.0,
+     208300000.0
+    ],
+    "TOTAL_ASSETS": [
+     27554600000.0,
+     28474000000.0
+    ],
+    "TOTAL_ASSETS_PRIOR": [
+     20586300000.0,
+     21579000000.0
+    ]
+   },
+   "metrics": {
+    "fcf_yield": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "book_market": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "gross_profitability": [
+     [
+      0.20498578132108042,
+      null
+     ],
+     [
+      0.2210297085089805,
+      null
+     ]
+    ],
+    "cash_earnings": [
+     [
+      -0.018263056984809175,
+      null
+     ],
+     [
+      0.03843126286136695,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "NTAP",
+   "profile": "GENERAL",
+   "rank_v2": 147,
+   "rank_v3": 113,
+   "shift": -34,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-07-31",
+    "2026-10-30"
+   ],
+   "inputs": {
+    "CAPEX_TTM": [
+     247000000.0,
+     305000000.0
+    ],
+    "CASH": [
+     1573000000.0,
+     1855000000.0
+    ],
+    "CASH_PRIOR": [
+     2085000000.0,
+     2072000000.0
+    ],
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     410000000.0
+    ],
+    "COMMON_REPURCHASES_TTM": [
+     850000000.0,
+     847000000.0
+    ],
+    "COST_OF_REVENUE_TTM": [
+     2171000000.0,
+     2476000000.0
+    ],
+    "DEBT_NONCURRENT_PRIOR": [
+     2485000000.0,
+     2486000000.0
+    ],
+    "GOODWILL": [
+     2916000000.0,
+     2920000000.0
+    ],
+    "GOODWILL_PRIOR": [
+     2734000000.0,
+     2731000000.0
+    ],
+    "GROSS_PROFIT_TTM": [
+     5220000000.0,
+     5510000000.0
+    ],
+    "INTANGIBLES": [
+     38000000.0,
+     35000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     37000000.0,
+     31000000.0
+    ],
+    "NET_INCOME_TTM": [
+     1418000000.0,
+     1566000000.0
+    ],
+    "OPERATING_CASH_FLOW_TTM": [
+     1897000000.0,
+     2224000000.0
+    ],
+    "OPERATING_INCOME_TTM": [
+     1849000000.0,
+     2027000000.0
+    ],
+    "PRETAX_INCOME_TTM": [
+     1828000000.0,
+     2010000000.0
+    ],
+    "REVENUE_TTM": [
+     7391000000.0,
+     7986000000.0
+    ],
+    "SHARES_OUTSTANDING": [
+     196419005,
+     195447354
+    ],
+    "TAX_EXPENSE_TTM": [
+     410000000.0,
+     444000000.0
+    ],
+    "TOTAL_ASSETS": [
+     10955000000.0,
+     11226000000.0
+    ],
+    "TOTAL_ASSETS_PRIOR": [
+     9679000000.0,
+     9630000000.0
+    ]
+   },
+   "metrics": {
+    "fcf_yield": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "gross_profitability": [
+     [
+      0.5059610351846467,
+      null
+     ],
+     [
+      0.528385116992712,
+      null
+     ]
+    ],
+    "cash_earnings": [
+     [
+      0.0464282252592808,
+      null
+     ],
+     [
+      0.0630993479094745,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "HPE",
+   "profile": "GENERAL",
+   "rank_v2": 41,
+   "rank_v3": 9,
+   "shift": -32,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "inputs": {
+    "COMMON_EQUITY": [
+     null,
+     26514000000.0
+    ],
+    "COMMON_EQUITY_PRIOR": [
+     null,
+     24402000000.0
+    ],
+    "INTANGIBLES": [
+     null,
+     5547000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     6637000000.0
+    ],
+    "PREFERRED_EQUITY": [
+     null,
+     0.0
+    ],
+    "PREFERRED_EQUITY_PRIOR": [
+     null,
+     0.0
+    ]
+   },
+   "metrics": {
+    "book_market": [
+     [
+      null,
+      "NOT_REPORTED"
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "COR",
+   "profile": "GENERAL",
+   "rank_v2": 306,
+   "rank_v3": 337,
+   "shift": 31,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-06-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "ANNUAL_PRETAX_1": [
+     2258336000.0,
+     4580814000.0
+    ],
+    "ANNUAL_PRETAX_2": [
+     2003975000.0,
+     2258336000.0
+    ],
+    "ANNUAL_PRETAX_3": [
+     2160836000.0,
+     2003975000.0
+    ],
+    "ANNUAL_TAX_1": [
+     690522000.0,
+     1079393000.0
+    ],
+    "ANNUAL_TAX_2": [
+     484702000.0,
+     690522000.0
+    ],
+    "ANNUAL_TAX_3": [
+     428260000.0,
+     484702000.0
+    ],
+    "CAPEX_TTM": [
+     760845000.0,
+     909501000.0
+    ],
+    "CASH": [
+     2815291000.0,
+     4880335000.0
+    ],
+    "CASH_PRIOR": [
+     2231852000.0,
+     4356138000.0
+    ],
+    "COMMON_DIVIDENDS_TTM": [
+     468073000.0,
+     476813000.0
+    ],
+    "COMMON_REPURCHASES_TTM": [
+     null,
+     1000052000.0
+    ],
+    "COST_OF_REVENUE_TTM": [
+     319550101000.0,
+     323529132000.0
+    ],
+    "DEBT_NONCURRENT": [
+     11444086000.0,
+     11062938000.0
+    ],
+    "DEBT_NONCURRENT_PRIOR": [
+     8043699000.0,
+     7542988000.0
+    ],
+    "GOODWILL": [
+     16515457000.0,
+     16558612000.0
+    ],
+    "GOODWILL_PRIOR": [
+     14326057000.0,
+     13676520000.0
+    ],
+    "GROSS_PROFIT_TTM": [
+     13221222000.0,
+     13868167000.0
+    ],
+    "INTANGIBLES": [
+     null,
+     5897737000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     3774181000.0
+    ],
+    "MINORITY_INTEREST": [
+     188133000.0,
+     194252000.0
+    ],
+    "MINORITY_INTEREST_PRIOR": [
+     229698000.0,
+     239066000.0
+    ],
+    "NET_INCOME_TTM": [
+     2624793000.0,
+     3483899000.0
+    ],
+    "OPERATING_CASH_FLOW_TTM": [
+     4820947000.0,
+     4790167000.0
+    ],
+    "OPERATING_INCOME_TTM": [
+     3041762000.0,
+     3930065000.0
+    ],
+    "PRETAX_INCOME_TTM": [
+     3606562000.0,
+     4580814000.0
+    ],
+    "REVENUE_TTM": [
+     332771323000.0,
+     337397299000.0
+    ],
+    "SHARES_OUTSTANDING": [
+     190827165,
+     190379777
+    ],
+    "TAX_EXPENSE_TTM": [
+     967312000.0,
+     1079393000.0
+    ],
+    "TOTAL_ASSETS": [
+     83805553000.0,
+     87104977000.0
+    ],
+    "TOTAL_ASSETS_PRIOR": [
+     73956905000.0,
+     76590112000.0
+    ]
+   },
+   "metrics": {
+    "fcf_yield": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "gross_profitability": [
+     [
+      0.16760922931360514,
+      null
+     ],
+     [
+      0.16943901108725382,
+      null
+     ]
+    ],
+    "cash_earnings": [
+     [
+      0.027841275140375918,
+      null
+     ],
+     [
+      0.01595977017978835,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "Q",
+   "profile": "GENERAL",
+   "rank_v2": 137,
+   "rank_v3": 153,
+   "shift": 16,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "TRMB",
+   "profile": "GENERAL",
+   "rank_v2": 117,
+   "rank_v3": 133,
+   "shift": 16,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-10-02",
+    "2026-10-02"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     -16200000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "WSM",
+   "profile": "GENERAL",
+   "rank_v2": 132,
+   "rank_v3": 148,
+   "shift": 16,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-08-02",
+    "2026-11-01"
+   ],
+   "inputs": {
+    "CAPEX_TTM": [
+     265579000.0,
+     260951000.0
+    ],
+    "CASH": [
+     1028936000.0,
+     991634000.0
+    ],
+    "CASH_PRIOR": [
+     985823000.0,
+     884663000.0
+    ],
+    "COMMON_DIVIDENDS_TTM": [
+     335934000.0,
+     345090000.0
+    ],
+    "COMMON_EQUITY": [
+     2140914000.0,
+     2202154000.0
+    ],
+    "COMMON_EQUITY_PRIOR": [
+     2149696000.0,
+     2067958000.0
+    ],
+    "COMMON_REPURCHASES_TTM": [
+     852659000.0,
+     748934000.0
+    ],
+    "COST_OF_REVENUE_TTM": [
+     4227163000.0,
+     4254517000.0
+    ],
+    "GOODWILL": [
+     77369000.0,
+     77335000.0
+    ],
+    "GROSS_PROFIT_TTM": [
+     3777993000.0,
+     3859000000.0
+    ],
+    "NET_INCOME_COMMON_TTM": [
+     1179083000.0,
+     1220637000.0
+    ],
+    "NET_INCOME_TTM": [
+     1179083000.0,
+     1220637000.0
+    ],
+    "OPERATING_CASH_FLOW_TTM": [
+     1609073000.0,
+     1572398000.0
+    ],
+    "OPERATING_INCOME_TTM": [
+     1537433000.0,
+     1595222000.0
+    ],
+    "PRETAX_INCOME_TTM": [
+     1574977000.0,
+     1631463000.0
+    ],
+    "REVENUE_TTM": [
+     8005156000.0,
+     8113517000.0
+    ],
+    "SHARES_OUTSTANDING": [
+     117779173,
+     117067205
+    ],
+    "TAX_EXPENSE_TTM": [
+     395894000.0,
+     410826000.0
+    ],
+    "TOTAL_ASSETS": [
+     5506306000.0,
+     5686748000.0
+    ],
+    "TOTAL_ASSETS_PRIOR": [
+     5228368000.0,
+     5311381000.0
+    ]
+   },
+   "metrics": {
+    "fcf_yield": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "book_market": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "gross_profitability": [
+     [
+      0.7038859307697654,
+      null
+     ],
+     [
+      0.7017557259057426,
+      null
+     ]
+    ],
+    "cash_earnings": [
+     [
+      0.08011235366812257,
+      null
+     ],
+     [
+      0.06396742573214044,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "SWKS",
+   "profile": "GENERAL",
+   "rank_v2": 279,
+   "rank_v3": 294,
+   "shift": 15,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-10-02",
+    "2026-10-02"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     633700000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     809000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     32800000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "BDX",
+   "profile": "GENERAL",
+   "rank_v2": 457,
+   "rank_v3": 470,
+   "shift": 13,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-06-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "ANNUAL_PRETAX_1": [
+     1881000000.0,
+     1805000000.0
+    ],
+    "ANNUAL_PRETAX_2": [
+     2005000000.0,
+     1258000000.0
+    ],
+    "ANNUAL_PRETAX_3": [
+     1662000000.0,
+     1327000000.0
+    ],
+    "ANNUAL_TAX_1": [
+     203000000.0,
+     388000000.0
+    ],
+    "ANNUAL_TAX_2": [
+     300000000.0,
+     158000000.0
+    ],
+    "ANNUAL_TAX_3": [
+     132000000.0,
+     273000000.0
+    ],
+    "CAPEX_TTM": [
+     753000000.0,
+     672000000.0
+    ],
+    "CASH": [
+     708000000.0,
+     725000000.0
+    ],
+    "CASH_PRIOR": [
+     735000000.0,
+     567000000.0
+    ],
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     1161000000.0
+    ],
+    "COMMON_REPURCHASES_TTM": [
+     2500000000.0,
+     2433000000.0
+    ],
+    "COST_OF_REVENUE_TTM": [
+     11931000000.0,
+     10243000000.0
+    ],
+    "DEBT_NONCURRENT": [
+     13511000000.0,
+     13422000000.0
+    ],
+    "DEBT_NONCURRENT_PRIOR": [
+     17531000000.0,
+     17620000000.0
+    ],
+    "GOODWILL": [
+     25944000000.0,
+     25949000000.0
+    ],
+    "GOODWILL_PRIOR": [
+     26597000000.0,
+     25964000000.0
+    ],
+    "INTANGIBLES": [
+     8020000000.0,
+     7675000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     9771000000.0,
+     9226000000.0
+    ],
+    "INTEREST_EXPENSE_TTM": [
+     null,
+     564000000.0
+    ],
+    "NET_INCOME_TTM": [
+     942000000.0,
+     1145000000.0
+    ],
+    "OPERATING_INCOME_TTM": [
+     2399000000.0,
+     2257000000.0
+    ],
+    "PRETAX_INCOME_TTM": [
+     1879000000.0,
+     1805000000.0
+    ],
+    "REVENUE_TTM": [
+     22484000000.0,
+     19457000000.0
+    ],
+    "SHARES_OUTSTANDING": [
+     272386800,
+     271102845
+    ],
+    "TAX_EXPENSE_TTM": [
+     231000000.0,
+     388000000.0
+    ],
+    "TOTAL_ASSETS": [
+     50731000000.0,
+     50791000000.0
+    ],
+    "TOTAL_ASSETS_PRIOR": [
+     54902000000.0,
+     55325000000.0
+    ]
+   },
+   "metrics": {
+    "gross_profitability": [
+     [
+      0.19980498518455406,
+      null
+     ],
+     [
+      0.17365901466319877,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "ADSK",
+   "profile": "GENERAL",
+   "rank_v2": 162,
+   "rank_v3": 173,
+   "shift": 11,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-07-31",
+    "2026-10-31"
+   ],
+   "inputs": {
+    "CAPEX_TTM": [
+     57000000.0,
+     61000000.0
+    ],
+    "CASH": [
+     4098000000.0,
+     1677000000.0
+    ],
+    "CASH_PRIOR": [
+     2003000000.0,
+     1989000000.0
+    ],
+    "COMMON_REPURCHASES_TTM": [
+     1591000000.0,
+     1582000000.0
+    ],
+    "COST_OF_REVENUE_TTM": [
+     682000000.0,
+     721000000.0
+    ],
+    "GOODWILL": [
+     4331000000.0,
+     7445000000.0
+    ],
+    "GOODWILL_PRIOR": [
+     4275000000.0,
+     4278000000.0
+    ],
+    "GROSS_PROFIT_TTM": [
+     7108000000.0,
+     7376000000.0
+    ],
+    "INTANGIBLES": [
+     423000000.0,
+     957000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     521000000.0,
+     493000000.0
+    ],
+    "NET_INCOME_TTM": [
+     1642000000.0,
+     1862000000.0
+    ],
+    "OPERATING_CASH_FLOW_TTM": [
+     2896000000.0,
+     2975000000.0
+    ],
+    "OPERATING_INCOME_TTM": [
+     2041000000.0,
+     2122000000.0
+    ],
+    "PRETAX_INCOME_TTM": [
+     2105000000.0,
+     2160000000.0
+    ],
+    "REVENUE_TTM": [
+     7790000000.0,
+     8097000000.0
+    ],
+    "SHARES_OUTSTANDING": [
+     209000000,
+     208000000
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     130000000.0
+    ],
+    "TAX_EXPENSE_TTM": [
+     463000000.0,
+     298000000.0
+    ],
+    "TOTAL_ASSETS": [
+     12983000000.0,
+     14539000000.0
+    ],
+    "TOTAL_ASSETS_PRIOR": [
+     10856000000.0,
+     11198000000.0
+    ]
+   },
+   "metrics": {
+    "fcf_yield": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "gross_profitability": [
+     [
+      0.5963337388313268,
+      null
+     ],
+     [
+      0.5731825776119983,
+      null
+     ]
+    ],
+    "cash_earnings": [
+     [
+      0.10520575527496959,
+      null
+     ],
+     [
+      0.08649026693087772,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "SNPS",
+   "profile": "GENERAL",
+   "rank_v2": 196,
+   "rank_v3": 207,
+   "shift": 11,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     11458656000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     13079912000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "MCHP",
+   "profile": "GENERAL",
+   "rank_v2": 272,
+   "rank_v3": 283,
+   "shift": 11,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1920900000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     2169500000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     65000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "TDY",
+   "profile": "GENERAL",
+   "rank_v2": 191,
+   "rank_v3": 202,
+   "shift": 11,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-27",
+    "2026-09-27"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     1136400000.0,
+     1927400000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     1321300000.0,
+     2114000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "TGT",
+   "profile": "GENERAL",
+   "rank_v2": 60,
+   "rank_v3": 68,
+   "shift": 8,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-08-01",
+    "2026-10-31"
+   ],
+   "inputs": {
+    "CAPEX_TTM": [
+     4267000000.0,
+     4647000000.0
+    ],
+    "COMMON_DIVIDENDS_TTM": [
+     2068000000.0,
+     2077000000.0
+    ],
+    "COMMON_REPURCHASES_TTM": [
+     153000000.0,
+     253000000.0
+    ],
+    "COST_OF_REVENUE_TTM": [
+     76144000000.0,
+     76815000000.0
+    ],
+    "NET_INCOME_TTM": [
+     4393000000.0,
+     4915000000.0
+    ],
+    "OPERATING_CASH_FLOW_TTM": [
+     8723000000.0,
+     8804000000.0
+    ],
+    "OPERATING_INCOME_TTM": [
+     6023000000.0,
+     6747000000.0
+    ],
+    "PRETAX_INCOME_TTM": [
+     5660000000.0,
+     6392000000.0
+    ],
+    "REVENUE_TTM": [
+     107705000000.0,
+     109502000000.0
+    ],
+    "SHARES_OUTSTANDING": [
+     454296736,
+     452742139
+    ],
+    "TAX_EXPENSE_TTM": [
+     1268000000.0,
+     1478000000.0
+    ],
+    "TOTAL_ASSETS": [
+     61235000000.0,
+     64049000000.0
+    ],
+    "TOTAL_ASSETS_PRIOR": [
+     57851000000.0,
+     59991000000.0
+    ]
+   },
+   "metrics": {
+    "fcf_yield": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "gross_profitability": [
+     [
+      0.5300539106192164,
+      null
+     ],
+     [
+      0.5270396646243147,
+      null
+     ]
+    ],
+    "cash_earnings": [
+     [
+      0.07272055489310246,
+      null
+     ],
+     [
+      0.0627055788455337,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "MDLZ",
+   "profile": "GENERAL",
+   "rank_v2": 282,
+   "rank_v3": 274,
+   "shift": -8,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     2593000000.0
+    ],
+    "INTANGIBLES": [
+     906000000.0,
+     19346000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     1010000000.0,
+     19611000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "GIS",
+   "profile": "GENERAL",
+   "rank_v2": 175,
+   "rank_v3": 168,
+   "shift": -7,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-08-30",
+    "2026-08-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     239300000.0,
+     6710200000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     260100000.0,
+     7087300000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CDW",
+   "profile": "GENERAL",
+   "rank_v2": 356,
+   "rank_v3": 363,
+   "shift": 7,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1255500000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1225700000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "NOW",
+   "profile": "GENERAL",
+   "rank_v2": 261,
+   "rank_v3": 267,
+   "shift": 6,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "BSX",
+   "profile": "GENERAL",
+   "rank_v2": 364,
+   "rank_v3": 358,
+   "shift": -6,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     6860000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     7162000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ZBRA",
+   "profile": "GENERAL",
+   "rank_v2": 173,
+   "rank_v3": 179,
+   "shift": 6,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-10-03",
+    "2026-10-03"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     687000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     376000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "MO",
+   "profile": "GENERAL",
+   "rank_v2": 79,
+   "rank_v3": 74,
+   "shift": -5,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     11829000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     12866000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "FDS",
+   "profile": "GENERAL",
+   "rank_v2": 274,
+   "rank_v3": 279,
+   "shift": 5,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-08-31",
+    "2026-08-31"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "KO",
+   "profile": "GENERAL",
+   "rank_v2": 241,
+   "rank_v3": 237,
+   "shift": -4,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-10-02",
+    "2026-10-02"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     425000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "STX",
+   "profile": "GENERAL",
+   "rank_v2": 106,
+   "rank_v3": 110,
+   "shift": 4,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-10-02",
+    "2026-10-02"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "WDAY",
+   "profile": "GENERAL",
+   "rank_v2": 184,
+   "rank_v3": 180,
+   "shift": -4,
+   "kind": "OTHER_INPUTS_ONLY",
+   "period_end": [
+    "2026-07-31",
+    "2026-10-31"
+   ],
+   "inputs": {
+    "CAPEX_TTM": [
+     237000000.0,
+     243000000.0
+    ],
+    "CASH": [
+     661000000.0,
+     2500000000.0
+    ],
+    "CASH_PRIOR": [
+     1264000000.0,
+     2609000000.0
+    ],
+    "COMMON_REPURCHASES_TTM": [
+     5230000000.0,
+     5178000000.0
+    ],
+    "DEBT_NONCURRENT": [
+     1990000000.0,
+     4463000000.0
+    ],
+    "DEBT_NONCURRENT_PRIOR": [
+     2985000000.0,
+     2986000000.0
+    ],
+    "GOODWILL": [
+     5227000000.0,
+     5229000000.0
+    ],
+    "GOODWILL_PRIOR": [
+     3478000000.0,
+     4263000000.0
+    ],
+    "NET_INCOME_TTM": [
+     1251000000.0,
+     1236000000.0
+    ],
+    "OPERATING_CASH_FLOW_TTM": [
+     3081000000.0,
+     3228000000.0
+    ],
+    "OPERATING_INCOME_TTM": [
+     1085000000.0,
+     1153000000.0
+    ],
+    "PRETAX_INCOME_TTM": [
+     1284000000.0,
+     1276000000.0
+    ],
+    "REVENUE_TTM": [
+     10155000000.0,
+     10429000000.0
+    ],
+    "TAX_EXPENSE_TTM": [
+     33000000.0,
+     40000000.0
+    ],
+    "TOTAL_ASSETS": [
+     15857000000.0,
+     18129000000.0
+    ],
+    "TOTAL_ASSETS_PRIOR": [
+     17961000000.0,
+     17751000000.0
+    ]
+   },
+   "metrics": {
+    "cash_earnings": [
+     [
+      0.10822638831391566,
+      null
+     ],
+     [
+      0.11103678929765887,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "DLTR",
+   "profile": "GENERAL",
+   "rank_v2": 69,
+   "rank_v3": 65,
+   "shift": -4,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-10-31",
+    "2026-10-31"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "AKAM",
+   "profile": "GENERAL",
+   "rank_v2": 266,
+   "rank_v3": 270,
+   "shift": 4,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "MCK",
+   "profile": "GENERAL",
+   "rank_v2": 234,
+   "rank_v3": 230,
+   "shift": -4,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "PG",
+   "profile": "GENERAL",
+   "rank_v2": 292,
+   "rank_v3": 288,
+   "shift": -4,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     21359000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     21818000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "MNST",
+   "profile": "GENERAL",
+   "rank_v2": 221,
+   "rank_v3": 217,
+   "shift": -4,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     45953000.0,
+     1381006000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     91855000.0,
+     1419306000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     142756000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "COO",
+   "profile": "GENERAL",
+   "rank_v2": 148,
+   "rank_v3": 144,
+   "shift": -4,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     1444800000.0,
+     1445900000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     1634800000.0,
+     1635900000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "FIS",
+   "profile": "GENERAL",
+   "rank_v2": 76,
+   "rank_v3": 80,
+   "shift": 4,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     4127000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1090000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "HRL",
+   "profile": "GENERAL",
+   "rank_v2": 335,
+   "rank_v3": 331,
+   "shift": -4,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-07-26",
+    "2026-07-26"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     75411000.0,
+     1572850000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     98552000.0,
+     1721487000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CRWD",
+   "profile": "GENERAL",
+   "rank_v2": 202,
+   "rank_v3": 198,
+   "shift": -4,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-10-31",
+    "2026-10-31"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "WDC",
+   "profile": "GENERAL",
+   "rank_v2": 287,
+   "rank_v3": 290,
+   "shift": 3,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-10-02",
+    "2026-10-02"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "DELL",
+   "profile": "GENERAL",
+   "rank_v2": 121,
+   "rank_v3": 124,
+   "shift": 3,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     1566000000.0,
+     1509000000.0
+    ],
+    "INTANGIBLES": [
+     1292000000.0,
+     4347000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     1693000000.0,
+     4748000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "REGN",
+   "profile": "GENERAL",
+   "rank_v2": 469,
+   "rank_v3": 466,
+   "shift": -3,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1315500000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1380900000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     1016700000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ALAB",
+   "profile": "GENERAL",
+   "rank_v2": 344,
+   "rank_v3": 347,
+   "shift": 3,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "TYL",
+   "profile": "GENERAL",
+   "rank_v2": 330,
+   "rank_v3": 333,
+   "shift": 3,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES_PRIOR": [
+     null,
+     779170000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "INTU",
+   "profile": "GENERAL",
+   "rank_v2": 61,
+   "rank_v3": 64,
+   "shift": 3,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-10-31",
+    "2026-10-31"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "MRNA",
+   "profile": "GENERAL",
+   "rank_v2": 361,
+   "rank_v3": 364,
+   "shift": 3,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "TER",
+   "profile": "GENERAL",
+   "rank_v2": 286,
+   "rank_v3": 289,
+   "shift": 3,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-27",
+    "2026-09-27"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "APH",
+   "profile": "GENERAL",
+   "rank_v2": 358,
+   "rank_v3": 361,
+   "shift": 3,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     5074900000.0,
+     5344000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     1713200000.0,
+     1982300000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "AAPL",
+   "profile": "GENERAL",
+   "rank_v2": 273,
+   "rank_v3": 276,
+   "shift": 3,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-26",
+    "2026-09-26"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     24161000000.0,
+     25700000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     11926000000.0,
+     13301000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "EW",
+   "profile": "GENERAL",
+   "rank_v2": 357,
+   "rank_v3": 354,
+   "shift": -3,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1161100000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1130800000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "AMAT",
+   "profile": "GENERAL",
+   "rank_v2": 353,
+   "rank_v3": 356,
+   "shift": 3,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-07-26",
+    "2026-07-26"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     1570000000.0
+    ],
+    "INTANGIBLES": [
+     null,
+     315000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     238000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     263000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "WAT",
+   "profile": "GENERAL",
+   "rank_v2": 256,
+   "rank_v3": 253,
+   "shift": -3,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-10-03",
+    "2026-10-03"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     8294000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     570773000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ADBE",
+   "profile": "GENERAL",
+   "rank_v2": 80,
+   "rank_v3": 83,
+   "shift": 3,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-08-28",
+    "2026-08-28"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "DHR",
+   "profile": "GENERAL",
+   "rank_v2": 439,
+   "rank_v3": 436,
+   "shift": -3,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-25",
+    "2026-09-25"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     21052000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     18097000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ANET",
+   "profile": "GENERAL",
+   "rank_v2": 413,
+   "rank_v3": 410,
+   "shift": -3,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "CVX",
+   "profile": "GENERAL",
+   "rank_v2": 119,
+   "rank_v3": 122,
+   "shift": 3,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "AMD",
+   "profile": "GENERAL",
+   "rank_v2": 294,
+   "rank_v3": 297,
+   "shift": 3,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-26",
+    "2026-09-26"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "GLW",
+   "profile": "GENERAL",
+   "rank_v2": 275,
+   "rank_v3": 278,
+   "shift": 3,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     587000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     684000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ALB",
+   "profile": "GENERAL",
+   "rank_v2": 68,
+   "rank_v3": 70,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     198105000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     229949000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "MSFT",
+   "profile": "GENERAL",
+   "rank_v2": 355,
+   "rank_v3": 357,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     27033000000.0,
+     27030000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     1918000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "TEL",
+   "profile": "GENERAL",
+   "rank_v2": 252,
+   "rank_v3": 254,
+   "shift": 2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-25",
+    "2026-09-25"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "TSN",
+   "profile": "GENERAL",
+   "rank_v2": 362,
+   "rank_v3": 360,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-10-03",
+    "2026-10-03"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     1343000000.0,
+     5421000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     1546000000.0,
+     5624000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "UHS",
+   "profile": "GENERAL",
+   "rank_v2": 443,
+   "rank_v3": 441,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     17546000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "MDT",
+   "profile": "GENERAL",
+   "rank_v2": 327,
+   "rank_v3": 325,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     10238000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     11223000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     441000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ADI",
+   "profile": "GENERAL",
+   "rank_v2": 288,
+   "rank_v3": 286,
+   "shift": -2,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-08-01",
+    "2026-10-31"
+   ],
+   "inputs": {
+    "ANNUAL_PRETAX_1": [
+     2712112000.0,
+     5650464000.0
+    ],
+    "ANNUAL_PRETAX_2": [
+     1777340000.0,
+     2712112000.0
+    ],
+    "ANNUAL_PRETAX_3": [
+     3608003000.0,
+     1777340000.0
+    ],
+    "ANNUAL_TAX_1": [
+     444770000.0,
+     653039000.0
+    ],
+    "ANNUAL_TAX_2": [
+     142067000.0,
+     444770000.0
+    ],
+    "ANNUAL_TAX_3": [
+     293424000.0,
+     142067000.0
+    ],
+    "CAPEX_TTM": [
+     607830000.0,
+     732910000.0
+    ],
+    "CASH": [
+     2165870000.0,
+     4898454000.0
+    ],
+    "CASH_PRIOR": [
+     2321191000.0,
+     2499406000.0
+    ],
+    "COMMON_DIVIDENDS_TTM": [
+     2042920000.0,
+     2088489000.0
+    ],
+    "COMMON_EQUITY": [
+     33550897000.0,
+     33908669000.0
+    ],
+    "COMMON_EQUITY_PRIOR": [
+     34085842000.0,
+     33815755000.0
+    ],
+    "COMMON_REPURCHASES_TTM": [
+     3126881000.0,
+     3324371000.0
+    ],
+    "COST_OF_REVENUE_TTM": [
+     4747609000.0,
+     4954009000.0
+    ],
+    "DEBT_CURRENT": [
+     1344855000.0,
+     1343021000.0
+    ],
+    "DEBT_NONCURRENT": [
+     6771624000.0,
+     9743889000.0
+    ],
+    "DEBT_NONCURRENT_PRIOR": [
+     8139938000.0,
+     8145066000.0
+    ],
+    "GOODWILL": [
+     27988737000.0,
+     27846220000.0
+    ],
+    "GROSS_PROFIT_TTM": [
+     9134135000.0,
+     10225038000.0
+    ],
+    "INTANGIBLES": [
+     null,
+     7168233000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     8013815000.0
+    ],
+    "NET_INCOME_TTM": [
+     4135004000.0,
+     4997425000.0
+    ],
+    "OPERATING_CASH_FLOW_TTM": [
+     5545325000.0,
+     6185545000.0
+    ],
+    "OPERATING_INCOME_TTM": [
+     4934886000.0,
+     5858189000.0
+    ],
+    "PRETAX_INCOME_TTM": [
+     4703767000.0,
+     5650464000.0
+    ],
+    "REVENUE_TTM": [
+     13881744000.0,
+     15179047000.0
+    ],
+    "SHARES_OUTSTANDING": [
+     484565465,
+     482676413
+    ],
+    "TAX_EXPENSE_TTM": [
+     568763000.0,
+     653039000.0
+    ],
+    "TOTAL_ASSETS": [
+     48424417000.0,
+     51526674000.0
+    ],
+    "TOTAL_ASSETS_PRIOR": [
+     48192601000.0,
+     47992712000.0
+    ]
+   },
+   "metrics": {
+    "fcf_yield": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "book_market": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "gross_profitability": [
+     [
+      0.1890792158375246,
+      null
+     ],
+     [
+      0.20548836585466876,
+      null
+     ]
+    ],
+    "cash_earnings": [
+     [
+      0.02919404943754319,
+      null
+     ],
+     [
+      0.023877156959147636,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "BF.B",
+   "profile": "GENERAL",
+   "rank_v2": 379,
+   "rank_v3": 377,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     77000000.0,
+     936000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     88000000.0,
+     1071000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "PANW",
+   "profile": "GENERAL",
+   "rank_v2": 329,
+   "rank_v3": 327,
+   "shift": -2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-10-31",
+    "2026-10-31"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "HAS",
+   "profile": "GENERAL",
+   "rank_v2": 73,
+   "rank_v3": 75,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-27",
+    "2026-09-27"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     412000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     470900000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ON",
+   "profile": "GENERAL",
+   "rank_v2": 186,
+   "rank_v3": 188,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-10-02",
+    "2026-10-02"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     317700000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     289500000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "WEC",
+   "profile": "GENERAL",
+   "rank_v2": 410,
+   "rank_v3": 408,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     397800000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "AMGN",
+   "profile": "GENERAL",
+   "rank_v2": 332,
+   "rank_v3": 330,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     18826000000.0,
+     19536000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     22429000000.0,
+     23139000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "DDOG",
+   "profile": "GENERAL",
+   "rank_v2": 130,
+   "rank_v3": 132,
+   "shift": 2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "DG",
+   "profile": "GENERAL",
+   "rank_v2": 123,
+   "rank_v3": 121,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1200082000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1199700000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "BBY",
+   "profile": "GENERAL",
+   "rank_v2": 110,
+   "rank_v3": 112,
+   "shift": 2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-08-01",
+    "2026-08-01"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "TMO",
+   "profile": "GENERAL",
+   "rank_v2": 403,
+   "rank_v3": 401,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-26",
+    "2026-09-26"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     18077000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     16242000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "PM",
+   "profile": "GENERAL",
+   "rank_v2": 113,
+   "rank_v3": 111,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     5232000000.0,
+     9824000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     11146000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ORCL",
+   "profile": "GENERAL",
+   "rank_v2": 444,
+   "rank_v3": 446,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-08-31",
+    "2026-08-31"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     21358000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "NXPI",
+   "profile": "GENERAL",
+   "rank_v2": 250,
+   "rank_v3": 252,
+   "shift": 2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-27",
+    "2026-09-27"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "ALNY",
+   "profile": "GENERAL",
+   "rank_v2": 473,
+   "rank_v3": 471,
+   "shift": -2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "SBUX",
+   "profile": "GENERAL",
+   "rank_v2": 232,
+   "rank_v3": 234,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-27",
+    "2026-09-27"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     90100000.0,
+     169600000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     87300000.0,
+     166800000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     66400000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "PCG",
+   "profile": "GENERAL",
+   "rank_v2": 299,
+   "rank_v3": 301,
+   "shift": 2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-06-30",
+    "2026-06-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "MCD",
+   "profile": "GENERAL",
+   "rank_v2": 409,
+   "rank_v3": 407,
+   "shift": -2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "CTSH",
+   "profile": "GENERAL",
+   "rank_v2": 104,
+   "rank_v3": 106,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1608000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1472000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CPAY",
+   "profile": "GENERAL",
+   "rank_v2": 291,
+   "rank_v3": 293,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     2850720000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     2310995000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     193772000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "DECK",
+   "profile": "GENERAL",
+   "rank_v2": 116,
+   "rank_v3": 118,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     15627000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     15659000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     4321000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "TRGP",
+   "profile": "GENERAL",
+   "rank_v2": 331,
+   "rank_v3": 329,
+   "shift": -2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "IBM",
+   "profile": "GENERAL",
+   "rank_v2": 269,
+   "rank_v3": 271,
+   "shift": 2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "DHI",
+   "profile": "GENERAL",
+   "rank_v2": 237,
+   "rank_v3": 239,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     0.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "COST",
+   "profile": "GENERAL",
+   "rank_v2": 325,
+   "rank_v3": 323,
+   "shift": -2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-08-30",
+    "2026-08-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "MELI",
+   "profile": "GENERAL",
+   "rank_v2": 393,
+   "rank_v3": 391,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     7000000.0,
+     11000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     34000000.0,
+     38000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "JKHY",
+   "profile": "GENERAL",
+   "rank_v2": 220,
+   "rank_v3": 222,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     11562000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "META",
+   "profile": "GENERAL",
+   "rank_v2": 64,
+   "rank_v3": 62,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES_PRIOR": [
+     2754000000.0,
+     3179000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CASY",
+   "profile": "GENERAL",
+   "rank_v2": 251,
+   "rank_v3": 249,
+   "shift": -2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "ALGN",
+   "profile": "GENERAL",
+   "rank_v2": 179,
+   "rank_v3": 177,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     19939000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ACN",
+   "profile": "GENERAL",
+   "rank_v2": 342,
+   "rank_v3": 344,
+   "shift": 2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-08-31",
+    "2026-08-31"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "INTC",
+   "profile": "GENERAL",
+   "rank_v2": 369,
+   "rank_v3": 371,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-26",
+    "2026-09-26"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     2444000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     2877000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "GPC",
+   "profile": "GENERAL",
+   "rank_v2": 317,
+   "rank_v3": 315,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     582520000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ILMN",
+   "profile": "GENERAL",
+   "rank_v2": 178,
+   "rank_v3": 176,
+   "shift": -2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-27",
+    "2026-09-27"
+   ],
+   "inputs": {
+    "INTANGIBLES_PRIOR": [
+     null,
+     225000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     46000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "BAX",
+   "profile": "GENERAL",
+   "rank_v2": 65,
+   "rank_v3": 67,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     3927000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     4805000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "KLAC",
+   "profile": "GENERAL",
+   "rank_v2": 367,
+   "rank_v3": 369,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     187551000.0,
+     212598000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     371119000.0,
+     397366000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "TJX",
+   "profile": "GENERAL",
+   "rank_v2": 363,
+   "rank_v3": 365,
+   "shift": 2,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-08-01",
+    "2026-10-31"
+   ],
+   "inputs": {
+    "CAPEX_TTM": [
+     2158000000.0,
+     2190000000.0
+    ],
+    "CASH": [
+     6004000000.0,
+     4610000000.0
+    ],
+    "CASH_PRIOR": [
+     4639000000.0,
+     4640000000.0
+    ],
+    "COMMON_DIVIDENDS_TTM": [
+     1949000000.0,
+     2004000000.0
+    ],
+    "COMMON_EQUITY": [
+     10651000000.0,
+     10733000000.0
+    ],
+    "COMMON_EQUITY_PRIOR": [
+     8866000000.0,
+     9359000000.0
+    ],
+    "COMMON_REPURCHASES_TTM": [
+     2796000000.0,
+     3205000000.0
+    ],
+    "COST_OF_REVENUE_TTM": [
+     42408000000.0,
+     42929000000.0
+    ],
+    "DEBT_CURRENT": [
+     1000000000.0,
+     0.0
+    ],
+    "DEBT_CURRENT_PRIOR": [
+     0.0,
+     999000000.0
+    ],
+    "DEBT_NONCURRENT": [
+     1871000000.0,
+     1872000000.0
+    ],
+    "DEBT_NONCURRENT_PRIOR": [
+     2867000000.0,
+     1870000000.0
+    ],
+    "NET_INCOME_TTM": [
+     6067000000.0,
+     6168000000.0
+    ],
+    "OPERATING_CASH_FLOW_TTM": [
+     8034000000.0,
+     8199000000.0
+    ],
+    "PRETAX_INCOME_TTM": [
+     8045000000.0,
+     8199000000.0
+    ],
+    "SHARES_OUTSTANDING": [
+     1099974061,
+     1094143141
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     276000000.0
+    ],
+    "TAX_EXPENSE_TTM": [
+     1978000000.0,
+     2031000000.0
+    ],
+    "TOTAL_ASSETS": [
+     37115000000.0,
+     38059000000.0
+    ],
+    "TOTAL_ASSETS_PRIOR": [
+     32885000000.0,
+     35188000000.0
+    ]
+   },
+   "metrics": {
+    "fcf_yield": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "book_market": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "cash_earnings": [
+     [
+      0.0562,
+      null
+     ],
+     [
+      0.055456196158204435,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "GEN",
+   "profile": "GENERAL",
+   "rank_v2": 102,
+   "rank_v3": 104,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-10-02",
+    "2026-10-02"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     1188000000.0,
+     1927000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     1638000000.0,
+     2377000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CRM",
+   "profile": "GENERAL",
+   "rank_v2": 74,
+   "rank_v3": 76,
+   "shift": 2,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "MSCI",
+   "profile": "GENERAL",
+   "rank_v2": 296,
+   "rank_v3": 298,
+   "shift": 2,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     582921000.0,
+     582661000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "FSLR",
+   "profile": "GENERAL",
+   "rank_v2": 478,
+   "rank_v3": 479,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     61364000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     51262000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ORLY",
+   "profile": "GENERAL",
+   "rank_v2": 415,
+   "rank_v3": 414,
+   "shift": -1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "ZTS",
+   "profile": "GENERAL",
+   "rank_v2": 255,
+   "rank_v3": 256,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     712000000.0,
+     850000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     824000000.0,
+     1040000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "MTD",
+   "profile": "GENERAL",
+   "rank_v2": 385,
+   "rank_v3": 384,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     258993000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     278354000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "NCLH",
+   "profile": "GENERAL",
+   "rank_v2": 471,
+   "rank_v3": 472,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     500525000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     500525000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "LVS",
+   "profile": "GENERAL",
+   "rank_v2": 98,
+   "rank_v3": 99,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     1021000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "PHM",
+   "profile": "GENERAL",
+   "rank_v2": 430,
+   "rank_v3": 429,
+   "shift": -1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "PTC",
+   "profile": "GENERAL",
+   "rank_v2": 341,
+   "rank_v3": 342,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     25470000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "EXE",
+   "profile": "GENERAL",
+   "rank_v2": 32,
+   "rank_v3": 33,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1082000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "MCO",
+   "profile": "GENERAL",
+   "rank_v2": 390,
+   "rank_v3": 389,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1694000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1916000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "APP",
+   "profile": "GENERAL",
+   "rank_v2": 451,
+   "rank_v3": 452,
+   "shift": 1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "YUM",
+   "profile": "GENERAL",
+   "rank_v2": 406,
+   "rank_v3": 405,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     803000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     462000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "VRTX",
+   "profile": "GENERAL",
+   "rank_v2": 445,
+   "rank_v3": 444,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     8517800000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     429800000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "KDP",
+   "profile": "GENERAL",
+   "rank_v2": 146,
+   "rank_v3": 145,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     5742000000.0,
+     37888000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     1077000000.0,
+     23786000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "KMB",
+   "profile": "GENERAL",
+   "rank_v2": 447,
+   "rank_v3": 448,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     72000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "RVTY",
+   "profile": "GENERAL",
+   "rank_v2": 182,
+   "rank_v3": 181,
+   "shift": -1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-10-04",
+    "2026-10-04"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "CRL",
+   "profile": "GENERAL",
+   "rank_v2": 93,
+   "rank_v3": 94,
+   "shift": 1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-26",
+    "2026-09-26"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "RL",
+   "profile": "GENERAL",
+   "rank_v2": 84,
+   "rank_v3": 85,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-26",
+    "2026-09-26"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     88400000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     57100000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "KMI",
+   "profile": "GENERAL",
+   "rank_v2": 396,
+   "rank_v3": 395,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1822000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1774000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "MGM",
+   "profile": "GENERAL",
+   "rank_v2": 23,
+   "rank_v3": 24,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1229520000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1616407000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "INCY",
+   "profile": "GENERAL",
+   "rank_v2": 143,
+   "rank_v3": 142,
+   "shift": -1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "A",
+   "profile": "GENERAL",
+   "rank_v2": 436,
+   "rank_v3": 435,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     906000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     469000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "PEP",
+   "profile": "GENERAL",
+   "rank_v2": 380,
+   "rank_v3": 379,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-05",
+    "2026-09-05"
+   ],
+   "inputs": {
+    "INTANGIBLES_PRIOR": [
+     1241000000.0,
+     500000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "COP",
+   "profile": "GENERAL",
+   "rank_v2": 192,
+   "rank_v3": 191,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     -83000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "HD",
+   "profile": "GENERAL",
+   "rank_v2": 284,
+   "rank_v3": 285,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-11-01",
+    "2026-11-01"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     9873000000.0,
+     10522000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     9767000000.0,
+     10416000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     335000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "SJM",
+   "profile": "GENERAL",
+   "rank_v2": 11,
+   "rank_v3": 12,
+   "shift": 1,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-07-31",
+    "2026-10-31"
+   ],
+   "inputs": {
+    "CAPEX_TTM": [
+     321500000.0,
+     345200000.0
+    ],
+    "COMMON_DIVIDENDS_TTM": [
+     467100000.0,
+     469500000.0
+    ],
+    "COMMON_REPURCHASES_TTM": [
+     6700000.0,
+     7100000.0
+    ],
+    "COST_OF_REVENUE_TTM": [
+     5617500000.0,
+     5569000000.0
+    ],
+    "DEBT_NONCURRENT": [
+     6394300000.0,
+     6395700000.0
+    ],
+    "DEBT_NONCURRENT_PRIOR": [
+     7038300000.0,
+     7039800000.0
+    ],
+    "GOODWILL": [
+     5200000000.0,
+     5200600000.0
+    ],
+    "GOODWILL_PRIOR": [
+     5709400000.0,
+     5707700000.0
+    ],
+    "GROSS_PROFIT_TTM": [
+     3539400000.0,
+     3541000000.0
+    ],
+    "INTANGIBLES": [
+     null,
+     5567500000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     6246400000.0
+    ],
+    "NET_INCOME_TTM": [
+     229500000.0,
+     236900000.0
+    ],
+    "OPERATING_CASH_FLOW_TTM": [
+     1909900000.0,
+     1857200000.0
+    ],
+    "OPERATING_INCOME_TTM": [
+     826200000.0,
+     818400000.0
+    ],
+    "PRETAX_INCOME_TTM": [
+     422000000.0,
+     432000000.0
+    ],
+    "SHARES_OUTSTANDING": [
+     106823183,
+     106951351
+    ],
+    "TAX_EXPENSE_TTM": [
+     192500000.0,
+     195100000.0
+    ],
+    "TOTAL_ASSETS": [
+     16203200000.0,
+     16326800000.0
+    ],
+    "TOTAL_ASSETS_PRIOR": [
+     17741900000.0,
+     17628300000.0
+    ]
+   },
+   "metrics": {
+    "fcf_yield": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "cash_earnings": [
+     [
+      0.09900692588915631,
+      null
+     ],
+     [
+      0.0954377987401009,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "GOOG",
+   "profile": "GENERAL",
+   "rank_v2": 454,
+   "rank_v3": 453,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     8550000000.0,
+     8817000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "OXY",
+   "profile": "GENERAL",
+   "rank_v2": 21,
+   "rank_v3": 22,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     1045000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     349000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "EL",
+   "profile": "GENERAL",
+   "rank_v2": 161,
+   "rank_v3": 162,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     3581000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     3706000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "QCOM",
+   "profile": "GENERAL",
+   "rank_v2": 421,
+   "rank_v3": 422,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-27",
+    "2026-09-27"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1925000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1148000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     224000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "FISV",
+   "profile": "GENERAL",
+   "rank_v2": 15,
+   "rank_v3": 16,
+   "shift": 1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "SW",
+   "profile": "GENERAL",
+   "rank_v2": 19,
+   "rank_v3": 20,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     991000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1075000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "BMY",
+   "profile": "GENERAL",
+   "rank_v2": 230,
+   "rank_v3": 229,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     16936000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     20465000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "WMT",
+   "profile": "GENERAL",
+   "rank_v2": 312,
+   "rank_v3": 313,
+   "shift": 1,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-07-31",
+    "2026-10-31"
+   ],
+   "inputs": {
+    "CAPEX_TTM": [
+     29414000000.0,
+     30636000000.0
+    ],
+    "CASH": [
+     11529000000.0,
+     13432000000.0
+    ],
+    "CASH_PRIOR": [
+     9431000000.0,
+     10582000000.0
+    ],
+    "COMMON_DIVIDENDS_TTM": [
+     7697000000.0,
+     7790000000.0
+    ],
+    "COMMON_REPURCHASES_TTM": [
+     6992000000.0,
+     8910000000.0
+    ],
+    "COST_OF_REVENUE_TTM": [
+     550183000000.0,
+     556480000000.0
+    ],
+    "DEBT_CURRENT": [
+     3470000000.0,
+     3221000000.0
+    ],
+    "DEBT_CURRENT_PRIOR": [
+     4011000000.0,
+     3523000000.0
+    ],
+    "DEBT_NONCURRENT": [
+     36462000000.0,
+     41962000000.0
+    ],
+    "DEBT_NONCURRENT_PRIOR": [
+     35640000000.0,
+     34445000000.0
+    ],
+    "GOODWILL": [
+     28260000000.0,
+     29027000000.0
+    ],
+    "GOODWILL_PRIOR": [
+     29060000000.0,
+     28722000000.0
+    ],
+    "MINORITY_INTEREST": [
+     6268000000.0,
+     6245000000.0
+    ],
+    "MINORITY_INTEREST_PRIOR": [
+     6440000000.0,
+     6112000000.0
+    ],
+    "NET_INCOME_TTM": [
+     22076000000.0,
+     20878000000.0
+    ],
+    "OPERATING_CASH_FLOW_TTM": [
+     42923000000.0,
+     43549000000.0
+    ],
+    "OPERATING_INCOME_TTM": [
+     32280000000.0,
+     33354000000.0
+    ],
+    "PRETAX_INCOME_TTM": [
+     29316000000.0,
+     27874000000.0
+    ],
+    "REVENUE_TTM": [
+     728466000000.0,
+     737454000000.0
+    ],
+    "SHARES_OUTSTANDING": [
+     7933746241,
+     7918469898
+    ],
+    "TAX_EXPENSE_TTM": [
+     6817000000.0,
+     6368000000.0
+    ],
+    "TOTAL_ASSETS": [
+     293914000000.0,
+     311615000000.0
+    ],
+    "TOTAL_ASSETS_PRIOR": [
+     270837000000.0,
+     288655000000.0
+    ]
+   },
+   "metrics": {
+    "fcf_yield": [
+     [
+      "REDACTED",
+      null
+     ],
+     [
+      "REDACTED",
+      null
+     ]
+    ],
+    "gross_profitability": [
+     [
+      0.6313685146197173,
+      null
+     ],
+     [
+      0.6029753277691705,
+      null
+     ]
+    ],
+    "cash_earnings": [
+     [
+      0.07382722651221511,
+      null
+     ],
+     [
+      0.07553600879604178,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "IDXX",
+   "profile": "GENERAL",
+   "rank_v2": 310,
+   "rank_v3": 309,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     117772000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     114790000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "FFIV",
+   "profile": "GENERAL",
+   "rank_v2": 244,
+   "rank_v3": 245,
+   "shift": 1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "WST",
+   "profile": "GENERAL",
+   "rank_v2": 431,
+   "rank_v3": 430,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     6200000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     8900000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "DRI",
+   "profile": "GENERAL",
+   "rank_v2": 352,
+   "rank_v3": 353,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-08-30",
+    "2026-08-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     36200000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "TTWO",
+   "profile": "GENERAL",
+   "rank_v2": 407,
+   "rank_v3": 406,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1344300000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     2014800000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     60200000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "GPN",
+   "profile": "GENERAL",
+   "rank_v2": 16,
+   "rank_v3": 17,
+   "shift": 1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "SYY",
+   "profile": "GENERAL",
+   "rank_v2": 391,
+   "rank_v3": 390,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-26",
+    "2026-09-26"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     899000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1043000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "TMUS",
+   "profile": "GENERAL",
+   "rank_v2": 48,
+   "rank_v3": 49,
+   "shift": 1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "EXPE",
+   "profile": "GENERAL",
+   "rank_v2": 17,
+   "rank_v3": 18,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1112000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     797000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CL",
+   "profile": "GENERAL",
+   "rank_v2": 28,
+   "rank_v3": 29,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1472000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1889000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "TSLA",
+   "profile": "GENERAL",
+   "rank_v2": 458,
+   "rank_v3": 457,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES_PRIOR": [
+     null,
+     131000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "GILD",
+   "profile": "GENERAL",
+   "rank_v2": 100,
+   "rank_v3": 101,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES_PRIOR": [
+     15270000000.0,
+     17970000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     294000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "MPC",
+   "profile": "GENERAL",
+   "rank_v2": 26,
+   "rank_v3": 27,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     2525000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     2749000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     3000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "PYPL",
+   "profile": "GENERAL",
+   "rank_v2": 133,
+   "rank_v3": 134,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     506000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     103000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "STZ",
+   "profile": "GENERAL",
+   "rank_v2": 381,
+   "rank_v3": 380,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-08-31",
+    "2026-08-31"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     13200000.0,
+     2531200000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     14500000.0,
+     2533400000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ROP",
+   "profile": "GENERAL",
+   "rank_v2": 434,
+   "rank_v3": 433,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     9455700000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     9966500000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "LITE",
+   "profile": "GENERAL",
+   "rank_v2": 142,
+   "rank_v3": 143,
+   "shift": 1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-26",
+    "2026-09-26"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "SYK",
+   "profile": "GENERAL",
+   "rank_v2": 384,
+   "rank_v3": 383,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     5542000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     5845000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "STE",
+   "profile": "GENERAL",
+   "rank_v2": 401,
+   "rank_v3": 400,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1497000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1749000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CCL",
+   "profile": "GENERAL",
+   "rank_v2": 94,
+   "rank_v3": 95,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-08-31",
+    "2026-08-31"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1181000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1181000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "MLM",
+   "profile": "GENERAL",
+   "rank_v2": 440,
+   "rank_v3": 439,
+   "shift": -1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "P",
+   "profile": "GENERAL",
+   "rank_v2": 339,
+   "rank_v3": 338,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-08-02",
+    "2026-08-02"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     20268000.0,
+     23338000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "OMC",
+   "profile": "GENERAL",
+   "rank_v2": 78,
+   "rank_v3": 79,
+   "shift": 1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "MAR",
+   "profile": "GENERAL",
+   "rank_v2": 91,
+   "rank_v3": 92,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     108000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "FLEX",
+   "profile": "GENERAL",
+   "rank_v2": 408,
+   "rank_v3": 409,
+   "shift": 1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-25",
+    "2026-09-25"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "EBAY",
+   "profile": "GENERAL",
+   "rank_v2": 176,
+   "rank_v3": 175,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     104000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CHD",
+   "profile": "GENERAL",
+   "rank_v2": 222,
+   "rank_v3": 221,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     2033700000.0,
+     3705900000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     1873200000.0,
+     3545900000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ABBV",
+   "profile": "GENERAL",
+   "rank_v2": 257,
+   "rank_v3": 258,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     12298000000.0
+    ],
+    "INTANGIBLES": [
+     43465000000.0,
+     56652000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     49034000000.0,
+     54315000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CSCO",
+   "profile": "GENERAL",
+   "rank_v2": 340,
+   "rank_v3": 341,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-10-24",
+    "2026-10-24"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     6590000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ISRG",
+   "profile": "GENERAL",
+   "rank_v2": 420,
+   "rank_v3": 419,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     190700000.0,
+     196700000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CDNS",
+   "profile": "GENERAL",
+   "rank_v2": 349,
+   "rank_v3": 350,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1792006000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     672508000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     146905000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "MU",
+   "profile": "GENERAL",
+   "rank_v2": 18,
+   "rank_v3": 19,
+   "shift": 1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-03",
+    "2026-09-03"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "AVGO",
+   "profile": "GENERAL",
+   "rank_v2": 392,
+   "rank_v3": 393,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-08-02",
+    "2026-08-02"
+   ],
+   "inputs": {
+    "INTANGIBLES_PRIOR": [
+     33524000000.0,
+     34344000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     216000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ZBH",
+   "profile": "GENERAL",
+   "rank_v2": 99,
+   "rank_v3": 100,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     4635000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     4739700000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "GDDY",
+   "profile": "GENERAL",
+   "rank_v2": 14,
+   "rank_v3": 15,
+   "shift": 1,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_EQUITY": [
+     null,
+     -138800000.0
+    ],
+    "INTANGIBLES": [
+     9800000.0,
+     962700000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     47700000.0,
+     1003700000.0
+    ],
+    "PREFERRED_EQUITY": [
+     null,
+     0.0
+    ],
+    "PREFERRED_EQUITY_PRIOR": [
+     null,
+     0.0
+    ]
+   },
+   "metrics": {
+    "book_market": [
+     [
+      null,
+      "NOT_REPORTED"
+     ],
+     [
+      null,
+      "INVALID_DENOMINATOR"
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "MSI",
+   "profile": "GENERAL",
+   "rank_v2": 446,
+   "rank_v3": 445,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-10-03",
+    "2026-10-03"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     94000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "APTV",
+   "profile": "GENERAL",
+   "rank_v2": 85,
+   "rank_v3": 86,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1777000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     2055000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "KEYS",
+   "profile": "GENERAL",
+   "rank_v2": 315,
+   "rank_v3": 316,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     1108000000.0,
+     1113000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     501000000.0,
+     524000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "TXN",
+   "profile": "GENERAL",
+   "rank_v2": 281,
+   "rank_v3": 282,
+   "shift": 1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "WMB",
+   "profile": "GENERAL",
+   "rank_v2": 470,
+   "rank_v3": 469,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-06-30",
+    "2026-06-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     12000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "SPGI",
+   "profile": "GENERAL",
+   "rank_v2": 460,
+   "rank_v3": 459,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     11935000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     15809000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CAH",
+   "profile": "GENERAL",
+   "rank_v2": 83,
+   "rank_v3": 82,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     2122000000.0,
+     2146000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     2385000000.0,
+     2399000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "NFLX",
+   "profile": "GENERAL",
+   "rank_v2": 376,
+   "rank_v3": 375,
+   "shift": -1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "MPWR",
+   "profile": "GENERAL",
+   "rank_v2": 389,
+   "rank_v3": 388,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     7929000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     9077000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "HSY",
+   "profile": "GENERAL",
+   "rank_v2": 365,
+   "rank_v3": 366,
+   "shift": 1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-27",
+    "2026-09-27"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     320282000.0,
+     2422394000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1891101000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "SHOP",
+   "profile": "GENERAL",
+   "rank_v2": 336,
+   "rank_v3": 335,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     125000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     22000000.0,
+     33000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "PODD",
+   "profile": "GENERAL",
+   "rank_v2": 427,
+   "rank_v3": 426,
+   "shift": -1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "LRCX",
+   "profile": "GENERAL",
+   "rank_v2": 417,
+   "rank_v3": 416,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-27",
+    "2026-09-27"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     1388767000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     21710000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "GOOGL",
+   "profile": "GENERAL",
+   "rank_v2": 452,
+   "rank_v3": 451,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     8550000000.0,
+     8817000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CMG",
+   "profile": "GENERAL",
+   "rank_v2": 240,
+   "rank_v3": 241,
+   "shift": 1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "HPQ",
+   "profile": "GENERAL",
+   "rank_v2": 316,
+   "rank_v3": 317,
+   "shift": 1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "VTRS",
+   "profile": "GENERAL",
+   "rank_v2": 49,
+   "rank_v3": 48,
+   "shift": -1,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     12404500000.0,
+     13079500000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     14945100000.0,
+     15722900000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     2300000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "GRMN",
+   "profile": "GENERAL",
+   "rank_v2": 375,
+   "rank_v3": 374,
+   "shift": -1,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-26",
+    "2026-09-26"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "CVNA",
+   "profile": "GENERAL",
+   "rank_v2": 467,
+   "rank_v3": 467,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     15000000.0,
+     51000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     23000000.0,
+     35000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     0.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "COHR",
+   "profile": "GENERAL",
+   "rank_v2": 500,
+   "rank_v3": 500,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "ABNB",
+   "profile": "GENERAL",
+   "rank_v2": 51,
+   "rank_v3": 51,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "VEEV",
+   "profile": "GENERAL",
+   "rank_v2": 149,
+   "rank_v3": 149,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-07-31",
+    "2026-07-31"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "SLB",
+   "profile": "GENERAL",
+   "rank_v2": 213,
+   "rank_v3": 213,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "GM",
+   "profile": "GENERAL",
+   "rank_v2": 5,
+   "rank_v3": 5,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     617000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "LH",
+   "profile": "GENERAL",
+   "rank_v2": 295,
+   "rank_v3": 295,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     3176600000.0,
+     3717000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     3007000000.0,
+     3571400000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "JNJ",
+   "profile": "GENERAL",
+   "rank_v2": 322,
+   "rank_v3": 322,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-27",
+    "2026-09-27"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     12716000000.0
+    ],
+    "INTANGIBLES": [
+     null,
+     46652000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     48737000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "XYZ",
+   "profile": "GENERAL",
+   "rank_v2": 66,
+   "rank_v3": 66,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "BIIB",
+   "profile": "GENERAL",
+   "rank_v2": 211,
+   "rank_v3": 211,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     11548600000.0,
+     13379900000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     7528500000.0,
+     9331900000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "SMCI",
+   "profile": "GENERAL",
+   "rank_v2": 510,
+   "rank_v3": 510,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "CMS",
+   "profile": "GENERAL",
+   "rank_v2": 185,
+   "rank_v3": 185,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-06-30",
+    "2026-06-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     1036000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "F",
+   "profile": "GENERAL",
+   "rank_v2": 492,
+   "rank_v3": 492,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "LULU",
+   "profile": "GENERAL",
+   "rank_v2": 125,
+   "rank_v3": 125,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-08-02",
+    "2026-08-02"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "SOLV",
+   "profile": "GENERAL",
+   "rank_v2": 497,
+   "rank_v3": 497,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     2317000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     2223000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "DPZ",
+   "profile": "GENERAL",
+   "rank_v2": 190,
+   "rank_v3": 190,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-06",
+    "2026-09-06"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "JBL",
+   "profile": "GENERAL",
+   "rank_v2": 370,
+   "rank_v3": 370,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-08-31",
+    "2026-08-31"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "RDDT",
+   "profile": "GENERAL",
+   "rank_v2": 224,
+   "rank_v3": 224,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     10061000.0,
+     10086000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     17974000.0,
+     18000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "EQT",
+   "profile": "GENERAL",
+   "rank_v2": 81,
+   "rank_v3": 81,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES_PRIOR": [
+     null,
+     204179000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "KR",
+   "profile": "GENERAL",
+   "rank_v2": 71,
+   "rank_v3": 71,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-08-15",
+    "2026-08-15"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     848000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     866000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     55000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "VST",
+   "profile": "GENERAL",
+   "rank_v2": 105,
+   "rank_v3": 105,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     848000000.0,
+     2189000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     756000000.0,
+     2097000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "VRSN",
+   "profile": "GENERAL",
+   "rank_v2": 50,
+   "rank_v3": 50,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "BKNG",
+   "profile": "GENERAL",
+   "rank_v2": 201,
+   "rank_v3": 201,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     759000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     961000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "DIS",
+   "profile": "GENERAL",
+   "rank_v2": 138,
+   "rank_v3": 138,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-10-03",
+    "2026-10-03"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     7681000000.0,
+     9473000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     7480000000.0,
+     9272000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "DASH",
+   "profile": "GENERAL",
+   "rank_v2": 109,
+   "rank_v3": 109,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "KHC",
+   "profile": "GENERAL",
+   "rank_v2": 25,
+   "rank_v3": 25,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-26",
+    "2026-09-26"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     3156000000.0,
+     32328000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     3424000000.0,
+     37545000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "MOS",
+   "profile": "GENERAL",
+   "rank_v2": 324,
+   "rank_v3": 324,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "CVS",
+   "profile": "GENERAL",
+   "rank_v2": 8,
+   "rank_v3": 8,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     24224000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     25984000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "TSCO",
+   "profile": "GENERAL",
+   "rank_v2": 495,
+   "rank_v3": 495,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-26",
+    "2026-09-26"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     78900000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     52600000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "PFE",
+   "profile": "GENERAL",
+   "rank_v2": 131,
+   "rank_v3": 131,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-27",
+    "2026-09-27"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     9792000000.0
+    ],
+    "INTANGIBLES": [
+     28175000000.0,
+     45956000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     33513000000.0,
+     51324000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "SNDK",
+   "profile": "GENERAL",
+   "rank_v2": 2,
+   "rank_v3": 2,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-10-02",
+    "2026-10-02"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "MKC",
+   "profile": "GENERAL",
+   "rank_v2": 502,
+   "rank_v3": 502,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-08-31",
+    "2026-08-31"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     4958900000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     3302500000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "LLY",
+   "profile": "GENERAL",
+   "rank_v2": 150,
+   "rank_v3": 150,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     18084000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     6446700000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ULTA",
+   "profile": "GENERAL",
+   "rank_v2": 247,
+   "rank_v3": 247,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-08-01",
+    "2026-08-01"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "CRWV",
+   "profile": "GENERAL",
+   "rank_v2": 412,
+   "rank_v3": 412,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     203000000.0,
+     233000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "PSX",
+   "profile": "GENERAL",
+   "rank_v2": 215,
+   "rank_v3": 215,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     968000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1029000000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     169000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "FTNT",
+   "profile": "GENERAL",
+   "rank_v2": 57,
+   "rank_v3": 57,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     92100000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "MRK",
+   "profile": "GENERAL",
+   "rank_v2": 108,
+   "rank_v3": 108,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     24476000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     15313000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ABT",
+   "profile": "GENERAL",
+   "rank_v2": 351,
+   "rank_v3": 351,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     19591000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     5598000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "TPR",
+   "profile": "GENERAL",
+   "rank_v2": 169,
+   "rank_v3": 169,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-26",
+    "2026-09-26"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     335100000.0
+    ],
+    "INTANGIBLES": [
+     17000000.0,
+     716000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     19700000.0,
+     718800000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "GEHC",
+   "profile": "GENERAL",
+   "rank_v2": 456,
+   "rank_v3": 456,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     1741000000.0,
+     1812000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     1085000000.0,
+     1163000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CF",
+   "profile": "GENERAL",
+   "rank_v2": 54,
+   "rank_v3": 54,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     449000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     480000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "CRH",
+   "profile": "GENERAL",
+   "rank_v2": 248,
+   "rank_v3": 248,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     2034000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     2146000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "NVR",
+   "profile": "GENERAL",
+   "rank_v2": 475,
+   "rank_v3": 475,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "HCA",
+   "profile": "GENERAL",
+   "rank_v2": 120,
+   "rank_v3": 120,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     680000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "WYNN",
+   "profile": "GENERAL",
+   "rank_v2": 326,
+   "rank_v3": 326,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     200720000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     231713000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "RCL",
+   "profile": "GENERAL",
+   "rank_v2": 378,
+   "rank_v3": 378,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     1483000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "DVA",
+   "profile": "GENERAL",
+   "rank_v2": 3,
+   "rank_v3": 3,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     221070000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     219673000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ROST",
+   "profile": "GENERAL",
+   "rank_v2": 225,
+   "rank_v3": 225,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-08-01",
+    "2026-08-01"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "PLTR",
+   "profile": "GENERAL",
+   "rank_v2": 387,
+   "rank_v3": 387,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "IT",
+   "profile": "GENERAL",
+   "rank_v2": 246,
+   "rank_v3": 246,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "AZO",
+   "profile": "GENERAL",
+   "rank_v2": 411,
+   "rank_v3": 411,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-08-29",
+    "2026-08-29"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "LYV",
+   "profile": "GENERAL",
+   "rank_v2": 216,
+   "rank_v3": 216,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "CIEN",
+   "profile": "GENERAL",
+   "rank_v2": 343,
+   "rank_v3": 343,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-08-01",
+    "2026-08-01"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     188824000.0
+    ],
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     38027000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "AMZN",
+   "profile": "GENERAL",
+   "rank_v2": 314,
+   "rank_v3": 314,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "CSGP",
+   "profile": "GENERAL",
+   "rank_v2": 449,
+   "rank_v3": 449,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "DGX",
+   "profile": "GENERAL",
+   "rank_v2": 238,
+   "rank_v3": 238,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     1634000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     1662000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "FICO",
+   "profile": "GENERAL",
+   "rank_v2": 56,
+   "rank_v3": 56,
+   "shift": 0,
+   "kind": "MIXED",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_EQUITY": [
+     null,
+     -3873211000.0
+    ],
+    "COMMON_EQUITY_PRIOR": [
+     null,
+     -1745784000.0
+    ],
+    "PREFERRED_EQUITY": [
+     null,
+     0.0
+    ],
+    "PREFERRED_EQUITY_PRIOR": [
+     null,
+     0.0
+    ]
+   },
+   "metrics": {
+    "book_market": [
+     [
+      null,
+      "NOT_REPORTED"
+     ],
+     [
+      null,
+      "INVALID_DENOMINATOR"
+     ]
+    ]
+   }
+  },
+  {
+   "symbol": "LEN",
+   "profile": "GENERAL",
+   "rank_v2": 504,
+   "rank_v3": 504,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-05-31",
+    "2026-05-31"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "RMD",
+   "profile": "GENERAL",
+   "rank_v2": 368,
+   "rank_v3": 368,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "STOCK_ISSUANCE_TTM": [
+     null,
+     69952000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "NKE",
+   "profile": "GENERAL",
+   "rank_v2": 484,
+   "rank_v3": 484,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-08-31",
+    "2026-08-31"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     259000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     259000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "ADM",
+   "profile": "GENERAL",
+   "rank_v2": 485,
+   "rank_v3": 485,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "COMMON_DIVIDENDS_TTM": [
+     null,
+     1008000000.0
+    ],
+    "INTANGIBLES": [
+     null,
+     1782000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     2043000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "IQV",
+   "profile": "GENERAL",
+   "rank_v2": 263,
+   "rank_v3": 263,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     4738000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     4707000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "OKE",
+   "profile": "GENERAL",
+   "rank_v2": 402,
+   "rank_v3": 402,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     2801000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     2935000000.0
+    ]
+   },
+   "metrics": {}
+  },
+  {
+   "symbol": "HLT",
+   "profile": "GENERAL",
+   "rank_v2": 397,
+   "rank_v3": 397,
+   "shift": 0,
+   "kind": "NO_INPUT_DIFF",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {},
+   "metrics": {}
+  },
+  {
+   "symbol": "BG",
+   "profile": "GENERAL",
+   "rank_v2": 511,
+   "rank_v3": 511,
+   "shift": 0,
+   "kind": "NEW_CONCEPTS_ONLY",
+   "period_end": [
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "inputs": {
+    "INTANGIBLES": [
+     null,
+     278000000.0
+    ],
+    "INTANGIBLES_PRIOR": [
+     null,
+     328000000.0
+    ]
+   },
+   "metrics": {}
+  }
+ ]
+}

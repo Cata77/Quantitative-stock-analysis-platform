@@ -42,7 +42,7 @@ JSON_COLUMNS = {"lineage": (3, 4), "scores": (15, 16)}
 def scorer(version: str):
     if version == "1.2.0":
         return frozen_score
-    if version in {"1.3.0", "1.4.0", "1.5.0"}:
+    if version in {"1.3.0", "1.4.0", "1.5.0", "1.6.0"}:
         return partial(flexible_score, version=version)
     raise ValueError("Unsupported model version")
 

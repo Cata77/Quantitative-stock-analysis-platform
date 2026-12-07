@@ -27,11 +27,17 @@ POLICY = {
                               "REPURCHASES_TTM_AVAILABLE",
     # Only mappings that read the common issuance concept may treat its absence as zero.
     "issuance_mappings": ["sec-us-gaap-v3"],
+    "negative_stock_issuance": "FLOOR_AT_ZERO_REPORTED_VALUE_KEPT_IN_PROVENANCE",
 }
 # Derivation recorded on an assumed zero STOCK_ISSUANCE_TTM (user decision 2026-11-26): most banks
 # have no common issuance line in the cash flow statement. Reported issuance that cannot form a
 # TTM is never replaced; the model adds LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE.
 ASSUMED_ZERO_ISSUANCE = "ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1"
+# Derivation recorded when a reported STOCK_ISSUANCE_TTM is negative (user decision 2026-12-07):
+# some issuers tag ProceedsFromIssuanceOfCommonStock net of taxes withheld on share-based awards
+# (TRMB, COP), and a negative issuance would inflate the net payout. The value becomes zero, the
+# reported amount stays in provenance and the model adds LIMITATION:NEGATIVE_STOCK_ISSUANCE_FLOORED.
+FLOORED_NEGATIVE_ISSUANCE = "NEGATIVE_REPORTED_ISSUANCE_FLOORED_AT_ZERO_V1"
 TRAILING_YEAR_DAYS = 380
 # Regulatory metric -> engine value key; all are balances in USD at the report date.
 BALANCES = {
@@ -116,6 +122,17 @@ def _assumed_zero_issuance(row: dict, item: dict, cutoff: str, mapping: str | No
         "derivation": ASSUMED_ZERO_ISSUANCE,
     }
     row.setdefault("preparation_diagnostics", {}).pop(key, None)
+
+
+def floor_negative_issuance(row: dict) -> None:
+    """Preparation v5, every profile: a negative reported STOCK_ISSUANCE_TTM becomes zero."""
+    key = "STOCK_ISSUANCE_TTM"
+    value = row["values"].get(key)
+    if value is None or value >= 0:
+        return
+    row["values"][key] = 0.0
+    row["provenance"][key] = {**row["provenance"][key], "reported_value": value,
+                              "derivation": FLOORED_NEGATIVE_ISSUANCE}
 
 
 def enrich_bank(row: dict, item: dict, cutoff: str, policy: dict,

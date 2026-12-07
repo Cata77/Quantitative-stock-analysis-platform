@@ -15,6 +15,7 @@ from datetime import datetime
 from uuid import UUID
 
 from ..model.engine import serialize
+from ..model.flexible import manifest
 from ..model.flexible import score as flexible_score
 from . import canonical_json
 from .certification import certify
@@ -24,17 +25,38 @@ from .persist import ResultRows, result_rows
 
 COLLECTION_POLICY = "CURRENT_COLLECTION_OUTCOMES_V1"
 INPUT_VERSION = "prepared-canonical-v2"
-SUPPORTED = {"1.5.0"}
+SUPPORTED = {"1.5.0", "1.6.0"}
 BATCH = 100
 
 
+def preparation(model_version: str) -> str:
+    """Preparation of the model: its manifest's, else v4 (1.5.0 predates the manifest field)."""
+    return manifest(model_version).get("preparation_version", PREPROCESSING_VERSION)
+
+
+def check_request(connection, request: ScoringRequest, model_version: str) -> None:
+    """Model 1.6.0 requires the SEC and profile mappings its BANK policy was frozen with."""
+    policy = manifest(model_version).get("bank_policy")
+    if not policy:
+        return
+    if request.mapping_version != policy["sec_mapping"]:
+        raise ValueError(f"Model {model_version} requires SEC mapping {policy['sec_mapping']}")
+    row = connection.execute("SELECT profile_mapping_version_id FROM "
+                             "reference.profile_mapping_versions WHERE version=%s",
+                             (policy["profile_mapping"],)).fetchone()
+    if row is None or request.profile_mapping != row[0]:
+        raise ValueError(f"Model {model_version} requires profile mapping "
+                         f"{policy['profile_mapping']}")
+
+
 def request_document(request: ScoringRequest, effective_from: datetime,
-                     jurisdictions: dict[str, str]) -> str:
+                     jurisdictions: dict[str, str],
+                     preprocessing: str = PREPROCESSING_VERSION) -> str:
     """The run request column; with the manifest SHA it defines the logical key (as in Java)."""
     return canonical_json.write({
         "inputs": request.to_json(), "jurisdictions": dict(sorted(jurisdictions.items())),
         "candidate": "primary", "effective_from": instant(effective_from),
-        "preprocessingVersion": PREPROCESSING_VERSION, "collectionPolicy": COLLECTION_POLICY})
+        "preprocessingVersion": preprocessing, "collectionPolicy": COLLECTION_POLICY})
 
 
 def _lock(cursor, run_id: UUID) -> tuple[str, bool]:
@@ -76,8 +98,10 @@ def publish(connection, request: ScoringRequest, *, effective_from: datetime,
     if not connection.autocommit:
         raise ValueError("publish() manages its own transactions; use an autocommit connection")
     jurisdictions = jurisdictions or {}
+    check_request(connection, request, model_version)
+    preprocessing = preparation(model_version)
     certification = certify(model_version)
-    request_json = request_document(request, effective_from, jurisdictions)
+    request_json = request_document(request, effective_from, jurisdictions, preprocessing)
     key = canonical_json.hash_fields(certification.manifest_sha256, request_json)
     with connection.transaction(), connection.cursor() as cursor:
         cursor.execute("SELECT model_version_id FROM research.model_versions "
@@ -105,7 +129,7 @@ def publish(connection, request: ScoringRequest, *, effective_from: datetime,
                   "knowledge": request.knowledge_cutoff, "effective": effective_from,
                   "sp": request.sp500_snapshot, "nq": request.nasdaq100_snapshot,
                   "model": model_id, "cert": certification.certification_id,
-                  "input": INPUT_VERSION, "preprocessing": PREPROCESSING_VERSION,
+                  "input": INPUT_VERSION, "preprocessing": preprocessing,
                   "request": request_json})
         cursor.execute("SELECT score_run_id FROM research.scoring_runs WHERE logical_key=%s",
                        (key,))
@@ -122,7 +146,8 @@ def publish(connection, request: ScoringRequest, *, effective_from: datetime,
         with connection.transaction(), connection.cursor() as cursor:
             state, frozen = _lock(cursor, run_id)
             if state != "PUBLISHED" and not frozen:
-                document, content = build(connection, request, jurisdictions)
+                document, content = build(connection, request, jurisdictions,
+                                          version=preprocessing)
                 cursor.execute("""
                     UPDATE research.scoring_runs SET input_document=%s,input_sha256=%s,
                         expected_count=%s WHERE score_run_id=%s

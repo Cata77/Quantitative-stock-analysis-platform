@@ -27,8 +27,17 @@ pentru inputurile Value ale băncilor, găsite în rapoartele 10-Q din 2026-09-3
 (rezerve pentru `PREFERRED_EQUITY`), `ProceedsFromIssuanceOfCommonStock` (prioritatea 1;
 `ProceedsFromStockIssuance` trece pe 2) și `DividendsCommonStockCash` (rezervă: dividende declarate,
 nu plătite). v1 și v2 nu se schimbă. Faptele v3 apar numai după o colectare SEC cu
-`SEC_MAPPING_VERSION=sec-us-gaap-v3`. V030 **nu este încă aplicată pe baza locală**: aplicarea urmează
-procedura de backup, înaintea recolectării ([dovezi](evidence/p3/README.md)).
+`SEC_MAPPING_VERSION=sec-us-gaap-v3`. Pe baza locală, V029 și V030 sunt aplicate din 2026-12-02,
+după backupul `p3-v030-20261202` ([dovezi](evidence/p3/README.md)).
+
+## Modelul 1.6.0 (V031, P3)
+
+V031 înregistrează modelul 1.6.0 în `research.model_versions`, cu manifestul canonic și hash-ul
+`34027687…59d9`. Sursa este hash-ul arborelui din `freeze.json` (revizia
+`model_1_6_0_negative_issuance`). Migrarea reface `research.guard_scoring_run` cu același corp ca în
+V023, iar 1.6.0 intră în setul modelelor flexibile verificate la publicare. Publicațiile și modelele
+existente nu se schimbă. Manifestul înregistrat este definitiv: o corectură a modelului cere
+o versiune nouă și o migrare nouă.
 
 ## Roluri după P2s (V026, 2026-11-06)
 

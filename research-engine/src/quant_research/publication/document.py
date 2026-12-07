@@ -93,8 +93,12 @@ def prepare(section: dict, jurisdictions: dict[str, str],
 
 
 def build(connection, request: ScoringRequest, jurisdictions: dict[str, str],
-          session_time_zone: str = "UTC") -> tuple[str, dict]:
+          session_time_zone: str = "UTC",
+          version: str = PREPROCESSING_VERSION) -> tuple[str, dict]:
     """Return the serialized input document and its parsed content.
+
+    ``version`` is the preparation of the model (v4 for 1.5.0, v5 for 1.6.0); a reproduction
+    passes the version stored in the run request.
 
     The coverage evidence renders timestamps in the session time zone. Java runs used the JVM
     default zone (``Europe/Bucharest`` on the publishing machine); Python publications pin UTC
@@ -104,6 +108,6 @@ def build(connection, request: ScoringRequest, jurisdictions: dict[str, str],
         cursor.execute("SELECT set_config('TimeZone', %s, true)", (session_time_zone,))
     evidence = coverage(connection, request)
     section = load(connection, request)
-    document = {"canonical": section, "prepared": prepare(section, jurisdictions),
+    document = {"canonical": section, "prepared": prepare(section, jurisdictions, version),
                 "collectionCoverage": evidence}
     return canonical_json.write(document), document

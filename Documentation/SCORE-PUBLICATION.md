@@ -21,7 +21,7 @@ Sursele lui sunt în Git și în arhiva de mai sus.
 Un run trece prin `PENDING → RUNNING → PUBLISHED` sau `FAILED`. Reluările folosesc
 inputurile deja capturate. O publicație completă este imuabilă: numărul așteptat
 trebuie să fie egal cu eligibili + excluși, cu minimum doi eligibili. Triggerele DB
-(V012–V023) verifică lineage-ul, cutoffurile, contribuțiile și certificarea.
+(V012–V023, V031) verifică lineage-ul, cutoffurile, contribuțiile și certificarea.
 
 ```powershell
 $env:QUANT_DB_DSN = '<dsn quant_scoring>'   # numai în mediul procesului
@@ -30,10 +30,26 @@ $env:QUANT_DB_DSN = '<dsn quant_scoring>'   # numai în mediul procesului
 
 UUID-urile sunt cele din `infrastructure/.env` (`SCORING_MODEL_RAW_DATASET`,
 `SCORING_MODEL_ADJUSTED_DATASET`, `SCORING_MODEL_CLASSIFICATION_VERSION`,
-`SCORING_MODEL_MAPPING_VERSION`). Python publică modelul **1.5.0**
+`SCORING_MODEL_MAPPING_VERSION`). Implicit, Python publică modelul **1.5.0**
 ([politica titlurilor](P2-MODEL-1.5.md)) peste `canonical-preparation-v4`.
 Publicațiile 1.2–1.4 rămân reproductibile din documentele stocate
 (`quant_research.publication_audit`).
+
+`--model-version 1.6.0` publică modelul P3 cu profilul BANK, ancorat pe capitalul FR Y-9C.
+Modelul a fost înregistrat de V031 după acceptarea comparației din 07.12.2026
+([dovezi P3](evidence/p3/README.md)).
+- **Pregătirea:** se citește din manifest. 1.6.0 folosește `canonical-preparation-v5`; versiunea
+  este scrisă în cererea runului (`preprocessingVersion`) și în `preprocessing_version`.
+- **Reproducerea:** reconstruiește documentul cu versiunea de pregătire din cererea stocată.
+- **Mapările cerute:** `--mapping-version sec-us-gaap-v3` și `--profile-mapping` cu ID-ul versiunii
+  `sec-sic-profiles-v2`, ambele fixate în `bank_policy` din manifest. Altă combinație este refuzată
+  înainte de înregistrarea runului.
+- **Efectul v3:** maparea v3 schimbă și inputurile non-băncilor față de v2, iar analiza arată mai
+  ales corecturi. Prin urmare, o publicație 1.6.0 nu se compară direct cu una 1.5.0 pe v2.
+
+```powershell
+.\research-engine\.venv\Scripts\python.exe -m quant_research.publication.cli current --score-date <data> --cutoff <instant> --raw-dataset <uuid> --adjusted-dataset <uuid> --classification <uuid> --mapping-version sec-us-gaap-v3 --profile-mapping <uuid sec-sic-profiles-v2> --model-version 1.6.0
+```
 
 `--profile-mapping <uuid>` (opțional, P3) alege o versiune din
 `reference.profile_mapping_versions` (V027; prima: `sec-sic-profiles-v1`). Profilul contabil

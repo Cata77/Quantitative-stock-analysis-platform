@@ -1,0 +1,1893 @@
+{
+  "knowledgeCutoff": "2026-12-07T10:41:52+00:00",
+  "secMapping": {
+    "1.5.0": "sec-us-gaap-v2",
+    "1.6.0": "sec-us-gaap-v3"
+  },
+  "scoreDate": "2026-12-04",
+  "coverage": {
+    "1.5.0": "CURRENT_COLLECTION_OUTCOMES_V1",
+    "1.6.0": "CURRENT_COLLECTION_OUTCOMES_V1"
+  },
+  "requests": {
+    "1.5.0": {
+      "scoreDate": "2026-12-04",
+      "marketCutoff": "2026-12-04T21:00:00Z",
+      "knowledgeCutoff": "2026-12-07T10:41:52Z",
+      "sp500Snapshot": "e6d6670f-f45f-467a-8eb2-9bab9add9074",
+      "nasdaq100Snapshot": "d444039a-db92-4c0a-9491-2a5579dfb09f",
+      "rawDataset": "482ffe35-ab2a-40a7-b300-9197c2066e42",
+      "adjustedDataset": "9f5e4667-6b14-46da-a8f6-3088c95d9409",
+      "adjustmentBasis": "2026-12-07",
+      "classificationVersion": "e53b26e0-7e40-4ea1-b6b4-6d2867d8ae24",
+      "mappingVersion": "sec-us-gaap-v2",
+      "requiredMetrics": [
+        "TOTAL_ASSETS"
+      ],
+      "timingPolicy": "CURRENT_SNAPSHOT_V1",
+      "profileMapping": "864a49b3-1818-457b-bcc1-ed0f68f4caec"
+    },
+    "1.6.0": {
+      "scoreDate": "2026-12-04",
+      "marketCutoff": "2026-12-04T21:00:00Z",
+      "knowledgeCutoff": "2026-12-07T10:41:52Z",
+      "sp500Snapshot": "e6d6670f-f45f-467a-8eb2-9bab9add9074",
+      "nasdaq100Snapshot": "d444039a-db92-4c0a-9491-2a5579dfb09f",
+      "rawDataset": "482ffe35-ab2a-40a7-b300-9197c2066e42",
+      "adjustedDataset": "9f5e4667-6b14-46da-a8f6-3088c95d9409",
+      "adjustmentBasis": "2026-12-07",
+      "classificationVersion": "e53b26e0-7e40-4ea1-b6b4-6d2867d8ae24",
+      "mappingVersion": "sec-us-gaap-v3",
+      "requiredMetrics": [
+        "TOTAL_ASSETS"
+      ],
+      "timingPolicy": "CURRENT_SNAPSHOT_V1",
+      "profileMapping": "c0c946ca-2b8f-448b-a2f5-1d58bbef6cd3"
+    }
+  },
+  "counts": {
+    "1.5.0": {
+      "eligible": 511,
+      "excluded": 7,
+      "profiles": {
+        "EQUITY_REIT": 28,
+        "FINANCIAL": 48,
+        "GENERAL": 412,
+        "INSURER": 23,
+        "UNKNOWN": 7
+      }
+    },
+    "1.6.0": {
+      "eligible": 511,
+      "excluded": 7,
+      "profiles": {
+        "BANK": 19,
+        "EQUITY_REIT": 28,
+        "FINANCIAL": 29,
+        "GENERAL": 412,
+        "INSURER": 23,
+        "UNKNOWN": 7
+      }
+    }
+  },
+  "non_bank": {
+    "common_eligible": 492,
+    "same_composite": 235,
+    "spearman_rank": 0.9979121540925195,
+    "median_abs_rank_shift": 1.0,
+    "max_abs_rank_shift": 131
+  },
+  "changed_profiles": [
+    [
+      "AXP",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "BAC",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "BNY",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "C",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "CFG",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "COF",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "FITB",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "HBAN",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "JPM",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "KEY",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "MTB",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "NTRS",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "PNC",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "RF",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "STT",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "SYF",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "TFC",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "USB",
+      "FINANCIAL",
+      "BANK"
+    ],
+    [
+      "WFC",
+      "FINANCIAL",
+      "BANK"
+    ]
+  ],
+  "banks": [
+    {
+      "symbol": "SYF",
+      "eligible": true,
+      "status": "COMPLETE",
+      "rank_1_5": 461,
+      "rank_1_6": 38,
+      "composite_1_5": -0.703587217720759,
+      "composite_1_6": 0.9765582737529555,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "STANDARDIZED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [],
+      "preparation_diagnostics": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          2.712,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          0.858,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "net_payout": [
+          2.417,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "roa": [
+          1.914,
+          null,
+          "PROFILE:BANK",
+          0.027838
+        ],
+        "cet1": [
+          1.403,
+          null,
+          "PROFILE:BANK",
+          0.12851
+        ],
+        "credit_quality": [
+          -2.123,
+          null,
+          "PROFILE:BANK",
+          -0.02061
+        ],
+        "momentum": [
+          -0.704,
+          null,
+          "PRICE_UNIVERSE",
+          -0.040221
+        ]
+      }
+    },
+    {
+      "symbol": "KEY",
+      "eligible": true,
+      "status": "PARTIAL",
+      "rank_1_5": 223,
+      "rank_1_6": 145,
+      "composite_1_5": 0.1080941246477922,
+      "composite_1_6": 0.37583007240378885,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "STANDARDIZED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER"
+      ],
+      "value_inputs_missing": [
+        "COMMON_REPURCHASES_TTM"
+      ],
+      "preparation_diagnostics": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_REPURCHASES_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          0.631,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          0.805,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "net_payout": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "roa": [
+          -0.486,
+          null,
+          "PROFILE:BANK",
+          0.011143
+        ],
+        "cet1": [
+          -0.066,
+          null,
+          "PROFILE:BANK",
+          0.110817
+        ],
+        "credit_quality": [
+          0.504,
+          null,
+          "PROFILE:BANK",
+          -0.006637
+        ],
+        "momentum": [
+          0.108,
+          null,
+          "PRICE_UNIVERSE",
+          0.183028
+        ]
+      }
+    },
+    {
+      "symbol": "TFC",
+      "eligible": true,
+      "status": "PARTIAL",
+      "rank_1_5": 328,
+      "rank_1_6": 149,
+      "composite_1_5": -0.17237133039570574,
+      "composite_1_6": 0.360162042531386,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "STANDARDIZED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [],
+      "preparation_diagnostics": {
+        "CAPEX_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "CASH": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "CASH_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "MINORITY_INTEREST_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "NET_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          0.105,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          1.102,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "net_payout": [
+          0.948,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "roa": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "cet1": [
+          -0.369,
+          null,
+          "PROFILE:BANK",
+          0.107163
+        ],
+        "credit_quality": [
+          0.606,
+          null,
+          "PROFILE:BANK",
+          -0.006178
+        ],
+        "momentum": [
+          -0.172,
+          null,
+          "PRICE_UNIVERSE",
+          0.105888
+        ]
+      }
+    },
+    {
+      "symbol": "COF",
+      "eligible": true,
+      "status": "COMPLETE",
+      "rank_1_5": 479,
+      "rank_1_6": 185,
+      "composite_1_5": -0.8536558055522265,
+      "composite_1_6": 0.22213920290825637,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "STANDARDIZED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [],
+      "preparation_diagnostics": {
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          0.718,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          0.345,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "net_payout": [
+          0.726,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "roa": [
+          0.253,
+          null,
+          "PROFILE:BANK",
+          0.016283
+        ],
+        "cet1": [
+          2.179,
+          null,
+          "PROFILE:BANK",
+          0.137857
+        ],
+        "credit_quality": [
+          -1.484,
+          null,
+          "PROFILE:BANK",
+          -0.015599
+        ],
+        "momentum": [
+          -0.854,
+          null,
+          "PRICE_UNIVERSE",
+          -0.081497
+        ]
+      }
+    },
+    {
+      "symbol": "NTRS",
+      "eligible": true,
+      "status": "PARTIAL",
+      "rank_1_5": 55,
+      "rank_1_6": 193,
+      "composite_1_5": 0.807999002715254,
+      "composite_1_6": 0.18479262014294137,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:MISSING_TANGIBLE_COMMON_EQUITY"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "ADVANCED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [
+        "COMMON_EQUITY",
+        "INTANGIBLES"
+      ],
+      "preparation_diagnostics": {
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "PREFERRED_EQUITY": "NO_SELECTED_CANONICAL_FACT",
+        "PREFERRED_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          -0.478,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "net_payout": [
+          -0.496,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "roa": [
+          -0.021,
+          null,
+          "PROFILE:BANK",
+          0.014378
+        ],
+        "cet1": [
+          1.064,
+          null,
+          "PROFILE:BANK",
+          0.124424
+        ],
+        "credit_quality": [
+          1.624,
+          null,
+          "PROFILE:BANK",
+          -0.001588
+        ],
+        "momentum": [
+          0.808,
+          null,
+          "PRICE_UNIVERSE",
+          0.375534
+        ]
+      }
+    },
+    {
+      "symbol": "C",
+      "eligible": true,
+      "status": "PARTIAL",
+      "rank_1_5": 208,
+      "rank_1_6": 206,
+      "composite_1_5": 0.14434612049479187,
+      "composite_1_6": 0.14434612049479187,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:INSUFFICIENT_QUALITY_COVERAGE",
+        "LIMITATION:MISSING_CET1_REQUIREMENT",
+        "LIMITATION:MISSING_PROFILE_ANCHOR",
+        "LIMITATION:MISSING_REQUIRED_METRIC:TOTAL_ASSETS",
+        "LIMITATION:MODEL_NOT_SUPPORTED:NO_MAPPED_FACTS",
+        "LIMITATION:PRICE_ONLY_MISSING_BANK_CAPITAL_ANCHOR",
+        "LIMITATION:PRICE_ONLY_UNSUPPORTED_ACCOUNTING_PROFILE",
+        "LIMITATION:STALE",
+        "LIMITATION:STALE_SHARES"
+      ],
+      "sec_period_end": "2025-12-31",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "ADVANCED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_GSIB_SURCHARGE",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [
+        "COMMON_DIVIDENDS_TTM",
+        "STOCK_ISSUANCE_TTM"
+      ],
+      "preparation_diagnostics": {
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_DIVIDENDS_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "STOCK_ISSUANCE_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "momentum": [
+          0.144,
+          null,
+          "PRICE_UNIVERSE",
+          0.192999
+        ]
+      }
+    },
+    {
+      "symbol": "BAC",
+      "eligible": true,
+      "status": "PARTIAL",
+      "rank_1_5": 450,
+      "rank_1_6": 223,
+      "composite_1_5": -0.6485928067261024,
+      "composite_1_6": 0.08783385837553778,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:MISSING_TANGIBLE_COMMON_EQUITY"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "ADVANCED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_GSIB_SURCHARGE",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [
+        "COMMON_EQUITY"
+      ],
+      "preparation_diagnostics": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "PREFERRED_EQUITY": "NO_SELECTED_CANONICAL_FACT",
+        "PREFERRED_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          0.523,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "net_payout": [
+          0.466,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "roa": [
+          -0.727,
+          null,
+          "PROFILE:BANK",
+          0.009439
+        ],
+        "cet1": [
+          -0.22,
+          null,
+          "PROFILE:BANK",
+          0.108963
+        ],
+        "credit_quality": [
+          0.651,
+          null,
+          "PROFILE:BANK",
+          -0.005977
+        ],
+        "momentum": [
+          -0.649,
+          null,
+          "PRICE_UNIVERSE",
+          -0.025095
+        ]
+      }
+    },
+    {
+      "symbol": "MTB",
+      "eligible": true,
+      "status": "COMPLETE",
+      "rank_1_5": 235,
+      "rank_1_6": 239,
+      "composite_1_5": 0.06754343114616454,
+      "composite_1_6": 0.054885090488942,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "STANDARDIZED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER"
+      ],
+      "value_inputs_missing": [],
+      "preparation_diagnostics": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          0.568,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          0.156,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "net_payout": [
+          0.715,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "roa": [
+          -0.08,
+          null,
+          "PROFILE:BANK",
+          0.01397
+        ],
+        "cet1": [
+          -0.834,
+          null,
+          "PROFILE:BANK",
+          0.10157
+        ],
+        "credit_quality": [
+          -1.073,
+          null,
+          "PROFILE:BANK",
+          -0.013745
+        ],
+        "momentum": [
+          0.068,
+          null,
+          "PRICE_UNIVERSE",
+          0.171875
+        ]
+      }
+    },
+    {
+      "symbol": "RF",
+      "eligible": true,
+      "status": "COMPLETE",
+      "rank_1_5": 278,
+      "rank_1_6": 266,
+      "composite_1_5": -0.04456193726072026,
+      "composite_1_6": -0.009837630908134564,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "STANDARDIZED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_GSIB_SURCHARGE",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [],
+      "preparation_diagnostics": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          0.721,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          -0.542,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "net_payout": [
+          -0.04,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "roa": [
+          -0.047,
+          null,
+          "PROFILE:BANK",
+          0.014198
+        ],
+        "cet1": [
+          -0.267,
+          null,
+          "PROFILE:BANK",
+          0.10839
+        ],
+        "credit_quality": [
+          0.072,
+          null,
+          "PROFILE:BANK",
+          -0.008583
+        ],
+        "momentum": [
+          -0.045,
+          null,
+          "PRICE_UNIVERSE",
+          0.141041
+        ]
+      }
+    },
+    {
+      "symbol": "JPM",
+      "eligible": true,
+      "status": "PARTIAL",
+      "rank_1_5": 268,
+      "rank_1_6": 278,
+      "composite_1_5": -0.012772430808149236,
+      "composite_1_6": -0.044763906223105616,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:INSUFFICIENT_VALUE_COVERAGE",
+        "LIMITATION:MISSING_TANGIBLE_COMMON_EQUITY"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "ADVANCED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_GSIB_SURCHARGE",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [
+        "INTANGIBLES",
+        "COMMON_DIVIDENDS_TTM",
+        "STOCK_ISSUANCE_TTM"
+      ],
+      "preparation_diagnostics": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_DIVIDENDS_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "REVENUE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "STOCK_ISSUANCE_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          -0.58,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "net_payout": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "roa": [
+          -0.123,
+          null,
+          "PROFILE:BANK",
+          0.013672
+        ],
+        "cet1": [
+          2.266,
+          null,
+          "PROFILE:BANK",
+          0.139676
+        ],
+        "credit_quality": [
+          0.336,
+          null,
+          "PROFILE:BANK",
+          -0.007397
+        ],
+        "momentum": [
+          -0.013,
+          null,
+          "PRICE_UNIVERSE",
+          0.149784
+        ]
+      }
+    },
+    {
+      "symbol": "STT",
+      "eligible": true,
+      "status": "PARTIAL",
+      "rank_1_5": 24,
+      "rank_1_6": 279,
+      "composite_1_5": 1.1453902271540501,
+      "composite_1_6": -0.045351645062181783,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:INSUFFICIENT_VALUE_COVERAGE",
+        "LIMITATION:MISSING_TANGIBLE_COMMON_EQUITY"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "ADVANCED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_GSIB_SURCHARGE",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [
+        "COMMON_EQUITY",
+        "COMMON_DIVIDENDS_TTM",
+        "STOCK_ISSUANCE_TTM"
+      ],
+      "preparation_diagnostics": {
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_DIVIDENDS_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "COMMON_EQUITY": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "PREFERRED_EQUITY": "NO_SELECTED_CANONICAL_FACT",
+        "PREFERRED_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "STOCK_ISSUANCE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION"
+      },
+      "metrics": {
+        "earnings_yield": [
+          -0.508,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "net_payout": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "roa": [
+          -0.72,
+          null,
+          "PROFILE:BANK",
+          0.009517
+        ],
+        "cet1": [
+          -0.153,
+          null,
+          "PROFILE:BANK",
+          0.109773
+        ],
+        "credit_quality": [
+          0.667,
+          null,
+          "PROFILE:BANK",
+          -0.005902
+        ],
+        "momentum": [
+          1.145,
+          null,
+          "PRICE_UNIVERSE",
+          0.468332
+        ]
+      }
+    },
+    {
+      "symbol": "PNC",
+      "eligible": true,
+      "status": "PARTIAL",
+      "rank_1_5": 188,
+      "rank_1_6": 327,
+      "composite_1_5": 0.2347039120705982,
+      "composite_1_6": -0.17762528639660208,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:MISSING_TANGIBLE_COMMON_EQUITY"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "STANDARDIZED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [
+        "INTANGIBLES"
+      ],
+      "preparation_diagnostics": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "NET_INCOME_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          0.167,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "net_payout": [
+          -0.608,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "roa": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "cet1": [
+          -1.042,
+          null,
+          "PROFILE:BANK",
+          0.098146
+        ],
+        "credit_quality": [
+          0.28,
+          null,
+          "PROFILE:BANK",
+          -0.00765
+        ],
+        "momentum": [
+          0.235,
+          null,
+          "PRICE_UNIVERSE",
+          0.217852
+        ]
+      }
+    },
+    {
+      "symbol": "HBAN",
+      "eligible": true,
+      "status": "PARTIAL",
+      "rank_1_5": 448,
+      "rank_1_6": 328,
+      "composite_1_5": -0.634898350226506,
+      "composite_1_6": -0.18432875362477227,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "STANDARDIZED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [
+        "COMMON_REPURCHASES_TTM",
+        "STOCK_ISSUANCE_TTM"
+      ],
+      "preparation_diagnostics": {
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_REPURCHASES_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "STOCK_ISSUANCE_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          -0.334,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          0.92,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "net_payout": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "roa": [
+          -0.651,
+          null,
+          "PROFILE:BANK",
+          0.009999
+        ],
+        "cet1": [
+          -0.871,
+          null,
+          "PROFILE:BANK",
+          0.10112
+        ],
+        "credit_quality": [
+          -0.516,
+          null,
+          "PROFILE:BANK",
+          -0.011236
+        ],
+        "momentum": [
+          -0.635,
+          null,
+          "PRICE_UNIVERSE",
+          -0.021328
+        ]
+      }
+    },
+    {
+      "symbol": "WFC",
+      "eligible": true,
+      "status": "PARTIAL",
+      "rank_1_5": 438,
+      "rank_1_6": 342,
+      "composite_1_5": -0.5769092086564827,
+      "composite_1_6": -0.23314886501422316,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:MISSING_TANGIBLE_COMMON_EQUITY"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "ADVANCED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_GSIB_SURCHARGE",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [
+        "INTANGIBLES"
+      ],
+      "preparation_diagnostics": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "INTANGIBLES_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          0.264,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "net_payout": [
+          -0.077,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "roa": [
+          -0.558,
+          null,
+          "PROFILE:BANK",
+          0.010645
+        ],
+        "cet1": [
+          -0.937,
+          null,
+          "PROFILE:BANK",
+          0.10032
+        ],
+        "credit_quality": [
+          -0.151,
+          null,
+          "PROFILE:BANK",
+          -0.009588
+        ],
+        "momentum": [
+          -0.577,
+          null,
+          "PRICE_UNIVERSE",
+          -0.005379
+        ]
+      }
+    },
+    {
+      "symbol": "USB",
+      "eligible": true,
+      "status": "COMPLETE",
+      "rank_1_5": 157,
+      "rank_1_6": 375,
+      "composite_1_5": 0.33156988363999257,
+      "composite_1_6": -0.33048982160134543,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "STANDARDIZED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [],
+      "preparation_diagnostics": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          0.244,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          -0.607,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "net_payout": [
+          -1.095,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "roa": [
+          -0.367,
+          null,
+          "PROFILE:BANK",
+          0.01197
+        ],
+        "cet1": [
+          -0.277,
+          null,
+          "PROFILE:BANK",
+          0.108276
+        ],
+        "credit_quality": [
+          -0.894,
+          null,
+          "PROFILE:BANK",
+          -0.012941
+        ],
+        "momentum": [
+          0.332,
+          null,
+          "PRICE_UNIVERSE",
+          0.244494
+        ]
+      }
+    },
+    {
+      "symbol": "CFG",
+      "eligible": true,
+      "status": "PARTIAL",
+      "rank_1_5": 187,
+      "rank_1_6": 376,
+      "composite_1_5": 0.23484114243445214,
+      "composite_1_6": -0.33328116964042515,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:MISSING_TANGIBLE_COMMON_EQUITY"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "STANDARDIZED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_GSIB_SURCHARGE",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [
+        "INTANGIBLES"
+      ],
+      "preparation_diagnostics": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "INTANGIBLES_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          -0.044,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "net_payout": [
+          -0.588,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "roa": [
+          -0.662,
+          null,
+          "PROFILE:BANK",
+          0.009921
+        ],
+        "cet1": [
+          -0.52,
+          null,
+          "PROFILE:BANK",
+          0.105345
+        ],
+        "credit_quality": [
+          -1.042,
+          null,
+          "PROFILE:BANK",
+          -0.013606
+        ],
+        "momentum": [
+          0.235,
+          null,
+          "PRICE_UNIVERSE",
+          0.217889
+        ]
+      }
+    },
+    {
+      "symbol": "AXP",
+      "eligible": true,
+      "status": "PARTIAL",
+      "rank_1_5": 480,
+      "rank_1_6": 423,
+      "composite_1_5": -0.8713612174519357,
+      "composite_1_6": -0.5003909869634603,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:MISSING_TANGIBLE_COMMON_EQUITY"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "STANDARDIZED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_GSIB_SURCHARGE",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [
+        "GOODWILL",
+        "INTANGIBLES"
+      ],
+      "preparation_diagnostics": {
+        "CASH": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "CASH_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GOODWILL": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "GOODWILL_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "INTANGIBLES_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          -1.62,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "net_payout": [
+          -1.062,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "roa": [
+          3,
+          null,
+          "PROFILE:BANK",
+          0.040327
+        ],
+        "cet1": [
+          -0.247,
+          null,
+          "PROFILE:BANK",
+          0.108631
+        ],
+        "credit_quality": [
+          0.691,
+          null,
+          "PROFILE:BANK",
+          -0.005794
+        ],
+        "momentum": [
+          -0.871,
+          null,
+          "PRICE_UNIVERSE",
+          -0.086367
+        ]
+      }
+    },
+    {
+      "symbol": "BNY",
+      "eligible": true,
+      "status": "PARTIAL",
+      "rank_1_5": 45,
+      "rank_1_6": 440,
+      "composite_1_5": 0.8749167041991026,
+      "composite_1_6": -0.5706974775857059,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "ADVANCED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_GSIB_SURCHARGE",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [
+        "COMMON_DIVIDENDS_TTM"
+      ],
+      "preparation_diagnostics": {
+        "COMMON_DIVIDENDS_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "PRETAX_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "REVENUE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION"
+      },
+      "metrics": {
+        "earnings_yield": [
+          -1.31,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          -2.273,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "net_payout": [
+          null,
+          "NOT_REPORTED",
+          null,
+          null
+        ],
+        "roa": [
+          -0.106,
+          null,
+          "PROFILE:BANK",
+          0.013787
+        ],
+        "cet1": [
+          -0.17,
+          null,
+          "PROFILE:BANK",
+          0.109563
+        ],
+        "credit_quality": [
+          1.777,
+          null,
+          "PROFILE:BANK",
+          -0.000394
+        ],
+        "momentum": [
+          0.875,
+          null,
+          "PRICE_UNIVERSE",
+          0.393939
+        ]
+      }
+    },
+    {
+      "symbol": "FITB",
+      "eligible": true,
+      "status": "COMPLETE",
+      "rank_1_5": 144,
+      "rank_1_6": 462,
+      "composite_1_5": 0.38252642977656154,
+      "composite_1_6": -0.7172012053493255,
+      "reasons": [],
+      "limitations": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "sec_period_end": "2026-09-30",
+      "regulatory_period_end": "2026-09-30",
+      "capital_approach": "STANDARDIZED",
+      "requirement_components": [
+        "CET1_REQUIREMENT_MINIMUM",
+        "CET1_REQUIREMENT_STRESS_CAPITAL_BUFFER",
+        "CET1_REQUIREMENT_COUNTERCYCLICAL_BUFFER"
+      ],
+      "value_inputs_missing": [],
+      "preparation_diagnostics": {
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT"
+      },
+      "metrics": {
+        "earnings_yield": [
+          -1.78,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "tangible_book": [
+          -0.764,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "net_payout": [
+          -1.307,
+          null,
+          "PROFILE:BANK",
+          "REDACTED"
+        ],
+        "roa": [
+          -0.655,
+          null,
+          "PROFILE:BANK",
+          0.00997
+        ],
+        "cet1": [
+          -0.939,
+          null,
+          "PROFILE:BANK",
+          0.100302
+        ],
+        "credit_quality": [
+          0.074,
+          null,
+          "PROFILE:BANK",
+          -0.008575
+        ],
+        "momentum": [
+          0.383,
+          null,
+          "PRICE_UNIVERSE",
+          0.25851
+        ]
+      }
+    }
+  ],
+  "top20_1_6": [
+    [
+      "CNC",
+      "INSURER",
+      2.7742
+    ],
+    [
+      "SNDK",
+      "GENERAL",
+      2.0459
+    ],
+    [
+      "DVA",
+      "GENERAL",
+      1.8828
+    ],
+    [
+      "HUM",
+      "INSURER",
+      1.7922
+    ],
+    [
+      "GM",
+      "GENERAL",
+      1.6799
+    ],
+    [
+      "HST",
+      "EQUITY_REIT",
+      1.6094
+    ],
+    [
+      "UAL",
+      "GENERAL",
+      1.5975
+    ],
+    [
+      "CVS",
+      "GENERAL",
+      1.5916
+    ],
+    [
+      "HPE",
+      "GENERAL",
+      1.4745
+    ],
+    [
+      "ECHO",
+      "GENERAL",
+      1.4338
+    ],
+    [
+      "BEN",
+      "FINANCIAL",
+      1.4222
+    ],
+    [
+      "SJM",
+      "GENERAL",
+      1.3505
+    ],
+    [
+      "UBER",
+      "GENERAL",
+      1.3441
+    ],
+    [
+      "CARR",
+      "GENERAL",
+      1.3355
+    ],
+    [
+      "GDDY",
+      "GENERAL",
+      1.3199
+    ],
+    [
+      "FISV",
+      "GENERAL",
+      1.3178
+    ],
+    [
+      "GPN",
+      "GENERAL",
+      1.3102
+    ],
+    [
+      "EXPE",
+      "GENERAL",
+      1.2938
+    ],
+    [
+      "MU",
+      "GENERAL",
+      1.2547
+    ],
+    [
+      "SW",
+      "GENERAL",
+      1.249
+    ]
+  ]
+}

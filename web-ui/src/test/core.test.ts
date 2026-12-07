@@ -63,6 +63,11 @@ describe("format", () => {
     expect(f.isMomentumOnly(row({ profile: "UNKNOWN", eligible: false }))).toBe(false);
     expect(f.isMomentumOnly(row({ effectiveWeights: { value: 0, quality: 0, momentum: 1 } }))).toBe(true);
     expect(f.isMomentumOnly(row())).toBe(false);
+    // Model 1.6.0 scores banks with Value/Quality; a bank without its capital anchor keeps momentum only.
+    expect(f.isMomentumOnly(row({ profile: "BANK" }))).toBe(false);
+    expect(f.isMomentumOnly(row({ profile: "BANK", effectiveWeights: { value: 0, quality: 0, momentum: 1 } }))).toBe(true);
+    expect(f.profileLabel("BANK")).toBe("Bancă");
+    expect(f.metricLabel("cet1")).toBe("Rata CET1");
   });
 
   it("explains known reason codes and keeps unknown ones verbatim", () => {

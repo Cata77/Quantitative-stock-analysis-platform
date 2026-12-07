@@ -25,6 +25,7 @@ from quant_research.publication import canonical_json, document
 from quant_research.publication.document import inputs_ready
 from quant_research.publication.inputs import CURRENT, PRE_OPEN, ScoringRequest, project_input
 from quant_research.publication.publish import PREPROCESSING_VERSION, publish
+from quant_research.publication.reproduce import reproduce_document
 from quant_research.publication.requests import current_request, month_end_request
 
 pytestmark = pytest.mark.integration
@@ -179,6 +180,29 @@ def test_publishes_exact_union_with_factors_exclusions_and_source_lineage(runs):
         runs.db.execute("DELETE FROM research.stock_scores WHERE score_run_id=%s", (run_id,))
     with pytest.raises(psycopg.Error, match="immutable"):
         runs.db.execute("UPDATE research.scoring_runs SET expected_count=1 WHERE score_run_id=%s", (run_id,))
+
+
+def test_model_1_6_publishes_on_preparation_v5_with_its_frozen_mappings(runs):
+    profiles = runs.scalar("SELECT profile_mapping_version_id FROM reference.profile_mapping_versions "
+                           "WHERE version='sec-sic-profiles-v2'")
+    request = replace(runs.request, mapping_version="sec-us-gaap-v3", profile_mapping=profiles)
+    runs.loader.section = runs.section(request, runs.rows)
+    # The BANK policy was frozen with sec-us-gaap-v3 and sec-sic-profiles-v2: anything else is refused
+    # before a run is registered.
+    for wrong in (replace(request, mapping_version="sec-us-gaap-v2"),
+                  replace(request, profile_mapping=None)):
+        with pytest.raises(ValueError, match="requires"):
+            runs.publish(wrong, model_version="1.6.0")
+    assert runs.count("research.scoring_runs") == 0
+    run_id = runs.publish(request, model_version="1.6.0")
+    assert runs.scalar("SELECT state FROM research.scoring_runs WHERE score_run_id=%s", (run_id,)) == "PUBLISHED"
+    assert runs.scalar("SELECT preprocessing_version FROM research.scoring_runs") == "canonical-preparation-v5"
+    assert runs.scalar("SELECT request->>'preprocessingVersion' FROM research.scoring_runs") == "canonical-preparation-v5"
+    assert runs.scalar("SELECT m.semantic_version FROM research.scoring_runs r JOIN research.model_versions m USING(model_version_id)") == "1.6.0"
+    assert runs.scalar("SELECT p.implementation_version FROM research.scoring_runs r JOIN research.model_parity_certifications p USING(certification_id)") == "python-flexible-1.6.0"
+    assert runs.count("research.stock_scores") == 12
+    with psycopg.connect(runs.database) as connection:
+        assert reproduce_document(connection, run_id)["identical"]
 
 
 def crash(_run_id):

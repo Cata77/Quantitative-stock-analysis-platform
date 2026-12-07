@@ -53,7 +53,9 @@ export function CompanyPage() {
             <div className="panel-section stack">
               {momentumOnly && (
                 <p className="notice warn"><strong>Scor numai pe momentum.</strong>{" "}
-                  {data.company.profile && data.company.profile !== "GENERAL"
+                  {data.company.profile === "BANK"
+                    ? <>Lipsește ancora de capital a băncii (CET1 din FR Y-9C sau cerința de capital), așa că formulele Value/Quality nu se aplică; momentumul este normalizat față de tot universul de preț.</>
+                    : data.company.profile && data.company.profile !== "GENERAL"
                     ? <>Profilul contabil „{f.profileLabel(data.company.profile)}” nu este suportat de formulele Value/Quality; momentumul este normalizat față de tot universul de preț.</>
                     : <>Metricile Value și Quality nu au putut fi calculate (vezi motivele din tabelul factorilor).</>}
                   {" "}Rangul global nu se compară direct cu cel al scorurilor complete.</p>
@@ -165,6 +167,8 @@ function normalization(cohort: string | null): string {
   if (!cohort) return f.MISSING;
   if (cohort.startsWith("PRIMARY:")) return `în sector (${cohort.slice(8)})`;
   if (cohort === "PRICE_UNIVERSE") return "tot universul de preț";
+  // Banks have no peer group: their own profile is the primary cohort, not a fallback.
+  if (cohort === "PROFILE:BANK") return `profilul ${f.profileLabel("BANK")}`;
   if (cohort.startsWith("PROFILE:")) return `profilul ${f.profileLabel(cohort.slice(8))} (fallback)`;
   return cohort;
 }

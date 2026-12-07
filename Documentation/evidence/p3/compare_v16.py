@@ -1,12 +1,14 @@
 """Rolled-back comparison of model 1.5.0 (profile mapping v1, preparation v4) and 1.6.0 (profile
 mapping v2, preparation v5) on the same current request over the local database. Nothing is
-persisted: V029 is applied inside the transaction and everything is rolled back at the end.
+persisted: if V029 is not applied yet, it is applied inside the transaction, and everything is
+rolled back at the end.
 
 The SEC mapping of 1.5.0 is SCORING_MODEL_MAPPING_VERSION from .env. 1.6.0 uses the optional
 fourth argument (default: the same value); pass sec-us-gaap-v3 once V030 is applied and an SEC
-collection with that mapping has finished.
+collection with that mapping has finished. The optional fifth argument overrides the 1.5.0 SEC mapping
+(for example sec-us-gaap-v3, to separate the mapping effect from the profile/preparation change).
 
-Usage: python -I compare_v16.py <repo root> <output json> [<knowledge cutoff ISO> [<1.6 SEC mapping>]]
+Usage: python -I compare_v16.py <repo root> <output json> [<knowledge cutoff ISO> [<1.6 SEC mapping> [<1.5 SEC mapping>]]]
 """
 import json
 import statistics
@@ -31,17 +33,20 @@ env = dict(line.split("=", 1) for line in (ROOT / "infrastructure/.env").read_te
            if "=" in line and not line.lstrip().startswith("#"))
 decision = (datetime.fromisoformat(sys.argv[3]) if len(sys.argv) > 3
             else datetime.now(UTC).replace(microsecond=0))
-SEC_V15 = env["SCORING_MODEL_MAPPING_VERSION"]
+SEC_V15 = sys.argv[5] if len(sys.argv) > 5 else env["SCORING_MODEL_MAPPING_VERSION"]
 SEC_V16 = sys.argv[4] if len(sys.argv) > 4 else SEC_V15
 conn = psycopg.connect(host="127.0.0.1", port=6543, dbname=env.get("TIMESCALEDB_DB", "quant_platform"),
                        user=env.get("TIMESCALEDB_USER", "postgres"), password=env["TIMESCALEDB_PASSWORD"])
 result = {"knowledgeCutoff": decision.isoformat(), "secMapping": {"1.5.0": SEC_V15, "1.6.0": SEC_V16}}
 try:
     with conn.cursor() as cur:
-        cur.execute((ROOT / "database-migrations/src/main/resources/db/migration/"
-                     "V029__profile_mapping_v2_bank.sql").read_text(encoding="utf-8"))
         cur.execute("SELECT version, profile_mapping_version_id FROM reference.profile_mapping_versions")
         versions = dict(cur.fetchall())
+        if "sec-sic-profiles-v2" not in versions:  # V029 not applied yet: apply it in-transaction.
+            cur.execute((ROOT / "database-migrations/src/main/resources/db/migration/"
+                         "V029__profile_mapping_v2_bank.sql").read_text(encoding="utf-8"))
+            cur.execute("SELECT version, profile_mapping_version_id FROM reference.profile_mapping_versions")
+            versions = dict(cur.fetchall())
         cur.execute("""SELECT max(session_date) FROM reference.trading_sessions
             WHERE exchange_mic='XNYS' AND NOT holiday AND closes_at<=%s""", (decision,))
         score_date = cur.fetchone()[0]
