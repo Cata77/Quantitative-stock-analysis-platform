@@ -489,7 +489,7 @@ backtesting este CLI. Filtrele europene vin odată cu P6.
   capitalul CET1 cere FR Y-9C (importul FFIEC existent acceptă doar Call Report); asigurătorii
   nu au RBC public (date NAIC licențiate); REIT-urile nu au AFFO și NOI same-store în XBRL.
   Necesită decizii: sursa Y-9C, licența sau ancora alternativă pentru asigurători, formula REIT.
-  - [ ] Bănci prin FR Y-9C (ales la 2026-11-24). Gata: codurile verificate în formularul oficial,
+  - [x] Bănci prin FR Y-9C (ales la 2026-11-24; încheiat la 2026-12-07). Gata: codurile verificate în formularul oficial,
     parserul NIC BHCF, maparea `ffiec-y9c-v1` (V028), teste și importul real al trimestrului
     2026-09-30 (19 holdinguri, 231 de fapte, rata CET1 reconciliată pentru toate;
     [dovezi](evidence/p3/README.md#importul-trimestrului-2026-09-30-2026-11-24)). Rămân:
@@ -518,10 +518,12 @@ backtesting este CLI. Filtrele europene vin odată cu P6.
     modelul; publicarea folosește pregătirea v5 și cere SEC v3 plus profilurile v2; UI-ul afișează
     profilul BANK. Testele trec. V031 este aplicată local, după backupul verificat
     `p3-v031-20261207`. Prima publicație 1.6.0, `950bea6b…` (04.12), se reproduce identic.
-    Publicarea 1.6.0 vine
-    numai după acceptarea comparației.
-- [ ] Validare pe exemple reale și reproducerea publicației în Python (modelul există numai
-  în Python din P2s; paritatea Java/Python nu mai este aplicabilă).
+- [x] Validare pe exemple reale și reproducerea publicației în Python (modelul există numai
+  în Python din P2s; paritatea Java/Python nu mai este aplicabilă). Pentru BANK, încheiat la
+  2026-12-07 pe `950bea6b`: reproducerea și compararea sunt identice, iar `validate_banks.py` confirmă
+  93/93 metrici recalculate, 135/135 inputuri SEC în datele brute și 90/90 fapte Y-9C
+  ([dovezi](evidence/p3/README.md#validarea-băncilor-pe-date-reale-2026-12-07)). Lipsurile rămase
+  sunt ale surselor. Asigurătorii și REIT-urile se validează la activarea lor.
 
 Criteriu de finalizare: fiecare profil activat are date, formule și cazuri
 verificate; profilurile încă nesuportate sunt vizibile și explicate.

@@ -567,6 +567,39 @@ o protecție.
 
 Reproducerea nu demonstrează performanța predictivă: acceptarea istorică rămâne `NOT_EVALUATED`.
 
+### Validarea băncilor pe date reale (2026-12-07)
+
+[`validate_banks.py`](validate_banks.py) verifică, numai prin citire, toate cele 19 bănci ale
+publicației `950bea6b` ([rezultat](bank-validation-20261207.json)):
+
+```powershell
+.esearch-engine\.venv\Scripts\python.exe -I Documentation/evidence/p3/validate_banks.py . Documentation/evidence/p3/bank-validation-20261207.json 950bea6b-b794-410c-bb66-d2c19e2e3db7
+```
+
+| Verificare | Rezultat |
+|---|---|
+| Fiecare metrică publicată, recalculată din inputurile stocate cu formulele manifestului 1.6.0 | 93/93 |
+| Inputuri SEC: fiecare fapt găsit în artefactul `companyfacts` brut (concept, perioadă, valoare, accesiune) | 135/135 |
+| Inputuri SEC: TTM-uri și capitalul comun reconstruite cu aritmetică independentă; emisiunea 0 verificată ca absentă în datele brute | 135/135 |
+| Inputuri FR Y-9C egale cu faptele din `fundamentals.regulatory_facts` | 90/90 |
+
+Metricile lipsă (19 bănci × 6 = 114 posibile, 93 publicate) au cauze identificate în datele sursă,
+nu în formule:
+- **C:** are numai momentum. `companyfacts` SEC nu conține fapte după 10-K-ul din 2025-12-31, deși
+  10-Q-urile din 2026 există; perioada SEC nu se potrivește cu Y-9C din 2026-09-30, deci blocul de
+  reglementare nu se folosește.
+- **Intangibile** (JPM, WFC, CFG, AXP; AXP și goodwill): concepte raportate numai în 10-K, fără un sold
+  comparabil la 2026-09-30 (`NO_UNIQUE_COMPARABLE_BALANCE`). PNC raportează numai impozitul amânat.
+- **Capital comun** (BAC, STT, NTRS): niciun fapt selectat la data bilanțului.
+- **Venit net TTM** (PNC, TFC): PNC fără combinație compatibilă de perioade; TFC raportează numai
+  `ProfitLoss`.
+- **Payout net:** JPM raportează doar dividendele totale (`PaymentsOfDividends`) și pe cele preferențiale;
+  BNY, STT și KEY nu au combinații TTM compatibile; HBAN are emisiuni raportate fără TTM.
+
+Candidați pentru o mapare SEC viitoare, fiecare cu versiune nouă și comparație: dividende comune =
+totale − preferențiale (JPM), `ProfitLoss` pentru venitul net (TFC), capitalul comun la BAC/STT/NTRS.
+Lipsa faptelor 2026 la C este a sursei SEC.
+
 ## Următorii pași P3 propuși
 
 1. ~~Maparea explicită a profilurilor (P3.2)~~: făcută, vezi mai sus.

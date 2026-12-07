@@ -1,0 +1,2641 @@
+{
+ "summary": {
+  "run": "950bea6b-b794-410c-bb66-d2c19e2e3db7",
+  "banks": 19,
+  "formula_checks": 93,
+  "formula_ok": 93,
+  "sec_inputs": 135,
+  "sec_in_raw_artifact": 135,
+  "sec_rebuilt_ok": 135,
+  "regulatory_inputs": 90,
+  "regulatory_ok": 90,
+  "missing": {
+   "cet1": [
+    "C"
+   ],
+   "credit_quality": [
+    "C"
+   ],
+   "roa": [
+    "C",
+    "PNC",
+    "TFC"
+   ],
+   "earnings_yield": [
+    "C"
+   ],
+   "tangible_book": [
+    "AXP",
+    "BAC",
+    "C",
+    "CFG",
+    "JPM",
+    "NTRS",
+    "PNC",
+    "STT",
+    "WFC"
+   ],
+   "net_payout": [
+    "BNY",
+    "C",
+    "HBAN",
+    "JPM",
+    "KEY",
+    "STT"
+   ]
+  }
+ },
+ "banks": [
+  {
+   "symbol": "SYF",
+   "rank": 38,
+   "status": "COMPLETE",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.12851,
+     "recomputed": 0.12851,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.02061,
+     "recomputed": -0.02061,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.027838,
+     "recomputed": 0.027838,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "tangible_book": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "net_payout": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_DIVIDENDS_TTM": {
+     "concepts": [
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_EQUITY": {
+     "concepts": [
+      "PreferredStockValue",
+      "StockholdersEquity"
+     ],
+     "derivation": "PARENT_EQUITY_MINUS_PREFERRED_SAME_FILING_PERIOD_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_REPURCHASES_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "GOODWILL": {
+     "concepts": [
+      "Goodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "INTANGIBLES": {
+     "concepts": [
+      "FiniteLivedIntangibleAssetsNet"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "STOCK_ISSUANCE_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock",
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": "ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCAP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {}
+  },
+  {
+   "symbol": "KEY",
+   "rank": 145,
+   "status": "PARTIAL",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.110817,
+     "recomputed": 0.110817,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.006637,
+     "recomputed": -0.006637,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.011143,
+     "recomputed": 0.011143,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "tangible_book": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_EQUITY": {
+     "concepts": [
+      "PreferredStockValue",
+      "StockholdersEquity"
+     ],
+     "derivation": "PARENT_EQUITY_MINUS_PREFERRED_SAME_FILING_PERIOD_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "GOODWILL": {
+     "concepts": [
+      "Goodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "INTANGIBLES": {
+     "concepts": [
+      "IntangibleAssetsNetExcludingGoodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCAP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {
+    "net_payout": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "COMMON_REPURCHASES_TTM"
+     ],
+     "reported_concepts_last_end": {
+      "FederalFundsPurchasedAndSecuritiesSoldUnderAgreementsToRepurchase": "2026-09-30",
+      "InterestExpenseFederalFundsPurchasedAndSecuritiesSoldUnderAgreementsToRepurchase": "2026-09-30",
+      "InterestExpenseShortTermBorrowingsExcludingFederalFundsAndSecuritiesSoldUnderAgreementsToRepurchase": "2026-09-30",
+      "PaymentsForRepurchaseOfOtherEquity": "2026-09-30",
+      "PaymentsForRepurchaseOfPreferredStockAndPreferenceStock": "2026-09-30",
+      "ProceedsFromSaleOfTreasuryStock": "2025-12-31",
+      "SecuritiesSoldUnderAgreementsToRepurchase": "2026-09-30",
+      "ShareRepurchaseProgramExciseTax": "2026-09-30",
+      "StockRepurchasedDuringPeriodValue": "2026-09-30",
+      "TreasuryStockCommonShares": "2026-09-30",
+      "TreasuryStockCommonValue": "2026-09-30",
+      "TreasuryStockSharesAcquired": "2026-09-30",
+      "TreasuryStockValueAcquiredCostMethod": "2026-09-30"
+     },
+     "diagnostics": {
+      "COMMON_REPURCHASES_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION"
+     }
+    }
+   }
+  },
+  {
+   "symbol": "TFC",
+   "rank": 149,
+   "status": "PARTIAL",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.107163,
+     "recomputed": 0.107163,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.006178,
+     "recomputed": -0.006178,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "tangible_book": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "net_payout": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_DIVIDENDS_TTM": {
+     "concepts": [
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_EQUITY": {
+     "concepts": [
+      "PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount",
+      "StockholdersEquity"
+     ],
+     "derivation": "PARENT_EQUITY_MINUS_PREFERRED_SAME_FILING_PERIOD_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_REPURCHASES_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "GOODWILL": {
+     "concepts": [
+      "Goodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "INTANGIBLES": {
+     "concepts": [
+      "FiniteLivedIntangibleAssetsNet"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "STOCK_ISSUANCE_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock",
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": "ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCAP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {
+    "roa": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "NET_INCOME_TTM"
+     ],
+     "reported_concepts_last_end": {
+      "ProfitLoss": "2026-09-30"
+     },
+     "diagnostics": {
+      "NET_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+     }
+    }
+   }
+  },
+  {
+   "symbol": "COF",
+   "rank": 185,
+   "status": "COMPLETE",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.137857,
+     "recomputed": 0.137857,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.015599,
+     "recomputed": -0.015599,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.016283,
+     "recomputed": 0.016283,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "tangible_book": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "net_payout": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_DIVIDENDS_TTM": {
+     "concepts": [
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_EQUITY": {
+     "concepts": [
+      "PreferredStockValue",
+      "StockholdersEquity"
+     ],
+     "derivation": "PARENT_EQUITY_MINUS_PREFERRED_SAME_FILING_PERIOD_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_REPURCHASES_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "GOODWILL": {
+     "concepts": [
+      "Goodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "INTANGIBLES": {
+     "concepts": [
+      "IntangibleAssetsNetExcludingGoodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "STOCK_ISSUANCE_TTM": {
+     "concepts": [
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCAP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {}
+  },
+  {
+   "symbol": "NTRS",
+   "rank": 193,
+   "status": "PARTIAL",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.124424,
+     "recomputed": 0.124424,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.001588,
+     "recomputed": -0.001588,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.014378,
+     "recomputed": 0.014378,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "net_payout": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_DIVIDENDS_TTM": {
+     "concepts": [
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_REPURCHASES_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "STOCK_ISSUANCE_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock",
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": "ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCWP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {
+    "tangible_book": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "COMMON_EQUITY",
+      "INTANGIBLES"
+     ],
+     "reported_concepts_last_end": {},
+     "diagnostics": {
+      "INTANGIBLES": "NO_SELECTED_CANONICAL_FACT",
+      "COMMON_EQUITY": "NO_SELECTED_CANONICAL_FACT"
+     }
+    }
+   }
+  },
+  {
+   "symbol": "C",
+   "rank": 206,
+   "status": "PARTIAL",
+   "eligible": true,
+   "period_end": "2025-12-31",
+   "formula": {},
+   "sec": {},
+   "regulatory": {},
+   "missing": {
+    "cet1": {
+     "reason": "NOT_IN_RUN",
+     "inputs": [],
+     "reported_concepts_last_end": {},
+     "diagnostics": {}
+    },
+    "credit_quality": {
+     "reason": "NOT_IN_RUN",
+     "inputs": [],
+     "reported_concepts_last_end": {},
+     "diagnostics": {}
+    },
+    "roa": {
+     "reason": "NOT_IN_RUN",
+     "inputs": [],
+     "reported_concepts_last_end": {},
+     "diagnostics": {}
+    },
+    "earnings_yield": {
+     "reason": "NOT_IN_RUN",
+     "inputs": [],
+     "reported_concepts_last_end": {},
+     "diagnostics": {}
+    },
+    "tangible_book": {
+     "reason": "NOT_IN_RUN",
+     "inputs": [],
+     "reported_concepts_last_end": {},
+     "diagnostics": {}
+    },
+    "net_payout": {
+     "reason": "NOT_IN_RUN",
+     "inputs": [
+      "COMMON_DIVIDENDS_TTM",
+      "STOCK_ISSUANCE_TTM"
+     ],
+     "reported_concepts_last_end": {
+      "CommonStockDividendsPerShareDeclared": "2025-12-31",
+      "DividendIncomeOperating": "2025-12-31",
+      "DividendsPreferredStock": "2025-12-31",
+      "InterestAndDividendIncomeOperating": "2025-12-31",
+      "OtherInterestAndDividendIncome": "2025-12-31",
+      "PaymentsOfDividends": "2025-12-31"
+     },
+     "diagnostics": {
+      "STOCK_ISSUANCE_TTM": "NO_SELECTED_CANONICAL_FACT",
+      "COMMON_DIVIDENDS_TTM": "NO_SELECTED_CANONICAL_FACT"
+     }
+    }
+   }
+  },
+  {
+   "symbol": "BAC",
+   "rank": 223,
+   "status": "PARTIAL",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.108963,
+     "recomputed": 0.108963,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.005977,
+     "recomputed": -0.005977,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.009439,
+     "recomputed": 0.009439,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "net_payout": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_DIVIDENDS_TTM": {
+     "concepts": [
+      "DividendsCommonStockCash"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_REPURCHASES_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "STOCK_ISSUANCE_TTM": {
+     "concepts": [
+      "DividendsCommonStockCash",
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": "ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCWP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {
+    "tangible_book": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "COMMON_EQUITY"
+     ],
+     "reported_concepts_last_end": {},
+     "diagnostics": {
+      "COMMON_EQUITY": "NO_SELECTED_CANONICAL_FACT"
+     }
+    }
+   }
+  },
+  {
+   "symbol": "MTB",
+   "rank": 239,
+   "status": "COMPLETE",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.10157,
+     "recomputed": 0.10157,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.013745,
+     "recomputed": -0.013745,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.01397,
+     "recomputed": 0.01397,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "tangible_book": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "net_payout": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_DIVIDENDS_TTM": {
+     "concepts": [
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_EQUITY": {
+     "concepts": [
+      "PreferredStockValue",
+      "StockholdersEquity"
+     ],
+     "derivation": "PARENT_EQUITY_MINUS_PREFERRED_SAME_FILING_PERIOD_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_REPURCHASES_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "GOODWILL": {
+     "concepts": [
+      "Goodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "INTANGIBLES": {
+     "concepts": [
+      "FiniteLivedIntangibleAssetsNet"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "STOCK_ISSUANCE_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock",
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": "ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCAP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {}
+  },
+  {
+   "symbol": "RF",
+   "rank": 266,
+   "status": "COMPLETE",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.10839,
+     "recomputed": 0.10839,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.008583,
+     "recomputed": -0.008583,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.014198,
+     "recomputed": 0.014198,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "tangible_book": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "net_payout": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_DIVIDENDS_TTM": {
+     "concepts": [
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_EQUITY": {
+     "concepts": [
+      "PreferredStockValueOutstanding",
+      "StockholdersEquity"
+     ],
+     "derivation": "PARENT_EQUITY_MINUS_PREFERRED_SAME_FILING_PERIOD_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_REPURCHASES_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "GOODWILL": {
+     "concepts": [
+      "Goodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "INTANGIBLES": {
+     "concepts": [
+      "IntangibleAssetsNetExcludingGoodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "STOCK_ISSUANCE_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock",
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": "ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCAP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {}
+  },
+  {
+   "symbol": "JPM",
+   "rank": 278,
+   "status": "PARTIAL",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.139676,
+     "recomputed": 0.139676,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.007397,
+     "recomputed": -0.007397,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.013672,
+     "recomputed": 0.013672,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCWP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {
+    "tangible_book": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "INTANGIBLES"
+     ],
+     "reported_concepts_last_end": {
+      "AmortizationOfIntangibleAssets": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAccumulatedAmortization": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseNextTwelveMonths": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseYearFive": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseYearFour": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseYearThree": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseYearTwo": "2025-12-31",
+      "FiniteLivedIntangibleAssetsNet": "2025-12-31",
+      "IndefiniteLivedIntangibleAssetsExcludingGoodwill": "2025-12-31",
+      "IntangibleAssetsGrossExcludingGoodwill": "2025-12-31"
+     },
+     "diagnostics": {
+      "INTANGIBLES": "NO_UNIQUE_COMPARABLE_BALANCE"
+     }
+    },
+    "net_payout": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "COMMON_DIVIDENDS_TTM",
+      "STOCK_ISSUANCE_TTM"
+     ],
+     "reported_concepts_last_end": {
+      "CommonStockDividendsPerShareDeclared": "2026-09-30",
+      "DividendsPreferredStock": "2026-09-30",
+      "PaymentsOfDividends": "2026-09-30"
+     },
+     "diagnostics": {
+      "STOCK_ISSUANCE_TTM": "NO_SELECTED_CANONICAL_FACT",
+      "COMMON_DIVIDENDS_TTM": "NO_SELECTED_CANONICAL_FACT"
+     }
+    }
+   }
+  },
+  {
+   "symbol": "STT",
+   "rank": 279,
+   "status": "PARTIAL",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.109773,
+     "recomputed": 0.109773,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.005902,
+     "recomputed": -0.005902,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.009517,
+     "recomputed": 0.009517,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCWP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {
+    "tangible_book": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "COMMON_EQUITY"
+     ],
+     "reported_concepts_last_end": {},
+     "diagnostics": {
+      "COMMON_EQUITY": "NO_SELECTED_CANONICAL_FACT"
+     }
+    },
+    "net_payout": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "COMMON_DIVIDENDS_TTM",
+      "STOCK_ISSUANCE_TTM"
+     ],
+     "reported_concepts_last_end": {
+      "CommonStockDividendsPerShareDeclared": "2026-09-30",
+      "DividendsCommonStock": "2026-09-30",
+      "DividendsCommonStockCash": "2026-09-30",
+      "DividendsPreferredStockCash": "2026-09-30",
+      "InterestAndDividendIncomeOperating": "2026-09-30",
+      "PaymentsOfDividends": "2026-09-30",
+      "PreferredStockDividendsIncomeStatementImpact": "2026-09-30",
+      "StockIssuedDuringPeriodValueNewIssues": "2026-09-30",
+      "StockIssuedDuringPeriodValueStockOptionsExercised": "2026-09-30"
+     },
+     "diagnostics": {
+      "STOCK_ISSUANCE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+      "COMMON_DIVIDENDS_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION"
+     }
+    }
+   }
+  },
+  {
+   "symbol": "PNC",
+   "rank": 327,
+   "status": "PARTIAL",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.098146,
+     "recomputed": 0.098146,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.00765,
+     "recomputed": -0.00765,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "net_payout": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_DIVIDENDS_TTM": {
+     "concepts": [
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_REPURCHASES_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "STOCK_ISSUANCE_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock",
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": "ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCAP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {
+    "roa": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "NET_INCOME_TTM"
+     ],
+     "reported_concepts_last_end": {
+      "NetIncomeLoss": "2026-09-30",
+      "ProfitLoss": "2026-09-30"
+     },
+     "diagnostics": {
+      "NET_INCOME_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION"
+     }
+    },
+    "tangible_book": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "INTANGIBLES"
+     ],
+     "reported_concepts_last_end": {
+      "DeferredTaxLiabilitiesGoodwillAndIntangibleAssets": "2025-12-31"
+     },
+     "diagnostics": {
+      "INTANGIBLES": "NO_SELECTED_CANONICAL_FACT"
+     }
+    }
+   }
+  },
+  {
+   "symbol": "HBAN",
+   "rank": 328,
+   "status": "PARTIAL",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.10112,
+     "recomputed": 0.10112,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.011236,
+     "recomputed": -0.011236,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.009999,
+     "recomputed": 0.009999,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "tangible_book": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_EQUITY": {
+     "concepts": [
+      "PreferredStockValue",
+      "StockholdersEquity"
+     ],
+     "derivation": "PARENT_EQUITY_MINUS_PREFERRED_SAME_FILING_PERIOD_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "GOODWILL": {
+     "concepts": [
+      "Goodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "INTANGIBLES": {
+     "concepts": [
+      "FiniteLivedIntangibleAssetsNet"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCAP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {
+    "net_payout": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "COMMON_REPURCHASES_TTM",
+      "STOCK_ISSUANCE_TTM"
+     ],
+     "reported_concepts_last_end": {
+      "PaymentsForRepurchaseOfCommonStock": "2026-09-30",
+      "PaymentsForRepurchaseOfPreferredStockAndPreferenceStock": "2025-12-31",
+      "SecuritiesSoldUnderAgreementsToRepurchaseFairValueOfCollateral": "2026-09-30",
+      "StockIssuedDuringPeriodSharesStockOptionsExercised": "2025-12-31",
+      "StockIssuedDuringPeriodValueAcquisitions": "2025-12-31",
+      "StockIssuedDuringPeriodValueConversionOfConvertibleSecurities": "2026-09-30",
+      "StockIssuedDuringPeriodValueNewIssues": "2025-12-31",
+      "StockRepurchasedAndRetiredDuringPeriodValue": "2026-09-30",
+      "TreasuryStockCommonShares": "2026-09-30",
+      "TreasuryStockCommonValue": "2026-09-30"
+     },
+     "diagnostics": {
+      "STOCK_ISSUANCE_TTM": "NO_SELECTED_CANONICAL_FACT",
+      "COMMON_REPURCHASES_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION"
+     }
+    }
+   }
+  },
+  {
+   "symbol": "WFC",
+   "rank": 342,
+   "status": "PARTIAL",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.10032,
+     "recomputed": 0.10032,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.009588,
+     "recomputed": -0.009588,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.010645,
+     "recomputed": 0.010645,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "net_payout": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_DIVIDENDS_TTM": {
+     "concepts": [
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_REPURCHASES_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "STOCK_ISSUANCE_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock",
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": "ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCWP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {
+    "tangible_book": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "INTANGIBLES"
+     ],
+     "reported_concepts_last_end": {},
+     "diagnostics": {
+      "INTANGIBLES": "NO_UNIQUE_COMPARABLE_BALANCE"
+     }
+    }
+   }
+  },
+  {
+   "symbol": "USB",
+   "rank": 375,
+   "status": "COMPLETE",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.108276,
+     "recomputed": 0.108276,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.012941,
+     "recomputed": -0.012941,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.01197,
+     "recomputed": 0.01197,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "tangible_book": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "net_payout": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_DIVIDENDS_TTM": {
+     "concepts": [
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_EQUITY": {
+     "concepts": [
+      "PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount",
+      "StockholdersEquity"
+     ],
+     "derivation": "PARENT_EQUITY_MINUS_PREFERRED_SAME_FILING_PERIOD_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_REPURCHASES_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "GOODWILL": {
+     "concepts": [
+      "Goodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "INTANGIBLES": {
+     "concepts": [
+      "IntangibleAssetsNetExcludingGoodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "STOCK_ISSUANCE_TTM": {
+     "concepts": [
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCAP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {}
+  },
+  {
+   "symbol": "CFG",
+   "rank": 376,
+   "status": "PARTIAL",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.105345,
+     "recomputed": 0.105345,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.013606,
+     "recomputed": -0.013606,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.009921,
+     "recomputed": 0.009921,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "net_payout": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_DIVIDENDS_TTM": {
+     "concepts": [
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_REPURCHASES_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "STOCK_ISSUANCE_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock",
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "derivation": "ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCAP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {
+    "tangible_book": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "INTANGIBLES"
+     ],
+     "reported_concepts_last_end": {
+      "AmortizationOfIntangibleAssets": "2025-12-31",
+      "DeferredTaxLiabilitiesGoodwillAndIntangibleAssetsIntangibleAssets": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAccumulatedAmortization": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseNextTwelveMonths": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseYearFive": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseYearFour": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseYearThree": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseYearTwo": "2025-12-31",
+      "FiniteLivedIntangibleAssetsGross": "2025-12-31",
+      "FiniteLivedIntangibleAssetsNet": "2025-12-31",
+      "OtherIntangibleAssetsNet": "2026-09-30"
+     },
+     "diagnostics": {
+      "INTANGIBLES": "NO_UNIQUE_COMPARABLE_BALANCE"
+     }
+    }
+   }
+  },
+  {
+   "symbol": "AXP",
+   "rank": 423,
+   "status": "PARTIAL",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.108631,
+     "recomputed": 0.108631,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.005794,
+     "recomputed": -0.005794,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.040327,
+     "recomputed": 0.040327,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "net_payout": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_DIVIDENDS_TTM": {
+     "concepts": [
+      "DividendsCommonStockCash"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_REPURCHASES_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "STOCK_ISSUANCE_TTM": {
+     "concepts": [
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCAP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {
+    "tangible_book": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "GOODWILL",
+      "INTANGIBLES"
+     ],
+     "reported_concepts_last_end": {
+      "AmortizationOfIntangibleAssets": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAccumulatedAmortization": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseAfterYearFive": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseNextTwelveMonths": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseYearFive": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseYearFour": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseYearThree": "2025-12-31",
+      "FiniteLivedIntangibleAssetsAmortizationExpenseYearTwo": "2025-12-31",
+      "FiniteLivedIntangibleAssetsGross": "2025-12-31",
+      "FiniteLivedIntangibleAssetsNet": "2025-12-31",
+      "Goodwill": "2025-12-31"
+     },
+     "diagnostics": {
+      "GOODWILL": "NO_UNIQUE_COMPARABLE_BALANCE",
+      "INTANGIBLES": "NO_UNIQUE_COMPARABLE_BALANCE"
+     }
+    }
+   }
+  },
+  {
+   "symbol": "BNY",
+   "rank": 440,
+   "status": "PARTIAL",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.109563,
+     "recomputed": 0.109563,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.000394,
+     "recomputed": -0.000394,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.013787,
+     "recomputed": 0.013787,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "tangible_book": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_EQUITY": {
+     "concepts": [
+      "PreferredStockValue",
+      "StockholdersEquity"
+     ],
+     "derivation": "PARENT_EQUITY_MINUS_PREFERRED_SAME_FILING_PERIOD_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "GOODWILL": {
+     "concepts": [
+      "Goodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "INTANGIBLES": {
+     "concepts": [
+      "IntangibleAssetsNetExcludingGoodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCWP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {
+    "net_payout": {
+     "reason": "NOT_REPORTED",
+     "inputs": [
+      "COMMON_DIVIDENDS_TTM"
+     ],
+     "reported_concepts_last_end": {
+      "CommonStockDividendsPerShareCashPaid": "2026-09-30",
+      "DividendsPreferredStock": "2026-09-30",
+      "IncrementalCommonSharesAttributableToParticipatingNonvestedSharesWithNonForfeitableDividendRights": "2025-12-31",
+      "InterestAndDividendIncomeOperating": "2026-09-30",
+      "InterestAndDividendIncomeSecurities": "2026-09-30",
+      "PaymentsOfDividends": "2026-09-30",
+      "PaymentsOfDividendsCommonStock": "2025-12-31",
+      "PaymentsOfDividendsPreferredStockAndPreferenceStock": "2025-12-31",
+      "PreferredStockDividendsIncomeStatementImpact": "2026-09-30"
+     },
+     "diagnostics": {
+      "COMMON_DIVIDENDS_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION"
+     }
+    }
+   }
+  },
+  {
+   "symbol": "FITB",
+   "rank": 462,
+   "status": "COMPLETE",
+   "eligible": true,
+   "period_end": "2026-09-30",
+   "formula": {
+    "cet1": {
+     "published": 0.100302,
+     "recomputed": 0.100302,
+     "ok": true
+    },
+    "credit_quality": {
+     "published": -0.008575,
+     "recomputed": -0.008575,
+     "ok": true
+    },
+    "roa": {
+     "published": 0.00997,
+     "recomputed": 0.00997,
+     "ok": true
+    },
+    "earnings_yield": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "tangible_book": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    },
+    "net_payout": {
+     "published": "REDACTED",
+     "recomputed": "REDACTED",
+     "ok": true
+    }
+   },
+   "sec": {
+    "COMMON_DIVIDENDS_TTM": {
+     "concepts": [
+      "DividendsCommonStockCash"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_EQUITY": {
+     "concepts": [
+      "PreferredStockValue",
+      "StockholdersEquity"
+     ],
+     "derivation": "PARENT_EQUITY_MINUS_PREFERRED_SAME_FILING_PERIOD_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "COMMON_REPURCHASES_TTM": {
+     "concepts": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "GOODWILL": {
+     "concepts": [
+      "Goodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "INTANGIBLES": {
+     "concepts": [
+      "IntangibleAssetsNetExcludingGoodwill"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_COMMON_TTM": {
+     "concepts": [
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "NET_INCOME_TTM": {
+     "concepts": [
+      "NetIncomeLoss"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "STOCK_ISSUANCE_TTM": {
+     "concepts": [
+      "DividendsCommonStockCash",
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "derivation": "ASSUMED_ZERO_NO_COMMON_ISSUANCE_REPORTED_V1",
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    },
+    "TOTAL_ASSETS_PRIOR": {
+     "concepts": [
+      "Assets"
+     ],
+     "derivation": null,
+     "in_raw_artifact": true,
+     "rebuilt_ok": true
+    }
+   },
+   "regulatory": {
+    "CET1_CAPITAL": {
+     "concept": "BHCAP859",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "GROSS_LOANS": {
+     "concept": "BHCK2122",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "NONACCRUAL_LOANS": {
+     "concept": "BHCK1403",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "PAST_DUE_90_LOANS": {
+     "concept": "BHCK1407",
+     "period_end": "2026-09-30",
+     "ok": true
+    },
+    "RISK_WEIGHTED_ASSETS": {
+     "concept": "BHCAA223",
+     "period_end": "2026-09-30",
+     "ok": true
+    }
+   },
+   "missing": {}
+  }
+ ]
+}
