@@ -3,7 +3,8 @@
     "1.3.0": "c92776898dc572ffdb8da5310fe247b0d5a29dc169675e7ee132df6194d6e2cf",
     "1.4.0": "6eba49f0785ae1fd6d311461e2952cf139dc1f8054042103cea4c23f83fa9c53",
     "1.5.0": "58a1c2c213fa687b6e1c45c9525ce456243395ef3bbe5b9b24a6caa5b45f6de5",
-    "1.6.0": "1aa15a94f880b191a05f1766c962e781640dc25c101e68b4ad85cd9d1abaeed6"
+    "1.6.0": "34027687083c5dc6bd6274fd25bcfa0546ea4cc4649d62d4e4df4aa45f1359d9",
+    "1.7.0": "7de357ea0ef85a4d8fed526273b19e90fb471a4c9448a61078e3d0e60e22d819"
   },
   "files": {
     "database-migrations/src/main/resources/db/migration/V020__audited_input_reviews.sql": "8a7b6ca6b81804eda0071aa155e9f56cbffbcd470f3a43d00a92fd72dfec5858",
@@ -40,6 +41,9 @@
     "research-engine/fixtures/model-v1.6/build_fixture.py": "1d5c11455a32573472645ee555a4ca441afcf76dc8889a111e3cf3d5e9f1ae50",
     "research-engine/fixtures/model-v1.6/expected.json": "53b26be89be139be00b76b8b139dbc0c5401186e6ba43a4e157898ae64b87db8",
     "research-engine/fixtures/model-v1.6/prepared.json": "42ba8254baba462678aa548d15b262a7e0b44c9335378c99e6d8a53d963b989a",
+    "research-engine/fixtures/model-v1.7/build_fixture.py": "f0bb81fdc6b3dae967c08fac6aa780271bff038897b73d90eb939357752ff6d7",
+    "research-engine/fixtures/model-v1.7/expected.json": "110c3da8b86b546598336a4743ca18328e599366b654a2cccfadc5e1c3c0ccb9",
+    "research-engine/fixtures/model-v1.7/prepared.json": "42ba8254baba462678aa548d15b262a7e0b44c9335378c99e6d8a53d963b989a",
     "research-engine/fixtures/model-v1/edge-cases.json": "73e8903c2890bb47e87b8f919fd6faacf4ad5d72960e680215690338ab0a48c7",
     "research-engine/fixtures/model-v1/expected.json": "85193ab6f18fe1a85ba30c0ff8de82f1f34ec889ba8dd5f0ec801cb503123b66",
     "research-engine/fixtures/model-v1/inputs.json": "64a53c4bb007247276bc8515f66c0e4fa31ce97110c1262bafcfadb8514998e4",
@@ -49,10 +53,10 @@
     "research-engine/fixtures/preparation-v4/canonical.json": "27cc646baa23ce3f9b90bd088beeca0fc2d3fcf883b83e53e154ae43cfcd1953",
     "research-engine/src/quant_research/flexible_comparison.py": "f517acb2fafb9b4be8c8a3777c05d36d630d7c5c43f9f54318ae643a26ac9fea",
     "research-engine/src/quant_research/model/__init__.py": "4fe769c31ece5ca1e52bc8ff6fd7e5440c2700a9fa1f3d770ed3396c0a656631",
-    "research-engine/src/quant_research/model/bank.py": "442a294c516dcc7effc46940f821886ace0df163f5df0acf354291eb47e61bd9",
+    "research-engine/src/quant_research/model/bank.py": "5fb7e67a42f15cda8ad7580f158008c6c526d5f90c8978181527b80a6f3a4abd",
     "research-engine/src/quant_research/model/cli.py": "f3ac4cf8853249f61365885d35164e240094a995a30dce4f7d12fdd9e2796976",
     "research-engine/src/quant_research/model/engine.py": "5d731b6b4e2cd7ba02dd0e437f7eef828a5409aca14ed668bdac3511b4b82a60",
-    "research-engine/src/quant_research/model/flexible.py": "376cb1c58dfba096f84cccc4730a9683b6c5d49a0f25279ea17e0f33defd4619",
+    "research-engine/src/quant_research/model/flexible.py": "8495f5f8bb83323e2df58b8ee26b6717ad9322812d3d4f89d80dc8b86b2975e9",
     "research-engine/src/quant_research/model/flexible/manifest.canonical.json": "c92776898dc572ffdb8da5310fe247b0d5a29dc169675e7ee132df6194d6e2cf",
     "research-engine/src/quant_research/model/flexible/manifest.json": "13dc6e0f205290a0efa474ec16514247a79aa0e3c83e8660d67ca2807f09630d",
     "research-engine/src/quant_research/model/flexible_v14/manifest.canonical.json": "6eba49f0785ae1fd6d311461e2952cf139dc1f8054042103cea4c23f83fa9c53",
@@ -64,18 +68,22 @@
     "research-engine/src/quant_research/model/flexible_v16/manifest.canonical.json": "34027687083c5dc6bd6274fd25bcfa0546ea4cc4649d62d4e4df4aa45f1359d9",
     "research-engine/src/quant_research/model/flexible_v16/manifest.json": "c1bf8eeb62ac0a41da2b56cffb8ee973f9ad2e2a0f45de45b72ad35a111e52fe",
     "research-engine/src/quant_research/model/flexible_v16/manifest.sha256": "183461d0faf1803d8229809ab9ef39a03e060856bddd428c0800a668d772201d",
+    "research-engine/src/quant_research/model/flexible_v17/manifest.canonical.json": "7de357ea0ef85a4d8fed526273b19e90fb471a4c9448a61078e3d0e60e22d819",
+    "research-engine/src/quant_research/model/flexible_v17/manifest.json": "57692e77affc48773fafc637272340c6c7cf59fb751c1459e003232f35feab1f",
+    "research-engine/src/quant_research/model/flexible_v17/manifest.sha256": "ae97e11f304067adefde18531b7f13331d15aa4ec4712627805ba4b22cfd5c1a",
     "research-engine/src/quant_research/model/freeze.py": "a456678cb56e3acef7a6a7a60712ffc3a57f57db4cb9ae6049f2473e1ae9eedc",
     "research-engine/src/quant_research/model/manifest.json": "b70c96e6535c1458d51127f95e1f64a7940d4e5c3329dceb3b2afeba6131ba1c",
     "research-engine/src/quant_research/model/manifest.py": "78a59672d633a354bdf36b62e4f331b4355503926a0cc96677475c878978d3af",
     "research-engine/src/quant_research/model/manifest.schema.json": "2f9f3cec2e848be8562716c290332de23f7f598f5d2126e0ae0da11e3964875a",
     "research-engine/src/quant_research/model/manifest.sha256": "6a2745d84f017e395abb1c1be65746085c32099c8b24dc95a76ecb4c64d0ecdd",
-    "research-engine/src/quant_research/model/periods.py": "9d54fa8cf2c3e39e98380bf1bfcd1649eefc99a343296e7abbbe2fe73b3ca92a",
+    "research-engine/src/quant_research/model/periods.py": "9085f5b6efde39ecb87ce4fb6e8489d13086e19ae3297820ed01bf9cc072e49a",
     "research-engine/src/quant_research/model/preparation.py": "5fe266c5c8b979acf4e58e10928421c0d1c990447aa9b5dae414d9c7ba2cfb11",
     "research-engine/src/quant_research/publication/sql/current-collection-outcomes.sql": "a1d0a0ca771b6828e48ee442aefa6f8bb61952246bb514d5eae4e62ea7481727",
-    "research-engine/src/quant_research/publication/sql/scoring-inputs.sql": "e0f82a822c0de5278014c2180a6cb564fe3e1f1e72bcf8daedece43191eca461",
+    "research-engine/src/quant_research/publication/sql/scoring-inputs.sql": "e9161f27a38a25fe49d7a428305637d63be94b328e5edfd70c850e2687ff967a",
     "research-engine/src/quant_research/publication_audit.py": "9c7490930a98fb1e27961ad54cbd158581370cc8807e7bbb0abae0d258a9c045",
     "research-engine/tests/model_fixtures.py": "8e10f66cee97e9b4eb7dbf491d2e961df7805306be504be7bea6221f0695cd0f",
     "research-engine/tests/test_bank_model.py": "e601cb460a4c1932bc56d418ecc3c588a1bd382035819c255843f702bf21e036",
+    "research-engine/tests/test_bank_v6.py": "a23f073e176f8e315a4c6f295309dcd40626fa913a64dfd21be8c48a63362ce0",
     "research-engine/tests/test_flexible_model.py": "4b04bea7412873bec9b310f4273098e517eebda44f3fcd7243d8c2c92771e023",
     "research-engine/tests/test_model.py": "b58eec8b619cee722cdb436482aabf2200e8c521284bd4dfcb491d277fbec2c1",
     "research-engine/tests/test_model_periods.py": "ab3d9a39f7c55441b3cb087617b9a98572e47e4ebb0fd7f4d5493293dcfd6ed9",
@@ -279,6 +287,58 @@
           "after": "e601cb460a4c1932bc56d418ecc3c588a1bd382035819c255843f702bf21e036"
         }
       }
+    },
+    "model_1_7_0": {
+      "date": "2026-12-07",
+      "reason": "P3 banks, unpublished candidate 1.7.0 (user decision 2026-12-07): preparation v6 takes the BANK accounting inputs (total assets, common equity, goodwill, other intangibles, net income, preferred and common dividends declared) from the FR Y-9C of the listed holding company (mapping ffiec-y9c-v2, V032) at its latest report date, which dates the row; SEC repurchases and issuance TTM are rebuilt at that date (HI-A item 8 omits retired repurchases). Model 1.7.0 scores exactly as 1.6.0 (same profiles, formulas, preprocessing and weights); its golden fixture is the 1.6.0 prepared rows. The input query reads the regulatory facts of the request mapping (ffiec-y9c-v1 by default, so stored requests rebuild identically). bank.py keeps v5 behaviour (anchor code factored into helpers). additional_models 1.6.0 corrected to its published manifest checksum (it still held the first candidate value 1aa15a94f880b191a05f1766c962e781640dc25c101e68b4ad85cd9d1abaeed6).",
+      "previous_freeze": "../model-v1.7-freeze-archive/freeze-before-model-1-7.json",
+      "previous_source_tree_sha256": "6a3b02d212f24cf371032bf2533c14c5ed668de1499fc013d76d521c9254648d",
+      "files": {
+        "research-engine/fixtures/model-v1.7/build_fixture.py": {
+          "before": null,
+          "after": "f0bb81fdc6b3dae967c08fac6aa780271bff038897b73d90eb939357752ff6d7"
+        },
+        "research-engine/fixtures/model-v1.7/expected.json": {
+          "before": null,
+          "after": "110c3da8b86b546598336a4743ca18328e599366b654a2cccfadc5e1c3c0ccb9"
+        },
+        "research-engine/fixtures/model-v1.7/prepared.json": {
+          "before": null,
+          "after": "42ba8254baba462678aa548d15b262a7e0b44c9335378c99e6d8a53d963b989a"
+        },
+        "research-engine/src/quant_research/model/bank.py": {
+          "before": "442a294c516dcc7effc46940f821886ace0df163f5df0acf354291eb47e61bd9",
+          "after": "5fb7e67a42f15cda8ad7580f158008c6c526d5f90c8978181527b80a6f3a4abd"
+        },
+        "research-engine/src/quant_research/model/flexible.py": {
+          "before": "376cb1c58dfba096f84cccc4730a9683b6c5d49a0f25279ea17e0f33defd4619",
+          "after": "8495f5f8bb83323e2df58b8ee26b6717ad9322812d3d4f89d80dc8b86b2975e9"
+        },
+        "research-engine/src/quant_research/model/flexible_v17/manifest.canonical.json": {
+          "before": null,
+          "after": "7de357ea0ef85a4d8fed526273b19e90fb471a4c9448a61078e3d0e60e22d819"
+        },
+        "research-engine/src/quant_research/model/flexible_v17/manifest.json": {
+          "before": null,
+          "after": "57692e77affc48773fafc637272340c6c7cf59fb751c1459e003232f35feab1f"
+        },
+        "research-engine/src/quant_research/model/flexible_v17/manifest.sha256": {
+          "before": null,
+          "after": "ae97e11f304067adefde18531b7f13331d15aa4ec4712627805ba4b22cfd5c1a"
+        },
+        "research-engine/src/quant_research/model/periods.py": {
+          "before": "9d54fa8cf2c3e39e98380bf1bfcd1649eefc99a343296e7abbbe2fe73b3ca92a",
+          "after": "9085f5b6efde39ecb87ce4fb6e8489d13086e19ae3297820ed01bf9cc072e49a"
+        },
+        "research-engine/src/quant_research/publication/sql/scoring-inputs.sql": {
+          "before": "e0f82a822c0de5278014c2180a6cb564fe3e1f1e72bcf8daedece43191eca461",
+          "after": "e9161f27a38a25fe49d7a428305637d63be94b328e5edfd70c850e2687ff967a"
+        },
+        "research-engine/tests/test_bank_v6.py": {
+          "before": null,
+          "after": "a23f073e176f8e315a4c6f295309dcd40626fa913a64dfd21be8c48a63362ce0"
+        }
+      }
     }
   },
   "manifest_sha256": "b3b36a0a46e97f953652c63a774f34c64b1f4f66076d95e4362f4d4ca0183839",
@@ -287,5 +347,5 @@
   "preprocessing_version": "canonical-preparation-v3",
   "source_base_commit": "45e410955b7483d0f05bab1617692f3413630671",
   "source_commit_note": "P2 preparation revision; legacy source files preserved relative to model-v1.2-profiles-v1-archive. Historical test remains closed.",
-  "source_tree_sha256": "6a3b02d212f24cf371032bf2533c14c5ed668de1499fc013d76d521c9254648d"
+  "source_tree_sha256": "985b66c5c065ef9249037c17da57cfb2a668760bbc0891a5dce346424536f1d2"
 }

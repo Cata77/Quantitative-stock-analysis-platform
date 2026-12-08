@@ -117,7 +117,8 @@ def _assumed_zero_issuance(row: dict, item: dict, cutoff: str, mapping: str | No
         "source_ids": sorted({s for p in payouts for s in p["source_ids"]}),
         "available_at": max((p["available_at"] for p in payouts), key=timestamp),
         "observed_at": max((p["observed_at"] for p in payouts), key=timestamp),
-        "filed_date": max(p["filed_date"] for p in payouts),
+        # FR Y-9C dividends (preparation v6) carry no SEC filing date; the repurchases do.
+        "filed_date": max(p["filed_date"] for p in payouts if "filed_date" in p),
         "period_end": end,
         "derivation": ASSUMED_ZERO_ISSUANCE,
     }
@@ -146,10 +147,7 @@ def enrich_bank(row: dict, item: dict, cutoff: str, policy: dict,
         return
     _common_equity(row, item, cutoff)
     _assumed_zero_issuance(row, item, cutoff, mapping, policy)
-    limit = timestamp(cutoff)
-    facts = [f for f in item.get("regulatory") or []
-             if f["value"] is not None and timestamp(f["availableAt"]) <= limit
-             and timestamp(f["observedAt"]) <= limit and f["periodEnd"] <= row["score_date"]]
+    facts = _visible(row, item, cutoff)
     diagnostics = row.setdefault("preparation_diagnostics", {})
     if not facts:
         diagnostics["REGULATORY_ANCHOR"] = "NO_REGULATORY_FACTS_AT_CUTOFF"
@@ -157,12 +155,34 @@ def enrich_bank(row: dict, item: dict, cutoff: str, policy: dict,
     periods = sorted({f["periodEnd"] for f in facts})
     # The engine compares balances with the SEC balance date; prefer the same quarter.
     period = row["period_end"] if row["period_end"] in periods else periods[-1]
+    by = _period(facts, period)
+    if by is None:
+        diagnostics["REGULATORY_ANCHOR"] = "AMBIGUOUS_REGULATORY_FACTS"
+        return
+    _anchor(row, by, period, policy)
+
+
+def _visible(row: dict, item: dict, cutoff: str) -> list[dict]:
+    """Regulatory facts known at the cutoff for periods up to the score date."""
+    limit = timestamp(cutoff)
+    return [f for f in item.get("regulatory") or []
+            if f["value"] is not None and timestamp(f["availableAt"]) <= limit
+            and timestamp(f["observedAt"]) <= limit and f["periodEnd"] <= row["score_date"]]
+
+
+def _period(facts: list[dict], period: str) -> dict | None:
+    """Facts of one report date by metric; None when a metric appears twice."""
     selected = [f for f in facts if f["periodEnd"] == period]
     metrics = [f["metric"] for f in selected]
     if len(metrics) != len(set(metrics)):
-        diagnostics["REGULATORY_ANCHOR"] = "AMBIGUOUS_REGULATORY_FACTS"
-        return
-    by = {f["metric"]: f for f in selected}
+        return None
+    return {f["metric"]: f for f in selected}
+
+
+def _anchor(row: dict, by: dict, period: str, policy: dict) -> None:
+    """CET1 anchor, credit balances and the dated CET1 requirement of one report date."""
+    diagnostics = row.setdefault("preparation_diagnostics", {})
+    selected = list(by.values())
     values, provenance = row["values"], row["provenance"]
     # Item 19: column A for standardized holding companies, column B for advanced approaches
     # ones ("item 19, column A or B, as applicable"); the ratio uses standardized RWA (46.a).
@@ -211,3 +231,165 @@ def enrich_bank(row: dict, item: dict, cutoff: str, policy: dict,
     row["profile_supported"] = capital is not None and "RISK_WEIGHTED_ASSETS" in by
     if not row["profile_supported"]:
         diagnostics["REGULATORY_ANCHOR"] = "MISSING_CET1_CAPITAL_OR_RWA"
+
+
+# Preparation v6 (P3, model 1.7.0, user decision 2026-12-07): the accounting inputs of a BANK row
+# come from the FR Y-9C of the listed holding company (mapping ffiec-y9c-v2), at the latest report
+# date known at the cutoff, so every mapped bank is measured from one source at its CET1 date
+# (Citigroup's SEC companyfacts stop at the 2025 10-K). Repurchases and issuance stay on SEC: the
+# Y-9C reports only treasury purchases without retirement (HI-A item 8), so banks that retire
+# repurchased shares would show none. Their SEC TTM is rebuilt at the Y-9C report date.
+VERSION_V6 = "canonical-preparation-v6"
+POLICY_V6 = {
+    **POLICY,
+    "minimum_rule": "manifest:1.7.0:bank_policy.cet1_minimum",
+    "conservation_buffer_rule": "manifest:1.7.0:bank_policy.capital_conservation_buffer",
+    "regulatory_mapping": "ffiec-y9c-v2",
+}
+Y9C_TTM = "FR_Y9C_YTD_PLUS_PRIOR_YEAR_MINUS_PRIOR_YTD_V1"
+Y9C_COMMON_EQUITY = "FR_Y9C_HOLDING_COMPANY_EQUITY_MINUS_PERPETUAL_PREFERRED_V1"
+Y9C_NET_INCOME_COMMON = "FR_Y9C_NET_INCOME_MINUS_PREFERRED_DIVIDENDS_DECLARED_V1"
+# Engine keys a v6 BANK row takes from the FR Y-9C (balances at the report date, TTM from YTD).
+Y9C_BALANCES = {
+    "TOTAL_ASSETS": "REGULATORY_TOTAL_ASSETS",
+    "GOODWILL": "REGULATORY_GOODWILL",
+    "INTANGIBLES": "REGULATORY_OTHER_INTANGIBLES",
+}
+Y9C_YTD = {
+    "NET_INCOME_TTM": "NET_INCOME_HOLDING_COMPANY_YTD",
+    "COMMON_DIVIDENDS_TTM": "COMMON_DIVIDENDS_DECLARED_YTD",
+}
+SEC_PAYOUT = ("COMMON_REPURCHASES", "STOCK_ISSUANCE")
+# Every accounting key a BANK formula reads; v6 removes the SEC values of these first, so a bank
+# never mixes an SEC balance date with the FR Y-9C report date.
+BANK_ACCOUNTING = (
+    "TOTAL_ASSETS", "TOTAL_ASSETS_PRIOR", "COMMON_EQUITY", "GOODWILL", "INTANGIBLES",
+    "NET_INCOME_TTM", "NET_INCOME_COMMON_TTM", "COMMON_DIVIDENDS_TTM", "COMMON_REPURCHASES_TTM",
+    "STOCK_ISSUANCE_TTM",
+)
+
+
+def _shift_year(day: str, years: int) -> str:
+    value = date.fromisoformat(day)
+    return value.replace(year=value.year + years).isoformat()
+
+
+def _combined(parts: list[tuple[dict, int]], period: str, derivation: str) -> dict:
+    """Evidence of a value combined from FR Y-9C facts, dated at the report date."""
+    return {
+        "value": sum(float(fact["value"]) * sign for fact, sign in parts),
+        "unit": "USD", "source_ids": sorted({fact["factId"] for fact, _ in parts}),
+        "available_at": max((fact["availableAt"] for fact, _ in parts), key=timestamp),
+        "observed_at": max((fact["observedAt"] for fact, _ in parts), key=timestamp),
+        "period_end": period, "availability_basis": "FR_Y9C_REGULATORY_FACT",
+        "source_concept": sorted({fact["concept"] for fact, _ in parts}),
+        "derivation": derivation,
+    }
+
+
+def _y9c_ttm(reports: dict, metric: str, period: str) -> dict | None:
+    """Trailing year from calendar year-to-date amounts (FR Y-9C Schedules HI and HI-A)."""
+    current = reports.get(period, {}).get(metric)
+    if current is None:
+        return None
+    if period[5:] == "12-31":
+        return _combined([(current, 1)], period, Y9C_TTM)
+    year_end = f"{int(period[:4]) - 1}-12-31"
+    annual = reports.get(year_end, {}).get(metric)
+    prior = reports.get(_shift_year(period, -1), {}).get(metric)
+    if annual is None or prior is None:
+        return None
+    return _combined([(current, 1), (annual, 1), (prior, -1)], period, Y9C_TTM)
+
+
+def _put(row: dict, key: str, evidence: dict | None) -> None:
+    if evidence is None:
+        row["preparation_diagnostics"][key] = "FR_Y9C_ITEM_NOT_AVAILABLE"
+        return
+    evidence = dict(evidence)
+    row["values"][key] = evidence.pop("value")
+    row["provenance"][key] = evidence
+
+
+def _sec_payout(row: dict, item: dict, cutoff: str, period: str, mapping: str | None,
+                policy: dict) -> None:
+    """SEC repurchases and issuance TTM at the FR Y-9C report date (v5 rules otherwise)."""
+    from .periods import ttm
+
+    limit = timestamp(cutoff)
+    facts = [f for f in item["facts"]
+             if timestamp(f["availableAt"]) <= limit and timestamp(f["observedAt"]) <= limit
+             and f["end"] <= row["score_date"] and f["unit"] == "USD"]
+    for metric in SEC_PAYOUT:
+        result = ttm(facts, metric, period)
+        if result is not None:
+            evidence = dict(result)
+            row["values"][metric + "_TTM"] = evidence.pop("value")
+            row["provenance"][metric + "_TTM"] = evidence
+        else:
+            row["preparation_diagnostics"][metric + "_TTM"] = "SEC_TTM_NOT_AVAILABLE_AT_FR_Y9C_DATE"
+    # The v5 zero-issuance rule, against the FR Y-9C report date (row period_end is set first).
+    _assumed_zero_issuance(row, item, cutoff, mapping, policy)
+    floor_negative_issuance(row)
+
+
+def enrich_bank_v6(row: dict, item: dict, cutoff: str, policy: dict,
+                   mapping: str | None = None) -> None:
+    """Preparation v6: a BANK row measured from its FR Y-9C at the latest report date."""
+    if row["profile"] != "BANK":
+        return
+    diagnostics = row.setdefault("preparation_diagnostics", {})
+    for key in BANK_ACCOUNTING:
+        row["values"].pop(key, None)
+        row["provenance"].pop(key, None)
+        diagnostics.pop(key, None)
+    facts = _visible(row, item, cutoff)
+    if not facts:
+        diagnostics["REGULATORY_ANCHOR"] = "NO_REGULATORY_FACTS_AT_CUTOFF"
+        return
+    reports = {}
+    for period in sorted({f["periodEnd"] for f in facts}):
+        by = _period(facts, period)
+        if by is None:
+            diagnostics["REGULATORY_ANCHOR"] = "AMBIGUOUS_REGULATORY_FACTS"
+            return
+        reports[period] = by
+    period = max(reports)
+    current = reports[period]
+    # The row is dated at the FR Y-9C report: balances and TTM must share this date, and the
+    # filing age counts from the day the report became available to the platform.
+    row["period_end"] = period
+    row["filing_date"] = timestamp(max((f["availableAt"] for f in current.values()),
+                                       key=timestamp)).date().isoformat()
+    _anchor(row, current, period, policy)
+    for key, metric in Y9C_BALANCES.items():
+        fact = current.get(metric)
+        _put(row, key, None if fact is None else _combined([(fact, 1)], period, "FR_Y9C_ITEM_V1"))
+    prior = reports.get(_shift_year(period, -1), {}).get("REGULATORY_TOTAL_ASSETS")
+    if prior is None:
+        diagnostics["TOTAL_ASSETS_PRIOR"] = "FR_Y9C_ITEM_NOT_AVAILABLE"
+    else:
+        evidence = _combined([(prior, 1)], prior["periodEnd"], "FR_Y9C_ITEM_V1")
+        row["values"]["TOTAL_ASSETS_PRIOR"] = evidence.pop("value")
+        row["provenance"]["TOTAL_ASSETS_PRIOR"] = evidence
+    equity = current.get("HOLDING_COMPANY_EQUITY")
+    preferred = current.get("PERPETUAL_PREFERRED_EQUITY")
+    _put(row, "COMMON_EQUITY", None if equity is None or preferred is None else
+         _combined([(equity, 1), (preferred, -1)], period, Y9C_COMMON_EQUITY))
+    for key, metric in Y9C_YTD.items():
+        _put(row, key, _y9c_ttm(reports, metric, period))
+    income = _y9c_ttm(reports, "NET_INCOME_HOLDING_COMPANY_YTD", period)
+    preferred_dividends = _y9c_ttm(reports, "PREFERRED_DIVIDENDS_DECLARED_YTD", period)
+    if income is None or preferred_dividends is None:
+        _put(row, "NET_INCOME_COMMON_TTM", None)
+    else:
+        both = (income, preferred_dividends)
+        _put(row, "NET_INCOME_COMMON_TTM", {
+            **income, "value": income["value"] - preferred_dividends["value"],
+            "source_ids": sorted({s for e in both for s in e["source_ids"]}),
+            "available_at": max((e["available_at"] for e in both), key=timestamp),
+            "observed_at": max((e["observed_at"] for e in both), key=timestamp),
+            "source_concept": sorted({c for e in both for c in e["source_concept"]}),
+            "derivation": Y9C_NET_INCOME_COMMON,
+        })
+    _sec_payout(row, item, cutoff, period, mapping, policy)

@@ -600,6 +600,103 @@ Candidați pentru o mapare SEC viitoare, fiecare cu versiune nouă și comparaț
 totale − preferențiale (JPM), `ProfitLoss` pentru venitul net (TFC), capitalul comun la BAC/STT/NTRS.
 Lipsa faptelor 2026 la C este a sursei SEC.
 
+### Inventarul pentru maparea v4 (2026-12-07, numai citire)
+
+Uneltele [`v4-inventory/sec_concepts.py`](v4-inventory/sec_concepts.py) (fapte SEC brute pe concept) și
+[`v4-inventory/y9c_items.py`](v4-inventory/y9c_items.py) (coloane din fișierul BHCF 2026-09-30 păstrat)
+au verificat fiecare lipsă rămasă.
+
+**Ce rezolvă doar o mapare SEC nouă** (rânduri noi în `source_metric_mappings`):
+- **CFG:** `OtherIntangibleAssetsNet` este raportat trimestrial (100M la 30.09), iar la 31.12.2025 este egal
+  cu `FiniteLivedIntangibleAssetsNet` (115M). Rezolvă `tangible_book`.
+- **KEY:** nu raportează `PaymentsForRepurchaseOfCommonStock`. `TreasuryStockValueAcquiredCostMethod` din
+  situația capitalurilor (1047M în 9 luni) dă TTM-ul răscumpărărilor. Conceptul poate include acțiunile
+  reținute pentru taxe.
+- **STT:** `DividendsCommonStock` are perioadele cumulate lipsă pentru `DividendsCommonStockCash`.
+  Valorile coincid pe trimestre.
+
+**Ce nu rezolvă o mapare SEC:**
+- **Derivări** (cer pregătire nouă): dividendele comune ale JPM și BNY = totale − preferențiale (cash plătit
+  amestecat cu declarat). Venitul net al PNC și TFC = `ProfitLoss` − interesul minoritar; la TFC interesul
+  minoritar nu mai este raportat în 2026.
+- **Lipsuri ale sursei SEC:** C (fără fapte 2026), capitalul preferențial la BAC, STT și NTRS (lipsește din
+  10-Q, deci capitalul comun nu se poate deriva), intangibilele JPM, WFC și AXP (numai în 10-K), răscumpărările
+  HBAN pe 2025.
+- **Concept înșelător:** la STT și HBAN, `StockIssuedDuringPeriodValueNewIssues` este emisiunea de acțiuni
+  **preferențiale** (STT: 743M în 2025 și 496M în T3 2026, egal cu `ProceedsFromIssuanceOfPreferredStock`).
+  Nu trebuie mapat ca emisiune comună.
+
+**Alternativa FR Y-9C.** Fișierul BHCF păstrat are, pentru toate cele 19 holdinguri (inclusiv C), capitalul
+total, preferențialele perpetue, goodwill-ul, activele totale, venitul net și mișcările de capital (HI-A).
+Valorile se potrivesc cu SEC acolo unde SEC există: BAC capital 296.749M; JPM capital comun 372.368 − 21.040
+= 351.328M, ca derivarea SEC; JPM goodwill 52.717M; TFC venit 9 luni 3.833M = `ProfitLoss`; PNC 5.881M;
+JPM dividende preferențiale 889M; răscumpărările JPM 16.212M față de 16.222M în SEC.
+Semnificația codurilor HI-A și a intangibilelor (`BHCK3163`, `BHCKJF76`, `BHCK3283`, `BHCK4340`,
+`BHCK4460`, `BHCK4598`, `BHCK4783`, `BHCK3579`) trebuie verificată în formularul oficial înainte de folosire.
+Veniturile și mișcările sunt cumulate de la începutul anului, deci TTM-ul și media activelor cer și
+fișierele Y-9C pentru 2025-09-30 și 2025-12-31. Ar fi o schimbare de definiție pentru Value-ul băncilor
+(declarat în locul cash-ului plătit), deci o versiune nouă de model.
+
+### Băncile pe FR Y-9C: maparea v2, pregătirea v6 și candidatul 1.7.0 (2026-12-07)
+
+Decizia utilizatorului: varianta Y-9C în locul unei mapări SEC v4.
+
+**Verificarea codurilor.** Formularul oficial FR Y-9C (OMB 7100-0128, valabil până la 31.12.2028),
+descărcat de pe federalreserve.gov la 2026-12-07, și instrucțiunile lui confirmă:
+
+| Cod | Element | Tip |
+|---|---|---|
+| `BHCK2170` | HC 12, active totale | sold |
+| `BHCK3283` | HC 23, acțiuni preferențiale perpetue | sold |
+| `BHCK3210` | HC 27.a, capitalul holdingului (fără interese minoritare, 27.b `BHCK3000`) | sold |
+| `BHCK3163` | HC-M 12.b, goodwill | sold |
+| `BHCKJF76` | HC-M 12.c, celelalte intangibile (fără drepturile de administrare ipotecară, 12.a) | sold |
+| `BHCK4340` | HI-A 4 = HI 14, venit net atribuibil holdingului | cumulat de la începutul anului |
+| `BHCK4598` | HI-A 10, dividende declarate pe acțiunile preferențiale | cumulat de la începutul anului |
+| `BHCK4460` | HI-A 11, dividende declarate pe acțiunile comune | cumulat de la începutul anului |
+
+Instrucțiunile HI-A: sumele „should represent net aggregate changes for the calendar year-to-date”.
+HI-A 8 (`BHCK4783`, achiziții de acțiuni de trezorerie) cuprinde numai acțiunile răscumpărate fără
+anulare. Anulările intră la 6.b (`BHCK3580`), compensate cu compensațiile în acțiuni. Pe 2026-09-30,
+BAC, FITB, RF, AXP și TFC raportează 0 la HI-A 8, iar HBAN 14M față de 409M în SEC. De aceea
+răscumpărările și emisiunea rămân din SEC.
+
+**Implementare.**
+- **V032:** maparea `ffiec-y9c-v2` = v1 plus cele 8 coduri, cu funcția
+  `regulatory_facts_as_of(issuer, cutoff, mapping)`.
+- **Colector:** importul v2 se alege cu `"mappingVersion"` în manifest. Pierderile, adică valorile
+  negative la metricile de durată, sunt valide.
+- **Pregătirea v6:** rândul BANK primește data ultimului raport Y-9C. Valorile pe 12 luni se calculează
+  ca sumă cumulată + anul precedent − suma cumulată de anul trecut. Răscumpărările și emisiunea SEC se
+  recalculează la data Y-9C.
+- **Modelul 1.7.0:** scorează ca 1.6.0. Fixture-ul conține rândurile pregătite 1.6.0, iar freeze-ul are
+  revizia `model_1_7_0`.
+- **Teste:** `tests/test_bank_v6.py`, testul de integrare pe mapare (Python) și testele colectorului
+  și migrărilor (Java).
+
+**Date.** Trimestrul 2026-09-30 se reimportă cu manifestul v2, din același fișier. Calculul pe 12 luni
+și media activelor cer și trimestrele 2025-09-30 și 2025-12-31, care se descarcă manual de pe NIC,
+pentru că FFIEC refuză descărcarea automată (403).
+
+**Aplicare locală (2026-12-07).**
+- Backup verificat: `local-backups/p3-v032-20261207/` (3,70 GB, SHA-256 OK).
+- V032 a fost aplicată cu Flyway.
+- Importul v2 al trimestrului 2026-09-30, rularea `bde0cfe6-1844-4ad9-a9fd-1b6bf4142ab4`: COMPLETE,
+  518/518. A adăugat 152 de fapte `VALID` (8 elemente × 19 bănci). Faptele v1 au rămas 231.
+  JPM are capitalul holdingului 372,368 mld. USD, aceeași valoare ca înainte.
+
+**Comparația de probă (cutoff 2026-12-07T14:18Z, numai trimestrul curent).**
+- La toate cele 19 bănci, rândul 1.7.0 are data 2026-09-30. C nu mai rămâne la 2025-12-31.
+- Soldurile vin din Y-9C. La JPM, capitalul comun este 351,328 mld. USD, ca în 1.6, iar intangibilele
+  (2,378 mld.) apar acum.
+- Toate metricile băncilor sunt `STALE_FILING`, din cauza modului de datare. Rândul v6 are data
+  disponibilității raportului Y-9C, iar importul v2 a avut loc azi, după sesiunea scorată
+  (2026-12-04). Motorul consideră vechime invalidă orice dată ulterioară sesiunii; regula există din
+  1.6 și se aplică la fel rapoartelor SEC. Timestampurile nu se modifică.
+- Consecință: comparația validă se rulează la prima sesiune încheiată după toate importurile Y-9C.
+- Celelalte 492 de rânduri eligibile au compozitul identic. Rangurile se mută cu cel mult 5 locuri,
+  pentru că băncile ies din clasament.
+
 ## Următorii pași P3 propuși
 
 1. ~~Maparea explicită a profilurilor (P3.2)~~: făcută, vezi mai sus.

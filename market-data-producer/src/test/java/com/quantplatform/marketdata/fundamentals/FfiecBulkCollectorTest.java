@@ -49,6 +49,21 @@ class FfiecBulkCollectorTest {
         assertThat(report.facts().get("BHCAP859")).isEqualByComparingTo("290000000");
         assertThat(report.facts().get("BHCAP793")).isEqualByComparingTo("16.1111");
     }
+    @Test void y9cMappingV2AddsTheBankAccountingItemsOnlyWhenTheManifestAsksForIt() {
+        String v2="RSSD9001^RSSD9999^BHCAP859^BHCK2170^BHCK3210^BHCK3283^BHCK3163^BHCKJF76^BHCK4340^BHCK4598^BHCK4460^BHCK4783\n"
+            +"1039502^20260930^290000000^5091545000^372368000^21040000^52717000^2378000^-5^889000^12522000^16212000\n";
+        var manifest=new HashMap<>(CanonicalJson.readObject(y9c(v2,"https://www.ffiec.gov/npw/FinancialReport/FinancialDataDownload")));
+        assertThat(FfiecBulkCollector.parse(v2,CanonicalJson.write(manifest)).getFirst().facts()).containsOnlyKeys("BHCAP859");
+        manifest.put("mappingVersion","ffiec-y9c-v2");
+        var report=FfiecBulkCollector.parse(v2,CanonicalJson.write(manifest)).getFirst();
+        assertThat(report.mappingVersion()).isEqualTo("ffiec-y9c-v2");
+        // Treasury purchases (HI-A item 8) stay unmapped: retirements of repurchased shares are elsewhere.
+        assertThat(report.facts()).containsOnlyKeys("BHCAP859","BHCK2170","BHCK3210","BHCK3283","BHCK3163","BHCKJF76",
+            "BHCK4340","BHCK4598","BHCK4460");
+        assertThat(report.facts().get("BHCK4340")).isEqualByComparingTo("-5");
+        manifest.put("mappingVersion","ffiec-y9c-v9");
+        assertThatThrownBy(()->FfiecBulkCollector.parse(v2,CanonicalJson.write(manifest))).hasMessageContaining("mapping");
+    }
     @Test void y9cRequiresNicProvenanceAndTheManifestQuarter() {
         assertThatThrownBy(()->FfiecBulkCollector.parse(bhcf,y9c(bhcf,"https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx")))
             .hasMessageContaining("provenance");

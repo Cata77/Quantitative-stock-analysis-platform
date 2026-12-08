@@ -44,6 +44,9 @@ Modelul a fost înregistrat de V031 după acceptarea comparației din 07.12.2026
 - **Mapările cerute:** `--mapping-version sec-us-gaap-v3` și `--profile-mapping` cu ID-ul versiunii
   `sec-sic-profiles-v2`, ambele fixate în `bank_policy` din manifest. Altă combinație este refuzată
   înainte de înregistrarea runului.
+- **Maparea FR Y-9C:** 1.6.0 citește `ffiec-y9c-v1`. Candidatul 1.7.0 (nepublicat, fără migrare de
+  înregistrare) cere `ffiec-y9c-v2` din `bank_policy.regulatory_mapping`. CLI-ul pune maparea în cerere
+  (`regulatoryMapping`), iar o cerere cu altă mapare este refuzată.
 - **Efectul v3:** maparea v3 schimbă și inputurile non-băncilor față de v2, iar analiza arată mai
   ales corecturi. Prin urmare, o publicație 1.6.0 nu se compară direct cu una 1.5.0 pe v2.
 

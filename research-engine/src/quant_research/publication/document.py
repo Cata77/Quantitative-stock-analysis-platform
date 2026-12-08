@@ -97,8 +97,8 @@ def build(connection, request: ScoringRequest, jurisdictions: dict[str, str],
           version: str = PREPROCESSING_VERSION) -> tuple[str, dict]:
     """Return the serialized input document and its parsed content.
 
-    ``version`` is the preparation of the model (v4 for 1.5.0, v5 for 1.6.0); a reproduction
-    passes the version stored in the run request.
+    ``version`` is the preparation of the model (v4 for 1.5.0, v5 for 1.6.0, v6 for 1.7.0);
+    a reproduction passes the version stored in the run request.
 
     The coverage evidence renders timestamps in the session time zone. Java runs used the JVM
     default zone (``Europe/Bucharest`` on the publishing machine); Python publications pin UTC

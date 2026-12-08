@@ -119,8 +119,9 @@ filing_profiles_ranked AS (
     WHERE CAST(:profileMapping AS uuid) IS NOT NULL AND o.event_type='FILING_FACTS'
       AND f.available_at<=p.knowledge_cutoff
 ),
--- FR Y-9C facts of the listed holding company known at the cutoff (P3 banks). Only computed for
--- mapped requests; a BANK row without them is not supported (no anchor is ever inferred).
+-- FR Y-9C facts of the listed holding company known at the cutoff (P3 banks), of the request's
+-- regulatory mapping (ffiec-y9c-v1 unless it names v2). Only computed for mapped requests; a BANK
+-- row without them is not supported (no anchor is ever inferred).
 regulatory AS (
     SELECT i.issuer_id, jsonb_agg(jsonb_build_object(
         'factId',f.regulatory_fact_id,'regulatedEntityId',f.regulated_entity_id,'metric',f.metric_code,
@@ -129,7 +130,8 @@ regulatory AS (
         'mappingVersion',f.mapping_version)
         ORDER BY f.period_end,f.metric_code,f.regulatory_fact_id) facts
     FROM issuers i CROSS JOIN p
-    CROSS JOIN LATERAL fundamentals.regulatory_facts_as_of(i.issuer_id,p.knowledge_cutoff) f
+    CROSS JOIN LATERAL fundamentals.regulatory_facts_as_of(i.issuer_id,p.knowledge_cutoff,
+        CAST(:regulatoryMapping AS text)) f
     JOIN fundamentals.metric_definitions d ON d.metric_code=f.metric_code
     WHERE CAST(:profileMapping AS uuid) IS NOT NULL
     GROUP BY i.issuer_id

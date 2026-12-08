@@ -377,6 +377,23 @@ def test_bank_mapping_v2_needs_its_regulatory_anchor_and_adds_it_only_to_mapped_
     assert [(f["metric"], f["value"], f["unit"]) for f in row["regulatory"]] == [
         ("CET1_CAPITAL", Decimal("60"), "USD"), ("RISK_WEIGHTED_ASSETS", Decimal("500"), "USD")]
     assert "regulatory" not in fx.row()
+    # FR Y-9C v2 facts of the same quarter (V032) are read only by requests that name v2: a v1
+    # request (model 1.6.0, or a stored request without the field) still sees exactly v1.
+    db.execute("""
+        INSERT INTO fundamentals.regulatory_facts (regulated_entity_id,link_id,period_end,
+            source_concept,metric_code,mapping_version,source_value,numeric_value,source_unit,
+            quality_state,available_at,observed_at,source_artifact_id,revision_hash)
+        VALUES (%(e)s,%(l)s,'2026-06-30','BHCAP859','CET1_CAPITAL','ffiec-y9c-v2',61,61,'USD',
+            'VALID','2026-08-25','2026-08-25',%(a)s,repeat('c',64)),
+            (%(e)s,%(l)s,'2026-06-30','BHCK3210','HOLDING_COMPANY_EQUITY','ffiec-y9c-v2',90,90,
+            'USD','VALID','2026-08-25','2026-08-25',%(a)s,repeat('c',64))""",
+               {"e": entity, "l": link, "a": fx.artifact})
+    assert [(f["metric"], f["value"]) for f in fx.row(mapped)["regulatory"]] == [
+        ("CET1_CAPITAL", Decimal("60")), ("RISK_WEIGHTED_ASSETS", Decimal("500"))]
+    row = fx.row(replace(mapped, regulatory_mapping="ffiec-y9c-v2"))
+    assert [(f["metric"], f["value"], f["mappingVersion"]) for f in row["regulatory"]] == [
+        ("CET1_CAPITAL", Decimal("61"), "ffiec-y9c-v2"),
+        ("HOLDING_COMPANY_EQUITY", Decimal("90"), "ffiec-y9c-v2")]
     v1 = one(db, "SELECT profile_mapping_version_id FROM reference.profile_mapping_versions "
                  "WHERE version='sec-sic-profiles-v1'")
     row = fx.row(fx.request(profile_mapping=v1))

@@ -43,7 +43,7 @@ class DatabaseRoleIntegrationTest {
         }
         var flyway=Flyway.configure().dataSource(url,"quant_migrator","isolated-test-migration-password")
             .defaultSchema("operations").schemas("operations").locations("classpath:db/migration").load();
-        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(35);
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(36);
         assertThat(flyway.migrate().migrationsExecuted).isZero();
     }
     @Test void administratorOwnedRepeatablesCanBeRepairedForRestrictedMigrations() throws Exception {
@@ -81,8 +81,9 @@ class DatabaseRoleIntegrationTest {
                   AND p.oid IN ('market_data.daily_bars_as_of(uuid,text,date,timestamptz)'::regprocedure,
                     'fundamentals.facts_as_of(uuid,timestamptz,text)'::regprocedure,
                     'fundamentals.regulatory_facts_as_of(uuid,timestamptz)'::regprocedure,
+                    'fundamentals.regulatory_facts_as_of(uuid,timestamptz,text)'::regprocedure,
                     'operations.reconcile_ingestion_coverage(text)'::regprocedure)
-                """)) { rows.next();assertThat(rows.getInt(1)).isEqualTo(4); }
+                """)) { rows.next();assertThat(rows.getInt(1)).isEqualTo(5); }
             statement.execute("SET ROLE quant_migrator");
             statement.execute(grants);
             statement.execute("SELECT operations.reconcile_ingestion_coverage('ownership-repair')");

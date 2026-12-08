@@ -19,7 +19,7 @@ import psycopg
 
 from .compare import compare_runs
 from .inputs import ScoringRequest, parse_instant
-from .publish import publish
+from .publish import publish, regulatory_mapping
 from .requests import current_request
 
 MAIN_DATABASE = "quant_platform"
@@ -69,7 +69,8 @@ def main() -> None:
                                     adjusted_dataset=args.adjusted_dataset,
                                     classification=args.classification,
                                     mapping_version=args.mapping_version,
-                                    profile_mapping=args.profile_mapping)
+                                    profile_mapping=args.profile_mapping,
+                                    regulatory_mapping=regulatory_mapping(args.model_version))
             if built is None:
                 print(json.dumps({"published": False, "reason": "INPUTS_NOT_READY"}))
                 sys.exit(2)

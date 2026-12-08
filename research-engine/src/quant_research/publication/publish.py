@@ -25,7 +25,7 @@ from .persist import ResultRows, result_rows
 
 COLLECTION_POLICY = "CURRENT_COLLECTION_OUTCOMES_V1"
 INPUT_VERSION = "prepared-canonical-v2"
-SUPPORTED = {"1.5.0", "1.6.0"}
+SUPPORTED = {"1.5.0", "1.6.0", "1.7.0"}
 BATCH = 100
 
 
@@ -34,11 +34,19 @@ def preparation(model_version: str) -> str:
     return manifest(model_version).get("preparation_version", PREPROCESSING_VERSION)
 
 
+def regulatory_mapping(model_version: str) -> str | None:
+    """FR Y-9C mapping a model reads: its BANK policy's, else none (v1 by default)."""
+    return manifest(model_version).get("bank_policy", {}).get("regulatory_mapping")
+
+
 def check_request(connection, request: ScoringRequest, model_version: str) -> None:
-    """Model 1.6.0 requires the SEC and profile mappings its BANK policy was frozen with."""
+    """Models 1.6.0+ require the SEC, profile and FR Y-9C mappings their BANK policy froze."""
     policy = manifest(model_version).get("bank_policy")
     if not policy:
         return
+    if request.regulatory_mapping != policy.get("regulatory_mapping"):
+        raise ValueError(f"Model {model_version} requires FR Y-9C mapping "
+                         f"{policy.get('regulatory_mapping') or 'ffiec-y9c-v1 (implicit)'}")
     if request.mapping_version != policy["sec_mapping"]:
         raise ValueError(f"Model {model_version} requires SEC mapping {policy['sec_mapping']}")
     row = connection.execute("SELECT profile_mapping_version_id FROM "

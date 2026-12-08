@@ -102,6 +102,22 @@ este `NEGATIVE_REPORTED_ISSUANCE_FLOORED_AT_ZERO_V1`, iar valoarea raportată r�
 (`reported_value`). Modelul 1.6.0 adaugă `LIMITATION:NEGATIVE_STOCK_ISSUANCE_FLOORED` pe profilurile
 care folosesc `net_payout`.
 
+Candidatul 1.7.0 (`flexible_v17`, nepublicat) scorează exact ca 1.6.0, dar folosește pregătirea
+`canonical-preparation-v6`. La un rând BANK, v6 ia datele contabile din FR Y-9C (`ffiec-y9c-v2`) de la
+ultima dată de raportare cunoscută la cutoff. Rândul primește data acelui raport, iar vechimea
+raportului se numără de la momentul în care a devenit disponibil.
+- **Din FR Y-9C:** activele, capitalul comun (capitalul holdingului − preferențialele), goodwill-ul,
+  intangibilele, venitul net, venitul pentru acționarii comuni (venit − dividende preferențiale) și
+  dividendele comune declarate.
+- **Calculul pe 12 luni:** suma de la începutul anului + anul calendaristic precedent − suma de la
+  începutul anului precedent, la aceeași dată.
+- **Din SEC rămân:** răscumpărările și emisiunea, recalculate la data Y-9C, cu aceleași reguli de
+  emisiune zero și plafonare. Linia de trezorerie din Y-9C nu include răscumpărările anulate.
+- **Restul profilurilor** se pregătesc ca în v5.
+
+Cererea de date poartă `regulatoryMapping` numai când este setat. Fără câmp, interogarea citește
+`ffiec-y9c-v1`, deci cererile stocate se reconstruiesc identic.
+
 ## Rulare din rădăcina repo-ului
 
 ```powershell

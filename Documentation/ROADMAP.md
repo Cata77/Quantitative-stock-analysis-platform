@@ -518,6 +518,15 @@ backtesting este CLI. Filtrele europene vin odată cu P6.
     modelul; publicarea folosește pregătirea v5 și cere SEC v3 plus profilurile v2; UI-ul afișează
     profilul BANK. Testele trec. V031 este aplicată local, după backupul verificat
     `p3-v031-20261207`. Prima publicație 1.6.0, `950bea6b…` (04.12), se reproduce identic.
+  - [ ] Bănci: date contabile din FR Y-9C (decizia utilizatorului din 2026-12-07, după validarea
+    publicației 1.6.0). O mapare SEC v4 ar fi rezolvat numai 3 din cele 21 de lipsuri
+    ([inventar](evidence/p3/README.md#inventarul-pentru-maparea-v4-2026-12-07-numai-citire)).
+    Gata în cod: V032 (`ffiec-y9c-v2`, codurile verificate în formularul oficial), importul v2 în
+    colector, pregătirea v6 și candidatul 1.7.0. Candidatul are fixture, freeze
+    `model_1_7_0` și teste; răscumpărările și emisiunea rămân din SEC. V032 este aplicată local
+    (backup `p3-v032-20261207`), iar trimestrul 2026-09-30 este importat pe v2. Rămân: importul
+    trimestrelor 2025-09-30 și 2025-12-31 (descărcate manual de pe NIC), comparația 1.6 vs 1.7 la
+    prima sesiune încheiată după importuri și decizia utilizatorului înainte de înregistrare și publicare.
 - [x] Validare pe exemple reale și reproducerea publicației în Python (modelul există numai
   în Python din P2s; paritatea Java/Python nu mai este aplicabilă). Pentru BANK, încheiat la
   2026-12-07 pe `950bea6b`: reproducerea și compararea sunt identice, iar `validate_banks.py` confirmă

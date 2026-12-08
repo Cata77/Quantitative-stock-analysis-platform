@@ -23,6 +23,8 @@ CLOSE = "CLOSE_V1"
 PRE_OPEN = "NEXT_OPEN_MINUS_30M_V1"
 CURRENT = "CURRENT_SNAPSHOT_V1"
 MAPPINGS = {"sec-us-gaap-v1", "sec-us-gaap-v2", "sec-us-gaap-v3"}
+REGULATORY_MAPPINGS = ("ffiec-y9c-v1", "ffiec-y9c-v2")
+DEFAULT_REGULATORY_MAPPING = "ffiec-y9c-v1"
 ROOT = Path(__file__).resolve().parents[4]
 INPUT_QUERY = Path(__file__).resolve().parent / "sql/scoring-inputs.sql"
 _PARAMETER = re.compile(r"(?<![:\w]):([A-Za-z][A-Za-z0-9_]*)")
@@ -72,6 +74,9 @@ class ScoringRequest:
     # P3: explicit SIC/issuer profile mapping version; None keeps the latest profile observation,
     # so requests stored before the mapping existed rebuild the same document.
     profile_mapping: UUID | None = None
+    # P3: FR Y-9C mapping of the regulatory facts; None reads ffiec-y9c-v1 and keeps the request
+    # (and so the logical key and the rebuilt document) of runs stored before v2 identical.
+    regulatory_mapping: str | None = None
 
     def __post_init__(self):
         validate_timing(self.market_cutoff, self.knowledge_cutoff, self.timing_policy)
@@ -81,7 +86,8 @@ class ScoringRequest:
                 or (self.timing_policy != CLOSE and self.adjustment_basis != vintage)
                 or self.score_date != self.market_cutoff.astimezone(NEW_YORK).date()
                 or self.sp500_snapshot == self.nasdaq100_snapshot
-                or self.mapping_version not in MAPPINGS):
+                or self.mapping_version not in MAPPINGS
+                or self.regulatory_mapping not in (None, *REGULATORY_MAPPINGS)):
             raise ValueError("Invalid scoring cutoff, snapshot pair or mapping version")
         metrics = self.required_metrics
         if not metrics or any(not _METRIC.fullmatch(m) for m in metrics):
@@ -105,6 +111,7 @@ class ScoringRequest:
             timing_policy=data.get("timingPolicy", CLOSE),
             profile_mapping=(UUID(data["profileMapping"]) if data.get("profileMapping")
                              else None),
+            regulatory_mapping=data.get("regulatoryMapping"),
         )
 
     def to_json(self) -> dict:
@@ -123,6 +130,7 @@ class ScoringRequest:
             "requiredMetrics": list(self.required_metrics),
             "timingPolicy": self.timing_policy,
             **({"profileMapping": str(self.profile_mapping)} if self.profile_mapping else {}),
+            **({"regulatoryMapping": self.regulatory_mapping} if self.regulatory_mapping else {}),
         }
 
     def parameters(self) -> dict:
@@ -139,6 +147,7 @@ class ScoringRequest:
             "mapping": self.mapping_version,
             "timingPolicy": self.timing_policy,
             "profileMapping": self.profile_mapping,
+            "regulatoryMapping": self.regulatory_mapping or DEFAULT_REGULATORY_MAPPING,
             "requiredMetrics": "{" + ",".join(self.required_metrics) + "}",
         }
 

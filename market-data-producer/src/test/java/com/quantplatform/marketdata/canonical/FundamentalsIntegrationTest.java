@@ -212,6 +212,37 @@ class FundamentalsIntegrationTest extends DurableDeliveryFixture {
             .containsExactly("USD_THOUSANDS","percent");
     }
 
+    @Test void y9cMappingV2IsReadPerMappingAndKeepsReportedLosses() {
+        var v1=new RegulatoryReport(CIK,"1039502","Fixture holding company",LocalDate.of(2026,9,30),
+            Instant.parse("2026-11-20T12:00:00Z"),LocalDate.of(2026,1,1),null,"SAME_LEGAL_ENTITY",
+            "https://www.ffiec.gov/npw/Institution/Profile/1039502","ffiec-y9c-v1",Map.of(
+                "BHCAP859",new BigDecimal("290000000")));
+        stagePayload("REGULATORY_FACTS",v1.periodEnd(),CanonicalJson.MAPPER.writeValueAsString(v1),"2026-11-21T12:00:00Z");
+        acceptStaged();
+        // The same quarter imported later under v2, from the same file plus the accounting items.
+        var v2=new RegulatoryReport(CIK,"1039502","Fixture holding company",LocalDate.of(2026,9,30),
+            Instant.parse("2026-11-20T12:00:00Z"),LocalDate.of(2026,1,1),null,"SAME_LEGAL_ENTITY",
+            "https://www.ffiec.gov/npw/Institution/Profile/1039502","ffiec-y9c-v2",Map.of(
+                "BHCAP859",new BigDecimal("290000000"),"BHCK3210",new BigDecimal("372368000"),
+                "BHCK4340",new BigDecimal("-1500")));
+        stagePayload("REGULATORY_FACTS",v2.periodEnd(),CanonicalJson.MAPPER.writeValueAsString(v2),"2026-12-07T12:00:00Z");
+        acceptStaged();
+        var cutoff=OffsetDateTime.parse("2026-12-08T00:00:00Z");
+        var byMapping=new HashMap<String,BigDecimal>();
+        jdbc.sql("SELECT metric_code,numeric_value FROM fundamentals.regulatory_facts_as_of(:issuer,:cutoff,'ffiec-y9c-v1')")
+            .param("issuer",issuer).param("cutoff",cutoff).query((rs,row)->byMapping.put(rs.getString(1),rs.getBigDecimal(2))).list();
+        assertThat(byMapping).containsOnlyKeys("CET1_CAPITAL");
+        byMapping.clear();
+        jdbc.sql("SELECT metric_code,numeric_value FROM fundamentals.regulatory_facts_as_of(:issuer,:cutoff,'ffiec-y9c-v2')")
+            .param("issuer",issuer).param("cutoff",cutoff).query((rs,row)->byMapping.put(rs.getString(1),rs.getBigDecimal(2))).list();
+        assertThat(byMapping).containsOnlyKeys("CET1_CAPITAL","HOLDING_COMPANY_EQUITY","NET_INCOME_HOLDING_COMPANY_YTD");
+        assertThat(byMapping.get("HOLDING_COMPANY_EQUITY")).isEqualByComparingTo("372368000000");
+        assertThat(byMapping.get("NET_INCOME_HOLDING_COMPANY_YTD")).isEqualByComparingTo("-1500000");
+        // Before the v2 import only v1 exists; v2 adds nothing visible at that cutoff.
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM fundamentals.regulatory_facts_as_of(:issuer,:cutoff,'ffiec-y9c-v2')")
+            .param("issuer",issuer).param("cutoff",OffsetDateTime.parse("2026-11-22T00:00:00Z")).query(Integer.class).single()).isZero();
+    }
+
     @Test void bankEntityLinksAndReportedApproachesRemainSeparateAndPointInTime() {
         var subsidiary=report("852218","SUBSIDIARY_ONLY",new BigDecimal("0.15"));
         stageReport(subsidiary,"2026-08-16T12:00:00Z");acceptStaged();

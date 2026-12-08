@@ -24,7 +24,10 @@ nu are deja rapoarte disponibile, astfel că o fereastră incrementală goală n
 profil stabilit ([audit P3](evidence/p3/README.md)). Pe lângă Call Report, importul FFIEC
 acceptă FR Y-9C (fișierele NIC BHCF, `"report": "FR_Y9C"` în manifest, maparea `ffiec-y9c-v1`
 din V028: capital CET1, active ponderate la risc, bufferele de capital, credite restante și
-neperformante). Suplimentele FFIEC se pot importa din
+neperformante). Cu `"mappingVersion": "ffiec-y9c-v2"` în manifest, același fișier se importă și cu
+elementele contabile ale băncilor (V032: active, capital, preferențiale, goodwill, intangibile, venit
+net și dividende declarate, cumulate de la începutul anului). Fără câmp, manifestul rămâne pe v1.
+Suplimentele FFIEC se pot importa din
 fișier și manifest verificat, dar nu completează toate profilurile financiare.
 
 ## Procesarea canonică (fostul `scoring-service`)

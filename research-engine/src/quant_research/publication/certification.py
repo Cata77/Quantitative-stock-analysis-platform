@@ -20,7 +20,8 @@ from .inputs import INPUT_QUERY, ROOT
 
 TOLERANCE = 1e-9
 FIXTURES = {"1.5.0": ROOT / "research-engine/fixtures/model-v1.5",
-            "1.6.0": ROOT / "research-engine/fixtures/model-v1.6"}
+            "1.6.0": ROOT / "research-engine/fixtures/model-v1.6",
+            "1.7.0": ROOT / "research-engine/fixtures/model-v1.7"}
 PACKAGE = Path(__file__).resolve().parent
 SOURCES = sorted([
     *PACKAGE.parent.joinpath("model").glob("*.py"),

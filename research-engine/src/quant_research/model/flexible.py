@@ -28,10 +28,12 @@ SOFT_V15 = {
     "MULTI_CLASS_ISSUER_CAPITALIZATION_UNAVAILABLE",
 }
 DIRECTORIES = {"1.3.0": "flexible", "1.4.0": "flexible_v14", "1.5.0": "flexible_v15",
-               "1.6.0": "flexible_v16"}
+               "1.6.0": "flexible_v16", "1.7.0": "flexible_v17"}
 # Version 1.6 = 1.5 plus BANK formulas anchored on FR Y-9C capital (P3). A bank whose CET1
 # anchor or requirement is unavailable keeps price momentum only; a requirement breach blocks.
-V15_POLICY = {"1.5.0", "1.6.0"}
+# Version 1.7 = 1.6 scored identically, on preparation v6 (bank accounting from the FR Y-9C).
+BANK_MODELS = {"1.6.0", "1.7.0"}
+V15_POLICY = {"1.5.0", *BANK_MODELS}
 BANK_ANCHOR = {"MISSING_PROFILE_ANCHOR", "MISSING_CET1_REQUIREMENT"}
 
 
@@ -50,7 +52,7 @@ def soft(reason, version="1.3.0"):
         return True
     if version in V15_POLICY and reason in SOFT_V15:
         return True
-    if version == "1.6.0" and reason in BANK_ANCHOR:
+    if version in BANK_MODELS and reason in BANK_ANCHOR:
         return True
     return reason in SOFT or reason.startswith((
         "MODEL_NOT_SUPPORTED", "MISSING_SESSION:", "MISSING_RISK_INPUT:",
@@ -93,18 +95,18 @@ def score(rows, *, as_of, candidate="primary", version="1.3.0"):
     for row in report["rows"]:
         source = inputs[row["instrument_id"]]
         original = row["reasons"]
-        if (version == "1.6.0" and source["profile"] == "BANK"
+        if (version in BANK_MODELS and source["profile"] == "BANK"
                 and "NON_POSITIVE_TANGIBLE_COMMON_EQUITY" in original
                 and row["derived"].get("tce") is None):
             # Missing is not zero: an unavailable tangible equity disables tangible_book only;
             # a computed non-positive value still blocks.
             original = [r for r in original if r != "NON_POSITIVE_TANGIBLE_COMMON_EQUITY"]
             row["warnings"].append("LIMITATION:MISSING_TANGIBLE_COMMON_EQUITY")
-        if (version == "1.6.0" and source["profile"] == "BANK"
+        if (version in BANK_MODELS and source["profile"] == "BANK"
                 and source["provenance"].get("STOCK_ISSUANCE_TTM", {}).get("derivation")
                 == ASSUMED_ZERO_ISSUANCE):
             row["warnings"].append("LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE")
-        if (version == "1.6.0"
+        if (version in BANK_MODELS
                 and "net_payout" in contract["profiles"].get(source["profile"], {}).get("value", [])
                 and source["provenance"].get("STOCK_ISSUANCE_TTM", {}).get("derivation")
                 == FLOORED_NEGATIVE_ISSUANCE):

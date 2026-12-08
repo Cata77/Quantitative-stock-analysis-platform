@@ -168,8 +168,9 @@ public class FundamentalDataStore {
         var mappings=mappings(report.mappingVersion());
         for(var fact:report.facts().entrySet()) {
             var mapping=mappings.get("ffiec:"+fact.getKey());
+            // Balances cannot be negative; year-to-date income (FR Y-9C v2 HI-A item 4) can be a loss.
             String quality=mapping==null?"UNMAPPED":report.periodEnd().isBefore(mapping.from())?"INVALID_PERIOD":
-                fact.getValue().signum()<0?"INVALID_SIGN":"VALID";
+                fact.getValue().signum()<0&&!"DURATION".equals(mapping.period())?"INVALID_SIGN":"VALID";
             jdbc.sql("""
                 INSERT INTO fundamentals.regulatory_facts (regulated_entity_id,link_id,period_end,source_concept,metric_code,
                     mapping_version,source_value,numeric_value,source_unit,quality_state,available_at,observed_at,source_artifact_id,revision_hash)

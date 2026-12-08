@@ -122,7 +122,9 @@ public class FfiecBulkCollector {
      * Data Download, BHCF files): caret-delimited, RSSD9001, report date RSSD9999 (yyyyMMdd). The
      * Y-9C items come from the official FR Y-9C form: Schedule HC-R Part I items 19, 31, 46, 47 and
      * 60 (columns BHCA standardized, BHCW advanced), HC-N item 9 and HC-C item 12. The
-     * verification is recorded in Documentation/evidence/p3/README.md.
+     * verification is recorded in Documentation/evidence/p3/README.md. ffiec-y9c-v2 (V032, chosen by
+     * the manifest field "mappingVersion") adds HC items 12, 23 and 27.a, HC-M items 12.b and 12.c and
+     * HI-A items 4, 10 and 11 (bank accounting inputs of model 1.7.0).
      */
     record Format(String delimiter,String idColumn,String sourcePrefix,String mappingVersion,String parserVersion,
             java.nio.charset.Charset charset,Set<String> columns) {
@@ -132,12 +134,23 @@ public class FfiecBulkCollector {
             "ffiec-nic-bhcf-v1",StandardCharsets.ISO_8859_1,Set.of("BHCAP859","BHCWP859","BHCAA223","BHCWA223","BHCAP793","BHCWP793",
                 "BHCA7204","BHCALE85","BHCALE86","BHCALE87","BHCWLE85","BHCWLE86","BHCWLE87",
                 "BHCK1406","BHCK1407","BHCK1403","BHCK2122"));
+        static final Format Y9C_V2=new Format(Y9C.delimiter(),Y9C.idColumn(),Y9C.sourcePrefix(),"ffiec-y9c-v2",
+            Y9C.parserVersion(),Y9C.charset(),union(Y9C.columns(),Set.of("BHCK2170","BHCK3283","BHCK3210","BHCK3163",
+                "BHCKJF76","BHCK4340","BHCK4598","BHCK4460")));
         static Format of(Map<String,Object> manifest) {
-            return switch(Objects.toString(manifest.get("report"),"FFIEC_CALL")) {
+            var format=switch(Objects.toString(manifest.get("report"),"FFIEC_CALL")) {
                 case "FFIEC_CALL"->CALL;
                 case "FR_Y9C"->Y9C;
                 default->throw new IllegalArgumentException("unknown FFIEC report layout");
             };
+            // Without the field a manifest keeps the mapping it was reviewed for (v1 for FR Y-9C).
+            var version=Objects.toString(manifest.get("mappingVersion"),format.mappingVersion());
+            if(format==Y9C&&version.equals(Y9C_V2.mappingVersion()))return Y9C_V2;
+            if(!version.equals(format.mappingVersion()))throw new IllegalArgumentException("unknown FFIEC mapping version");
+            return format;
+        }
+        private static Set<String> union(Set<String> first,Set<String> second) {
+            var all=new HashSet<>(first);all.addAll(second);return Set.copyOf(all);
         }
     }
 }

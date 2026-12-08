@@ -108,12 +108,19 @@ def from_cross_section(
     The SQL already ranks source revisions before this boundary. No profile unsupported
     by that query is enabled here. Jurisdiction must be supplied explicitly by issuer ID.
     """
-    from .bank import POLICY, enrich_bank, floor_negative_issuance
+    from .bank import (
+        POLICY,
+        POLICY_V6,
+        VERSION_V6,
+        enrich_bank,
+        enrich_bank_v6,
+        floor_negative_issuance,
+    )
     from .bank import VERSION as BANK_VERSION
     from .preparation import CURRENT_VERSION, PREVIOUS_VERSION, enrich, enrich_v4
 
     if preprocessing_version not in ("profiles-v1", PREVIOUS_VERSION, CURRENT_VERSION,
-                                     BANK_VERSION):
+                                     BANK_VERSION, VERSION_V6):
         raise ValueError("Unknown preprocessing version")
     request = section["request"]
     cutoff = timestamp(request["knowledgeCutoff"])
@@ -248,4 +255,12 @@ def from_cross_section(
             floor_negative_issuance(row)
             enrich_bank(row, item, request["knowledgeCutoff"], POLICY,
                         request.get("mappingVersion"))
+    if preprocessing_version == VERSION_V6:
+        # v6 = v5 for every other profile; BANK rows take their accounting inputs from the
+        # FR Y-9C at its latest report date (P3, model 1.7.0).
+        for row, item in zip(rows, section["inputs"], strict=True):
+            enrich_v4(row, item, request["knowledgeCutoff"])
+            floor_negative_issuance(row)
+            enrich_bank_v6(row, item, request["knowledgeCutoff"], POLICY_V6,
+                           request.get("mappingVersion"))
     return request["knowledgeCutoff"], rows

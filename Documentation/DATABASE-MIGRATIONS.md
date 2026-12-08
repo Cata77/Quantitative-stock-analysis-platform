@@ -39,6 +39,22 @@ V023, iar 1.6.0 intră în setul modelelor flexibile verificate la publicare. Pu
 existente nu se schimbă. Manifestul înregistrat este definitiv: o corectură a modelului cere
 o versiune nouă și o migrare nouă.
 
+## Maparea FR Y-9C v2 pentru contabilitatea băncilor (V032, P3)
+
+V032 adaugă maparea `ffiec-y9c-v2`: copia lui `ffiec-y9c-v1` plus opt metrici noi.
+- **Solduri:** activele totale (HC 12), capitalul holdingului (HC 27.a), acțiunile preferențiale
+  perpetue (HC 23), goodwill-ul (HC-M 12.b) și celelalte intangibile (HC-M 12.c).
+- **Sume cumulate de la începutul anului:** venitul net al holdingului (HI-A 4) și dividendele
+  declarate pe acțiunile preferențiale (HI-A 10) și comune (HI-A 11).
+
+Codurile sunt verificate în formularul oficial (OMB 7100-0128, valabil până în 2028) și în instrucțiunile
+lui. Achizițiile de acțiuni de trezorerie (HI-A 8) nu se mapează: nu includ răscumpărările anulate.
+
+V032 adaugă și funcția `fundamentals.regulatory_facts_as_of(issuer, cutoff, mapping)`, care citește
+faptele unei singure mapări, cu `EXECUTE` dat explicit rolurilor de colectare, scorare și cercetare.
+Funcția cu două argumente rămâne neschimbată. Scriitorul canonic acceptă valori negative numai la
+metricile de durată, de exemplu o pierdere.
+
 ## Roluri după P2s (V026, 2026-11-06)
 
 V026 reduce identitățile aplicației la procesele rămase. Drepturile curente sunt în
