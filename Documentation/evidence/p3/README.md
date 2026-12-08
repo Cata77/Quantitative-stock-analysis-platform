@@ -697,6 +697,31 @@ pentru că FFIEC refuză descărcarea automată (403).
 - Celelalte 492 de rânduri eligibile au compozitul identic. Rangurile se mută cu cel mult 5 locuri,
   pentru că băncile ies din clasament.
 
+**Importul trimestrelor 2025-09-30 și 2025-12-31 (2026-12-08).**
+- Fișierele `BHCF20250930.ZIP` și `BHCF20251231.ZIP` au fost descărcate manual de utilizator de pe NIC.
+  Fiecare a fost extras într-un director separat; originalele rămân în `local-backups/y9c/`, ignorat de
+  Git. Formatul este identic cu 2026-09-30 (`^`, CRLF, un rând de antet, 2.224 de coloane unice).
+  Fișierul anual are 3.695 de holdinguri, cel din septembrie 454. Toate rândurile au `RSSD9999` egal cu
+  trimestrul.
+- Manifestele ([y9c-2025-v2](y9c-2025-v2/)) păstrează cele 19 identități ale manifestului 2026-09-30.
+  Numele legal (`RSSD9017`) și orașul (`RSSD9130`) au fost reverificate în fiecare fișier: toate 19
+  corespund. Toate cele 25 de coduri v2 există. `effectiveFrom` este începutul trimestrului
+  (2025-07-01, respectiv 2025-10-01), pentru că funcția as-of cere `effective_from <= period_end`.
+  `availableAt` este momentul salvării locale (2026-12-08T08:23Z), fără antedatare.
+- Rularea de probă a parserului real (`FFIEC_DRY_RUN_FILE`) a trecut pe ambele fișiere înaintea
+  importului.
+- Importurile v2 (`sync-and-exit`, numai FFIEC): `0a985333-eef8-45a5-bf9e-ca5196df1607` (2025-09-30) și
+  `18475e48-caba-4731-94c0-3dc0eb18b67e` (2025-12-31), ambele COMPLETE, 518/518.
+- Rezultat ([verification.txt](y9c-2025-v2/verification.txt)): câte 383 de fapte `VALID` pe trimestru
+  pentru 19 entități. Rata CET1 raportată se reconciliază cu capitalul CET1 / activele ponderate la risc
+  la 19/19 bănci în fiecare dintre cele trei trimestre. `regulatory_facts_as_of(..., 'ffiec-y9c-v2')`
+  întoarce toate cele trei trimestre pentru toate cele 19 bănci. Profitul pe 12 luni recalculat din
+  fapte (YTD 2026-09-30 + anul 2025 − YTD 2025-09-30) este plauzibil pentru toate (de exemplu JPM
+  65,98 mld. USD).
+- Faptele au `available_at` = momentul importului (2026-12-08 ~08:36Z). Prima sesiune XNYS încheiată după
+  import este 2026-12-08 (închidere 21:00Z). Comparația 1.6 vs 1.7 se rulează după colectarea prețurilor
+  brute și ajustate ale acestei sesiuni, cu un cutoff ulterior.
+
 ## Următorii pași P3 propuși
 
 1. ~~Maparea explicită a profilurilor (P3.2)~~: făcută, vezi mai sus.

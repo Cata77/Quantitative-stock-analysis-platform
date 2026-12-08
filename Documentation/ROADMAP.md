@@ -524,9 +524,12 @@ backtesting este CLI. Filtrele europene vin odată cu P6.
     Gata în cod: V032 (`ffiec-y9c-v2`, codurile verificate în formularul oficial), importul v2 în
     colector, pregătirea v6 și candidatul 1.7.0. Candidatul are fixture, freeze
     `model_1_7_0` și teste; răscumpărările și emisiunea rămân din SEC. V032 este aplicată local
-    (backup `p3-v032-20261207`), iar trimestrul 2026-09-30 este importat pe v2. Rămân: importul
-    trimestrelor 2025-09-30 și 2025-12-31 (descărcate manual de pe NIC), comparația 1.6 vs 1.7 la
-    prima sesiune încheiată după importuri și decizia utilizatorului înainte de înregistrare și publicare.
+    (backup `p3-v032-20261207`), iar trimestrul 2026-09-30 este importat pe v2. Gata (2026-12-08):
+    importul v2 al trimestrelor 2025-09-30 și 2025-12-31 (descărcate manual de pe NIC). Toate cele
+    19 bănci au trei trimestre, iar CET1 se reconciliază la 19/19 în fiecare trimestru
+    ([dovezi](evidence/p3/README.md)). Rămân: prețurile sesiunii 2026-12-08 (prima încheiată după
+    importuri), comparația 1.6 vs 1.7 cu un cutoff ulterior și decizia utilizatorului înainte de
+    înregistrare (V033) și publicare.
 - [x] Validare pe exemple reale și reproducerea publicației în Python (modelul există numai
   în Python din P2s; paritatea Java/Python nu mai este aplicabilă). Pentru BANK, încheiat la
   2026-12-07 pe `950bea6b`: reproducerea și compararea sunt identice, iar `validate_banks.py` confirmă

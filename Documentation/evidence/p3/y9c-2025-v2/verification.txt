@@ -1,0 +1,53 @@
+           ingestion_run_id           |  status  | expected_count | staged_count | accepted_count | failed_count 
+--------------------------------------+----------+----------------+--------------+----------------+--------------
+ 0a985333-eef8-45a5-bf9e-ca5196df1607 | COMPLETE |            518 |          518 |            518 |            0
+ 18475e48-caba-4731-94c0-3dc0eb18b67e | COMPLETE |            518 |          518 |            518 |            0
+(2 rows)
+
+ mapping_version | period_end | quality_state |  source_unit  | facts | entities |              min              
+-----------------+------------+---------------+---------------+-------+----------+-------------------------------
+ ffiec-y9c-v2    | 2025-09-30 | VALID         | USD_THOUSANDS |   273 |       19 | 2026-12-08 08:34:13.400236+00
+ ffiec-y9c-v2    | 2025-09-30 | VALID         | percent       |   110 |       19 | 2026-12-08 08:34:13.400236+00
+ ffiec-y9c-v2    | 2025-12-31 | VALID         | USD_THOUSANDS |   273 |       19 | 2026-12-08 08:36:24.5698+00
+ ffiec-y9c-v2    | 2025-12-31 | VALID         | percent       |   110 |       19 | 2026-12-08 08:36:24.5698+00
+ ffiec-y9c-v2    | 2026-09-30 | VALID         | USD_THOUSANDS |   273 |       19 | 2026-12-07 14:16:41.089128+00
+ ffiec-y9c-v2    | 2026-09-30 | VALID         | percent       |   110 |       19 | 2026-12-07 14:16:41.089128+00
+(6 rows)
+
+ effective_from | links | issuers 
+----------------+-------+---------
+ 2025-07-01     |    19 |      19
+ 2025-10-01     |    19 |      19
+ 2026-07-01     |    38 |      19
+(3 rows)
+
+ period_end | entities | reconciled 
+------------+----------+------------
+ 2025-09-30 |       19 |         19
+ 2025-12-31 |       19 |         19
+ 2026-09-30 |       19 |         19
+(3 rows)
+
+                legal_name                | net_income_ttm | common_dividends_ttm | periods 
+------------------------------------------+----------------+----------------------+---------
+ JPMORGAN CHASE & CO.                     |          65.98 |                16.61 |       3
+ BANK OF AMERICA CORPORATION              |          32.12 |                 8.31 |       3
+ WELLS FARGO & COMPANY                    |          22.97 |                 5.67 |       3
+ CITIGROUP INC.                           |          19.33 |                 4.33 |       3
+ AMERICAN EXPRESS COMPANY                 |          12.26 |                 2.51 |       3
+ CAPITAL ONE FINANCIAL CORPORATION        |          10.87 |                 1.98 |       3
+ U.S. BANCORP                             |           8.37 |                 3.29 |       3
+ PNC FINANCIAL SERVICES GROUP, INC., THE  |           7.90 |                 2.87 |       3
+ BANK OF NEW YORK MELLON CORPORATION, THE |           6.54 |                 1.56 |       3
+ TRUIST FINANCIAL CORPORATION             |           5.19 |                 2.57 |       3
+ STATE STREET CORPORATION                 |           3.69 |                 0.95 |       3
+ SYNCHRONY FINANCIAL                      |           3.33 |                 0.42 |       3
+ M&T BANK CORPORATION                     |           3.02 |                 0.89 |       3
+ FIFTH THIRD BANCORP                      |           2.56 |                 1.39 |       3
+ HUNTINGTON BANCSHARES INCORPORATED       |           2.49 |                 1.20 |       3
+ NORTHERN TRUST CORPORATION               |           2.43 |                 0.61 |       3
+ REGIONS FINANCIAL CORPORATION            |           2.29 |                 0.94 |       3
+ CITIZENS FINANCIAL GROUP, INC.           |           2.27 |                 0.79 |       3
+ KEYCORP                                  |           2.12 |                 0.89 |       3
+(19 rows)
+

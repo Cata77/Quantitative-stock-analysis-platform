@@ -1,0 +1,206 @@
+{
+  "report": "FR_Y9C",
+  "sourceUri": "https://www.ffiec.gov/npw/FinancialReport/FinancialDataDownload",
+  "sourceFile": "BHCF20250930.ZIP/BHCF20250930.txt",
+  "zipSha256": "2888dc21d365325e1d0fcd901db1efeec5d9050f797d3f88ab24fa52191212b2",
+  "fileSha256": "0c74df5e82bdd06ebe6c087b21a458fa6c56d3c4f6b28bc6a91353ba3347e8a7",
+  "sha256": "0c74df5e82bdd06ebe6c087b21a458fa6c56d3c4f6b28bc6a91353ba3347e8a7",
+  "sha256Note": "sha256 is over the ISO-8859-1 decoded text re-encoded as UTF-8 (CanonicalJson.sha256); fileSha256 is over the file bytes",
+  "periodEnd": "2025-09-30",
+  "availableAt": "2026-12-08T08:23:17Z",
+  "availableAtBasis": "Time the operator saved the NIC download locally; not backdated to the filing deadline",
+  "entities": [
+    {
+      "cik": "0000019617",
+      "rssd": "1039502",
+      "legalName": "JPMORGAN CHASE & CO.",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000019617",
+      "symbol": "JPM",
+      "identityBasis": "Top-tier holding company: NIC legal name 'JPMORGAN CHASE & CO.' (NEW YORK) matches the SEC registrant for CIK 0000019617; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000070858",
+      "rssd": "1073757",
+      "legalName": "BANK OF AMERICA CORPORATION",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000070858",
+      "symbol": "BAC",
+      "identityBasis": "Top-tier holding company: NIC legal name 'BANK OF AMERICA CORPORATION' (CHARLOTTE) matches the SEC registrant for CIK 0000070858; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000831001",
+      "rssd": "1951350",
+      "legalName": "CITIGROUP INC.",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000831001",
+      "symbol": "C",
+      "identityBasis": "Top-tier holding company: NIC legal name 'CITIGROUP INC.' (NEW YORK) matches the SEC registrant for CIK 0000831001; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000072971",
+      "rssd": "1120754",
+      "legalName": "WELLS FARGO & COMPANY",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000072971",
+      "symbol": "WFC",
+      "identityBasis": "Top-tier holding company: NIC legal name 'WELLS FARGO & COMPANY' (SAN FRANCISCO) matches the SEC registrant for CIK 0000072971; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000927628",
+      "rssd": "2277860",
+      "legalName": "CAPITAL ONE FINANCIAL CORPORATION",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000927628",
+      "symbol": "COF",
+      "identityBasis": "Top-tier holding company: NIC legal name 'CAPITAL ONE FINANCIAL CORPORATION' (MCLEAN) matches the SEC registrant for CIK 0000927628; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000049196",
+      "rssd": "1068191",
+      "legalName": "HUNTINGTON BANCSHARES INCORPORATED",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000049196",
+      "symbol": "HBAN",
+      "identityBasis": "Top-tier holding company: NIC legal name 'HUNTINGTON BANCSHARES INCORPORATED' (COLUMBUS) matches the SEC registrant for CIK 0000049196; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000091576",
+      "rssd": "1068025",
+      "legalName": "KEYCORP",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000091576",
+      "symbol": "KEY",
+      "identityBasis": "Top-tier holding company: NIC legal name 'KEYCORP' (CLEVELAND) matches the SEC registrant for CIK 0000091576; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000713676",
+      "rssd": "1069778",
+      "legalName": "PNC FINANCIAL SERVICES GROUP, INC., THE",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000713676",
+      "symbol": "PNC",
+      "identityBasis": "Top-tier holding company: NIC legal name 'PNC FINANCIAL SERVICES GROUP, INC., THE' (PITTSBURGH) matches the SEC registrant for CIK 0000713676; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0001281761",
+      "rssd": "3242838",
+      "legalName": "REGIONS FINANCIAL CORPORATION",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001281761",
+      "symbol": "RF",
+      "identityBasis": "Top-tier holding company: NIC legal name 'REGIONS FINANCIAL CORPORATION' (BIRMINGHAM) matches the SEC registrant for CIK 0001281761; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000092230",
+      "rssd": "1074156",
+      "legalName": "TRUIST FINANCIAL CORPORATION",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000092230",
+      "symbol": "TFC",
+      "identityBasis": "Top-tier holding company: NIC legal name 'TRUIST FINANCIAL CORPORATION' (CHARLOTTE) matches the SEC registrant for CIK 0000092230; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000036104",
+      "rssd": "1119794",
+      "legalName": "U.S. BANCORP",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000036104",
+      "symbol": "USB",
+      "identityBasis": "Top-tier holding company: NIC legal name 'U.S. BANCORP' (MINNEAPOLIS) matches the SEC registrant for CIK 0000036104; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0001390777",
+      "rssd": "3587146",
+      "legalName": "BANK OF NEW YORK MELLON CORPORATION, THE",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001390777",
+      "symbol": "BNY",
+      "identityBasis": "Top-tier holding company: NIC legal name 'BANK OF NEW YORK MELLON CORPORATION, THE' (NEW YORK) matches the SEC registrant for CIK 0001390777; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000759944",
+      "rssd": "1132449",
+      "legalName": "CITIZENS FINANCIAL GROUP, INC.",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000759944",
+      "symbol": "CFG",
+      "identityBasis": "Top-tier holding company: NIC legal name 'CITIZENS FINANCIAL GROUP, INC.' (PROVIDENCE) matches the SEC registrant for CIK 0000759944; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000035527",
+      "rssd": "1070345",
+      "legalName": "FIFTH THIRD BANCORP",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000035527",
+      "symbol": "FITB",
+      "identityBasis": "Top-tier holding company: NIC legal name 'FIFTH THIRD BANCORP' (CINCINNATI) matches the SEC registrant for CIK 0000035527; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000036270",
+      "rssd": "1037003",
+      "legalName": "M&T BANK CORPORATION",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000036270",
+      "symbol": "MTB",
+      "identityBasis": "Top-tier holding company: NIC legal name 'M&T BANK CORPORATION' (BUFFALO) matches the SEC registrant for CIK 0000036270; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000073124",
+      "rssd": "1199611",
+      "legalName": "NORTHERN TRUST CORPORATION",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000073124",
+      "symbol": "NTRS",
+      "identityBasis": "Top-tier holding company: NIC legal name 'NORTHERN TRUST CORPORATION' (CHICAGO) matches the SEC registrant for CIK 0000073124; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000093751",
+      "rssd": "1111435",
+      "legalName": "STATE STREET CORPORATION",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000093751",
+      "symbol": "STT",
+      "identityBasis": "Top-tier holding company: NIC legal name 'STATE STREET CORPORATION' (BOSTON) matches the SEC registrant for CIK 0000093751; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0000004962",
+      "rssd": "1275216",
+      "legalName": "AMERICAN EXPRESS COMPANY",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000004962",
+      "symbol": "AXP",
+      "identityBasis": "Top-tier holding company: NIC legal name 'AMERICAN EXPRESS COMPANY' (NEW YORK) matches the SEC registrant for CIK 0000004962; intermediate holding companies of the same group excluded"
+    },
+    {
+      "cik": "0001601712",
+      "rssd": "4504654",
+      "legalName": "SYNCHRONY FINANCIAL",
+      "effectiveFrom": "2025-07-01",
+      "scope": "SAME_LEGAL_ENTITY",
+      "evidenceUri": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001601712",
+      "symbol": "SYF",
+      "identityBasis": "Top-tier holding company: NIC legal name 'SYNCHRONY FINANCIAL' (STAMFORD) matches the SEC registrant for CIK 0001601712; intermediate holding companies of the same group excluded"
+    }
+  ],
+  "mappingVersion": "ffiec-y9c-v2",
+  "mappingNote": "Same 19 reviewed top-tier holding companies as the 2026-09-30 v2 manifest; RSSD9017 legal names and RSSD9130 cities re-checked in this file; imported for the trailing-twelve-month and average-asset inputs of model 1.7.0"
+}
