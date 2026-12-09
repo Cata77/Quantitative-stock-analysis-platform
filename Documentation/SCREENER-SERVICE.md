@@ -48,6 +48,14 @@ din răspunsul SEC păstrat în spatele faptelor `OPERATING_INCOME_TTM` ale publ
 pe aceleași filinguri și perioade. Contractul complet este în [ENDPOINTS.md](ENDPOINTS.md).
 Codul este în [financials](../web-backend/src/main/java/com/quantplatform/screener/financials).
 
+## Randamentul publicațiilor lunare (M)
+
+`GET /screener/performance/monthly` arată randamentul în luna următoare al fiecărei publicații de
+sfârșit de lună. Calculul este funcția `research.monthly_performance()` (V034), comună cu raportul
+Python; backendul doar o citește și adaugă un sumar. Contractul este în
+[ENDPOINTS.md](ENDPOINTS.md#randamentul-publicațiilor-lunare-m). Codul:
+[performance](../web-backend/src/main/java/com/quantplatform/screener/performance).
+
 ## Comparația în sector (P2b.1)
 
 `GET /screener/sectors/{sector}/comparison?runId=...` explică un sector al unei publicații,

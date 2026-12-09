@@ -1,44 +1,45 @@
-"""Forward performance report: group returns, rank IC and cumulative summary (no database)."""
+"""Forward performance report: summary over the rows of research.monthly_performance()."""
 
-import pandas as pd
 import pytest
 
-from quant_research.publication.performance import evaluate, summary
+from quant_research.publication.performance import summary, table
 
 
-def test_groups_follow_published_rank_and_ic_is_positive_when_rank_predicts():
-    # Rank 1 is best; returns fall with rank, so the information coefficient is +1.
-    frame = pd.DataFrame({"rank": range(1, 11), "ret": [0.10 - 0.01 * i for i in range(10)]})
-    result = evaluate(frame)
-    assert result["groupSize"] == 2
-    assert result["top"] == pytest.approx(0.095)          # ranks 1-2
-    assert result["bottom"] == pytest.approx(0.015)       # ranks 9-10
-    assert result["all"] == pytest.approx(0.055)
-    assert result["topMinusBottom"] == pytest.approx(0.08)
-    assert result["rankIc"] == pytest.approx(1.0)
+def month(status, top, everything, bottom, ic, cumulative=None):
+    row = {"status": status, "top": top, "all": everything, "bottom": bottom, "rankIc": ic,
+           "scoreDate": "2026-01-30", "model": "1.0.0", "entry": "2026-02-02",
+           "exit": "2026-02-27", "evaluatedExit": "2026-02-27"}
+    if top is not None:
+        row["topMinusAll"] = top - everything
+        row["topMinusBottom"] = top - bottom
+    row.update(cumulative or {})
+    return row
 
 
-def test_ic_is_negative_when_the_ranking_is_inverted():
-    frame = pd.DataFrame({"rank": range(1, 11), "ret": [0.01 * i for i in range(10)]})
-    assert evaluate(frame)["rankIc"] == pytest.approx(-1.0)
-
-
-def test_summary_compounds_complete_months_only():
+def test_summary_counts_complete_months_and_takes_cumulative_from_the_last():
     months = [
-        {"status": "COMPLETE", "top": 0.10, "all": 0.05, "bottom": 0.0, "topMinusAll": 0.05,
-         "topMinusBottom": 0.10, "rankIc": 0.2},
-        {"status": "COMPLETE", "top": -0.10, "all": -0.05, "bottom": 0.0, "topMinusAll": -0.05,
-         "topMinusBottom": -0.10, "rankIc": -0.1},
-        {"status": "PARTIAL", "top": 0.50, "all": 0.0, "bottom": 0.0, "topMinusAll": 0.5,
-         "topMinusBottom": 0.5, "rankIc": 0.9},
+        month("COMPLETE", 0.10, 0.05, 0.0, 0.2,
+              {"cumulativeTop": 0.10, "cumulativeAll": 0.05, "cumulativeBottom": 0.0}),
+        month("COMPLETE", -0.10, -0.05, 0.0, -0.1,
+              {"cumulativeTop": -0.01, "cumulativeAll": -0.0025, "cumulativeBottom": 0.0}),
+        month("PARTIAL", 0.50, 0.0, 0.0, 0.9),
     ]
     result = summary(months)
     assert result["completeMonths"] == 2
-    assert result["cumulative"]["top"] == pytest.approx(1.10 * 0.90 - 1)
+    assert result["cumulative"]["top"] == pytest.approx(-0.01)
     assert result["monthsTopBeatAll"] == 1
+    assert result["monthsTopBeatBottom"] == 1
     assert result["meanRankIc"] == pytest.approx(0.05)
 
 
 def test_summary_without_complete_months_has_no_figures():
-    assert summary([{"status": "PARTIAL"}])["cumulative"] == {"top": None, "all": None,
-                                                              "bottom": None}
+    result = summary([month("NOT_STARTED", None, None, None, None)])
+    assert result["cumulative"] == {"top": None, "all": None, "bottom": None}
+    assert result["meanRankIc"] is None
+
+
+def test_table_is_plain_ascii_for_windows_consoles():
+    months = [month("NOT_STARTED", None, None, None, None)]
+    text = table({"months": months, "summary": summary(months)})
+    text.encode("ascii")
+    assert "NOT_STARTED" in text

@@ -232,3 +232,40 @@ export interface ProblemDetail {
   detail?: string;
   violations?: Record<string, string>;
 }
+
+/** GET /screener/performance/monthly. Returns are fractions (0.0123 = 1,23%), gross of costs. */
+export type PerformanceStatus = "COMPLETE" | "PARTIAL" | "NOT_STARTED";
+
+export interface PerformanceMonth {
+  runId: string;
+  scoreDate: string;
+  modelVersion: string;
+  knowledgeCutoff: string | null;
+  entrySession: string | null;
+  exitSession: string | null;
+  evaluatedExit: string | null;
+  status: PerformanceStatus;
+  vintage: string | null;
+  ranked: number | null;
+  withoutPrices: number | null;
+  instruments: number | null;
+  groupSize: number | null;
+  allReturn: number | null;
+  topReturn: number | null;
+  bottomReturn: number | null;
+  rankIc: number | null;
+  cumulativeAll: number | null;
+  cumulativeTop: number | null;
+  cumulativeBottom: number | null;
+}
+
+export interface MonthlyPerformance {
+  months: PerformanceMonth[];
+  summary: {
+    completeMonths: number;
+    monthsTopBeatAll: number;
+    cumulativeAll: number | null;
+    cumulativeTop: number | null;
+    cumulativeBottom: number | null;
+  };
+}

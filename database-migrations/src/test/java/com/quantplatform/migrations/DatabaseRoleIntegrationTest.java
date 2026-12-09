@@ -43,7 +43,7 @@ class DatabaseRoleIntegrationTest {
         }
         var flyway=Flyway.configure().dataSource(url,"quant_migrator","isolated-test-migration-password")
             .defaultSchema("operations").schemas("operations").locations("classpath:db/migration").load();
-        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(37);
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(38);
         assertThat(flyway.migrate().migrationsExecuted).isZero();
     }
     @Test void administratorOwnedRepeatablesCanBeRepairedForRestrictedMigrations() throws Exception {
@@ -82,8 +82,9 @@ class DatabaseRoleIntegrationTest {
                     'fundamentals.facts_as_of(uuid,timestamptz,text)'::regprocedure,
                     'fundamentals.regulatory_facts_as_of(uuid,timestamptz)'::regprocedure,
                     'fundamentals.regulatory_facts_as_of(uuid,timestamptz,text)'::regprocedure,
+                    'research.monthly_performance()'::regprocedure,
                     'operations.reconcile_ingestion_coverage(text)'::regprocedure)
-                """)) { rows.next();assertThat(rows.getInt(1)).isEqualTo(5); }
+                """)) { rows.next();assertThat(rows.getInt(1)).isEqualTo(6); }
             statement.execute("SET ROLE quant_migrator");
             statement.execute(grants);
             statement.execute("SELECT operations.reconcile_ingestion_coverage('ownership-repair')");
@@ -111,6 +112,7 @@ class DatabaseRoleIntegrationTest {
         allowed("quant_web","DELETE FROM public.portfolios WHERE false");
         denied("quant_web","DELETE FROM public.users WHERE false");
         allowed("quant_web","SELECT * FROM research.stock_scores");
+        allowed("quant_web","SELECT * FROM research.monthly_performance()");
         allowed("quant_web","SELECT * FROM reference.issuers WHERE false");
         denied("quant_web","UPDATE research.stock_scores SET warnings=warnings WHERE false");
         // P2b: RSI reads the adjusted daily bars; EBITDA_FROM_SOURCE_V1 reads facts, filings and retained responses.

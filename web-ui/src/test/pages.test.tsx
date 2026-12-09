@@ -148,3 +148,43 @@ describe("portfolio", () => {
     await waitFor(() => expect(screen.queryByText("AAPL")).toBeNull());
   });
 });
+
+describe("performance", () => {
+  const month = (scoreDate: string, status: string, top: number | null, all: number | null, bottom: number | null,
+    cumulative: [number, number, number] | null) => ({
+    runId: `${scoreDate}-run`, scoreDate, modelVersion: "1.5.0", knowledgeCutoff: "2026-11-01T20:00:00Z",
+    entrySession: "2026-11-02", exitSession: "2026-11-30", evaluatedExit: status === "COMPLETE" ? "2026-11-30" : "2026-11-20",
+    status, vintage: "2026-12-09", ranked: 515, withoutPrices: 1, instruments: 514, groupSize: 102,
+    allReturn: all, topReturn: top, bottomReturn: bottom, rankIc: top === null ? null : -0.055,
+    cumulativeTop: cumulative?.[0] ?? null, cumulativeAll: cumulative?.[1] ?? null, cumulativeBottom: cumulative?.[2] ?? null,
+  });
+
+  it("shows signed returns, the warning, links each month to its publication and leaves partial months out", async () => {
+    login();
+    backend({
+      "/screener/performance/monthly": () => json({
+        months: [
+          month("2026-10-30", "COMPLETE", -0.0201, -0.0131, -0.0051, [-0.0201, -0.0131, -0.0051]),
+          month("2026-11-30", "PARTIAL", 0.05, 0.01, null, null),
+        ],
+        summary: { completeMonths: 1, monthsTopBeatAll: 0, cumulativeTop: -0.0201, cumulativeAll: -0.0131, cumulativeBottom: -0.0051 },
+      }),
+    });
+    renderAt("/performance");
+    expect(await screen.findByText("O observație, nu o dovadă.")).toBeInTheDocument();
+    const table = screen.getByRole("table");
+    expect(within(table).getAllByText("−2,01%").length).toBeGreaterThan(0);
+    expect(within(table).getByText("În desfășurare")).toBeInTheDocument();
+    expect(within(table).getByRole("link", { name: "30 octombrie 2026" })).toHaveAttribute("href", "/rankings?runId=2026-10-30-run");
+    expect(screen.getByText("0 din 1")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Primele 20% −2,01%/ })).toBeInTheDocument();
+  });
+
+  it("explains when there is no month-end publication yet", async () => {
+    login();
+    backend({ "/screener/performance/monthly": () => json({ months: [], summary: { completeMonths: 0, monthsTopBeatAll: 0,
+      cumulativeTop: null, cumulativeAll: null, cumulativeBottom: null } }) });
+    renderAt("/performance");
+    expect(await screen.findByText("Nu există încă publicații de sfârșit de lună")).toBeInTheDocument();
+  });
+});

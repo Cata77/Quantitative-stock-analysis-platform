@@ -54,7 +54,8 @@ $env:PYTHONPATH = 'research-engine/src'
 ## Randamentul publicațiilor lunare
 
 `quant_research.publication.performance` (numai citire) arată cum s-au comportat clasamentele
-publicate:
+publicate. Calculul este funcția `research.monthly_performance()` (V034), aceeași pe care o afișează
+pagina **Randament** din UI (`GET /screener/performance/monthly`):
 
 ```powershell
 $env:PYTHONPATH = 'research-engine/src'

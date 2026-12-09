@@ -37,6 +37,7 @@ făcut cu `npx npm@10.9.4 install`. CI și imaginea Docker folosesc Node 20 cu n
 | `/login`, `/register` | Cont și autentificare; erorile nu dezvăluie dacă utilizatorul există |
 | `/rankings` | Căutare de companii, filtre (instrumente, indice, sector, profil), sortare, paginare, export CSV, contextul publicației |
 | `/companies/:id?runId=` | Scoruri, rang și percentilă cu populația lor, factorii (valoare brută, grupul de comparație, contribuție), excluderi, date financiare cu unități și perioade |
+| `/performance` | Randamentul publicațiilor lunare: cumulatul primelor 20%, al tuturor și al ultimelor 20%, graficul cumulat și tabelul pe luni, cu link spre fiecare publicație și avertismentul că lunile puține nu dovedesc nimic |
 | `/sectors`, `/sectors/:sector?runId=` | Comparația P2b.1: populații, mediane, normalizare, rang în sector, avertismente |
 | `/holdings` | Listare, adăugare, editare și ștergere a deținerilor |
 | `/about` | Ce înseamnă scorurile, ponderile, limitele și statutul de cercetare al modelului |

@@ -283,3 +283,31 @@ details summary { cursor: pointer; color: var(--text-muted); font-weight: 500; }
   .hide-mobile { display: none; }
   th, td { padding: 9px 10px; }
 }
+
+/* Monthly performance (ROADMAP M). Series colors validated with the dataviz checks: top and bottom are
+   categorical (blue, orange); "all" is the neutral, dashed benchmark. Text keeps the text tokens. */
+:root { --perf-top: #3366e0; --perf-bottom: #c9792b; --perf-all: #75757d; }
+@media (prefers-color-scheme: dark) { :root { --perf-top: #6b93ff; --perf-bottom: #d4843a; --perf-all: #8e8e98; } }
+.callout { border: 1px solid var(--line); border-left: 3px solid var(--warn); background: var(--warn-soft); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 16px; color: var(--text); line-height: 1.5; }
+.panel + .table-wrap { margin-top: 16px; }
+.perf-chart { margin: 0; }
+.perf-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+.perf-legend span, .perf-tooltip span { display: inline-flex; align-items: center; gap: 6px; }
+.perf-legend i, .perf-tooltip i { display: inline-block; width: 14px; height: 0; border-top: 2px solid; }
+.perf-legend i.perf-all, .perf-tooltip i.perf-all { border-top-style: dashed; }
+i.perf-top { color: var(--perf-top); } i.perf-bottom { color: var(--perf-bottom); } i.perf-all { color: var(--perf-all); }
+.perf-plot { position: relative; max-width: 820px; }
+.perf-plot svg { width: 100%; height: auto; display: block; overflow: visible; }
+.perf-grid { stroke: var(--line); stroke-width: 1; }
+.perf-zero { stroke: var(--line-strong); stroke-width: 1; }
+.perf-cross { stroke: var(--text-faint); stroke-width: 1; }
+.perf-axis { fill: var(--text-faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+.perf-end { fill: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+g.perf-top { stroke: var(--perf-top); fill: var(--perf-top); }
+g.perf-bottom { stroke: var(--perf-bottom); fill: var(--perf-bottom); }
+g.perf-all { stroke: var(--perf-all); fill: var(--perf-all); }
+g.perf-top polyline, g.perf-bottom polyline, g.perf-all polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+g.perf-all polyline { stroke-dasharray: 5 4; }
+.perf-plot circle { stroke: var(--bg-panel); stroke-width: 2; }
+.perf-tooltip { position: absolute; top: 8px; pointer-events: none; background: var(--bg-panel); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); box-shadow: var(--shadow); padding: 8px 10px; font-size: 12px; display: grid; gap: 4px; min-width: 170px; }
+.perf-tooltip b { margin-left: auto; padding-left: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }

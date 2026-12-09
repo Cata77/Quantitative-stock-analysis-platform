@@ -20,6 +20,7 @@ export function Brand() {
 const ICONS: Record<string, ReactNode> = {
   rankings: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   sectors: <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>,
+  performance: <><path d="M3 17l5-5 4 3 8-9" /><path d="M15 6h5v5" /></>,
   holdings: <><path d="M3 7h18v13H3z" /><path d="M8 7V4h8v3" /></>,
   about: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></>,
   logout: <><path d="M15 4h4v16h-4" /><path d="M10 8l-4 4 4 4M6 12h10" /></>,
@@ -81,6 +82,7 @@ export function Layout() {
           <NavLink to={{ pathname: "/rankings", search: location.pathname === "/rankings" ? location.search : "" }} onClick={close}>
             <Icon name="rankings" />Clasament</NavLink>
           <NavLink to="/sectors" onClick={close}><Icon name="sectors" />Sectoare</NavLink>
+          <NavLink to="/performance" onClick={close}><Icon name="performance" />Randament</NavLink>
           <p className="nav-group">Cont</p>
           <NavLink to="/holdings" onClick={close}><Icon name="holdings" />Portofoliu</NavLink>
           <p className="nav-group">Metodologie</p>

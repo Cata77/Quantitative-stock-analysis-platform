@@ -101,7 +101,8 @@ ale furnizorului (AES, KVUE, TECH, WBD).
   clasate în luna următoare, plus IC-ul de rang și totalul cumulat. Este o observație a
   clasamentelor publicate, nu o validare: concluziile cer ani de luni (vezi P4/P5). Prima rulare:
   două luni complete (30.09 pe modelul 1.2.0 cu 49 de acțiuni, 30.10 pe 1.5.0); se rulează după
-  fiecare publicație lunară.
+  fiecare publicație lunară. Calculul este funcția SQL `research.monthly_performance()` (V034), comună
+  raportului Python, endpointului `GET /screener/performance/monthly` și paginii **Randament** din UI.
 
 Criteriu de finalizare: trei luni consecutive publicate cu comanda, fiecare reprodusă identic.
 

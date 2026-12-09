@@ -15,6 +15,7 @@ ALTER FUNCTION market_data.daily_bars_as_of(UUID,TEXT,DATE,TIMESTAMPTZ) OWNER TO
 ALTER FUNCTION fundamentals.facts_as_of(UUID,TIMESTAMPTZ,TEXT) OWNER TO quant_migrator;
 ALTER FUNCTION fundamentals.regulatory_facts_as_of(UUID,TIMESTAMPTZ) OWNER TO quant_migrator;
 ALTER FUNCTION fundamentals.regulatory_facts_as_of(UUID,TIMESTAMPTZ,TEXT) OWNER TO quant_migrator;
+ALTER FUNCTION research.monthly_performance() OWNER TO quant_migrator;
 ALTER FUNCTION operations.reconcile_ingestion_coverage(TEXT) OWNER TO quant_migrator;
 
 -- V020 may also have been applied by the administrator. Keep this repair

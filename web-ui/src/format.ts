@@ -38,6 +38,13 @@ export function figure(value: number | undefined, unit: string): string {
   }
 }
 
+/** Return given as a fraction, shown as a signed percentage: 0.0677 -> "+6,77%". */
+export function returnPct(value: number | null | undefined): string {
+  if (isMissing(value)) return MISSING;
+  const text = number2.format(Math.abs(value * 100));
+  return `${value < 0 ? "−" : value > 0 ? "+" : ""}${text}%`;
+}
+
 export function date(value: string | null | undefined): string {
   if (!value) return MISSING;
   const parsed = new Date(value.length === 10 ? `${value}T00:00:00Z` : value);

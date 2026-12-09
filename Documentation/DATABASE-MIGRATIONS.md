@@ -64,6 +64,15 @@ același corp, iar 1.7.0 intră în setul modelelor flexibile. Modelele și publ
 schimbă. Pe baza locală s-a aplicat la 2026-12-09, după backupul verificat `p3-v033-20261209`
 ([dovezi](evidence/p3/README.md)).
 
+## Randamentul publicațiilor lunare (V034, M)
+
+V034 adaugă funcția `research.monthly_performance()` (numai citire, `STABLE`): randamentul în luna
+următoare al fiecărei publicații de sfârșit de lună (primele și ultimele 20% după rang, toate clasate,
+IC de rang, cumulat pe lunile complete). Este singura implementare a calculului: o citesc raportul
+Python și `GET /screener/performance/monthly`. Execuția este acordată `quant_web`, `quant_scoring` și
+`quant_research`; funcția este în `infrastructure/repair-migration-ownership.sql`. Nu schimbă date.
+Pe baza locală s-a aplicat la 2026-12-09.
+
 ## Roluri după P2s (V026, 2026-11-06)
 
 V026 reduce identitățile aplicației la procesele rămase. Drepturile curente sunt în

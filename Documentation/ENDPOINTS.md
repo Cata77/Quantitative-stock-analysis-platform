@@ -41,6 +41,7 @@ Nu există endpointuri de refresh, logout sau citire `/auth/users/{id}`.
 | `GET /screener/search` | Caută instrumente; returnează și `instrumentId` | `q` obligatoriu, nevid, max. 100 caractere; `page=0` (0–100000), `size=20` (1–100) |
 | `GET /screener/search/status` | `LIVE` / `POSTGRESQL`: căutarea citește direct baza (fără index) | Fără body sau parametri |
 | `GET /screener/instruments/{instrumentId}/financials` | Indicatorii companiei dintr-o publicație (P/E, marje, RSI etc.); cu `view=FULL`, dosarul complet cu proveniență | `instrumentId` în rută și `runId` obligatoriu, ambele UUID din rankings; `view=SUMMARY` (implicit) sau `FULL`; fără body |
+| `GET /screener/performance/monthly` | Randamentul publicațiilor de sfârșit de lună în luna următoare, cu cumulatul | fără parametri; fără body |
 | `GET /screener/sectors` | Sectoarele unei publicații, cu numărul de membri | `runId` obligatoriu; fără body |
 | `GET /screener/sectors/{sector}/comparison` | Comparația în sector: populații, mediane, normalizare, rang și percentilă în sector | `sector` în rută (max. 100 caractere), `runId` obligatoriu; fără body |
 
@@ -259,6 +260,37 @@ Reguli:
 
 Erori: 400 pentru `runId` lipsă sau UUID invalid; 404 `Publication not found` pentru un
 run inexistent, nepublicat sau incomplet; 404 `Sector has no members in the publication`.
+
+### Randamentul publicațiilor lunare (M)
+
+`GET /screener/performance/monthly` citește `research.monthly_performance()` (V034) și nu recalculează
+nimic. Răspuns:
+
+```json
+{"months": [{"runId": "…", "scoreDate": "2026-10-30", "modelVersion": "1.5.0",
+  "knowledgeCutoff": "2026-11-01T20:00:00Z", "entrySession": "2026-11-02",
+  "exitSession": "2026-11-30", "evaluatedExit": "2026-11-30", "status": "COMPLETE",
+  "vintage": "2026-12-09", "ranked": 515, "withoutPrices": 1, "instruments": 514, "groupSize": 102,
+  "allReturn": -0.0131, "topReturn": -0.0201, "bottomReturn": -0.0051, "rankIc": -0.0546,
+  "cumulativeAll": 0.0293, "cumulativeTop": 0.0463, "cumulativeBottom": -0.0030}],
+ "summary": {"completeMonths": 2, "monthsTopBeatAll": 1, "cumulativeAll": 0.0293,
+  "cumulativeTop": 0.0463, "cumulativeBottom": -0.0030}}
+```
+
+- **O lună:** publicația finală (ultimul cutoff, `candidate=primary`) de pe ultima sesiune XNYS a
+  lunii. Perioada: de la închiderea primei sesiuni de după cutoff (`entrySession`) la ultima sesiune
+  a lunii următoare (`exitSession`).
+- **Unități:** randamentele sunt fracții (0,0123 = 1,23%), brute (fără costuri), din închideri
+  ajustate pentru splituri și dividende ale unui singur vintage (`vintage`) din datasetul ajustat al
+  publicației. `rankIc` este corelația Spearman dintre rang și randament.
+- **`status`:** `COMPLETE`; `PARTIAL` când ieșirea nu e colectată încă (evaluată până la
+  `evaluatedExit`, exclusă din cumulat); `NOT_STARTED` fără prețuri după intrare.
+- **Lipsuri:** `withoutPrices` numără acțiunile clasate fără preț la intrare sau ieșire (de exemplu
+  delistate); sunt scoase din toate grupele. Câmpurile de randament sunt `null` sub 10 acțiuni cu
+  prețuri. Cumulatul este `null` fără luni complete.
+
+Este o observație a clasamentelor publicate, nu o validare a modelului. Erori: 503 când baza de date
+nu răspunde.
 
 ## Portfolio — token cu portfolio:write
 

@@ -1,6 +1,6 @@
 import { clearSession, readSession } from "../auth/session";
 import type {
-  Direction, Eligibility, FinancialSummary, Holding, HoldingInput, ProblemDetail, RankingPage,
+  Direction, Eligibility, FinancialSummary, Holding, HoldingInput, MonthlyPerformance, ProblemDetail, RankingPage,
   SearchPage, SectorComparison, SectorCount, Sort, TokenResponse, Universe, UserResponse,
 } from "./types";
 
@@ -103,6 +103,7 @@ export const api = {
   sectors: (runId: string) => request<SectorCount[]>(`/screener/sectors${query({ runId })}`),
   sector: (sector: string, runId: string) =>
     request<SectorComparison>(`/screener/sectors/${encodeURIComponent(sector)}/comparison${query({ runId })}`),
+  performance: () => request<MonthlyPerformance>("/screener/performance/monthly"),
   holdings: () => request<Holding[]>("/portfolio"),
   createHolding: (input: HoldingInput) =>
     request<Holding>("/portfolio", { method: "POST", body: JSON.stringify(holdingBody(input)) }),
