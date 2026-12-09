@@ -68,6 +68,43 @@ Limite cunoscute ale etapelor încheiate:
 - Extensii de discutat: istoricul paginat al raportărilor, date recente independente de run, seria
   istorică RSI, grafice de istoric și pagina de backtesting (după P4/P5), filtre europene (cu P6).
 
+### M — Publicarea lunară (prioritate 1)
+
+Scopul principal al aplicației este un rezultat nou pentru fiecare lună (decizia utilizatorului,
+2026-12-09). Publicarea lunară automată a fost scoasă în P2s (2026-11-05) și amânată în P7, iar
+nimic nu a ținut loc de pas manual: **luna noiembrie 2026 nu a fost publicată**. Golul este
+permanent, pentru că datele de după 30.11 au fost colectate după termen, iar `available_at` nu se
+antedatează. Publicațiile vecine sunt `bead056b` (30.10) și `950bea6b` (04.12).
+
+Politica lunară: un instantaneu curent (`CURRENT_SNAPSHOT_V1`) pe ultima sesiune XNYS a lunii, ca
+publicația din octombrie. Cutoff-ul este după colectare și înaintea închiderii sesiunii următoare;
+istoricul ajustat se colectează în aceeași zi (ora New York) cu publicarea. Politica strictă
+`NEXT_OPEN_MINUS_30M_V1` cere acoperire zilnică completă și ar fi blocată de lipsurile confirmate
+ale furnizorului (AES, KVUE, TECH, WBD).
+
+- [x] O singură comandă pentru publicarea lunii (implementată 2026-12-09,
+  [utilizare](SCORE-PUBLICATION.md#publicarea-lunară)): `plan` (data lunii, termen, starea datelor),
+  colectarea SEC, prețurile brute ale ultimelor sesiuni, istoricul ajustat cu vintage-ul zilei,
+  publicarea cu modelul curent, reproducerea și compararea, cu starea păstrată local. Pașii sunt
+  reluabili, iar lipsurile diferite de `MISSING_SESSION` opresc publicarea. Verificat: `plan` și
+  `--dry-run` pe date reale, regulile de rezultat pe rulările din 09.12 și testele unitare; rularea
+  completă se validează la prima utilizare.
+- [ ] Prima utilizare: decembrie 2026. Fereastra este 31.12 21:16 UTC – 04.01.2027 21:00 UTC;
+  recomandat 01–03.01 (fără sesiuni).
+- [x] Memento până există un server: decizia utilizatorului (2026-12-09) este numai avertizarea
+  agentului la începutul sesiunilor de lucru, fără sarcină programată. Rularea rămâne pornită
+  manual de utilizator.
+- [ ] Un termen ratat se documentează imediat în ROADMAP, cu motivul.
+- [x] Raport lunar de randament al publicațiilor (implementat 2026-12-09,
+  [utilizare](SCORE-PUBLICATION.md#randamentul-publicațiilor-lunare)): pentru fiecare publicație de
+  sfârșit de lună, randamentul primelor și ultimelor 20% din clasament și al tuturor acțiunilor
+  clasate în luna următoare, plus IC-ul de rang și totalul cumulat. Este o observație a
+  clasamentelor publicate, nu o validare: concluziile cer ani de luni (vezi P4/P5). Prima rulare:
+  două luni complete (30.09 pe modelul 1.2.0 cu 49 de acțiuni, 30.10 pe 1.5.0); se rulează după
+  fiecare publicație lunară.
+
+Criteriu de finalizare: trei luni consecutive publicate cu comanda, fiecare reprodusă identic.
+
 ### P3 — Acoperirea profilurilor financiare și REIT
 
 Gata:
@@ -194,8 +231,8 @@ Constatări din rulările locale (P3): istoricul ajustat cere o recolectare comp
   seriilor ajustate, al cotelor furnizorilor și al duratei până la cutoff.
 - [ ] Programarea prețurilor după disponibilitatea sesiunii, colectarea periodică a raportărilor
   (SEC, FR Y-9C trimestrial) și actualizarea calendarului și componenței indicilor.
-- [ ] Scheduler pentru publicarea lunară din Python (politica `NEXT_OPEN_MINUS_30M_V1`), cu publicare
-  atomică și păstrarea ultimei publicații complete în timpul sincronizării.
+- [ ] Rularea automată pe server a comenzii lunare din M, cu publicare atomică și păstrarea
+  ultimei publicații complete în timpul sincronizării.
 - [ ] Stări operaționale explicite (sincronizare, date restante, pregătit, publicat, blocat, cutoff
   ratat) și politică pentru cutoff ratat, fără schimbarea `observed_at`.
 - [ ] Evitarea retry-urilor fără rezultat; alertare și reluare auditată.
@@ -235,8 +272,8 @@ model, reproducerea publicațiilor existente; pentru ingestie, verificarea relu�
 
 ## Reguli pentru actualizarea planului
 
-P0–P2c sunt încheiate. Prioritatea curentă este P3: corectura colectării pentru co-registranți, apoi
-deciziile pentru REIT și asigurători. Inventarul și evaluarea surselor din P4 pot începe în paralel;
+P0–P2c sunt încheiate. Prioritatea 1 este M: publicarea fiecărei luni, înaintea oricărui alt task.
+Urmează P3: corectura colectării pentru co-registranți, apoi deciziile pentru REIT și asigurători. Inventarul și evaluarea surselor din P4 pot începe în paralel;
 P5 depinde de infrastructura de backtesting. Amploarea P6 se stabilește după lecțiile din universul
 actual. Verificarea resurselor, alegerea serverului și deploymentul rămân la final, în P7.
 Noile cerințe discutate se adaugă cu dependențe și criterii de finalizare.

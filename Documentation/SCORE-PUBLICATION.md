@@ -16,6 +16,75 @@ JAR-ul care a publicat `bead056b` era păstrat local în
 șters accidental la 2026-11-06 (vezi [Database Migrations](DATABASE-MIGRATIONS.md#backup-și-restaurare)).
 Sursele lui sunt în Git și în arhiva de mai sus.
 
+## Publicarea lunară
+
+Scopul principal al aplicației este un rezultat nou pentru fiecare lună ([ROADMAP, M](ROADMAP.md)).
+Comanda `quant_research.publication.monthly` face publicarea unei luni cap-coadă:
+
+```powershell
+$env:PYTHONPATH = 'research-engine/src'
+# Numai citire: ultima sesiune a lunii, fereastra, termenul și starea datelor.
+.\research-engine\.venv\Scripts\python.exe -m quant_research.publication.monthly plan --month 2026-12
+# Comenzile colectorului și ferestrele, fără a rula nimic.
+.\research-engine\.venv\Scripts\python.exe -m quant_research.publication.monthly run --month 2026-12 --dry-run
+# Toți pașii: sec, raw, adjusted, publish, verify (sau un subset cu --steps).
+.\research-engine\.venv\Scripts\python.exe -m quant_research.publication.monthly run --month 2026-12
+```
+
+- **Politica:** instantaneu curent (`CURRENT_SNAPSHOT_V1`) pe ultima sesiune XNYS a lunii, ca publicația
+  din octombrie. Fereastra începe la închiderea acelei sesiuni + 16 minute și se termină la închiderea
+  sesiunii următoare. Politica strictă `NEXT_OPEN_MINUS_30M_V1` nu se folosește: cere acoperire zilnică
+  completă și ar fi blocată de sesiunile lipsă confirmate de furnizor.
+- **Pașii:** colectarea SEC (`sync-and-exit`, maparea din politica BANK a modelului), prețurile brute pentru
+  ultimele 25 de sesiuni, istoricul ajustat pentru 260 de sesiuni cu vintage-ul zilei (aproximativ 3 ore),
+  publicarea cu modelul cel mai nou suportat (`--model-version` pentru altul) și `reproduce`/`compare`.
+  Setările colectorului se dau ca override-uri; `infrastructure/.env` rămâne neschimbat.
+- **Reguli:** un pas de colectare eșuează la orice element eșuat diferit de `MISSING_SESSION` sau
+  neterminat; rularea lui din nou reia aceleași rulări. Publicarea cere ca istoricul ajustat să fie din
+  aceeași zi (ora New York) cu cutoff-ul și refuză după termen. Cutoff-ul se salvează înaintea primei
+  scrieri și se reutilizează la reluare.
+- **Stare și loguri:** `local-backups/monthly/<YYYY-MM>/` (`state.json`, câte un log pe pas). Pentru alt
+  vintage al istoricului ajustat, se șterge `steps.publish` din `state.json` numai dacă runul nu a fost
+  încă publicat.
+- **Condiții:** containerul bazei pornit, imaginea colectorului reconstruită după schimbările din
+  `market-data-producer`, conexiunea din `QUANT_DB_DSN` sau din `infrastructure/.env`. Pe mașina locală,
+  istoricul ajustat se rulează cu alte aplicații închise (limita de memorie). Datele FR Y-9C se importă
+  manual, trimestrial (vezi [dovezile P3](evidence/p3/README.md)); `plan` arată ultimul trimestru.
+
+## Randamentul publicațiilor lunare
+
+`quant_research.publication.performance` (numai citire) arată cum s-au comportat clasamentele
+publicate:
+
+```powershell
+$env:PYTHONPATH = 'research-engine/src'
+.\research-engine\.venv\Scripts\python.exe -m quant_research.publication.performance --out <raport.json>
+```
+
+- **Ce publicații:** pentru fiecare sfârșit de lună, publicația finală (ultimul cutoff) de pe ultima
+  sesiune XNYS a lunii.
+- **Perioada:** de la închiderea primei sesiuni de după cutoff (când clasamentul putea fi folosit) până la
+  închiderea ultimei sesiuni din luna următoare. O lună neterminată apare `PARTIAL`, până la ultima
+  sesiune colectată, și nu intră în total.
+- **Prețuri:** închideri ajustate pentru splituri și dividende, dintr-un singur vintage: cel mai recent
+  care acoperă ambele date.
+- **Măsuri:** randamentul egal ponderat al primelor 20%, al ultimelor 20% și al tuturor acțiunilor clasate,
+  diferențele dintre ele și IC-ul de rang (corelația Spearman dintre rang și randament); totalul cumulat
+  pe lunile complete. Randamentele sunt brute, fără costuri.
+- **Limite:** o acțiune fără preț la intrare sau la ieșire (de exemplu una delistată, ca KVUE după 30.10)
+  este numărată și scoasă din toate grupele, deci randamentul ei final lipsește. Versiunea modelului
+  poate diferi între luni, iar „toate” înseamnă acțiunile clasate în acea publicație (49 la 30.09 pe 1.2.0).
+  Câteva luni nu demonstrează calitatea modelului; validarea cere istoricul din P4/P5.
+
+Prima rulare (2026-12-09, vintage 2026-12-09):
+
+| Data scorului | Model | Perioada | Primele 20% | Toate | Ultimele 20% | IC |
+|---|---|---|---|---|---|---|
+| 2026-09-30 | 1.2.0 | 01.10 → 30.10 | +6,77% | +4,30% | +0,20% | +0,055 |
+| 2026-10-30 | 1.5.0 | 02.11 → 30.11 | −2,01% | −1,31% | −0,51% | −0,055 |
+
+Pe 30.10, media celor 514 acțiuni și a grupelor a fost verificată independent în SQL.
+
 ## Ciclul unei publicații
 
 Un run trece prin `PENDING → RUNNING → PUBLISHED` sau `FAILED`. Reluările folosesc
