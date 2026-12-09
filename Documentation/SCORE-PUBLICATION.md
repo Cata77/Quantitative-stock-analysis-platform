@@ -21,7 +21,7 @@ Sursele lui sunt în Git și în arhiva de mai sus.
 Un run trece prin `PENDING → RUNNING → PUBLISHED` sau `FAILED`. Reluările folosesc
 inputurile deja capturate. O publicație completă este imuabilă: numărul așteptat
 trebuie să fie egal cu eligibili + excluși, cu minimum doi eligibili. Triggerele DB
-(V012–V023, V031) verifică lineage-ul, cutoffurile, contribuțiile și certificarea.
+(V012–V023, V031, V033) verifică lineage-ul, cutoffurile, contribuțiile și certificarea.
 
 ```powershell
 $env:QUANT_DB_DSN = '<dsn quant_scoring>'   # numai în mediul procesului
@@ -44,9 +44,10 @@ Modelul a fost înregistrat de V031 după acceptarea comparației din 07.12.2026
 - **Mapările cerute:** `--mapping-version sec-us-gaap-v3` și `--profile-mapping` cu ID-ul versiunii
   `sec-sic-profiles-v2`, ambele fixate în `bank_policy` din manifest. Altă combinație este refuzată
   înainte de înregistrarea runului.
-- **Maparea FR Y-9C:** 1.6.0 citește `ffiec-y9c-v1`. Candidatul 1.7.0 (nepublicat, fără migrare de
-  înregistrare) cere `ffiec-y9c-v2` din `bank_policy.regulatory_mapping`. CLI-ul pune maparea în cerere
-  (`regulatoryMapping`), iar o cerere cu altă mapare este refuzată.
+- **Maparea FR Y-9C:** 1.6.0 citește `ffiec-y9c-v1`. Modelul 1.7.0 (înregistrat de V033 după
+  acceptarea comparației din 09.12.2026) cere `ffiec-y9c-v2` din `bank_policy.regulatory_mapping` și
+  pregătirea `canonical-preparation-v6`. CLI-ul pune maparea în cerere (`regulatoryMapping`), iar o
+  cerere cu altă mapare este refuzată. Se publică la fel, cu `--model-version 1.7.0`.
 - **Efectul v3:** maparea v3 schimbă și inputurile non-băncilor față de v2, iar analiza arată mai
   ales corecturi. Prin urmare, o publicație 1.6.0 nu se compară direct cu una 1.5.0 pe v2.
 
@@ -72,6 +73,11 @@ cere acoperire completă. Nu există încă un scheduler: publicarea lunară aut
 aparține P7.
 
 ## Rezultatul local păstrat
+
+La **2026-12-09** s-a publicat și verificat runul P3 `c8a1f026-5dd1-40ec-b060-76ea434ef115`: model
+**1.7.0**, data economică **2026-12-08**, cutoff **2026-12-09T10:48:00Z**, vintage ajustat 2026-12-09,
+**518** instrumente, **511** scoruri și **7** excluderi; `reproduce` și `compare` ies identice
+([dovezi P3](evidence/p3/README.md)). Runul 1.6.0 `950bea6b…` (2026-12-04) rămâne imuabil.
 
 La **2026-11-02** s-a publicat și verificat runul de închidere P2
 `bead056b-eb58-4e18-aa5b-6e7815d6f8e9`: model **1.5.0**, data economică

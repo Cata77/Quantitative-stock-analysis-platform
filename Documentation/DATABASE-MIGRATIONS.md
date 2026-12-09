@@ -55,6 +55,15 @@ faptele unei singure mapări, cu `EXECUTE` dat explicit rolurilor de colectare, 
 Funcția cu două argumente rămâne neschimbată. Scriitorul canonic acceptă valori negative numai la
 metricile de durată, de exemplu o pierdere.
 
+## Modelul 1.7.0 (V033, P3)
+
+V033 înregistrează modelul 1.7.0 (contabilitatea băncilor din FR Y-9C `ffiec-y9c-v2`, pregătirea v6),
+cu manifestul canonic și hash-ul `7de357ea…d819`. Sursa este commitul `654e136` și hash-ul arborelui
+din `freeze.json` (revizia `model_1_7_0`). Ca V031, migrarea reface `research.guard_scoring_run` cu
+același corp, iar 1.7.0 intră în setul modelelor flexibile. Modelele și publicațiile existente nu se
+schimbă. Pe baza locală s-a aplicat la 2026-12-09, după backupul verificat `p3-v033-20261209`
+([dovezi](evidence/p3/README.md)).
+
 ## Roluri după P2s (V026, 2026-11-06)
 
 V026 reduce identitățile aplicației la procesele rămase. Drepturile curente sunt în

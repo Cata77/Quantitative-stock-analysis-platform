@@ -205,6 +205,26 @@ def test_model_1_6_publishes_on_preparation_v5_with_its_frozen_mappings(runs):
         assert reproduce_document(connection, run_id)["identical"]
 
 
+def test_model_1_7_publishes_on_preparation_v6_with_fr_y9c_v2(runs):
+    profiles = runs.scalar("SELECT profile_mapping_version_id FROM reference.profile_mapping_versions "
+                           "WHERE version='sec-sic-profiles-v2'")
+    request = replace(runs.request, mapping_version="sec-us-gaap-v3", profile_mapping=profiles,
+                      regulatory_mapping="ffiec-y9c-v2")
+    runs.loader.section = runs.section(request, runs.rows)
+    # 1.7.0 froze FR Y-9C mapping v2 for bank accounting: a request on the implicit v1 is refused.
+    with pytest.raises(ValueError, match="requires FR Y-9C mapping"):
+        runs.publish(replace(request, regulatory_mapping=None), model_version="1.7.0")
+    assert runs.count("research.scoring_runs") == 0
+    run_id = runs.publish(request, model_version="1.7.0")
+    assert runs.scalar("SELECT state FROM research.scoring_runs WHERE score_run_id=%s", (run_id,)) == "PUBLISHED"
+    assert runs.scalar("SELECT preprocessing_version FROM research.scoring_runs") == "canonical-preparation-v6"
+    assert runs.scalar("SELECT m.semantic_version FROM research.scoring_runs r JOIN research.model_versions m USING(model_version_id)") == "1.7.0"
+    assert runs.scalar("SELECT p.implementation_version FROM research.scoring_runs r JOIN research.model_parity_certifications p USING(certification_id)") == "python-flexible-1.7.0"
+    assert runs.count("research.stock_scores") == 12
+    with psycopg.connect(runs.database) as connection:
+        assert reproduce_document(connection, run_id)["identical"]
+
+
 def crash(_run_id):
     raise RuntimeError("injected crash")
 

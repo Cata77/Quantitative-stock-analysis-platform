@@ -518,8 +518,8 @@ backtesting este CLI. Filtrele europene vin odată cu P6.
     modelul; publicarea folosește pregătirea v5 și cere SEC v3 plus profilurile v2; UI-ul afișează
     profilul BANK. Testele trec. V031 este aplicată local, după backupul verificat
     `p3-v031-20261207`. Prima publicație 1.6.0, `950bea6b…` (04.12), se reproduce identic.
-  - [ ] Bănci: date contabile din FR Y-9C (decizia utilizatorului din 2026-12-07, după validarea
-    publicației 1.6.0). O mapare SEC v4 ar fi rezolvat numai 3 din cele 21 de lipsuri
+  - [x] Bănci: date contabile din FR Y-9C (decizia utilizatorului din 2026-12-07, după validarea
+    publicației 1.6.0; încheiat la 2026-12-09). O mapare SEC v4 ar fi rezolvat numai 3 din cele 21 de lipsuri
     ([inventar](evidence/p3/README.md#inventarul-pentru-maparea-v4-2026-12-07-numai-citire)).
     Gata în cod: V032 (`ffiec-y9c-v2`, codurile verificate în formularul oficial), importul v2 în
     colector, pregătirea v6 și candidatul 1.7.0. Candidatul are fixture, freeze
@@ -527,9 +527,12 @@ backtesting este CLI. Filtrele europene vin odată cu P6.
     (backup `p3-v032-20261207`), iar trimestrul 2026-09-30 este importat pe v2. Gata (2026-12-08):
     importul v2 al trimestrelor 2025-09-30 și 2025-12-31 (descărcate manual de pe NIC). Toate cele
     19 bănci au trei trimestre, iar CET1 se reconciliază la 19/19 în fiecare trimestru
-    ([dovezi](evidence/p3/README.md)). Rămân: prețurile sesiunii 2026-12-08 (prima încheiată după
-    importuri), comparația 1.6 vs 1.7 cu un cutoff ulterior și decizia utilizatorului înainte de
-    înregistrare (V033) și publicare.
+    ([dovezi](evidence/p3/README.md)). Gata (2026-12-09): prețurile brute 07–08.12, istoricul ajustat
+    cu vintage 09.12 și comparația 1.6 vs 1.7 pe scoreDate 2026-12-08
+    ([dovezi](evidence/p3/README.md)): băncile COMPLETE cresc de la 6 la 16 din 19, iar cele 492 de
+    non-bănci au compozitul identic. Comparația a fost acceptată de utilizator (2026-12-09). V033
+    înregistrează 1.7.0 și este aplicată local după backupul `p3-v033-20261209`. Prima publicație
+    1.7.0, `c8a1f026…` (08.12), se reproduce identic.
 - [x] Validare pe exemple reale și reproducerea publicației în Python (modelul există numai
   în Python din P2s; paritatea Java/Python nu mai este aplicabilă). Pentru BANK, încheiat la
   2026-12-07 pe `950bea6b`: reproducerea și compararea sunt identice, iar `validate_banks.py` confirmă

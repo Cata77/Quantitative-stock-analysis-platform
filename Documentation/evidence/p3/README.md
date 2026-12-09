@@ -722,6 +722,46 @@ pentru că FFIEC refuză descărcarea automată (403).
   import este 2026-12-08 (închidere 21:00Z). Comparația 1.6 vs 1.7 se rulează după colectarea prețurilor
   brute și ajustate ale acestei sesiuni, cu un cutoff ulterior.
 
+**Comparația 1.6.0 vs 1.7.0 pe date reale (2026-12-09, [comparison-20261209.json](comparison-20261209.json)).**
+Pregătirea:
+- Prețurile brute pentru 07–08.12 (mod `backfill`, fără acțiuni corporative, univers după componența
+  zilnică): câte 514/518 pe sesiune; lipsesc aceleași 4 instrumente ca la 04.12 (`MISSING_SESSION`).
+- Istoricul ajustat cu vintage 2026-12-09, pentru 25.11.2025–08.12.2026 și universul din 08.12: 260 de
+  sesiuni, 134.336/134.680 de elemente; cele 344 rămase sunt toate `MISSING_SESSION` (6 instrumente).
+  Ieșirea cu codul 1 vine din aceste elemente, nu din erori (0 linii `ERROR` în log).
+
+Rulare: `compare_v17.py <repo> <out> 2026-12-09T10:48:00+00:00`, scoreDate 2026-12-08 (prima sesiune
+încheiată după importurile Y-9C). Ambele versiuni folosesc `sec-us-gaap-v3` și `sec-sic-profiles-v2`.
+
+| | 1.6.0 | 1.7.0 |
+|---|---|---|
+| Eligibili / excluși | 511 / 7 | 511 / 7 |
+| Bănci COMPLETE / PARTIAL | 6 / 13 | 16 / 3 |
+| `earnings_yield` / `tangible_book` / `net_payout` (din 19) | 18 / 10 / 13 | 18 / 18 / 16 |
+| `roa` / `cet1` / `credit_quality` (din 19) | 16 / 18 / 18 | 19 / 19 / 19 |
+
+- Non-băncile: 492/492 cu compozit identic; rangul se mută cu cel mult 4 poziții, numai din cauza
+  băncilor care urcă sau coboară.
+- Rămân PARTIAL în 1.7.0: KEY și HBAN (`net_payout` lipsă: răscumpărările SEC TTM nu sunt disponibile la
+  data Y-9C) și C (Value lipsă din cauza `STALE_SHARES`; în 1.6.0, C nu avea nicio metrică bancară, acum
+  are `roa`, `cet1` și `credit_quality` din trimestrul 2026-09-30).
+- Pentru băncile deja calculate în 1.6.0, inputurile Y-9C diferă de cele SEC numai prin rotunjire (de
+  exemplu KEY: profit TTM 2,1207 vs 2,120 mld. USD), deci metricile rămân practic aceleași.
+
+**Acceptare și publicare 1.7.0 (2026-12-09).** Utilizatorul a acceptat comparația.
+- **V033** înregistrează 1.7.0 (manifest `7de357ea…d819`, commit sursă `654e136`, arborele din
+  `freeze.json` revizia `model_1_7_0`) și adaugă modelul în setul flexibil al gărzii de publicare.
+  S-a aplicat local după backupul verificat `local-backups/p3-v033-20261209/` (3,84 GB, SHA-256,
+  `pg_restore --list` cu 528 de intrări).
+- **Teste:** Python 288 (inclusiv DB, cu noul test de publicare 1.7.0 pe pregătirea v6 și refuzul
+  cererii fără `ffiec-y9c-v2`), migrații (`:database-migrations:test`), ruff.
+- **Publicația** `c8a1f026-5dd1-40ec-b060-76ea434ef115`: scoreDate 2026-12-08, cutoff
+  2026-12-09T10:48:00Z, `canonical-preparation-v6`, `regulatoryMapping` `ffiec-y9c-v2`, implementarea
+  `python-flexible-1.7.0`; 511 eligibile și 7 excluse.
+- **Verificare:** `reproduce` reconstruiește documentul identic (SHA `410a1787…`, 137 MB); `compare`
+  obține toate tabelele identice (518 scoruri, 3104 factori, 1519 excluderi, 12.367 de artefacte).
+  Rangul și statusul celor 19 bănci coincid cu [comparison-20261209.json](comparison-20261209.json).
+
 ## Următorii pași P3 propuși
 
 1. ~~Maparea explicită a profilurilor (P3.2)~~: făcută, vezi mai sus.

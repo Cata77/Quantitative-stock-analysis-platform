@@ -102,7 +102,7 @@ este `NEGATIVE_REPORTED_ISSUANCE_FLOORED_AT_ZERO_V1`, iar valoarea raportată r�
 (`reported_value`). Modelul 1.6.0 adaugă `LIMITATION:NEGATIVE_STOCK_ISSUANCE_FLOORED` pe profilurile
 care folosesc `net_payout`.
 
-Candidatul 1.7.0 (`flexible_v17`, nepublicat) scorează exact ca 1.6.0, dar folosește pregătirea
+Modelul 1.7.0 (`flexible_v17`, înregistrat de V033 și publicat local din 2026-12-09) scorează exact ca 1.6.0, dar folosește pregătirea
 `canonical-preparation-v6`. La un rând BANK, v6 ia datele contabile din FR Y-9C (`ffiec-y9c-v2`) de la
 ultima dată de raportare cunoscută la cutoff. Rândul primește data acelui raport, iar vechimea
 raportului se numără de la momentul în care a devenit disponibil.

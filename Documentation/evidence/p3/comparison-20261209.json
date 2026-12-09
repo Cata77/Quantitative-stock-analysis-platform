@@ -1,0 +1,2029 @@
+{
+  "knowledgeCutoff": "2026-12-09T10:48:00+00:00",
+  "scoreDate": "2026-12-08",
+  "coverage": {
+    "1.6.0": "CURRENT_COLLECTION_OUTCOMES_V1",
+    "1.7.0": "CURRENT_COLLECTION_OUTCOMES_V1"
+  },
+  "requests": {
+    "1.6.0": {
+      "scoreDate": "2026-12-08",
+      "marketCutoff": "2026-12-08T21:00:00Z",
+      "knowledgeCutoff": "2026-12-09T10:48:00Z",
+      "sp500Snapshot": "e6d6670f-f45f-467a-8eb2-9bab9add9074",
+      "nasdaq100Snapshot": "d444039a-db92-4c0a-9491-2a5579dfb09f",
+      "rawDataset": "482ffe35-ab2a-40a7-b300-9197c2066e42",
+      "adjustedDataset": "9f5e4667-6b14-46da-a8f6-3088c95d9409",
+      "adjustmentBasis": "2026-12-09",
+      "classificationVersion": "e53b26e0-7e40-4ea1-b6b4-6d2867d8ae24",
+      "mappingVersion": "sec-us-gaap-v3",
+      "requiredMetrics": [
+        "TOTAL_ASSETS"
+      ],
+      "timingPolicy": "CURRENT_SNAPSHOT_V1",
+      "profileMapping": "c0c946ca-2b8f-448b-a2f5-1d58bbef6cd3"
+    },
+    "1.7.0": {
+      "scoreDate": "2026-12-08",
+      "marketCutoff": "2026-12-08T21:00:00Z",
+      "knowledgeCutoff": "2026-12-09T10:48:00Z",
+      "sp500Snapshot": "e6d6670f-f45f-467a-8eb2-9bab9add9074",
+      "nasdaq100Snapshot": "d444039a-db92-4c0a-9491-2a5579dfb09f",
+      "rawDataset": "482ffe35-ab2a-40a7-b300-9197c2066e42",
+      "adjustedDataset": "9f5e4667-6b14-46da-a8f6-3088c95d9409",
+      "adjustmentBasis": "2026-12-09",
+      "classificationVersion": "e53b26e0-7e40-4ea1-b6b4-6d2867d8ae24",
+      "mappingVersion": "sec-us-gaap-v3",
+      "requiredMetrics": [
+        "TOTAL_ASSETS"
+      ],
+      "timingPolicy": "CURRENT_SNAPSHOT_V1",
+      "profileMapping": "c0c946ca-2b8f-448b-a2f5-1d58bbef6cd3",
+      "regulatoryMapping": "ffiec-y9c-v2"
+    }
+  },
+  "counts": {
+    "1.6.0": {
+      "eligible": 511,
+      "excluded": 7
+    },
+    "1.7.0": {
+      "eligible": 511,
+      "excluded": 7
+    }
+  },
+  "bank_metrics_available": {
+    "earnings_yield": [
+      18,
+      18
+    ],
+    "tangible_book": [
+      10,
+      18
+    ],
+    "net_payout": [
+      13,
+      16
+    ],
+    "roa": [
+      16,
+      19
+    ],
+    "cet1": [
+      18,
+      19
+    ],
+    "credit_quality": [
+      18,
+      19
+    ]
+  },
+  "bank_status": {
+    "1.6.0": {
+      "COMPLETE": 6,
+      "PARTIAL": 13
+    },
+    "1.7.0": {
+      "COMPLETE": 16,
+      "PARTIAL": 3
+    }
+  },
+  "non_bank": {
+    "eligible_in_both": 492,
+    "same_composite": 492,
+    "max_abs_rank_shift": 4
+  },
+  "banks": [
+    {
+      "symbol": "SYF",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "rank": [
+        39,
+        35
+      ],
+      "composite": [
+        0.9621623924268391,
+        1.0380690301914737
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.027838,
+          0.027838,
+          null
+        ],
+        "cet1": [
+          0.12851,
+          0.12851,
+          null
+        ],
+        "credit_quality": [
+          -0.02061,
+          -0.02061,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 3333000000.0,
+        "NET_INCOME_COMMON_TTM": 3242000000.0,
+        "TOTAL_ASSETS": 122469000000.0,
+        "TOTAL_ASSETS_PRIOR": 116984000000.0,
+        "COMMON_EQUITY": 14834000000.0,
+        "GOODWILL": 1363000000.0,
+        "INTANGIBLES": 147000000.0,
+        "COMMON_DIVIDENDS_TTM": 420000000.0,
+        "COMMON_REPURCHASES_TTM": 3840000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 3333000000.0,
+        "NET_INCOME_COMMON_TTM": 3242000000.0,
+        "TOTAL_ASSETS": 122469000000.0,
+        "TOTAL_ASSETS_PRIOR": 116984000000.0,
+        "COMMON_EQUITY": 14834000000.0,
+        "GOODWILL": 1363000000.0,
+        "INTANGIBLES": 147000000.0,
+        "COMMON_DIVIDENDS_TTM": 420000000.0,
+        "COMMON_REPURCHASES_TTM": 3840000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "diagnostics_1_7": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "KEY",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "PARTIAL",
+        "PARTIAL"
+      ],
+      "rank": [
+        158,
+        143
+      ],
+      "composite": [
+        0.32508595082723685,
+        0.3819447042956308
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          null,
+          null,
+          "NOT_REPORTED"
+        ],
+        "roa": [
+          0.011143,
+          0.011146,
+          null
+        ],
+        "cet1": [
+          0.110817,
+          0.110817,
+          null
+        ],
+        "credit_quality": [
+          -0.006637,
+          -0.006637,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 2120000000.0,
+        "NET_INCOME_COMMON_TTM": 1971000000.0,
+        "TOTAL_ASSETS": 193102000000.0,
+        "TOTAL_ASSETS_PRIOR": 187409000000.0,
+        "COMMON_EQUITY": 15834000000.0,
+        "GOODWILL": 2803000000.0,
+        "INTANGIBLES": 11000000.0,
+        "COMMON_DIVIDENDS_TTM": 888000000.0,
+        "COMMON_REPURCHASES_TTM": null,
+        "STOCK_ISSUANCE_TTM": 14000000.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 2120732000.0,
+        "NET_INCOME_COMMON_TTM": 1971348000.0,
+        "TOTAL_ASSETS": 193117159000.0,
+        "TOTAL_ASSETS_PRIOR": 187408968000.0,
+        "COMMON_EQUITY": 15882314000.0,
+        "GOODWILL": 2802985000.0,
+        "INTANGIBLES": 11907000.0,
+        "COMMON_DIVIDENDS_TTM": 888216000.0,
+        "COMMON_REPURCHASES_TTM": null,
+        "STOCK_ISSUANCE_TTM": 14000000.0
+      },
+      "diagnostics_1_7": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_REPURCHASES_TTM": "SEC_TTM_NOT_AVAILABLE_AT_FR_Y9C_DATE",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "TFC",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "PARTIAL",
+        "COMPLETE"
+      ],
+      "rank": [
+        141,
+        148
+      ],
+      "composite": [
+        0.39054582738064875,
+        0.3645078442938813
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          null,
+          0.009448,
+          null
+        ],
+        "cet1": [
+          0.107163,
+          0.107163,
+          null
+        ],
+        "credit_quality": [
+          -0.006178,
+          -0.006178,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": null,
+        "NET_INCOME_COMMON_TTM": 4869000000.0,
+        "TOTAL_ASSETS": 554196000000.0,
+        "TOTAL_ASSETS_PRIOR": 543851000000.0,
+        "COMMON_EQUITY": 56061000000.0,
+        "GOODWILL": 17125000000.0,
+        "INTANGIBLES": 1067000000.0,
+        "COMMON_DIVIDENDS_TTM": 2568000000.0,
+        "COMMON_REPURCHASES_TTM": 4284000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 5187000000.0,
+        "NET_INCOME_COMMON_TTM": 4878000000.0,
+        "TOTAL_ASSETS": 554196000000.0,
+        "TOTAL_ASSETS_PRIOR": 543851000000.0,
+        "COMMON_EQUITY": 56061000000.0,
+        "GOODWILL": 17125000000.0,
+        "INTANGIBLES": 1084000000.0,
+        "COMMON_DIVIDENDS_TTM": 2568000000.0,
+        "COMMON_REPURCHASES_TTM": 4284000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "diagnostics_1_7": {
+        "CAPEX_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "CASH": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "CASH_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "MINORITY_INTEREST_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "COF",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "rank": [
+        193,
+        183
+      ],
+      "composite": [
+        0.20679985168312445,
+        0.24797822719061205
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.016283,
+          0.016284,
+          null
+        ],
+        "cet1": [
+          0.137857,
+          0.137857,
+          null
+        ],
+        "credit_quality": [
+          -0.015599,
+          -0.015599,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 10867000000.0,
+        "NET_INCOME_COMMON_TTM": 10502000000.0,
+        "TOTAL_ASSETS": 672867000000.0,
+        "TOTAL_ASSETS_PRIOR": 661877000000.0,
+        "COMMON_EQUITY": 109656000000.0,
+        "GOODWILL": 31880000000.0,
+        "INTANGIBLES": 15569000000.0,
+        "COMMON_DIVIDENDS_TTM": 2000000000.0,
+        "COMMON_REPURCHASES_TTM": 10744000000.0,
+        "STOCK_ISSUANCE_TTM": 471000000.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 10867590000.0,
+        "NET_INCOME_COMMON_TTM": 10607621000.0,
+        "TOTAL_ASSETS": 672867000000.0,
+        "TOTAL_ASSETS_PRIOR": 661876810000.0,
+        "COMMON_EQUITY": 105237000000.0,
+        "GOODWILL": 31880000000.0,
+        "INTANGIBLES": 15570000000.0,
+        "COMMON_DIVIDENDS_TTM": 1982655000.0,
+        "COMMON_REPURCHASES_TTM": 10744000000.0,
+        "STOCK_ISSUANCE_TTM": 471000000.0
+      },
+      "diagnostics_1_7": {
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "MTB",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "rank": [
+        230,
+        199
+      ],
+      "composite": [
+        0.08137995461263484,
+        0.16971724144240696
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.01397,
+          0.013971,
+          null
+        ],
+        "cet1": [
+          0.10157,
+          0.10157,
+          null
+        ],
+        "credit_quality": [
+          -0.013745,
+          -0.013745,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 3016000000.0,
+        "NET_INCOME_COMMON_TTM": 2851000000.0,
+        "TOTAL_ASSETS": 220510000000.0,
+        "TOTAL_ASSETS_PRIOR": 211277000000.0,
+        "COMMON_EQUITY": 25142000000.0,
+        "GOODWILL": 8465000000.0,
+        "INTANGIBLES": 41000000.0,
+        "COMMON_DIVIDENDS_TTM": 889000000.0,
+        "COMMON_REPURCHASES_TTM": 2519000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 3016235000.0,
+        "NET_INCOME_COMMON_TTM": 2857000000.0,
+        "TOTAL_ASSETS": 220510000000.0,
+        "TOTAL_ASSETS_PRIOR": 211277177000.0,
+        "COMMON_EQUITY": 25142000000.0,
+        "GOODWILL": 8465000000.0,
+        "INTANGIBLES": 41000000.0,
+        "COMMON_DIVIDENDS_TTM": 889239000.0,
+        "COMMON_REPURCHASES_TTM": 2519000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "diagnostics_1_7": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "C",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "PARTIAL",
+        "PARTIAL"
+      ],
+      "rank": [
+        253,
+        200
+      ],
+      "composite": [
+        0.03431183208231463,
+        0.16961863839242708
+      ],
+      "period_end": [
+        "2025-12-31",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:MISSING_REQUIRED_METRIC:TOTAL_ASSETS",
+        "LIMITATION:MODEL_NOT_SUPPORTED:NO_MAPPED_FACTS",
+        "LIMITATION:STALE_SHARES"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          null,
+          null,
+          "STALE_SHARES"
+        ],
+        "tangible_book": [
+          null,
+          null,
+          "STALE_SHARES"
+        ],
+        "net_payout": [
+          null,
+          null,
+          "STALE_SHARES"
+        ],
+        "roa": [
+          null,
+          0.006924,
+          null
+        ],
+        "cet1": [
+          null,
+          0.127745,
+          null
+        ],
+        "credit_quality": [
+          null,
+          -0.00695,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 14306000000.0,
+        "NET_INCOME_COMMON_TTM": 13021000000.0,
+        "TOTAL_ASSETS": 2657202000000.0,
+        "TOTAL_ASSETS_PRIOR": 2352945000000.0,
+        "COMMON_EQUITY": 192241000000.0,
+        "GOODWILL": 19098000000.0,
+        "INTANGIBLES": 4284000000.0,
+        "COMMON_DIVIDENDS_TTM": null,
+        "COMMON_REPURCHASES_TTM": 13250000000.0,
+        "STOCK_ISSUANCE_TTM": null
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 19332000000.0,
+        "NET_INCOME_COMMON_TTM": 18052000000.0,
+        "TOTAL_ASSETS": 2941271000000.0,
+        "TOTAL_ASSETS_PRIOR": 2642475000000.0,
+        "COMMON_EQUITY": 191423000000.0,
+        "GOODWILL": 19072000000.0,
+        "INTANGIBLES": 4138000000.0,
+        "COMMON_DIVIDENDS_TTM": 4332000000.0,
+        "COMMON_REPURCHASES_TTM": null,
+        "STOCK_ISSUANCE_TTM": null
+      },
+      "diagnostics_1_7": {
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_REPURCHASES_TTM": "SEC_TTM_NOT_AVAILABLE_AT_FR_Y9C_DATE",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "STOCK_ISSUANCE_TTM": "SEC_TTM_NOT_AVAILABLE_AT_FR_Y9C_DATE"
+      }
+    },
+    {
+      "symbol": "BAC",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "PARTIAL",
+        "COMPLETE"
+      ],
+      "rank": [
+        240,
+        203
+      ],
+      "composite": [
+        0.06967999147191123,
+        0.16052568425281838
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          null,
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.009439,
+          0.009403,
+          null
+        ],
+        "cet1": [
+          0.108963,
+          0.108963,
+          null
+        ],
+        "credit_quality": [
+          -0.005977,
+          -0.005977,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 32238000000.0,
+        "NET_INCOME_COMMON_TTM": 30763000000.0,
+        "TOTAL_ASSETS": 3427704000000.0,
+        "TOTAL_ASSETS_PRIOR": 3403149000000.0,
+        "COMMON_EQUITY": null,
+        "GOODWILL": 69021000000.0,
+        "INTANGIBLES": 1800000000.0,
+        "COMMON_DIVIDENDS_TTM": 8314000000.0,
+        "COMMON_REPURCHASES_TTM": 25561000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 32119000000.0,
+        "NET_INCOME_COMMON_TTM": 30648000000.0,
+        "TOTAL_ASSETS": 3427704000000.0,
+        "TOTAL_ASSETS_PRIOR": 3403716000000.0,
+        "COMMON_EQUITY": 271753000000.0,
+        "GOODWILL": 69021000000.0,
+        "INTANGIBLES": 1785000000.0,
+        "COMMON_DIVIDENDS_TTM": 8314000000.0,
+        "COMMON_REPURCHASES_TTM": 25561000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "diagnostics_1_7": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "PREFERRED_EQUITY": "NO_SELECTED_CANONICAL_FACT",
+        "PREFERRED_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "NTRS",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "PARTIAL",
+        "COMPLETE"
+      ],
+      "rank": [
+        199,
+        205
+      ],
+      "composite": [
+        0.16677380873534087,
+        0.15243051146552472
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          null,
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.014378,
+          0.014379,
+          null
+        ],
+        "cet1": [
+          0.124424,
+          0.124424,
+          null
+        ],
+        "credit_quality": [
+          -0.001588,
+          -0.001588,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 2426600000.0,
+        "NET_INCOME_COMMON_TTM": 2384800000.0,
+        "TOTAL_ASSETS": 167270300000.0,
+        "TOTAL_ASSETS_PRIOR": 170263300000.0,
+        "COMMON_EQUITY": null,
+        "GOODWILL": 707800000.0,
+        "INTANGIBLES": null,
+        "COMMON_DIVIDENDS_TTM": 604600000.0,
+        "COMMON_REPURCHASES_TTM": 1431700000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 2426729000.0,
+        "NET_INCOME_COMMON_TTM": 2384929000.0,
+        "TOTAL_ASSETS": 167270256000.0,
+        "TOTAL_ASSETS_PRIOR": 170263259000.0,
+        "COMMON_EQUITY": 12478042000.0,
+        "GOODWILL": 707838000.0,
+        "INTANGIBLES": 57336000.0,
+        "COMMON_DIVIDENDS_TTM": 613368000.0,
+        "COMMON_REPURCHASES_TTM": 1431700000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "diagnostics_1_7": {
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "PREFERRED_EQUITY": "NO_SELECTED_CANONICAL_FACT",
+        "PREFERRED_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "RF",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "rank": [
+        263,
+        224
+      ],
+      "composite": [
+        0.00827757688325245,
+        0.1082960724386356
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.014198,
+          0.014193,
+          null
+        ],
+        "cet1": [
+          0.10839,
+          0.10839,
+          null
+        ],
+        "credit_quality": [
+          -0.008583,
+          -0.008583,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 2294000000.0,
+        "NET_INCOME_COMMON_TTM": 2213000000.0,
+        "TOTAL_ASSETS": 163213000000.0,
+        "TOTAL_ASSETS_PRIOR": 159940000000.0,
+        "COMMON_EQUITY": 16478000000.0,
+        "GOODWILL": 5748000000.0,
+        "INTANGIBLES": 120000000.0,
+        "COMMON_DIVIDENDS_TTM": 919000000.0,
+        "COMMON_REPURCHASES_TTM": 985000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 2294000000.0,
+        "NET_INCOME_COMMON_TTM": 2213000000.0,
+        "TOTAL_ASSETS": 163273000000.0,
+        "TOTAL_ASSETS_PRIOR": 159976000000.0,
+        "COMMON_EQUITY": 16478000000.0,
+        "GOODWILL": 5748000000.0,
+        "INTANGIBLES": 120000000.0,
+        "COMMON_DIVIDENDS_TTM": 939000000.0,
+        "COMMON_REPURCHASES_TTM": 985000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "diagnostics_1_7": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "PNC",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "PARTIAL",
+        "COMPLETE"
+      ],
+      "rank": [
+        324,
+        286
+      ],
+      "composite": [
+        -0.1598014500498636,
+        -0.06467785255456096
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          null,
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          null,
+          0.013206,
+          null
+        ],
+        "cet1": [
+          0.098146,
+          0.098146,
+          null
+        ],
+        "credit_quality": [
+          -0.00765,
+          -0.00765,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": null,
+        "NET_INCOME_COMMON_TTM": 7532000000.0,
+        "TOTAL_ASSETS": 627816000000.0,
+        "TOTAL_ASSETS_PRIOR": 568767000000.0,
+        "COMMON_EQUITY": 62353000000.0,
+        "GOODWILL": 13317000000.0,
+        "INTANGIBLES": null,
+        "COMMON_DIVIDENDS_TTM": 2872000000.0,
+        "COMMON_REPURCHASES_TTM": 2390000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 7901275000.0,
+        "NET_INCOME_COMMON_TTM": 7586587000.0,
+        "TOTAL_ASSETS": 627816000000.0,
+        "TOTAL_ASSETS_PRIOR": 568770103000.0,
+        "COMMON_EQUITY": 56471000000.0,
+        "GOODWILL": 13317000000.0,
+        "INTANGIBLES": 796000000.0,
+        "COMMON_DIVIDENDS_TTM": 2871756000.0,
+        "COMMON_REPURCHASES_TTM": 2390000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "diagnostics_1_7": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "HBAN",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "PARTIAL",
+        "PARTIAL"
+      ],
+      "rank": [
+        323,
+        301
+      ],
+      "composite": [
+        -0.1580045118555912,
+        -0.11767746213108418
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          null,
+          null,
+          "NOT_REPORTED"
+        ],
+        "roa": [
+          0.009999,
+          0.009996,
+          null
+        ],
+        "cet1": [
+          0.10112,
+          0.10112,
+          null
+        ],
+        "credit_quality": [
+          -0.011236,
+          -0.011236,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 2490000000.0,
+        "NET_INCOME_COMMON_TTM": 2324000000.0,
+        "TOTAL_ASSETS": 287833000000.0,
+        "TOTAL_ASSETS_PRIOR": 210228000000.0,
+        "COMMON_EQUITY": 29298000000.0,
+        "GOODWILL": 9527000000.0,
+        "INTANGIBLES": 866000000.0,
+        "COMMON_DIVIDENDS_TTM": 1105000000.0,
+        "COMMON_REPURCHASES_TTM": null,
+        "STOCK_ISSUANCE_TTM": null
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 2489350000.0,
+        "NET_INCOME_COMMON_TTM": 2323352000.0,
+        "TOTAL_ASSETS": 287833328000.0,
+        "TOTAL_ASSETS_PRIOR": 210227730000.0,
+        "COMMON_EQUITY": 29288353000.0,
+        "GOODWILL": 9527110000.0,
+        "INTANGIBLES": 884051000.0,
+        "COMMON_DIVIDENDS_TTM": 1203386000.0,
+        "COMMON_REPURCHASES_TTM": null,
+        "STOCK_ISSUANCE_TTM": null
+      },
+      "diagnostics_1_7": {
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_REPURCHASES_TTM": "SEC_TTM_NOT_AVAILABLE_AT_FR_Y9C_DATE",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "STOCK_ISSUANCE_TTM": "SEC_TTM_NOT_AVAILABLE_AT_FR_Y9C_DATE"
+      }
+    },
+    {
+      "symbol": "CFG",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "PARTIAL",
+        "COMPLETE"
+      ],
+      "rank": [
+        378,
+        318
+      ],
+      "composite": [
+        -0.32308335982479236,
+        -0.14527316880805563
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          null,
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.009921,
+          0.009905,
+          null
+        ],
+        "cet1": [
+          0.105345,
+          0.105345,
+          null
+        ],
+        "credit_quality": [
+          -0.013606,
+          -0.013606,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 2268000000.0,
+        "NET_INCOME_COMMON_TTM": 2126000000.0,
+        "TOTAL_ASSETS": 234464000000.0,
+        "TOTAL_ASSETS_PRIOR": 222747000000.0,
+        "COMMON_EQUITY": 22952000000.0,
+        "GOODWILL": 8220000000.0,
+        "INTANGIBLES": null,
+        "COMMON_DIVIDENDS_TTM": 793000000.0,
+        "COMMON_REPURCHASES_TTM": 775000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 2268460000.0,
+        "NET_INCOME_COMMON_TTM": 2130528000.0,
+        "TOTAL_ASSETS": 234908366000.0,
+        "TOTAL_ASSETS_PRIOR": 223156482000.0,
+        "COMMON_EQUITY": 22952065000.0,
+        "GOODWILL": 8219667000.0,
+        "INTANGIBLES": 101366000.0,
+        "COMMON_DIVIDENDS_TTM": 792834000.0,
+        "COMMON_REPURCHASES_TTM": 775000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "diagnostics_1_7": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "JPM",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "PARTIAL",
+        "COMPLETE"
+      ],
+      "rank": [
+        278,
+        323
+      ],
+      "composite": [
+        -0.03473588262087618,
+        -0.15549374943834993
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          null,
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          null,
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.013672,
+          0.013672,
+          null
+        ],
+        "cet1": [
+          0.139676,
+          0.139676,
+          null
+        ],
+        "credit_quality": [
+          -0.007397,
+          -0.007397,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 65979000000.0,
+        "NET_INCOME_COMMON_TTM": 64527000000.0,
+        "TOTAL_ASSETS": 5091545000000.0,
+        "TOTAL_ASSETS_PRIOR": 4560205000000.0,
+        "COMMON_EQUITY": 351328000000.0,
+        "GOODWILL": 52717000000.0,
+        "INTANGIBLES": null,
+        "COMMON_DIVIDENDS_TTM": null,
+        "COMMON_REPURCHASES_TTM": 24486000000.0,
+        "STOCK_ISSUANCE_TTM": null
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 65979000000.0,
+        "NET_INCOME_COMMON_TTM": 64810000000.0,
+        "TOTAL_ASSETS": 5091545000000.0,
+        "TOTAL_ASSETS_PRIOR": 4560205000000.0,
+        "COMMON_EQUITY": 351328000000.0,
+        "GOODWILL": 52717000000.0,
+        "INTANGIBLES": 2378000000.0,
+        "COMMON_DIVIDENDS_TTM": 16609000000.0,
+        "COMMON_REPURCHASES_TTM": 24486000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "diagnostics_1_7": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "REVENUE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION"
+      }
+    },
+    {
+      "symbol": "WFC",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "PARTIAL",
+        "COMPLETE"
+      ],
+      "rank": [
+        343,
+        324
+      ],
+      "composite": [
+        -0.22754877801770673,
+        -0.1560735115379394
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          null,
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.010645,
+          0.010645,
+          null
+        ],
+        "cet1": [
+          0.10032,
+          0.10032,
+          null
+        ],
+        "credit_quality": [
+          -0.009588,
+          -0.009588,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 22972000000.0,
+        "NET_INCOME_COMMON_TTM": 21977000000.0,
+        "TOTAL_ASSETS": 2253291000000.0,
+        "TOTAL_ASSETS_PRIOR": 2062926000000.0,
+        "COMMON_EQUITY": 158662000000.0,
+        "GOODWILL": 24963000000.0,
+        "INTANGIBLES": null,
+        "COMMON_DIVIDENDS_TTM": 5659000000.0,
+        "COMMON_REPURCHASES_TTM": 14515000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 22973000000.0,
+        "NET_INCOME_COMMON_TTM": 21982000000.0,
+        "TOTAL_ASSETS": 2253291000000.0,
+        "TOTAL_ASSETS_PRIOR": 2062977000000.0,
+        "COMMON_EQUITY": 158805000000.0,
+        "GOODWILL": 25716000000.0,
+        "INTANGIBLES": 706000000.0,
+        "COMMON_DIVIDENDS_TTM": 5666000000.0,
+        "COMMON_REPURCHASES_TTM": 14515000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "diagnostics_1_7": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "STT",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "PARTIAL",
+        "COMPLETE"
+      ],
+      "rank": [
+        294,
+        327
+      ],
+      "composite": [
+        -0.08117099153231758,
+        -0.16657222875139158
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          null,
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          null,
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.009517,
+          0.009517,
+          null
+        ],
+        "cet1": [
+          0.109773,
+          0.109773,
+          null
+        ],
+        "credit_quality": [
+          -0.005902,
+          -0.005902,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 3685000000.0,
+        "NET_INCOME_COMMON_TTM": 3449000000.0,
+        "TOTAL_ASSETS": 403341000000.0,
+        "TOTAL_ASSETS_PRIOR": 371070000000.0,
+        "COMMON_EQUITY": null,
+        "GOODWILL": 8094000000.0,
+        "INTANGIBLES": 763000000.0,
+        "COMMON_DIVIDENDS_TTM": null,
+        "COMMON_REPURCHASES_TTM": 1600000000.0,
+        "STOCK_ISSUANCE_TTM": null
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 3685000000.0,
+        "NET_INCOME_COMMON_TTM": 3452000000.0,
+        "TOTAL_ASSETS": 403341000000.0,
+        "TOTAL_ASSETS_PRIOR": 371070000000.0,
+        "COMMON_EQUITY": 24654000000.0,
+        "GOODWILL": 8094000000.0,
+        "INTANGIBLES": 763000000.0,
+        "COMMON_DIVIDENDS_TTM": 950000000.0,
+        "COMMON_REPURCHASES_TTM": 1600000000.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "diagnostics_1_7": {
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "PREFERRED_EQUITY": "NO_SELECTED_CANONICAL_FACT",
+        "PREFERRED_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "USB",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "rank": [
+        376,
+        337
+      ],
+      "composite": [
+        -0.31442391612547255,
+        -0.18383351420759342
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.01197,
+          0.01197,
+          null
+        ],
+        "cet1": [
+          0.108276,
+          0.108276,
+          null
+        ],
+        "credit_quality": [
+          -0.012941,
+          -0.012941,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 8369000000.0,
+        "NET_INCOME_COMMON_TTM": 7999000000.0,
+        "TOTAL_ASSETS": 702966000000.0,
+        "TOTAL_ASSETS_PRIOR": 695357000000.0,
+        "COMMON_EQUITY": 59617000000.0,
+        "GOODWILL": 13232000000.0,
+        "INTANGIBLES": 5310000000.0,
+        "COMMON_DIVIDENDS_TTM": 3255000000.0,
+        "COMMON_REPURCHASES_TTM": 600000000.0,
+        "STOCK_ISSUANCE_TTM": 52000000.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 8369000000.0,
+        "NET_INCOME_COMMON_TTM": 8050000000.0,
+        "TOTAL_ASSETS": 702966000000.0,
+        "TOTAL_ASSETS_PRIOR": 695357000000.0,
+        "COMMON_EQUITY": 59617000000.0,
+        "GOODWILL": 13232000000.0,
+        "INTANGIBLES": 1891000000.0,
+        "COMMON_DIVIDENDS_TTM": 3289000000.0,
+        "COMMON_REPURCHASES_TTM": 600000000.0,
+        "STOCK_ISSUANCE_TTM": 52000000.0
+      },
+      "diagnostics_1_7": {
+        "CAPEX_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "BNY",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "PARTIAL",
+        "COMPLETE"
+      ],
+      "rank": [
+        447,
+        380
+      ],
+      "composite": [
+        -0.5774674513039992,
+        -0.3311256392166497
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          null,
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.013787,
+          0.013787,
+          null
+        ],
+        "cet1": [
+          0.109563,
+          0.109563,
+          null
+        ],
+        "credit_quality": [
+          -0.000394,
+          -0.000394,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 6544000000.0,
+        "NET_INCOME_COMMON_TTM": 6293000000.0,
+        "TOTAL_ASSETS": 493984000000.0,
+        "TOTAL_ASSETS_PRIOR": 455312000000.0,
+        "COMMON_EQUITY": 39316000000.0,
+        "GOODWILL": 16728000000.0,
+        "INTANGIBLES": 2791000000.0,
+        "COMMON_DIVIDENDS_TTM": null,
+        "COMMON_REPURCHASES_TTM": 4068000000.0,
+        "STOCK_ISSUANCE_TTM": 20000000.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 6544000000.0,
+        "NET_INCOME_COMMON_TTM": 6293000000.0,
+        "TOTAL_ASSETS": 493983000000.0,
+        "TOTAL_ASSETS_PRIOR": 455321000000.0,
+        "COMMON_EQUITY": 39316000000.0,
+        "GOODWILL": 16728000000.0,
+        "INTANGIBLES": 2791000000.0,
+        "COMMON_DIVIDENDS_TTM": 1560000000.0,
+        "COMMON_REPURCHASES_TTM": 4068000000.0,
+        "STOCK_ISSUANCE_TTM": 20000000.0
+      },
+      "diagnostics_1_7": {
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "PRETAX_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "REVENUE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION"
+      }
+    },
+    {
+      "symbol": "FITB",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "rank": [
+        464,
+        454
+      ],
+      "composite": [
+        -0.7175354560188751,
+        -0.6290568301717583
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:ASSUMED_ZERO_STOCK_ISSUANCE",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.00997,
+          0.00997,
+          null
+        ],
+        "cet1": [
+          0.100302,
+          0.100302,
+          null
+        ],
+        "credit_quality": [
+          -0.008575,
+          -0.008575,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 2563000000.0,
+        "NET_INCOME_COMMON_TTM": 2418000000.0,
+        "TOTAL_ASSETS": 301226000000.0,
+        "TOTAL_ASSETS_PRIOR": 212903000000.0,
+        "COMMON_EQUITY": 31114000000.0,
+        "GOODWILL": 9984000000.0,
+        "INTANGIBLES": 1190000000.0,
+        "COMMON_DIVIDENDS_TTM": 1390000000.0,
+        "COMMON_REPURCHASES_TTM": 0.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 2563000000.0,
+        "NET_INCOME_COMMON_TTM": 2418000000.0,
+        "TOTAL_ASSETS": 301226000000.0,
+        "TOTAL_ASSETS_PRIOR": 212903000000.0,
+        "COMMON_EQUITY": 31114000000.0,
+        "GOODWILL": 9984000000.0,
+        "INTANGIBLES": 1191000000.0,
+        "COMMON_DIVIDENDS_TTM": 1390000000.0,
+        "COMMON_REPURCHASES_TTM": 0.0,
+        "STOCK_ISSUANCE_TTM": 0.0
+      },
+      "diagnostics_1_7": {
+        "CASH": "NO_SELECTED_CANONICAL_FACT",
+        "CASH_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT"
+      }
+    },
+    {
+      "symbol": "AXP",
+      "eligible": [
+        true,
+        true
+      ],
+      "status": [
+        "PARTIAL",
+        "COMPLETE"
+      ],
+      "rank": [
+        431,
+        459
+      ],
+      "composite": [
+        -0.518306680498523,
+        -0.6547340220045315
+      ],
+      "period_end": [
+        "2026-09-30",
+        "2026-09-30"
+      ],
+      "reasons_1_7": [],
+      "limitations_1_7": [
+        "LIMITATION:INSUFFICIENT_NORMALIZED_MOMENTUM",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_QUALITY",
+        "LIMITATION:INSUFFICIENT_NORMALIZED_VALUE"
+      ],
+      "metrics": {
+        "earnings_yield": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "tangible_book": [
+          null,
+          "REDACTED",
+          null
+        ],
+        "net_payout": [
+          "REDACTED",
+          "REDACTED",
+          null
+        ],
+        "roa": [
+          0.040327,
+          0.040327,
+          null
+        ],
+        "cet1": [
+          0.108631,
+          0.108631,
+          null
+        ],
+        "credit_quality": [
+          -0.005794,
+          -0.005794,
+          null
+        ]
+      },
+      "inputs_1_6": {
+        "NET_INCOME_TTM": 12256000000.0,
+        "NET_INCOME_COMMON_TTM": 12166000000.0,
+        "TOTAL_ASSETS": 310275000000.0,
+        "TOTAL_ASSETS_PRIOR": 297550000000.0,
+        "COMMON_EQUITY": 35797000000.0,
+        "GOODWILL": null,
+        "INTANGIBLES": null,
+        "COMMON_DIVIDENDS_TTM": 2505000000.0,
+        "COMMON_REPURCHASES_TTM": 6704000000.0,
+        "STOCK_ISSUANCE_TTM": 23000000.0
+      },
+      "inputs_1_7": {
+        "NET_INCOME_TTM": 12256000000.0,
+        "NET_INCOME_COMMON_TTM": 12188000000.0,
+        "TOTAL_ASSETS": 310275000000.0,
+        "TOTAL_ASSETS_PRIOR": 297550000000.0,
+        "COMMON_EQUITY": 34213000000.0,
+        "GOODWILL": 5015000000.0,
+        "INTANGIBLES": 244000000.0,
+        "COMMON_DIVIDENDS_TTM": 2505000000.0,
+        "COMMON_REPURCHASES_TTM": 6704000000.0,
+        "STOCK_ISSUANCE_TTM": 23000000.0
+      },
+      "diagnostics_1_7": {
+        "CASH": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "CASH_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "COMMON_EQUITY_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "COST_OF_REVENUE_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_CURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT": "NO_SELECTED_CANONICAL_FACT",
+        "DEBT_NONCURRENT_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "GOODWILL_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "GROSS_PROFIT_TTM": "NO_SELECTED_CANONICAL_FACT",
+        "INTANGIBLES_PRIOR": "NO_UNIQUE_COMPARABLE_BALANCE",
+        "INTEREST_EXPENSE_TTM": "TTM_NO_COMPATIBLE_PERIOD_COMBINATION",
+        "MINORITY_INTEREST": "NO_SELECTED_CANONICAL_FACT",
+        "MINORITY_INTEREST_PRIOR": "NO_SELECTED_CANONICAL_FACT",
+        "OPERATING_INCOME_TTM": "NO_SELECTED_CANONICAL_FACT"
+      }
+    }
+  ]
+}
