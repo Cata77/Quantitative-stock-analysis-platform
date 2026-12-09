@@ -1,0 +1,153 @@
+{
+  "run": "c8a1f026-5dd1-40ec-b060-76ea434ef115",
+  "taxonomies": {
+    "dei": 28,
+    "ffd": 17,
+    "srt": 26,
+    "invest": 12,
+    "us-gaap": 28,
+    "ecd": 9
+  },
+  "issuers": {
+    "AMT": {
+      "cik": "0001053507",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 702
+    },
+    "ARE": {
+      "cik": "0001035443",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 510
+    },
+    "BXP": {
+      "cik": "0001037540",
+      "latestPeriodEnd": "2026-06-30",
+      "concepts": 539
+    },
+    "CCI": {
+      "cik": "0001051470",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 521
+    },
+    "CPT": {
+      "cik": "0000906345",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 513
+    },
+    "DLR": {
+      "cik": "0001297996",
+      "latestPeriodEnd": "2026-03-31",
+      "concepts": 586
+    },
+    "DOC": {
+      "cik": "0000765880",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 623
+    },
+    "EQIX": {
+      "cik": "0001101239",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 811
+    },
+    "ESS": {
+      "cik": "0000920522",
+      "latestPeriodEnd": "2026-06-30",
+      "concepts": 511
+    },
+    "EXR": {
+      "cik": "0001289490",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 501
+    },
+    "FRT": {
+      "cik": "0000034903",
+      "latestPeriodEnd": "2026-03-31",
+      "concepts": 387
+    },
+    "HST": {
+      "cik": "0001070750",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 459
+    },
+    "INVH": {
+      "cik": "0001687229",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 395
+    },
+    "IRM": {
+      "cik": "0001020569",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 617
+    },
+    "KIM": {
+      "cik": "0000879101",
+      "latestPeriodEnd": "2026-06-30",
+      "concepts": 823
+    },
+    "MAA": {
+      "cik": "0000912595",
+      "latestPeriodEnd": "2026-03-31",
+      "concepts": 408
+    },
+    "O": {
+      "cik": "0000726728",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 498
+    },
+    "PLD": {
+      "cik": "0001045609",
+      "latestPeriodEnd": "2026-03-31",
+      "concepts": 586
+    },
+    "PSA": {
+      "cik": "0001393311",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 471
+    },
+    "REG": {
+      "cik": "0000910606",
+      "latestPeriodEnd": "2026-03-31",
+      "concepts": 488
+    },
+    "SBAC": {
+      "cik": "0001034054",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 590
+    },
+    "SPG": {
+      "cik": "0001063761",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 409
+    },
+    "UDR": {
+      "cik": "0000074208",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 556
+    },
+    "VICI": {
+      "cik": "0001705696",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 371
+    },
+    "VMRK": {
+      "cik": "0000906107",
+      "latestPeriodEnd": "2026-06-30",
+      "concepts": 593
+    },
+    "VTR": {
+      "cik": "0000740260",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 637
+    },
+    "WELL": {
+      "cik": "0000766704",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 668
+    },
+    "WY": {
+      "cik": "0000106535",
+      "latestPeriodEnd": "2026-09-30",
+      "concepts": 663
+    }
+  }
+}

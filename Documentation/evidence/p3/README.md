@@ -762,6 +762,44 @@ Rulare: `compare_v17.py <repo> <out> 2026-12-09T10:48:00+00:00`, scoreDate 2026-
   obține toate tabelele identice (518 scoruri, 3104 factori, 1519 excluderi, 12.367 de artefacte).
   Rangul și statusul celor 19 bănci coincid cu [comparison-20261209.json](comparison-20261209.json).
 
+## Inventarul REIT pe datele SEC v3 (2026-12-09, numai citire)
+
+[reit-inventory/reit_concepts.py](reit-inventory/reit_concepts.py) citește, pentru cele 28 de rânduri
+EQUITY_REIT din publicația 1.7.0 `c8a1f026`, ultimul răspuns SEC companyfacts stocat (colectarea v3
+din 02.12). Pentru fiecare componentă a contractului EQUITY_REIT, caută conceptele candidate și
+numără emitenții cu valoare la data ultimului raport (soldul `Assets`): un sold la acea dată sau un TTM
+construit din fapte (an, YTD + anul precedent − YTD precedent, sau patru trimestre). Rezultat:
+[reit-concepts.psv](reit-inventory/reit-concepts.psv) și [reit-issuers.json](reit-inventory/reit-issuers.json).
+
+| Componentă (contract 1.2) | Emitenți din 28 | Lipsesc |
+|---|---|---|
+| Profit pentru acționarii comuni | 28 | — |
+| D&A total (`DepreciationAndAmortization`, `DepreciationDepletionAndAmortization` etc.) | 27 | WELL |
+| Câștiguri/pierderi din vânzări de proprietăți | 16 | 12 (absența nu dovedește zero) |
+| Deprecieri ale proprietăților (`ImpairmentOfRealEstate`, `AssetImpairmentCharges`) | 11 | 17 (idem) |
+| Cheltuiala cu dobânda / dobânda plătită | 24 / 25 | EXR, REG, SBAC, WELL / EQIX, SPG, VTR |
+| Datorie / numerar | 28 / 28 | — |
+| Dividende declarate (TTM) | 17 | 11 |
+| Capex de întreținere, îmbunătățiri pentru chiriași, comisioane (AFFO) | 9 | 19; conceptele amestecă dezvoltarea cu întreținerea |
+| Chirie necash (straight-line, leasing sub/peste piață) | 11 | 17 |
+| FFO, NOI same-store, grad de ocupare, suprafață | 0 | toate: sunt non-GAAP sau extensii proprii, absente din companyfacts (singurul concept operațional e `NumberOfRealEstateProperties`, 9) |
+
+Concluzii:
+- Contractul 1.2 (AFFO, NOI same-store, ocupare, reconcilierea FFO/AFFO) **nu se poate alimenta** din
+  SEC XBRL, confirmând inventarul din 24.11.
+- Un FFO simplificat (profit comun + D&A total − câștiguri + deprecieri) are bazele la 27/28, dar D&A
+  total include și amortizarea non-imobiliară, iar câștigurile și deprecierile lipsesc la mulți emitenți
+  fără să se poată distinge zero de neraportat. Ajustările pentru JV și interese minoritare nu se pot
+  reconstitui. Ar fi o formulă nouă, de decis, versionat și validat față de FFO-ul raportat.
+- **Defect de date găsit:** 9 REIT-uri (BXP, DLR, ESS, FRT, KIM, MAA, PLD, REG, VMRK) au ultimul raport
+  stocat la 31.03 sau 30.06, deși au depus 10-Q pentru 30.09. Toate depun rapoarte combinate cu
+  parteneriatul operațional. Pentru PLD, verificat pe EDGAR: 10-Q-urile din 29.07 și 28.10 au co-registrant
+  Prologis, L.P. (CIK 1045610), iar SEC companyfacts atribuie faptele lor acelui CIK (cu `entityName`
+  „Prologis, Inc.”), nu CIK-ului 1045609 pe care îl colectăm. Și în publicația 1.7.0 rândurile acestor
+  REIT-uri sunt datate 31.03/30.06. Efectul asupra scorurilor actuale este nul (REIT-urile sunt
+  scorate numai pe momentum), dar orice formulă REIT, și orice alt emitent cu co-registrant, are nevoie
+  întâi de o corectură a colectării.
+
 ## Următorii pași P3 propuși
 
 1. ~~Maparea explicită a profilurilor (P3.2)~~: făcută, vezi mai sus.
