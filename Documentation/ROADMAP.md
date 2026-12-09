@@ -97,11 +97,21 @@ ale furnizorului (AES, KVUE, TECH, WBD).
   agentului la începutul sesiunilor de lucru, fără sarcină programată. Rularea rămâne pornită
   manual de utilizator.
 - [ ] Un termen ratat se documentează imediat în ROADMAP, cu motivul.
-- [ ] **Componența indicilor actualizată înaintea fiecărei publicații lunare.** Comanda lunară nu
-  reîmprospătează universul: ultimul instantaneu este din 2026-09-26. De atunci au intrat TWLO,
-  OKTA, SN și RKT și au ieșit (cel puțin) KVUE, AES și TECH
-  ([dovezi](evidence/p4/README.md#legătura-cu-datele-noastre)). De rezolvat înaintea publicației
-  din decembrie: un instantaneu nou datat (sursă, verificare, import) ca pas al comenzii lunare.
+- [ ] **Componența indicilor actualizată înaintea fiecărei publicații lunare.** Implementat
+  2026-12-09: pasul `universe` al comenzii lunare descarcă componența în fereastră, oprește la
+  membrii doar din Nasdaq-100 fără sector revizuit și importă instantaneele datate la sfârșitul lunii
+  ([utilizare](SCORE-PUBLICATION.md#publicarea-lunară)). Testat: logica de sectoare și diferențe,
+  comanda de import (reimportul identic al instantaneului din 26.09 este recunoscut, fără scrieri) și
+  o descărcare de probă la 09.12 (503 / 101 membri; față de 26.09 au intrat OKTA, RKT, SN, TWLO, SKYD,
+  VYLR în S&P 500 și MRNA în Nasdaq-100, au ieșit AES, CTVA, KVUE, PSKY, TECH, WBD; SKYD este PSKY
+  redenumit). Pasul `raw` colectează acum cu componența de la sfârșitul lunii, ca istoricul ajustat
+  (altfel membrii noi nu aveau fereastra de lichiditate). **Problemă deschisă:** un instrument nou
+  primește la import `valid_from` = sfârșitul lunii, deci prețurile și legăturile SEC de dinainte nu
+  contează și membrii noi (acum OKTA, RKT, SN, TWLO, VYLR) ar fi excluși pentru istoric insuficient.
+  În septembrie, continuitatea a fost stabilită prin revizuirea `LOCAL_ALPACA_IDENTITY_REVIEW` (517
+  instrumente, `valid_from` 2025-08-01), care nu există ca script. Necesită o politică aprobată și
+  revizuiri cu dovezi, aplicate înaintea pasului `sec`. Rămâne și prima rulare reală, cu publicația
+  din decembrie (02–04.01.2027), după reconstituirea anuală Nasdaq-100 din decembrie.
 - [x] Raport lunar de randament al publicațiilor (implementat 2026-12-09,
   [utilizare](SCORE-PUBLICATION.md#randamentul-publicațiilor-lunare)): pentru fiecare publicație de
   sfârșit de lună, randamentul primelor și ultimelor 20% din clasament și al tuturor acțiunilor

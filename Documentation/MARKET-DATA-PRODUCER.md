@@ -95,6 +95,9 @@ CIK sau FIGI după îmbogățire. Pentru mai multe clase ale aceleiași companii
 marchează exact o clasă `primary_liquid_class=true`.
 Importul folosește setările `REFERENCE_DATA_IMPORT_*` din
 [.env.example](../infrastructure/.env.example) și este idempotent.
+Pasul `universe` al comenzii lunare pregătește și importă instantaneele fiecărei luni
+([Publicarea lunară](SCORE-PUBLICATION.md#publicarea-lunară)); importul rulează cu colectarea
+oprită (`MARKET_DATA_ENABLED=false`) și se încheie cu codul 2, rezultatul se verifică în bază.
 
 ## Moduri de lucru
 

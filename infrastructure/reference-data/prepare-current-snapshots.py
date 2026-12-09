@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
-"""Prepare dated S&P 500 and Nasdaq-100 universe snapshots from public sources."""
+"""Prepare dated S&P 500 and Nasdaq-100 universe snapshots from public sources.
+
+Run by the ``universe`` step of ``quant_research.publication.monthly`` (or by hand). Writes
+``sp500-<date>.csv``, ``nasdaq100-<date>.csv`` and ``snapshot-provenance-<date>.json`` and prints
+the manifest: sources and checksums, the retrieval time (``generated_at``, after the last source),
+the members added and removed since the previous snapshot and the sector reviews applied.
+
+Sectors: S&P 500 members take the S&P source sector; Nasdaq-100 members outside the S&P 500 take
+a reviewed sector by CIK from ``local-sector-reviews.json``. A member without a review stops the
+script with ``SECTOR_REVIEW_REQUIRED``, so a new company is never classified by guess.
+"""
 
 from __future__ import annotations
 
@@ -8,6 +18,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -54,6 +65,17 @@ SEC_IDENTITY_OVERRIDES = {
     },
 }
 
+# Automated clients identify themselves honestly (Wikimedia's User-Agent policy blocks browser
+# impersonation). SEC requires a declared identity with contact: the collector's SEC_USER_AGENT.
+USER_AGENT = "QuantPlatform/0.1 (personal research; universe snapshot script)"
+
+GICS_SECTORS = {
+    "Communication Services", "Consumer Discretionary", "Consumer Staples", "Energy",
+    "Financials", "Health Care", "Industrials", "Information Technology", "Materials",
+    "Real Estate", "Utilities",
+}
+LOCAL_REVIEW_PREFIX = "LOCAL_REVIEW:"
+
 OUTPUT_COLUMNS = [
     "symbol",
     "legal_name",
@@ -83,17 +105,13 @@ EXCHANGE_MICS = {
 }
 
 
-def download(url: str) -> bytes:
+def download(url: str, user_agent: str = USER_AGENT) -> bytes:
     request = urllib.request.Request(
         url,
         headers={
             "Accept": "application/json,text/csv,text/plain,*/*",
             "Accept-Language": "en-US,en;q=0.9",
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/139.0.0.0 Safari/537.36 QuantPlatform/0.1"
-            ),
+            "User-Agent": user_agent,
         },
     )
     with urllib.request.urlopen(request, timeout=60) as response:
@@ -101,8 +119,9 @@ def download(url: str) -> bytes:
 
 
 def download_sec_reference() -> tuple[bytes, str]:
+    sec_agent = os.environ.get("SEC_USER_AGENT", "").strip() or USER_AGENT
     try:
-        return download(SEC_TICKERS_URL), SEC_TICKERS_URL
+        return download(SEC_TICKERS_URL, sec_agent), SEC_TICKERS_URL
     except HTTPError as exception:
         if exception.code != 403:
             raise
@@ -327,6 +346,11 @@ def nasdaq100_rows(raw: bytes, sec: SecListings) -> tuple[list[dict[str, str]], 
     return sorted(rows, key=lambda row: row["symbol"]), source_date
 
 
+def nasdaq_sectors(raw: bytes) -> dict[str, str]:
+    rows = json.loads(raw)["data"]["data"]["rows"]
+    return {row["symbol"].strip().upper(): (row.get("sector") or "").strip() for row in rows}
+
+
 def reconcile_overlapping_instruments(
     sp500: list[dict[str, str]], nasdaq100: list[dict[str, str]]
 ) -> None:
@@ -356,9 +380,70 @@ def reconcile_overlapping_instruments(
     assign_primary_liquid_classes(nasdaq100)
 
 
-def validate(label: str, rows: list[dict[str, str]], expected_count: int) -> None:
-    if len(rows) != expected_count:
-        raise ValueError(f"{label} has {len(rows)} rows; expected {expected_count}")
+def assign_sectors(sp500: list[dict[str, str]], nasdaq100: list[dict[str, str]],
+                   reviews: dict[str, dict[str, str]],
+                   nasdaq_source_sectors: dict[str, str]) -> dict[str, str]:
+    """S&P members: the S&P source sector. Nasdaq-only members: a reviewed sector by CIK.
+
+    Returns the reviews applied (symbol -> sector). Stops when a Nasdaq-only member has no review,
+    so that a new company is never classified by guess.
+    """
+    for row in sp500:
+        if row["source_classification"] not in GICS_SECTORS:
+            raise ValueError(f"S&P sector {row['source_classification']!r} of {row['symbol']} "
+                             "is not a GICS sector name")
+        row["mapped_sector"] = row["source_classification"]
+    sp500_sectors = {row["cik"]: row["source_classification"] for row in sp500}
+    applied: dict[str, str] = {}
+    missing = []
+    for row in nasdaq100:
+        if row["cik"] in sp500_sectors:
+            row["source_classification"] = row["mapped_sector"] = sp500_sectors[row["cik"]]
+            continue
+        review = reviews.get(row["cik"])
+        if review is None:
+            missing.append(f"{row['symbol']} (CIK {row['cik']}, {row['legal_name']}, Nasdaq sector "
+                           f"{nasdaq_source_sectors.get(row['symbol'], '')!r})")
+            continue
+        if review["sector"] not in GICS_SECTORS:
+            raise ValueError(f"Reviewed sector {review['sector']!r} of {row['symbol']} is not a GICS name")
+        row["source_classification"] = LOCAL_REVIEW_PREFIX + review["sector"]
+        row["mapped_sector"] = review["sector"]
+        applied[row["symbol"]] = review["sector"]
+    if missing:
+        raise ValueError("SECTOR_REVIEW_REQUIRED: add a reviewed sector to local-sector-reviews.json "
+                         "for: " + "; ".join(missing))
+    return dict(sorted(applied.items()))
+
+
+def previous_snapshot(output_dir: Path, prefix: str, snapshot_date: date) -> Path | None:
+    candidates = []
+    for path in output_dir.glob(f"{prefix}-*.csv"):
+        try:
+            candidates.append((date.fromisoformat(path.stem[len(prefix) + 1:]), path))
+        except ValueError:
+            continue
+    earlier = [item for item in candidates if item[0] < snapshot_date]
+    return max(earlier)[1] if earlier else None
+
+
+def membership_changes(previous: Path | None, rows: list[dict[str, str]]) -> dict[str, Any]:
+    if previous is None:
+        return {"previous": None, "added": [], "removed": []}
+    with previous.open(encoding="utf-8", newline="") as handle:
+        before = {row["symbol"] for row in csv.DictReader(handle)}
+    after = {row["symbol"] for row in rows}
+    return {"previous": previous.name, "added": sorted(after - before), "removed": sorted(before - after)}
+
+
+def count_range(text: str) -> tuple[int, int]:
+    low, _, high = text.partition("-")
+    return int(low), int(high or low)
+
+
+def validate(label: str, rows: list[dict[str, str]], expected: tuple[int, int]) -> None:
+    if not expected[0] <= len(rows) <= expected[1]:
+        raise ValueError(f"{label} has {len(rows)} rows; expected {expected[0]}-{expected[1]}")
     source_listings: set[tuple[str, str]] = set()
     by_issuer: dict[str, list[dict[str, str]]] = defaultdict(list)
     for line_number, row in enumerate(rows, start=2):
@@ -398,26 +483,39 @@ def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--snapshot-date", required=True, type=date.fromisoformat)
     parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent)
-    parser.add_argument("--expected-sp500", type=int, default=503)
-    parser.add_argument("--expected-nasdaq100", type=int, default=102)
+    parser.add_argument("--expected-sp500", type=count_range, default="500-506",
+                        help="member count or inclusive range, e.g. 503 or 500-506")
+    parser.add_argument("--expected-nasdaq100", type=count_range, default="100-103")
+    parser.add_argument("--sector-reviews", type=Path,
+                        default=Path(__file__).resolve().parent / "local-sector-reviews.json")
     return parser.parse_args()
 
 
 def main() -> int:
     arguments = parse_arguments()
-    generated_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
     sp500_raw = download(SP500_URL)
     sp500_wikitext_raw = download(SP500_WIKITEXT_URL)
     nasdaq100_raw = download(NASDAQ100_URL)
     sec_raw, sec_retrieval_url = download_sec_reference()
+    # The membership is observed once every source has been retrieved, never earlier.
+    generated_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     sec = SecListings(sec_raw)
 
     sp500 = sp500_rows(sp500_raw, sp500_wikitext_raw, sec)
     nasdaq100, nasdaq_source_date = nasdaq100_rows(nasdaq100_raw, sec)
     reconcile_overlapping_instruments(sp500, nasdaq100)
+    reviews_raw = arguments.sector_reviews.read_bytes()
+    reviews = json.loads(reviews_raw)["reviews"]
+    applied_reviews = assign_sectors(sp500, nasdaq100, reviews, nasdaq_sectors(nasdaq100_raw))
     validate("SP500", sp500, arguments.expected_sp500)
     validate("NASDAQ100", nasdaq100, arguments.expected_nasdaq100)
+    changes = {
+        "sp500": membership_changes(
+            previous_snapshot(arguments.output_dir, "sp500", arguments.snapshot_date), sp500),
+        "nasdaq100": membership_changes(
+            previous_snapshot(arguments.output_dir, "nasdaq100", arguments.snapshot_date), nasdaq100),
+    }
 
     arguments.output_dir.mkdir(parents=True, exist_ok=True)
     date_text = arguments.snapshot_date.isoformat()
@@ -462,6 +560,14 @@ def main() -> int:
             },
         },
         "outputs": {"sp500": sp500_output, "nasdaq100": nasdaq_output},
+        "changes": changes,
+        "classification": {
+            "source": "PUBLIC_SECTOR_LOCAL_REVIEW",
+            "rule": "S&P members: S&P source sector; Nasdaq-only members: reviewed sector by CIK",
+            "reviews_file": arguments.sector_reviews.name,
+            "reviews_sha256": sha256(reviews_raw),
+            "reviews_applied": applied_reviews,
+        },
         "deduplicated_union_instruments": len(sp500_ids | nasdaq_ids),
         "overlapping_instruments": len(sp500_ids & nasdaq_ids),
     }

@@ -1,0 +1,81 @@
+{
+  "source": "PUBLIC_SECTOR_LOCAL_REVIEW",
+  "description": "Reviewed broad sectors (GICS sector names) for Nasdaq-100 members that are not in the S&P 500, keyed by SEC CIK. Members of the S&P 500 take the sector of the S&P source. Not licensed GICS classification. Add an entry only after reviewing the company's business; the snapshot script stops when a Nasdaq-only member has no entry.",
+  "reviews": {
+    "0001736297": {
+      "symbol": "ALAB",
+      "sector": "Information Technology",
+      "reviewed": "2026-09-26"
+    },
+    "0001178670": {
+      "symbol": "ALNY",
+      "sector": "Health Care",
+      "reviewed": "2026-09-26"
+    },
+    "0001973239": {
+      "symbol": "ARM",
+      "sector": "Information Technology",
+      "reviewed": "2026-09-26"
+    },
+    "0000937966": {
+      "symbol": "ASML",
+      "sector": "Information Technology",
+      "reviewed": "2026-09-26"
+    },
+    "0001650107": {
+      "symbol": "CCEP",
+      "sector": "Consumer Staples",
+      "reviewed": "2026-09-26"
+    },
+    "0001769628": {
+      "symbol": "CRWV",
+      "sector": "Information Technology",
+      "reviewed": "2026-09-26"
+    },
+    "0001468522": {
+      "symbol": "FER",
+      "sector": "Industrials",
+      "reviewed": "2026-09-26"
+    },
+    "0001099590": {
+      "symbol": "MELI",
+      "sector": "Consumer Discretionary",
+      "reviewed": "2026-09-26"
+    },
+    "0001050446": {
+      "symbol": "MSTR",
+      "sector": "Information Technology",
+      "reviewed": "2026-09-26"
+    },
+    "0001513845": {
+      "symbol": "NBIS",
+      "sector": "Information Technology",
+      "reviewed": "2026-09-26"
+    },
+    "0001737806": {
+      "symbol": "PDD",
+      "sector": "Consumer Discretionary",
+      "reviewed": "2026-09-26"
+    },
+    "0001819994": {
+      "symbol": "RKLB",
+      "sector": "Industrials",
+      "reviewed": "2026-09-26"
+    },
+    "0001594805": {
+      "symbol": "SHOP",
+      "sector": "Information Technology",
+      "reviewed": "2026-09-26"
+    },
+    "0001181412": {
+      "symbol": "SPCX",
+      "sector": "Industrials",
+      "reviewed": "2026-09-26"
+    },
+    "0001075124": {
+      "symbol": "TRI",
+      "sector": "Industrials",
+      "reviewed": "2026-09-26"
+    }
+  }
+}

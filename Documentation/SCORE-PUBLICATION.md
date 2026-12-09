@@ -27,7 +27,7 @@ $env:PYTHONPATH = 'research-engine/src'
 .\research-engine\.venv\Scripts\python.exe -m quant_research.publication.monthly plan --month 2026-12
 # Comenzile colectorului și ferestrele, fără a rula nimic.
 .\research-engine\.venv\Scripts\python.exe -m quant_research.publication.monthly run --month 2026-12 --dry-run
-# Toți pașii: sec, raw, adjusted, publish, verify (sau un subset cu --steps).
+# Toți pașii: universe, sec, raw, adjusted, publish, verify (sau un subset cu --steps).
 .\research-engine\.venv\Scripts\python.exe -m quant_research.publication.monthly run --month 2026-12
 ```
 
@@ -35,8 +35,29 @@ $env:PYTHONPATH = 'research-engine/src'
   din octombrie. Fereastra începe la închiderea acelei sesiuni + 16 minute și se termină la închiderea
   sesiunii următoare. Politica strictă `NEXT_OPEN_MINUS_30M_V1` nu se folosește: cere acoperire zilnică
   completă și ar fi blocată de sesiunile lipsă confirmate de furnizor.
-- **Pașii:** colectarea SEC (`sync-and-exit`, maparea din politica BANK a modelului), prețurile brute pentru
-  ultimele 25 de sesiuni, istoricul ajustat pentru 260 de sesiuni cu vintage-ul zilei (aproximativ 3 ore),
+- **Universul (primul pas):** componența S&P 500 și Nasdaq-100 se descarcă în fereastră din sursele
+  publice ([`prepare-current-snapshots.py`](../infrastructure/reference-data/prepare-current-snapshots.py))
+  și se importă ca instantanee `CURRENT_SNAPSHOT_FORWARD` cu data efectivă = sfârșitul lunii și
+  `observed_at` = momentul descărcării (după ultima sursă). Fișierele `sp500-/nasdaq100-<data>.csv` și
+  proveniența rămân în `infrastructure/reference-data` (se comit). Manifestul descărcării se păstrează în
+  directorul lunii, deci o reluare după un import eșuat importă aceleași fișiere, fără o descărcare nouă;
+  dacă instantaneele lunii sunt deja importate, pasul nu face nimic. Rezultatul arată intrările și
+  ieșirile față de instantaneul anterior.
+- **Sectoarele:** membrii S&P 500 primesc sectorul din sursa S&P (nume GICS publice, nu clasificare
+  licențiată). Membrii doar din Nasdaq-100 primesc un sector revizuit manual, după CIK, din
+  [`local-sector-reviews.json`](../infrastructure/reference-data/local-sector-reviews.json)
+  (`LOCAL_REVIEW:<sector>`). Un membru nou fără revizuire oprește pasul cu `SECTOR_REVIEW_REQUIRED` și
+  lista companiilor: se adaugă intrarea după verificarea activității companiei și se rulează din nou.
+  Clasificarea importată este versiunea din `SCORING_MODEL_CLASSIFICATION_VERSION`.
+- **Identitatea:** descărcările se identifică onest (`QuantPlatform/0.1 ...`); Wikimedia blochează
+  User-Agent-urile care imită un browser. SEC cere o identitate cu contact: scriptul folosește
+  `SEC_USER_AGENT` din `infrastructure/.env` (comanda lunară îl transmite), altfel copia publică.
+- **Limita instantaneului:** este componența observată la descărcare. Între sfârșitul lunii și fereastră
+  nu există sesiuni, dar o schimbare anunțată pentru sesiunea următoare poate apărea deja în surse;
+  diferențele afișate se verifică înaintea publicării.
+- **Pașii de date:** colectarea SEC (`sync-and-exit`, maparea din politica BANK a modelului), prețurile brute pentru
+  ultimele 25 de sesiuni (cu componența de la sfârșitul lunii, ca istoricul ajustat: un membru intrat
+  atunci are nevoie de fereastra de lichiditate de 20 de sesiuni), istoricul ajustat pentru 260 de sesiuni cu vintage-ul zilei (aproximativ 3 ore),
   publicarea cu modelul cel mai nou suportat (`--model-version` pentru altul) și `reproduce`/`compare`.
   Setările colectorului se dau ca override-uri; `infrastructure/.env` rămâne neschimbat.
 - **Reguli:** un pas de colectare eșuează la orice element eșuat diferit de `MISSING_SESSION` sau

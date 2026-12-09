@@ -8,11 +8,15 @@ provider-confirmed missing sessions, so it is not used.
 ``plan`` is read-only: the month-end session, the publication window, the deadline and the state
 of the data. ``run`` executes the steps in order, each resumable:
 
-1. ``sec``      SEC companyfacts refresh (sync-and-exit, mapping of the model's BANK policy);
-2. ``raw``      raw daily prices for the sessions before the month end;
-3. ``adjusted`` adjusted history with today's vintage (about 3 hours for 260 sessions);
-4. ``publish``  the run, with a cutoff fixed once and reused on retry;
-5. ``verify``   ``reproduce`` and ``compare`` of the published run.
+1. ``universe`` the S&P 500 and Nasdaq-100 membership retrieved now from the public sources
+                (``infrastructure/reference-data/prepare-current-snapshots.py``), imported as
+                snapshots effective on the month end and observed at the retrieval time; skipped
+                when this month's snapshots are already imported;
+2. ``sec``      SEC companyfacts refresh (sync-and-exit, mapping of the model's BANK policy);
+3. ``raw``      raw daily prices for the sessions before the month end (month-end membership);
+4. ``adjusted`` adjusted history with today's vintage (about 3 hours for 260 sessions);
+5. ``publish``  the run, with a cutoff fixed once and reused on retry;
+6. ``verify``   ``reproduce`` and ``compare`` of the published run.
 
 Collector steps fail on any failed item other than ``MISSING_SESSION`` (an absence the provider
 confirmed) and on unfinished items. The adjusted vintage is the New York date of its collection,
@@ -46,7 +50,7 @@ from .reproduce import reproduce_document
 from .requests import current_request
 
 ROOT = Path(__file__).resolve().parents[4]
-STEPS = ("sec", "raw", "adjusted", "publish", "verify")
+STEPS = ("universe", "sec", "raw", "adjusted", "publish", "verify")
 PUBLICATION_DELAY = timedelta(minutes=16)   # DAILY_PRICE_PUBLICATION_DELAY of the collector
 ADJUSTED_SESSIONS = 260                     # momentum needs 253 adjusted observations
 RAW_SESSIONS = 25                           # score-date price and 20-session liquidity window
@@ -56,6 +60,11 @@ COMPOSE = ("docker", "compose", "-f", "infrastructure/docker-compose.yml",
            "run", "--rm", "--no-deps")
 DATASETS = {"sec": "companyfacts", "raw": "daily-prices-sip-raw",
             "adjusted": "daily-prices-sip-split_dividend"}
+SNAPSHOT_SCRIPT = Path("infrastructure/reference-data/prepare-current-snapshots.py")
+# (universe code, file prefix, manifest source key)
+UNIVERSES = (("SP500", "sp500", "sp500_membership"),
+             ("NASDAQ100", "nasdaq100", "nasdaq100_membership"))
+CLASSIFICATION_SOURCE = "PUBLIC_SECTOR_LOCAL_REVIEW"
 
 
 def default_model() -> str:
@@ -168,7 +177,10 @@ def collector_env(step: str, *, start: date | None = None, end: date | None = No
                 "MARKET_DATA_LATEST_BARS_ENABLED": "true",
                 "INGESTION_START_DATE": start.isoformat(), "INGESTION_END_DATE": end.isoformat()})
     if step == "raw":
+        # The month-end membership for every session, like the adjusted history: a member that
+        # joined at the month end still needs its 20-session liquidity window.
         env.update({"DAILY_PRICE_RAW_ENABLED": "true", "DAILY_PRICE_ADJUSTED_ENABLED": "false",
+                    "INGESTION_PRICE_HISTORY_UNIVERSE_DATE": universe.isoformat(),
                     "INGESTION_SYNC_TIMEOUT": "2h"})
     elif step == "adjusted":
         env.update({"DAILY_PRICE_RAW_ENABLED": "false", "DAILY_PRICE_ADJUSTED_ENABLED": "true",
@@ -177,6 +189,49 @@ def collector_env(step: str, *, start: date | None = None, end: date | None = No
     else:
         raise ValueError(step)
     return env
+
+
+def import_env(code: str, file_name: str, effective: date, observed: str, source: str,
+               uri: str, count: int, classification_version: str) -> dict[str, str]:
+    """Collector overrides that only import one dated snapshot (no collection, no secrets)."""
+    return {"JAVA_TOOL_OPTIONS": "-Xms128m -Xmx512m", "MARKET_DATA_ENABLED": "false",
+            "SEC_FUNDAMENTALS_ENABLED": "false", "FFIEC_BULK_FILE": "",
+            "FFIEC_IDENTITY_MANIFEST": "", "INGESTION_MODE": "sync-and-exit",
+            "INGESTION_START_DATE": "", "INGESTION_END_DATE": "",
+            "INGESTION_PRICE_HISTORY_UNIVERSE_DATE": "",
+            "REFERENCE_DATA_IMPORT_ENABLED": "true",
+            "REFERENCE_DATA_IMPORT_FILE": f"/reference-data/{file_name}",
+            "REFERENCE_DATA_IMPORT_UNIVERSE": code,
+            "REFERENCE_DATA_IMPORT_EFFECTIVE_DATE": effective.isoformat(),
+            "REFERENCE_DATA_IMPORT_AVAILABLE_AT": observed,
+            "REFERENCE_DATA_IMPORT_OBSERVED_AT": observed,
+            "REFERENCE_DATA_IMPORT_SOURCE": source, "REFERENCE_DATA_IMPORT_SOURCE_URI": uri,
+            "REFERENCE_DATA_IMPORT_MODE": "CURRENT_SNAPSHOT_FORWARD",
+            "REFERENCE_DATA_IMPORT_COMPLETENESS": "COMPLETE",
+            "REFERENCE_DATA_IMPORT_EXPECTED_MEMBER_COUNT": str(count),
+            "REFERENCE_DATA_CLASSIFICATION_SOURCE": CLASSIFICATION_SOURCE,
+            "REFERENCE_DATA_CLASSIFICATION_VERSION": classification_version}
+
+
+def month_snapshots(connection, month_end: date) -> dict[str, dict]:
+    """Complete snapshots effective on the month end, latest observation per universe."""
+    rows = connection.execute("""
+        SELECT DISTINCT ON (u.code) u.code, s.universe_snapshot_id, s.observed_at,
+               s.imported_member_count, s.source
+        FROM reference.universe_snapshots s JOIN reference.universes u USING(universe_id)
+        WHERE s.effective_date=%s AND s.completeness_status='COMPLETE'
+        ORDER BY u.code, s.observed_at DESC""", (month_end,)).fetchall()
+    return {r[0]: {"snapshotId": str(r[1]), "observedAt": r[2].isoformat(), "members": r[3],
+                   "source": r[4]} for r in rows}
+
+
+def unconfirmed_imports(imported: dict[str, dict], retrieved: dict) -> list[str]:
+    """Universes whose month-end snapshot is not the retrieved one (time and member count)."""
+    observed = datetime.fromisoformat(retrieved["generated_at"])
+    return [code for code, prefix, _ in UNIVERSES
+            if code not in imported
+            or datetime.fromisoformat(imported[code]["observedAt"]) != observed
+            or imported[code]["members"] != retrieved["outputs"][prefix]["members"]]
 
 
 def compose_command(env: dict[str, str]) -> list[str]:
@@ -209,7 +264,7 @@ def step_job(step: str, today: date, universe: date, sec_mapping: str) -> dict[s
     if step == "sec":
         return {"retrievalDate": today.isoformat(), "mappingVersion": sec_mapping}
     if step == "raw":
-        return {"adjustment": "RAW", "symbolAsOf": None}
+        return {"adjustment": "RAW", "symbolAsOf": universe.isoformat()}
     return {"adjustment": "SPLIT_DIVIDEND", "adjustmentAsOf": today.isoformat(),
             "symbolAsOf": universe.isoformat()}
 
@@ -265,6 +320,70 @@ class Monthly:
                 "regulatoryMapping": regulatory_mapping(self.model), "data": data,
                 "state": self.state()}
 
+    def universe(self, w: Window, connection) -> dict:
+        """Retrieve this month's membership once and import it; a retry imports the same files.
+
+        The retrieval manifest is kept in the month's directory, so a failed import never
+        triggers a second retrieval with a different observation time.
+        """
+        existing = month_snapshots(connection, w.month_end)
+        if all(code in existing for code, _, _ in UNIVERSES):
+            print("[universe] snapshots for the month end already imported", flush=True)
+            return {"snapshots": existing, "reused": True}
+        version = connection.execute(
+            "SELECT version FROM reference.classification_versions "
+            "WHERE classification_version_id=%s",
+            (UUID(self.env["SCORING_MODEL_CLASSIFICATION_VERSION"]),)).fetchone()[0]
+        connection.rollback()
+        started = datetime.now(UTC)
+        self.dir.mkdir(parents=True, exist_ok=True)
+        log = self.dir / f"universe-{started:%Y%m%dT%H%M%SZ}.log"
+        retrieved = self.dir / "universe-manifest.json"
+        if retrieved.exists():
+            manifest_ = json.loads(retrieved.read_text(encoding="utf-8"))
+            print(f"[universe] importing the membership retrieved at "
+                  f"{manifest_['generated_at']}, log {log}", flush=True)
+        else:
+            print(f"[universe] retrieving membership, log {log}", flush=True)
+            manifest_ = self.prepare_snapshots(w.month_end, log)
+            retrieved.write_text(json.dumps(manifest_, indent=2) + "\n", encoding="utf-8")
+        observed = manifest_["generated_at"]
+        source = f"PUBLIC_DATED_SNAPSHOT_{datetime.fromisoformat(observed):%Y%m%d}"
+        for code, prefix, key in UNIVERSES:
+            if code in existing:
+                continue
+            output = manifest_["outputs"][prefix]
+            env = import_env(code, output["file"], w.month_end, observed, source,
+                             manifest_["sources"][key]["uri"], output["members"], version)
+            # Exit code 2 is normal: the importer runs and the collector is disabled.
+            with log.open("a", encoding="utf-8") as handle:
+                subprocess.run(compose_command(env), cwd=self.root, stdout=handle,
+                               stderr=subprocess.STDOUT, check=False)
+        connection.rollback()
+        imported = month_snapshots(connection, w.month_end)
+        problems = unconfirmed_imports(imported, manifest_)
+        if problems:
+            raise SystemExit(f"[universe] import not confirmed for {problems} (see {log}); "
+                             "rerun the step to import the same files")
+        print(f"[universe] changes: {json.dumps(manifest_['changes'])}", flush=True)
+        return {"snapshots": imported, "reused": False, "observedAt": observed,
+                "changes": manifest_["changes"],
+                "sectorReviews": manifest_["classification"]["reviews_applied"], "log": str(log)}
+
+    def prepare_snapshots(self, month_end: date, log: Path) -> dict:
+        environment = {**os.environ, "SEC_USER_AGENT": self.env.get("SEC_USER_AGENT", "")}
+        with log.open("w", encoding="utf-8") as handle:
+            prepared = subprocess.run(
+                [sys.executable, "-I", str(SNAPSHOT_SCRIPT), "--snapshot-date",
+                 month_end.isoformat()], cwd=self.root, env=environment,
+                stdout=subprocess.PIPE, stderr=handle, text=True, check=False)
+            handle.write(prepared.stdout)
+        if prepared.returncode != 0:
+            raise SystemExit(f"[universe] snapshot preparation failed (see {log}); a "
+                             "SECTOR_REVIEW_REQUIRED message lists the companies to review in "
+                             "infrastructure/reference-data/local-sector-reviews.json")
+        return json.loads(prepared.stdout)
+
     def collect(self, step: str, w: Window, connection) -> dict:
         started = datetime.now(UTC)
         today = started.astimezone(NEW_YORK).date()   # the collector's New York date
@@ -305,7 +424,17 @@ class Monthly:
             w = window(connection, self.month)
             plan = {}
             for step in steps:
-                if step == "sec":
+                if step == "universe":
+                    existing = month_snapshots(connection, w.month_end)
+                    plan[step] = {"alreadyImported": existing, "prepare": [
+                        "python", "-I", str(SNAPSHOT_SCRIPT), "--snapshot-date",
+                        w.month_end.isoformat()], "import": [
+                        compose_command(import_env(code, f"{prefix}-{w.month_end}.csv",
+                                                   w.month_end, "<retrieval time>",
+                                                   "PUBLIC_DATED_SNAPSHOT_<yyyymmdd>",
+                                                   "<source uri>", 0, "<classification>"))
+                        for code, prefix, _ in UNIVERSES]}
+                elif step == "sec":
                     env = collector_env("sec", sec_mapping=self.sec_mapping)
                     plan[step] = {"window": [today, today], "command": compose_command(env)}
                 elif step in ("raw", "adjusted"):
@@ -331,7 +460,10 @@ class Monthly:
                                  f"deadline {w.deadline}")
             state.update({"monthEnd": w.month_end, "deadline": w.deadline, "model": self.model})
             for step in steps:
-                if step in ("sec", "raw", "adjusted"):
+                if step == "universe":
+                    state["steps"]["universe"] = self.universe(w, connection)
+                    connection.commit()
+                elif step in ("sec", "raw", "adjusted"):
                     state["steps"][step] = self.collect(step, w, connection)
                     connection.commit()
                 elif step == "publish":
