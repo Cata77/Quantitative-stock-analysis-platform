@@ -22,8 +22,10 @@ nu o verificare live ulterioară.
 
 - Univers: reuniunea S&P 500 și Nasdaq-100, 518 instrumente unice.
 - Rezultate: 511 scoruri complete sau parțiale și 7 excluderi: WBD (delistat), HONA, SPCX și
-  FDXF (fără metrici normalizate valide), AES, KVUE și TECH (lipsesc prețurile sesiunii; cauza
-  `MISSING_SESSION` nu este investigată).
+  FDXF (fără metrici normalizate valide), AES, KVUE și TECH (lipsesc prețurile sesiunii). Cauza
+  a fost găsită în P4 (2026-12-09): toate trei au ieșit din S&P 500 și nu se mai tranzacționează
+  (KVUE după 30.10, AES după 01.12, TECH după 02.12), iar universul este instantaneul din 26.09
+  ([dovezi](evidence/p4/README.md#legătura-cu-datele-noastre)).
 - Profiluri scorate cu Value/Quality: GENERAL și BANK (19 bănci, FR Y-9C). Asigurătorii și
   REIT-urile sunt scorate numai pe momentum.
 - Modelul are statut de cercetare (`FROZEN_RESEARCH_HYPOTHESIS`); validarea predictivă rămâne în P5.
@@ -95,6 +97,11 @@ ale furnizorului (AES, KVUE, TECH, WBD).
   agentului la începutul sesiunilor de lucru, fără sarcină programată. Rularea rămâne pornită
   manual de utilizator.
 - [ ] Un termen ratat se documentează imediat în ROADMAP, cu motivul.
+- [ ] **Componența indicilor actualizată înaintea fiecărei publicații lunare.** Comanda lunară nu
+  reîmprospătează universul: ultimul instantaneu este din 2026-09-26. De atunci au intrat TWLO,
+  OKTA, SN și RKT și au ieșit (cel puțin) KVUE, AES și TECH
+  ([dovezi](evidence/p4/README.md#legătura-cu-datele-noastre)). De rezolvat înaintea publicației
+  din decembrie: un instantaneu nou datat (sursă, verificare, import) ca pas al comenzii lunare.
 - [x] Raport lunar de randament al publicațiilor (implementat 2026-12-09,
   [utilizare](SCORE-PUBLICATION.md#randamentul-publicațiilor-lunare)): pentru fiecare publicație de
   sfârșit de lună, randamentul primelor și ultimelor 20% din clasament și al tuturor acțiunilor
@@ -135,7 +142,11 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
   numai curentă, calendar din 2025-08. Lipsuri curente: 6 instrumente cu sesiuni lipsă, 10 fără
   raportări SEC v3 (7 emitenți străini; BLDR, TAP și TTD au ieșit din S&P 500 în septembrie).
 - [ ] Evaluare a surselor istorice, licențelor și costurilor pentru prețuri, raportări
-  originale/revizuite, componențe datate, delistări și acțiuni corporative.
+  originale/revizuite, componențe datate, delistări și acțiuni corporative. Componența evaluată
+  la 2026-12-09 ([dovezi](evidence/p4/README.md#sursele-pentru-componența-istorică-2026-12-09)):
+  gratuit, Wikipedia pentru ambii indici (cu validare cantitativă); plătit, numai Norgate
+  Platinum acoperă ambii indici (630 USD/an, uz personal, cu restricții). Decizia utilizatorului
+  este deschisă.
 - [ ] Pilot de 3–5 ani pentru verificarea fluxului, apoi țintă de 15–20 ani pentru evaluare,
   condiționată de date verificabile. Pilotul nu aprobă modelul.
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an

@@ -81,3 +81,56 @@ Limite:
    fără soluție; urmează evaluarea surselor (gratuite reconstruite vs licențiate, cu costuri).
 4. **Calendarul** începe în 2025-08 și trebuie extins (sursă de ales).
 5. **FR Y-9C:** 5 trimestre; FFIEC publică istoricul, de verificat ca format și acoperire.
+
+## Sursele pentru componența istorică (2026-12-09)
+
+Evaluare din paginile publice ale furnizorilor și surselor, citite pe 2026-12-09. Prețurile și
+condițiile se reverifică la cumpărare. Paginile FMP (403), S&P DJI (403) și Nasdaq IR (403) nu au
+putut fi citite.
+
+### Surse plătite
+
+| Furnizor | Produs | Preț afișat | S&P 500 istoric | Nasdaq-100 istoric | Delistate | Acces | Condiții |
+|---|---|---|---|---|---|---|---|
+| [Norgate Data](https://norgatedata.com/stockmarketpackages.php) | US Stocks Platinum | 346,50 USD / 6 luni; 630 USD / 12 luni | da, din 1957 (din rezumatul [tabelelor de conținut](https://norgatedata.com/data-content-tables.php), de confirmat) | da, din 1990 (idem) | da, și prețurile lor (din 1990) | aplicație Windows + Python numai pe Windows | [EULA](https://norgatedata.com/subscribe/eula.php): numai uz personal, necomercial; datele se șterg la expirare (rezultatele derivate, ca backtesturile, se pot păstra); conținutul brut nu se trimite unui cont AI personal |
+| [EODHD](https://eodhd.com/marketplace/unicornbay/spglobal) | Indices Historical Constituents | 29,99 USD / lună | da (de la S&P Global) | **nu** | da | API JSON | numai indici S&P și Dow Jones |
+| [Siblis Research](https://siblisresearch.com/data/historical-component-changes/) | History Licence | 378 USD o dată (sau 576 USD / an) | indicii nu sunt numiți | indicii nu sunt numiți | „inclusiv companiile care au ieșit” | fișier Excel | fără mostră; de întrebat furnizorul |
+| [FirstRate Data](https://firstratedata.com/fundamental-data/sp500-index-components/) | S&P 500 Index Components | preț unic neafișat; ~60 USD / lună pentru actualizări | din 2000 | **nu** | da | CSV sau API | — |
+| [FMP](https://site.financialmodelingprep.com/developer/docs/stable/historical-sp-500) | historical S&P 500 / Nasdaq | nevăzut (403) | endpoint documentat | endpoint documentat | — | API | plan necunoscut |
+
+### Surse gratuite
+
+| Sursă | Indici | Interval | Formă | Licență | Limite |
+|---|---|---|---|---|---|
+| [Wikipedia: Historical components of the S&P 500](https://en.wikipedia.org/wiki/Historical_components_of_the_S%26P_500) | S&P 500 | până la 2026-12-04 (2021–2026 citit integral; 2016–2020 neverificat) | dată efectivă, adăugat, scos, motiv | CC BY-SA 4.0 | fără declarație de completitudine; rânduri cu un singur simbol ambigue |
+| [Wikipedia: Historical components of the Nasdaq-100](https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100) | Nasdaq-100 | 2015-12-21 – 2026-10-09, citit integral | dată, adăugat, scos, motiv (reconstituire anuală, pondere minimă etc.) | CC BY-SA 4.0 | idem |
+| [unliftedq/index-constitution](https://github.com/unliftedq/index-constitution) | S&P 500, Nasdaq-100 | până la 2026-10-06 / 2026-10-09 | CSV: simbol, intrare, ieșire; evenimente (delistări, schimbări de simbol) | MIT | derivat din Wikipedia; simbolul actual pe tot istoricul (FB apare ca META); date de început fictive (2006-01-01, 1976-07-01) |
+| [fja05680/sp500](https://github.com/fja05680/sp500) | S&P 500 | schimbări 2019 – 2026-08-18 | CSV dată/adăugat/scos | MIT | autorul spune că Wikipedia nu are toate schimbările; corecturi de date ulterioare |
+
+Verificări punctuale (agentul de citire): CSV-urile unliftedq coincid cu Wikipedia pe rândurile
+verificate din 2016–2026 (de exemplu Nasdaq-100: BBBY scos 2016-12-19; CCEP intrat și EBAY scos
+2023-12-18; S&P 500: CIEN/DAY 2026-02-09, FERG/EA 2026-08-05).
+
+### Legătura cu datele noastre
+
+Schimbările recente din Wikipedia explică lipsurile din universul curent:
+
+- KVUE (scos 2026-10-30), AES (scos 2026-12-02) și TECH (scos 2026-12-04) nu mai au tranzacții
+  după 2026-10-30, 2026-12-01 și 2026-12-02, confirmat la Alpaca. `MISSING_SESSION` pentru AES și
+  TECH este de fapt încetarea tranzacționării, nu o lipsă a furnizorului.
+- TWLO (2026-10-06), OKTA (2026-10-30), SN (2026-12-02) și RKT (2026-12-04) au intrat în S&P 500
+  după instantaneul nostru din 2026-09-26 și nu există în bază.
+- BLDR, TAP și TTD ies între instantaneele 2026-08-27 și 2026-09-26, ca în Wikipedia.
+
+### Concluzie
+
+- Pentru 2016–2026, sursa gratuită (Wikipedia, eventual pornind de la CSV-urile unliftedq) acoperă
+  ambii indici cu date efective și motive. Riscurile sunt erorile și omisiunile nedeclarate,
+  identitatea numai după simbol și rândurile ambigue. Se poate valida cantitativ: numărul de
+  membri la fiecare dată (503 / ~101), potrivirea cu instantaneele noastre și cu delistările
+  observate la Alpaca.
+- Singura sursă plătită verificată care acoperă ambii indici și prețurile delistatelor dinainte
+  de 2016 este Norgate Platinum (630 USD/an). Condițiile ei contează pentru proiect: numai uz
+  personal, ștergerea datelor la expirare și interdicția de a trimite conținutul brut unui cont
+  AI personal, adică inclusiv acestui agent.
+- EODHD și FirstRate nu acoperă Nasdaq-100; Siblis nu își numește indicii.
