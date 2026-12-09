@@ -125,8 +125,15 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
   S&P 500 și Nasdaq-100 (cu datele intrărilor și ieșirilor) și prețurile ajustate ale companiilor
   delistate? Fără ele, backtestul nu este credibil (bias de supraviețuire), iar P4/P5 se revizuiesc
   înaintea oricărei implementări. Răspunsul vine din primele două puncte de mai jos.
-- [ ] Inventar real al datelor: min/max date, goluri și acoperire pe instrument, dataset, raportare
-  și componența indicilor; separarea ferestrei necesare unui scor de perioada de evaluare.
+  Stadiul la 2026-12-09 ([dovezi](evidence/p4/README.md#concluzii-pentru-punctul-de-decizie)):
+  raportările SEC sunt gratuite, cu data publicării; prețurile și acțiunile corporative, inclusiv
+  pentru delistate, există la Alpaca din ianuarie 2016 (~119 luni de scoruri, sub pragul de 180).
+  Rămân deschise sursa componenței istorice și pragul de ani.
+- [x] Inventar real al datelor (2026-12-09, [dovezi](evidence/p4/README.md)): prețuri din
+  2025-08 (ajustate ~260 de sesiuni pe vintage), raportări SEC depuse din 2022 (setare locală;
+  implicit 2010), FR Y-9C pe 5 trimestre, acțiuni corporative din 2025-06, componența indicilor
+  numai curentă, calendar din 2025-08. Lipsuri curente: 6 instrumente cu sesiuni lipsă, 10 fără
+  raportări SEC v3 (7 emitenți străini; BLDR, TAP și TTD au ieșit din S&P 500 în septembrie).
 - [ ] Evaluare a surselor istorice, licențelor și costurilor pentru prețuri, raportări
   originale/revizuite, componențe datate, delistări și acțiuni corporative.
 - [ ] Pilot de 3–5 ani pentru verificarea fluxului, apoi țintă de 15–20 ani pentru evaluare,
