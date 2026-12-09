@@ -104,9 +104,57 @@ ale furnizorului (AES, KVUE, TECH, WBD).
   fiecare publicație lunară. Calculul este funcția SQL `research.monthly_performance()` (V034), comună
   raportului Python, endpointului `GET /screener/performance/monthly` și paginii **Randament** din UI.
 
+Schimbările de model (P3 rămas, P5) continuă până la încheierea celor planificate; abia apoi se
+îngheață o versiune finală și începe monitorizarea ei constantă (decizia utilizatorului,
+2026-12-09). Publicațiile lunare continuă și în acest timp, cu modelul curent. Pagina Randament
+arată modelul fiecărei luni; lunile pe versiuni diferite nu formează un istoric comparabil.
+
 Criteriu de finalizare: trei luni consecutive publicate cu comanda, fiecare reprodusă identic.
 
+### P4 — Istoric și infrastructură pentru backtesting
+
+Constatare: auditul publicației verifică o fereastră de 253 observații ajustate pentru Momentum și
+20 de sesiuni pentru lichiditate; nu este un inventar al întregii baze. Configurarea colectorilor
+nu dovedește că istoricul a fost descărcat. Validatorul actual cere cel puțin 180 de luni complete
+și rămâne `DIAGNOSTIC_ONLY`.
+
+Se face înaintea restului din P3 (decizia utilizatorului, 2026-12-09): istoricul este singura cale
+de a evalua modelul fără a aștepta ani de publicații lunare.
+
+- [ ] **Punct de decizie la început:** se pot obține, la un cost acceptabil, componența istorică a
+  S&P 500 și Nasdaq-100 (cu datele intrărilor și ieșirilor) și prețurile ajustate ale companiilor
+  delistate? Fără ele, backtestul nu este credibil (bias de supraviețuire), iar P4/P5 se revizuiesc
+  înaintea oricărei implementări. Răspunsul vine din primele două puncte de mai jos.
+- [ ] Inventar real al datelor: min/max date, goluri și acoperire pe instrument, dataset, raportare
+  și componența indicilor; separarea ferestrei necesare unui scor de perioada de evaluare.
+- [ ] Evaluare a surselor istorice, licențelor și costurilor pentru prețuri, raportări
+  originale/revizuite, componențe datate, delistări și acțiuni corporative.
+- [ ] Pilot de 3–5 ani pentru verificarea fluxului, apoi țintă de 15–20 ani pentru evaluare,
+  condiționată de date verificabile. Pilotul nu aprobă modelul.
+- [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an
+  de prețuri pentru Momentum, plus istoricul financiar pentru bilanțurile comparative).
+- [ ] Reconstrucția universului la fiecare dată, inclusiv companiile eliminate sau delistate; nu se
+  folosesc cele 518 instrumente actuale ca univers fix.
+- [ ] Politică explicită de disponibilitate istorică: data publicării și data descărcării rămân
+  distincte. Importul de azi nu permite automat scoruri în trecut; reconstrucția cere dovezi
+  istorice, fără falsificarea timestampurilor.
+- [ ] Scoruri lunare reproductibile și randamente ulterioare, cu reguli explicite pentru selecție,
+  ponderare, rebalansare, execuție, dividende, splituri, delistări, comisioane și slippage.
+- [ ] Evaluarea rankingului (corelația rang–randament, grupe superioare/inferioare) separat de
+  portofoliu (randament, volatilitate, drawdown, turnover, benchmarkuri compatibile).
+- [ ] Partiționare cronologică 60/20/20, ferestre walk-forward și separarea observațiilor care
+  traversează granițele; testul final rămâne închis până la fixarea modelului.
+- [ ] Raport de acoperire pe lună/profil/sector și teste de integritate temporală.
+
+Criteriu de finalizare: pilot reproductibil, inventar de lipsuri și apoi istoric extins cu
+proveniență și evaluare în afara perioadei de dezvoltare. Durata singură nu aprobă modelul; gate-ul
+de 15 ani este o cerință a proiectului, nu o garanție statistică.
+
+Referință metodologică: [QuantConnect Research Guide](https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/research-guide).
+
 ### P3 — Acoperirea profilurilor financiare și REIT
+
+Se reia după P4 (decizia utilizatorului, 2026-12-09).
 
 Gata:
 
@@ -147,40 +195,6 @@ Deschis:
 Criteriu de finalizare: fiecare profil activat are date, formule și cazuri verificate; profilurile
 încă nesuportate sunt vizibile și explicate.
 
-### P4 — Istoric și infrastructură pentru backtesting
-
-Constatare: auditul publicației verifică o fereastră de 253 observații ajustate pentru Momentum și
-20 de sesiuni pentru lichiditate; nu este un inventar al întregii baze. Configurarea colectorilor
-nu dovedește că istoricul a fost descărcat. Validatorul actual cere cel puțin 180 de luni complete
-și rămâne `DIAGNOSTIC_ONLY`.
-
-- [ ] Inventar real al datelor: min/max date, goluri și acoperire pe instrument, dataset, raportare
-  și componența indicilor; separarea ferestrei necesare unui scor de perioada de evaluare.
-- [ ] Evaluare a surselor istorice, licențelor și costurilor pentru prețuri, raportări
-  originale/revizuite, componențe datate, delistări și acțiuni corporative.
-- [ ] Pilot de 3–5 ani pentru verificarea fluxului, apoi țintă de 15–20 ani pentru evaluare,
-  condiționată de date verificabile. Pilotul nu aprobă modelul.
-- [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an
-  de prețuri pentru Momentum, plus istoricul financiar pentru bilanțurile comparative).
-- [ ] Reconstrucția universului la fiecare dată, inclusiv companiile eliminate sau delistate; nu se
-  folosesc cele 518 instrumente actuale ca univers fix.
-- [ ] Politică explicită de disponibilitate istorică: data publicării și data descărcării rămân
-  distincte. Importul de azi nu permite automat scoruri în trecut; reconstrucția cere dovezi
-  istorice, fără falsificarea timestampurilor.
-- [ ] Scoruri lunare reproductibile și randamente ulterioare, cu reguli explicite pentru selecție,
-  ponderare, rebalansare, execuție, dividende, splituri, delistări, comisioane și slippage.
-- [ ] Evaluarea rankingului (corelația rang–randament, grupe superioare/inferioare) separat de
-  portofoliu (randament, volatilitate, drawdown, turnover, benchmarkuri compatibile).
-- [ ] Partiționare cronologică 60/20/20, ferestre walk-forward și separarea observațiilor care
-  traversează granițele; testul final rămâne închis până la fixarea modelului.
-- [ ] Raport de acoperire pe lună/profil/sector și teste de integritate temporală.
-
-Criteriu de finalizare: pilot reproductibil, inventar de lipsuri și apoi istoric extins cu
-proveniență și evaluare în afara perioadei de dezvoltare. Durata singură nu aprobă modelul; gate-ul
-de 15 ani este o cerință a proiectului, nu o garanție statistică.
-
-Referință metodologică: [QuantConnect Research Guide](https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/research-guide).
-
 ### P5 — Evaluarea modelului și a politicii pentru metricile lipsă
 
 Formula flexibilă a fost implementată în P2 (modelele 1.3–1.7). P5 păstrează evaluarea istorică și
@@ -205,6 +219,9 @@ multe rânduri cu scor nu sunt singurul criteriu de succes.
 
 ### P6 — Pilot european
 
+Decizie condiționată de performanța modelului (decizia utilizatorului, 2026-12-09): pilotul începe
+numai dacă evaluarea din P4/P5 și monitorizarea arată că modelul merită extins.
+
 - [ ] Alegerea universului pilot după verificarea surselor, licențelor, costurilor și acoperirii
   istorice; indicele exact rămâne de stabilit.
 - [ ] Extinderea identificatorilor, burselor, calendarelor și listărilor multiple; reguli explicite
@@ -218,6 +235,10 @@ Criteriu de finalizare: pilot cu identitate, date și calcule verificate cap-coa
 acoperire și reguli explicite de comparație SUA–Europa.
 
 ### P7 — Rulare continuă, resurse și alegerea serverului
+
+Decizie condiționată de performanța modelului (decizia utilizatorului, 2026-12-09): serverul și
+rularea automată se aleg numai dacă modelul merită rulat continuu. Până atunci, publicarea lunară
+din M rămâne manuală, pe mașina locală.
 
 Etapă de final, după problemele de date, acoperirea profilurilor și evaluarea modelului. Nu
 presupune publicarea imediată a API-ului. Colectorul are moduri `catch-up-and-serve`/`sync-and-exit`,
@@ -274,7 +295,9 @@ model, reproducerea publicațiilor existente; pentru ingestie, verificarea relu�
 ## Reguli pentru actualizarea planului
 
 P0–P2c sunt încheiate. Prioritatea 1 este M: publicarea fiecărei luni, înaintea oricărui alt task.
-Urmează P3: corectura colectării pentru co-registranți, apoi deciziile pentru REIT și asigurători. Inventarul și evaluarea surselor din P4 pot începe în paralel;
-P5 depinde de infrastructura de backtesting. Amploarea P6 se stabilește după lecțiile din universul
-actual. Verificarea resurselor, alegerea serverului și deploymentul rămân la final, în P7.
+Urmează P4 (decizia utilizatorului, 2026-12-09), începând cu punctul de decizie asupra datelor
+istorice. Apoi P3 (corectura colectării pentru co-registranți, deciziile pentru REIT și asigurători)
+și P5, care depinde de infrastructura de backtesting. După schimbările de model planificate se
+îngheață versiunea finală și începe monitorizarea ei constantă. P6 și P7 se decid în funcție de
+performanța modelului; până atunci publicarea lunară rămâne manuală, pe mașina locală.
 Noile cerințe discutate se adaugă cu dependențe și criterii de finalizare.
