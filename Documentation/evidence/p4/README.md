@@ -312,9 +312,9 @@ Schimbări aplicate verificate fără corectură:
 - **Legarea foștilor membri de CIK/CUSIP** este făcută în secțiunea
   [Legarea intervalelor de emitenți](#legarea-intervalelor-de-emitenți-cik-și-cusip-2026-12-10):
   fiecare interval are CIK-ul emitentului, pe perioade când tickerul a trecut la alt emitent.
-- **Importul în baza de date cere o migrare nouă.** `import_mode` permite azi numai
-  `CURRENT_SNAPSHOT_FORWARD`, `CURRENT_CONSTITUENTS_BACKTEST` și `ETF_HOLDINGS_PROXY`. Datele
-  derivate din Wikipedia păstrează atribuirea și licența CC BY-SA 4.0.
+- **Importul în baza de date** se face în tabele separate de cercetare (V035), descrise în
+  [Importul în baza de date](#importul-în-baza-de-date-v035-2026-12-10). `import_mode` rămâne
+  neschimbat. Datele derivate din Wikipedia păstrează atribuirea și licența CC BY-SA 4.0.
 
 ## Verificarea intervalelor cu barele Alpaca (2026-12-10)
 
@@ -627,5 +627,88 @@ Liberty. Pentru toate acestea, perioada păstrează linia de timp observată, f�
   Un asemenea caz ar cere ca Wikidata să indice alt emitent listat în aceeași perioadă, ca la MBC.
 - Data împărțirii are precizia unei sesiuni. Este cea declarată în 8-K12B sau data Formularului 25
   (BLK: data intrării în vigoare, fără o frază despre tranzacționare).
-- Importul în baza de date cere în continuare migrarea pentru `import_mode` și un loc pentru
-  perioadele de identitate.
+- Importul în baza de date este descris în secțiunea următoare.
+
+## Importul în baza de date (V035, 2026-12-10)
+
+Instrumentul este `quant_research.membership_import`, cu teste în
+`research-engine/tests/test_membership_import.py` și, cu baza de date,
+`research-engine/tests/integration/test_membership_import_db.py`. `check` verifică fără să scrie;
+`import` primește aceleași argumente și scrie numai dacă verificările trec.
+
+```powershell
+& $py -m quant_research.membership_import check --build local-backups/p4/membership/build --bars-check local-backups/p4/membership/bars-check.json --identity local-backups/p4/membership/identity --source local-backups/p4/membership/alpaca-renames-20261210.json --source local-backups/p4/membership/alpaca-bars-20261210.json.gz --source local-backups/p4/membership/identity-sources-20261210.json.gz --source local-backups/p4/membership/identity-covers-20261210.json.gz
+```
+
+### De ce tabele separate
+
+Componența reconstituită nu intră în `reference.universe_snapshots`, din două motive:
+
+- Instantaneele sunt citite fără filtru de mod. Colectorul își ia prima dată suportată din cel mai
+  vechi instantaneu complet (`firstSupportedDate`), deci ar începe colectarea din 2016. Publicarea
+  lunară alege instantaneul după dată.
+- `reference.universe_memberships` cere un instrument din `reference.instruments`, iar foștii membri
+  nu au încă instrumente.
+
+V035 adaugă deci `research.membership_reconstructions` și `research.membership_periods`
+([Database](../../DATABASE-MIGRATIONS.md#componența-istorică-reconstituită-v035-p4)), iar
+`import_mode` rămâne neschimbat. Universul la fiecare dată, cu instrumente pentru foștii membri, se
+va construi din aceste perioade la pasul următor din P4.
+
+### Verificarea
+
+Pe fișierele de la 2026-12-10, `check` nu găsește nicio problemă: 782 de intervale și 794 de perioade
+pentru S&P 500, 216 și 220 pentru Nasdaq-100. Ultima descărcare a surselor este cea a copertelor,
+la 10:48:32Z. `evidence_sha256` este `7a1c2c37…d815` și acoperă:
+
+| Fișier | SHA-256 |
+|---|---|
+| `build/validation.json` | `8f41eda1…6ba2` |
+| `build/sp500-intervals.csv` | `232b2460…ccb8` |
+| `build/nasdaq100-intervals.csv` | `9940f67d…7c03` |
+| `bars-check.json` | `06b8c184…aa17` |
+| `identity/identity.json` | `dbcabd89…2d94` |
+| `identity/sp500-identity.csv` | `f5625608…1381` |
+| `identity/nasdaq100-identity.csv` | `4535c87a…b772` |
+| `membership-history-reviews.json` | `83d5cf0e…ee8c` |
+| `alpaca-renames-20261210.json` | `01270147…20dd` |
+| `alpaca-bars-20261210.json.gz` | `9e4bf375…c661` |
+| `identity-sources-20261210.json.gz` | `01f7d17c…7c44` |
+| `identity-covers-20261210.json.gz` | `3c89fe13…585d` |
+
+### Aplicarea pe baza locală (2026-12-10)
+
+1. **Backup verificat:** `local-backups/p4-v035-20261210/`, făcut cu `infrastructure/backup/backup.sh`
+   în containerul TimescaleDB (client 18.4, ca serverul). Dump-ul are 3,87 GB și SHA-256
+   `ed1fea31…bd3d`, verificat după copierea pe gazdă. `pg_restore --list` are 530 de intrări, cu
+   două mai multe decât la V033: funcția V034 și dreptul ei.
+2. **Migrarea:** serviciul `database-migrations`. Fișierele V035 și `R__security_grants.sql` din
+   imaginea lui au aceleași SHA-256 ca în depozit. Schema a trecut de la v034 la v035, iar
+   `R__security_grants` a rulat din nou (`local-backups/migrate-v035-20261210.log`). Drepturile
+   efective sunt cele din V035:
+   - `quant_web` și `quant_ingestion` nu au acces;
+   - `quant_research` doar citește;
+   - `quant_scoring` scrie (`UPDATE` vine din grantul pe toată schema și e blocat de triggere);
+   - proprietarul este `quant_migrator`.
+3. **Importul:** reconstituirile `0cf7c383-227c-48af-b5d4-2a0c84d3e271` (S&P 500: 782 de intervale,
+   794 de perioade) și `f83c0925-595b-4705-b45a-c31d2c515812` (Nasdaq-100: 216 și 220), cu
+   `evidence_sha256` `7a1c2c37…d815` (`local-backups/import-membership-20261210.log`). Un al doilea
+   import nu a schimbat nimic.
+
+Verificarea datelor scrise, citite cu rolul `quant_research`:
+
+- numărul de titluri și numărul de companii (CIK distincte) la fiecare sfârșit de lună coincid cu
+  rapoartele: 131 de luni la S&P 500, 129 la Nasdaq-100;
+- membrii de la 2026-08-27 și 2026-09-26 coincid simbol cu simbol cu instantaneele din
+  `reference.universe_snapshots` (503/503; 102/102 și 101/101).
+
+Ancora este data reviziei listei curente: 2026-12-07 pentru S&P 500 și 2026-10-24 pentru
+Nasdaq-100. O perioadă deschisă înseamnă membru la acea dată. Schimbările ulterioare intră cu o
+reconstituire nouă.
+
+### Limitări
+
+- Importul verifică concluziile rapoartelor și concordanța fișierelor, nu reface calculele.
+  Reproducerea cere comenzile din secțiunile anterioare.
+- Rapoartele nu înregistrează SHA-256 al fișierului de revizuiri cu care au fost construite. Importul
+  păstrează fișierul așa cum este la import.

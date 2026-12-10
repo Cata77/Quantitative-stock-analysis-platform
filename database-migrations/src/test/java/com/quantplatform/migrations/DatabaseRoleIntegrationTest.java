@@ -43,7 +43,7 @@ class DatabaseRoleIntegrationTest {
         }
         var flyway=Flyway.configure().dataSource(url,"quant_migrator","isolated-test-migration-password")
             .defaultSchema("operations").schemas("operations").locations("classpath:db/migration").load();
-        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(38);
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(39);
         assertThat(flyway.migrate().migrationsExecuted).isZero();
     }
     @Test void administratorOwnedRepeatablesCanBeRepairedForRestrictedMigrations() throws Exception {
@@ -167,6 +167,14 @@ class DatabaseRoleIntegrationTest {
         allowed("quant_research","SELECT * FROM research.stock_scores");
         allowed("quant_research","SELECT * FROM fundamentals.fundamental_facts");
         denied("quant_research","UPDATE research.stock_scores SET warnings=warnings WHERE false");
+        // P4 (V035): the reconstructed index membership is written by the publisher, read by research.
+        allowed("quant_research","SELECT * FROM research.membership_periods WHERE false");
+        denied("quant_research","INSERT INTO research.membership_reconstructions(reconstruction_id) SELECT reconstruction_id FROM research.membership_reconstructions WHERE false");
+        allowed("quant_scoring","SELECT * FROM research.membership_reconstructions WHERE false");
+        allowed("quant_scoring","INSERT INTO research.membership_periods SELECT * FROM research.membership_periods WHERE false");
+        denied("quant_web","SELECT * FROM research.membership_periods WHERE false");
+        denied("quant_web","SELECT * FROM research.membership_reconstructions WHERE false");
+        denied("quant_ingestion","SELECT * FROM research.membership_periods WHERE false");
         denied("quant_research","SELECT password_hash FROM public.users");
         denied("quant_research","SELECT operations.reconcile_ingestion_coverage('forbidden')");
         // P2s: the Elasticsearch indexer (V025) and the merged web services (V026) keep no privileges.

@@ -35,6 +35,18 @@ BEGIN
     IF to_regclass('reference.profile_mapping_rules') IS NOT NULL THEN
         ALTER TABLE reference.profile_mapping_rules OWNER TO quant_migrator;
     END IF;
+    -- V035 (P4 reconstructed membership): R__security_grants revokes on the tables by name and
+    -- on the functions with the schema.
+    IF to_regclass('research.membership_reconstructions') IS NOT NULL THEN
+        ALTER TABLE research.membership_reconstructions OWNER TO quant_migrator;
+    END IF;
+    IF to_regclass('research.membership_periods') IS NOT NULL THEN
+        ALTER TABLE research.membership_periods OWNER TO quant_migrator;
+    END IF;
+    IF to_regprocedure('research.guard_membership_reconstruction()') IS NOT NULL THEN
+        ALTER FUNCTION research.guard_membership_reconstruction() OWNER TO quant_migrator;
+        ALTER FUNCTION research.check_membership_reconstruction() OWNER TO quant_migrator;
+    END IF;
 END $$;
 
 COMMIT;

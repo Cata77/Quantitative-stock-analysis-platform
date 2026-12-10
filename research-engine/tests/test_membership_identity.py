@@ -546,4 +546,5 @@ def test_covers_with_several_workers_space_their_requests():
     found = mi.covers(client, [period], registrants, date(2026, 12, 9), workers=3)
     assert len(client.urls) == 4 and len(found["covers"]) == 4
     assert all(p["cusips"] == ["032511107"] for p in found["covers"].values())
-    assert all(0 < w <= mi.COVER_SPACING for w in client.waits)
+    # (t + spacing) - t can exceed the spacing by a rounding error when the clock did not move.
+    assert all(0 < w <= mi.COVER_SPACING + 1e-9 for w in client.waits)

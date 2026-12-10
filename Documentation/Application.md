@@ -77,6 +77,7 @@ astăzi nu devine automat informație disponibilă pentru un scor din trecut.
 | `research.scoring_runs`, `research.stock_scores` | Execuții de calcul și rezultatele pe instrument |
 | `research.factor_observations`, `research.score_exclusions` | Factorii calculați și motivele excluderilor |
 | `research.score_lineage`, `research.score_source_artifacts` | Legătura dintre fiecare scor, input și sursă |
+| `research.membership_reconstructions`, `research.membership_periods` | Componența istorică reconstituită a indicilor, cu CIK/CUSIP și dovezile validării (P4) |
 
 Tabelele vechi `public.market_bars` și `public.fundamental_snapshots` sunt încă scrise
 de proiecția legacy din colector și citite de CLI-ul Python vechi; `public.factor_scores`

@@ -202,8 +202,19 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
   (un singur CUSIP pentru 728 din 794 de perioade S&P și 191 din 220 Nasdaq; restul păstrează
   linia de timp observată: CUSIP schimbat, mai multe clase, fără coperte).
 
-  Rămâne importul, care cere o migrare nouă pentru `import_mode` și un loc pentru perioadele de
-  identitate.
+  Importul (2026-12-10, `quant_research.membership_import`, migrarea V035,
+  [dovezi](evidence/p4/README.md#importul-în-baza-de-date-v035-2026-12-10)) scrie perioadele în
+  tabele separate de cercetare (`research.membership_reconstructions`, `research.membership_periods`),
+  numai după ce trec rapoartele de validare. Reconstituirile sunt imuabile și păstrează SHA-256 al
+  fiecărui fișier de dovezi. `reference.universe_snapshots` și `import_mode` rămân neschimbate:
+  colectorul ar începe altfel colectarea din 2016, iar foștii membri nu au încă instrumente.
+  Aplicat pe baza locală la 2026-12-10, după backup verificat: reconstituirile `0cf7c383` (S&P 500)
+  și `f83c0925` (Nasdaq-100). Datele scrise reproduc numărul de titluri și de companii la fiecare
+  sfârșit de lună și instantaneele 0827/0926.
+
+  Rămâne comparația cu instantaneele lunare: primul vine din publicarea din decembrie
+  (2027-01-02/03). Schimbările de după ancoră (2026-12-07 pentru S&P 500, 2026-10-24 pentru
+  Nasdaq-100) intră cu o reconstituire nouă.
 - [ ] Pilot de 3–5 ani pentru verificarea fluxului, apoi istoricul disponibil din 2016
   (aproximativ 10 ani) pentru evaluare, condiționat de date verificabile. Pilotul nu aprobă modelul.
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an

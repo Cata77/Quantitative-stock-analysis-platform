@@ -73,6 +73,34 @@ Python și `GET /screener/performance/monthly`. Execuția este acordată `quant_
 `quant_research`; funcția este în `infrastructure/repair-migration-ownership.sql`. Nu schimbă date.
 Pe baza locală s-a aplicat la 2026-12-09.
 
+## Componența istorică reconstituită (V035, P4)
+
+V035 adaugă `research.membership_reconstructions` și `research.membership_periods`: componența
+S&P 500 și Nasdaq-100 reconstituită din Wikipedia (CC BY-SA 4.0) și legată de emitenți prin CIK și
+CUSIP. Le scrie numai `quant_research.membership_import`, după ce trec rapoartele de validare
+([Research Engine](RESEARCH-ENGINE.md)).
+
+- O reconstituire acoperă un univers și un set de fișiere de dovezi, identificat prin
+  `evidence_sha256`. Pentru fiecare reconstituire se păstrează reviziile Wikipedia, licențele,
+  atribuirea, SHA-256 al fiecărui fișier și un rezumat al validării.
+- O reconstituire este imuabilă. Actualizările și ștergerile sunt refuzate. La commit, numărul de
+  perioade trebuie să fie exact `period_count`, deci nici o perioadă adăugată mai târziu nu trece. O
+  corectură se importă ca reconstituire nouă.
+- O perioadă este intervalul semideschis `[period_from, period_to)` al unui ticker sub un emitent.
+  `NULL` la sfârșit înseamnă membru la `anchor_date`, data reviziei listei curente.
+  `from_history_start` marchează intervalele deja deschise la începutul istoricului: membri cel
+  puțin de atunci, nu adăugați în acea zi.
+- `sources_retrieved_at` este momentul descărcării surselor, iar schema refuză o ancoră de după el.
+  Importul nu face componența cunoscută mai devreme.
+- Scrie `quant_scoring` (`SELECT`, `INSERT`), citește `quant_research`. `quant_web` nu are acces:
+  `R__security_grants` îl exclude după grantul pe toată schema `research`.
+
+Colectorul, publicarea lunară și backend-ul web citesc în continuare `reference.universe_snapshots`,
+pe care V035 nu le schimbă. Comanda lunară pornește colectorul cu `--no-deps`, deci nu aplică
+migrările. Pe baza locală s-a aplicat la 2026-12-10, după backupul verificat
+`local-backups/p4-v035-20261210/` (3,87 GB, SHA-256, `pg_restore --list` cu 530 de intrări), apoi
+s-au importat cele două reconstituiri ([dovezi](evidence/p4/README.md#aplicarea-pe-baza-locală-2026-12-10)).
+
 ## Roluri după P2s (V026, 2026-11-06)
 
 V026 reduce identitățile aplicației la procesele rămase. Drepturile curente sunt în
@@ -82,7 +110,7 @@ V026 reduce identitățile aplicației la procesele rămase. Drepturile curente 
 |---|---|---|
 | `quant_ingestion` | Colectorul, inclusiv procesarea canonică | Scrie referințe, staging, outbox, inbox, DLQ, `market_data`, `fundamentals`, acoperire, proiecția legacy `public.market_bars`/`fundamental_snapshots`; execută reconcilierea |
 | `quant_scoring` | Publicarea Python | Scrie `research`, inserează revizuiri în `operations.input_reviews`, citește inputurile; fără scrieri canonice și fără reconciliere |
-| `quant_web` | Backend-ul web | `public.users` (fără `DELETE`), `public.portfolios`, citirea publicațiilor, a referințelor, a barelor zilnice (RSI) și a faptelor/filingurilor/răspunsurilor SEC (EBITDA) |
+| `quant_web` | Backend-ul web | `public.users` (fără `DELETE`), `public.portfolios`, citirea publicațiilor, a referințelor, a barelor zilnice (RSI) și a faptelor/filingurilor/răspunsurilor SEC (EBITDA); fără componența reconstituită (V035) |
 | `quant_research` | Cercetare | Numai citire, neschimbat |
 
 `quant_auth`, `quant_portfolio` și `quant_screener` nu mai au niciun grant (ca
@@ -162,7 +190,7 @@ Procesul central Flyway deține schema comună a aplicației. Aplică migrările
 3. Aplică versiunile SQL noi și migrările repetabile modificate.
 4. Se oprește cu succes; serviciile dependente pot porni.
 
-Schema sursă ajunge la **V025**. V020 introduce revizuiri imuabile ale inputurilor
+Schema sursă ajunge la **V035**. V020 introduce revizuiri imuabile ale inputurilor
 pentru [P2](P2-DATA-PREPARATION.md). Migrarea centrală folosește rolul `quant_migrator`;
 serviciile obișnuite au permisiuni limitate pe domeniul lor.
 Tabelele sunt rezumate în [Application.md](Application.md).
@@ -188,8 +216,8 @@ Schema și funcțiile sunt în [db/migration](../database-migrations/src/main/re
 Dacă view-urile/funcțiile repetabile dintr-o instalare veche au rămas deținute de
 administrator, acesta aplică o singură dată
 [repair-migration-ownership.sql](../infrastructure/repair-migration-ownership.sql).
-Scriptul transferă cele patru view-uri și patru funcții, plus tabelul și funcția
-de revizuire V020 dacă există, către `quant_migrator`; apoi se reia Flyway cu
+Scriptul transferă view-urile și funcțiile repetabile, plus tabelul și funcția V020, tabelele V027 și obiectele V035
+dacă există, către `quant_migrator`; apoi se reia Flyway cu
 rolul normal. Istoricul Flyway își păstrează ownerul.
 
 ## Backup și restaurare

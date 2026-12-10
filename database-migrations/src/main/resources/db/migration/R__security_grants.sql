@@ -24,6 +24,8 @@ GRANT SELECT,INSERT,UPDATE ON public.users TO quant_web;
 GRANT SELECT,INSERT,UPDATE,DELETE ON public.portfolios TO quant_web;
 GRANT USAGE ON SCHEMA reference,research,operations,market_data,fundamentals TO quant_web;
 GRANT SELECT ON ALL TABLES IN SCHEMA reference,research TO quant_web;
+-- P4 (V035): the reconstructed index membership is research data, not part of the publication.
+REVOKE ALL ON research.membership_reconstructions,research.membership_periods FROM quant_web;
 -- P2b: RSI of a publication reads only the adjusted daily bars; no other market or fundamentals table.
 GRANT SELECT ON market_data.daily_bar_observations TO quant_web;
 -- P2b: EBITDA_FROM_SOURCE_V1 reads D&A from the retained SEC response behind the published

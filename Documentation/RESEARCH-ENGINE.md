@@ -172,6 +172,24 @@ coperta rapoartelor Schedule 13G/13D din perioadă, validat prin cifra de contro
 în baza de date
 ([dovezi](evidence/p4/README.md#legarea-intervalelor-de-emitenți-cik-și-cusip-2026-12-10)).
 
+`quant_research.membership_import` scrie rezultatul în `research.membership_reconstructions` și
+`research.membership_periods` (V035, [Database](DATABASE-MIGRATIONS.md)). `check` verifică fără să
+scrie, iar `import` scrie numai dacă toate verificările trec:
+
+- reconstituirea nu are anomalii, rânduri nedatate sau de după ancoră, număr de membri în afara
+  intervalului așteptat ori număr de companii neexplicat, și coincide cu fiecare instantaneu datat;
+- verificarea cu barele acoperă toate intervalele și nu are intervale neexplicate;
+- fiecare perioadă are CIK, iar semnalările sunt revizuite (în afară de `SOURCES_DISAGREE`, care e
+  informativă) și nu există propuneri deschise;
+- perioadele de identitate acoperă fiecare interval exact, fără goluri sau suprapuneri.
+
+Se păstrează SHA-256 al fiecărui fișier și al arhivelor sursă date cu `--source`; `evidence_sha256`
+le acoperă pe toate, deci un import repetat nu schimbă nimic. Rândurile sunt observații de la data
+descărcării surselor (`sources_retrieved_at`): importul nu face componența cunoscută mai devreme.
+Scrierea folosește rolul publicării Python (`quant_scoring`). Tabelele nu sunt citite de colector, de
+publicarea lunară sau de backend-ul web
+([dovezi](evidence/p4/README.md#importul-în-baza-de-date-v035-2026-12-10)).
+
 Datele locale și fixture-urile sintetice nu acoperă încă acest istoric.
 Rapoartele de diagnostic nu aprobă modelul; starea rămâne
 `FROZEN_RESEARCH_HYPOTHESIS` / `NOT_EVALUATED`.
