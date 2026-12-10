@@ -808,17 +808,107 @@ Proiectul respectă deci cea mai restrictivă dintre condițiile celor două set
    `high52w` și `low52w`, ca și valorile care permit recalcularea prețului (capitalizarea, rapoartele
    de evaluare), sunt date de piață. Înaintea expunerii publice din P7 sau a unui cont pentru altă
    persoană e nevoie de o licență de afișare sau de scoaterea acestor câmpuri.
-4. **Prețuri brute comise în depozit:**
-   - 22 de revizuiri din `infrastructure/reference-data/membership-history-reviews.json` citează
-     închideri și deschideri Alpaca în câmpul `evidence`;
-   - `infrastructure/reference-data/local-identity-reviews.json` citează două valori (SN).
-
-   Commiturile sunt și pe `origin`. Dacă depozitul este public, sunt câteva zeci de valori
-   redistribuite. Rescrierea fișierului de revizuiri îi schimbă SHA-256 (`83d5cf0e…ee8c`), care face
-   parte din `evidence_sha256` al reconstituirilor V035. Ștergerea din istoric cere rescrierea
-   istoricului Git. Decizia aparține utilizatorului. De acum, dovezile comise folosesc date, numere de
-   sesiuni și rapoarte de preț, nu prețuri.
+4. **Date de piață comise în depozit:** depozitul de pe GitHub este public (confirmat de utilizator
+   la 2026-12-10). Dovezile și datele de referință conțineau prețuri Alpaca și valori derivate din
+   capitalizare. Au fost scoase din tot istoricul publicat; vezi
+   [Curățarea depozitului public](#curățarea-depozitului-public-2026-12-10). De acum, dovezile
+   comise folosesc date, numere de sesiuni, raporturi între două prețuri și scoruri normalizate, nu
+   prețuri.
 5. **Agenții AI:** în sesiunile P4, agentul a citit rapoarte locale cu valori izolate, de exemplu
    prețurile din revizuiri. Regula prudentă: seriile brute rămân în bază și în fișierele locale și
    sunt prelucrate de scripturi, iar agentul vede rezumate (date, numere, semnalări, rapoarte). Dacă
    MSA 9(i) se aplică, depinde și de setările de date ale furnizorului AI, care nu se văd din depozit.
+
+## Curățarea depozitului public (2026-12-10)
+
+Decizia utilizatorului (2026-12-10): valorile se scot din tot istoricul publicat, nu numai din
+versiunea curentă, cu o hartă a commiturilor pentru proveniență.
+
+### Ce s-a scos
+
+Inventarul a scanat toate versiunile fișierelor JSON, Markdown, CSV și HTML din istoric:
+- câmpurile de preț și cele derivate din capitalizare, cu valori numerice (nu contoare);
+- textul cu prețuri.
+
+Valorile au devenit `"REDACTED"`, iar frazele au fost reformulate fără prețuri.
+
+| Fișier | Valori scoase |
+|---|---|
+| `Documentation/evidence/p2/closeout/snapshot-comparison.json` | 4.122: închideri brute și ajustate, intrări Momentum (înainte/după) |
+| `Documentation/evidence/p2b/aapl-summary.json` | 8: preț, maxim și minim pe 52 de săptămâni, capitalizare, P/E, P/S, P/FCF, randamentul FCF (AAPL) |
+| `Documentation/evidence/p2b/verification.json` | 6 capitalizări |
+| `Documentation/evidence/p2b/README.md` | P/E, capitalizarea și randamentul FCF pentru AAPL |
+| `Documentation/evidence/p3/bank-validation-20261207.json` | 82: `earnings_yield`, `tangible_book`, `net_payout` (publicat și recalculat) |
+| `Documentation/evidence/p3/comparison-20261126.json`, `comparison-20261207.json`, `comparison-20261207-v3v3.json` | 23, 41, 41: valoarea brută a acelorași metrici (poziția 4 din listă) |
+| `Documentation/evidence/p3/comparison-20261209.json` | 93: valorile brute înainte și după |
+| `Documentation/evidence/p3/nonbank-v2-v3-20261207.json` | 35: `fcf_yield` și `book_market` |
+| `Documentation/evidence/p4/README.md` | prețurile SN (Sanchez Energy, SharkNinja) |
+| `infrastructure/reference-data/membership-history-reviews.json` | prețurile din 26 de revizuiri (câmpul `evidence`), înlocuite cu raportul deschidere/ultima închidere sau cu variația procentuală |
+| `infrastructure/reference-data/local-identity-reviews.json` | 2 (SN) |
+
+Metricile derivate din capitalizare sunt cele împărțite la `MARKET_CAP` sau `EV` în manifestele
+modelului: `earnings_yield`, `fcf_yield`, `book_market`, `tangible_book`, `net_payout`, `ebit_ev`,
+`ffo_yield`, `affo_yield` și `ebitdare_yield`.
+
+Rămân, pentru că nu permit recalcularea prețului:
+- scorurile normalizate (poziția 1 din listele P3);
+- randamentele și Momentum ca raport;
+- volumul median în dolari;
+- datele fundamentale SEC;
+- contoarele.
+
+Fixture-urile modelului (`research-engine/fixtures/model-v1*`) au instrumente și valori sintetice.
+
+### Excepția: `preparation-v4/canonical.json`
+
+Fișierul conține 6 valori reale: închiderile și Momentum pentru Q și HONA la 2026-10-30. El face
+parte din înghețarea modelului 1.7.0: amprenta lui e în `research-engine/fixtures/model-v1/freeze.json`,
+iar hash-ul arborelui (`985b66c5…`) e înregistrat în V033. Auditul publicației rulează
+`verify_freeze`, deci o modificare ar bloca publicarea lunară. Fișierul rămâne până la următoarea
+versiune a modelului, care îl va înlocui cu date sintetice.
+
+### Rescrierea istoricului
+
+- **Copii locale:** `local-backups/git-history-20261210/before-market-data-rewrite.bundle`
+  (SHA-256 `7cb5c26c…6dec`, verificat) păstrează istoricul de dinainte.
+  `local-backups/market-data-redaction-20261210/` păstrează fișierele originale și scriptul de
+  curățare. Scriptul nu e comis, pentru că regulile lui citează prețurile.
+- **Rescrierea:** `git filter-branch --index-filter`, numai pe commiturile de după `54d9b11`.
+  Primele 33 de commituri, până la ultimul fără fișiere afectate, își păstrează hash-ul și
+  semnăturile. Cele 26 de commituri de la `8112502` (2026-10-26) încolo au hash nou. Autorul,
+  datele și mesajele sunt neschimbate, iar diferențele ating numai fișierele din tabel.
+- **Harta commiturilor:** [commit-map-20261210.tsv](commit-map-20261210.tsv), cu commitul vechi și
+  cel nou. Trei dintre ele sunt `source_commit` ale unor modele înregistrate în bază:
+  - `8112502` → `ff25f95`;
+  - `c5b7eb1` → `8704f0a`;
+  - `654e136` → `22e5373` (modelul 1.7.0).
+
+  Fișierele modelului sunt identice, deci `source_tree_sha256` rămâne valabil. Migrațiile aplicate
+  păstrează hash-urile vechi.
+- **Verificare după rescriere:**
+  - scanarea istoricului nou găsește numai excepțiile de mai sus;
+  - `verify_freeze` trece;
+  - testele Python trec: 369 imediat după rescriere, 728 cu testul de pază (care se aplică pe
+    fiecare fișier); cele 53 cu bază de date nu au rulat;
+  - `membership_import check` trece fără probleme.
+- **Testul de pază:** `research-engine/tests/test_no_market_data_in_repository.py` verifică
+  dovezile, datele de referință și fixture-urile. Pe originalele salvate găsește toate valorile din
+  JSON și frazele din Markdown.
+
+### Efecte asupra componenței reconstituite (V035)
+
+- **Amprenta revizuirilor:** tabelul de import dă pentru `membership-history-reviews.json`
+  SHA-256 `83d5cf0e…ee8c`, adică copia de lucru cu CRLF a versiunii dinainte de curățare
+  (`local-backups/market-data-redaction-20261210/originals/…/membership-history-reviews.crlf-as-imported.json`).
+  Reconstituirile `0cf7c383` și `f83c0925` rămân valabile.
+- **Un import nou** cu fișierul curățat dă `evidence_sha256` `c4a08624…38bc` și o reconstituire
+  nouă, cu aceleași perioade.
+- **Terminațiile de linie:** `membership_import` hașurează octeții copiei de lucru, deci amprenta
+  depinde de ele (`core.autocrlf`).
+
+### Limitări
+
+- GitHub poate servi o vreme commiturile vechi după hash, până la curățarea lor. Clonele și fork-urile
+  existente le păstrează. Ștergerea completă a copiilor din cache cere o cerere la suportul GitHub.
+- Detectarea folosește nume de câmpuri și tipare de text. Un preț scris altfel, în proză sau
+  într-un tabel, poate scăpa.

@@ -1,5 +1,10 @@
 # P3 — audit al profilurilor contabile, 2026-11-24
 
+> Valorile brute ale metricilor derivate din capitalizare (`earnings_yield`, `tangible_book`,
+> `net_payout`, `fcf_yield`, `book_market`) din fișierele JSON de comparație au fost înlocuite cu
+> `"REDACTED"` la 2026-12-10 (termenii Alpaca, [curățarea](../p4/README.md#curățarea-depozitului-public-2026-12-10)).
+> Scorurile normalizate, rangurile și datele SEC au rămas.
+
 Primul punct P3: auditul clasificărilor GENERAL, FINANCIAL, INSURER, EQUITY_REIT și UNKNOWN pe
 publicația reală `bead056b-eb58-4e18-aa5b-6e7815d6f8e9` (model 1.5.0, data scorului 2026-10-30,
 cutoff 2026-11-01T20:00Z). Auditul a citit numai baza de date (tranzacții `READ ONLY`). Nu am
@@ -749,7 +754,8 @@ Rulare: `compare_v17.py <repo> <out> 2026-12-09T10:48:00+00:00`, scoreDate 2026-
   exemplu KEY: profit TTM 2,1207 vs 2,120 mld. USD), deci metricile rămân practic aceleași.
 
 **Acceptare și publicare 1.7.0 (2026-12-09).** Utilizatorul a acceptat comparația.
-- **V033** înregistrează 1.7.0 (manifest `7de357ea…d819`, commit sursă `654e136`, arborele din
+- **V033** înregistrează 1.7.0 (manifest `7de357ea…d819`, commit sursă `654e136`, `22e5373` după
+  [curățarea istoricului](../p4/README.md#curățarea-depozitului-public-2026-12-10), arborele din
   `freeze.json` revizia `model_1_7_0`) și adaugă modelul în setul flexibil al gărzii de publicare.
   S-a aplicat local după backupul verificat `local-backups/p3-v033-20261209/` (3,84 GB, SHA-256,
   `pg_restore --list` cu 528 de intrări).

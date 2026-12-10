@@ -178,8 +178,15 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
   - punerea datelor la dispoziția instrumentelor AI care le pot păstra sau folosi;
   - indicii și benchmarkurile.
 
-  La încetarea accesului, datele de piață stocate se șterg. Rămâne decizia utilizatorului pentru
-  prețurile brute comise în fișierele de revizuiri.
+  La încetarea accesului, datele de piață stocate se șterg. Depozitul public conținea prețuri și
+  valori derivate din capitalizare, în 13 fișiere de dovezi și date de referință. La 2026-12-10
+  au fost scoase din tot istoricul publicat
+  ([curățarea](evidence/p4/README.md#curățarea-depozitului-public-2026-12-10)): istoric rescris de la
+  `8112502`, cu [harta commiturilor](evidence/p4/commit-map-20261210.tsv), iar un test blochează
+  prețurile noi. Rămâne o excepție, `research-engine/fixtures/preparation-v4/canonical.json`
+  (6 valori), parte din înghețarea modelului 1.7.0.
+  - [ ] La următoarea versiune a modelului, fixture-ul `preparation-v4/canonical.json` se înlocuiește
+    cu date sintetice și iese din înghețare.
 - [ ] **Componența istorică din Wikipedia**, cu proveniență (revizia paginii, SHA-256) și raport de
   validare. Raportul compară numărul de membri la fiecare dată, potrivirea cu instantaneele
   0827/0926 și cu cele lunare, delistările observate la Alpaca și rândurile ambigue (un singur

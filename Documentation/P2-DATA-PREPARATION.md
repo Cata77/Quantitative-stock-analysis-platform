@@ -312,6 +312,8 @@ are același hash și aceleași 518 rezultate.
 Comparația controlată din [summary.json](evidence/p2/summary.json), pe aceeași
 dată și aceleași informații istorice, rămâne **49 → 51**, prin recuperarea
 LII/VLTO, fără pierderi. [Comparația între publicații](evidence/p2/closeout/snapshot-comparison.json)
+(prețurile și intrările Momentum din ea sunt `"REDACTED"` din 2026-12-10, conform
+[termenilor Alpaca](evidence/p4/README.md#curățarea-depozitului-public-2026-12-10))
 descrie separat toate cele 518 instrumente: valori schimbate, fapte pentru
 numărul de acțiuni, motive înainte/după și eligibilitate. Aceasta compară două
 date economice și nu atribuie toate schimbările pregătirii P2.

@@ -51,6 +51,10 @@ services that bypass existing contracts and roles without justification.
   publication. Do not present them as live state without verification or hardcode them.
 - A reason such as `NOT_REPORTED` may originate in mapping or data preparation.
   Trace the source, period, and derivation before relaxing the formula.
+- The repository is public and Alpaca's terms forbid redistributing market data. Do not commit
+  prices or values from which a price can be recalculated (market capitalization, ratios to it)
+  in evidence, reference data, or fixtures; use dates, counts, ratios of two prices, and
+  normalized scores. `research-engine/tests/test_no_market_data_in_repository.py` enforces this.
 - Preserve units, currency, period, instrument identity, and provenance.
   Distinguish reported data, derived values, and normalized scores.
 - Respect `available_at`, `observed_at`, and cutoffs. A new download does not

@@ -59,4 +59,7 @@ containerelor și creează un utilizator de test temporar. Nu salvează secrete.
 pentru AAPL prin Gateway: ~210 linii, fără câmpuri goale. Verificări manuale:
 P/E = capitalizare / 128.930.000.000; marja brută 48,65% =
 227.123 / 466.823 mil.; FCF yield = 136.683 mil. / capitalizare. EBITDA,
-P/B, ROE, EV/EBIT și randamentul dividendului lipsesc cu motive explicite.
+P/B, ROE, EV/EBIT și randamentul dividendului lipsesc cu motive explicite. Prețul, maximul și
+minimul pe 52 de săptămâni, capitalizarea și rapoartele de evaluare au fost înlocuite cu
+`"REDACTED"` la 2026-12-10, ca și capitalizările din [verification.json](verification.json)
+(termenii Alpaca, [curățarea](../p4/README.md#curățarea-depozitului-public-2026-12-10)).

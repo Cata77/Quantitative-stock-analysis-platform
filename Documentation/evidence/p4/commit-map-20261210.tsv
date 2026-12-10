@@ -1,0 +1,27 @@
+old_commit	new_commit	date	subject
+8112502a9e68fd8b2416ea8ca5773a20dd641e34	ff25f95a29ea50de95a34b7215ab2cb6bb4ad53b	2026-10-26	Complete universe
+da498d59365ed6bc969f5bf3aba9d060bd77ac69	e7dc3d4cbc6874b2c8abdac3bd4ed260032ffb11	2026-11-05	Cleanup
+1c87939f9064509390a5ca19dddd5df6de644ed7	5d07f930bd16af031fb531b9511a87332143abcb	2026-11-05	Cleanup
+7f0b371589328050bb246e0a170f0471444db93e	7a51599d4a20b0d1a727a7e4a10ec019ec564cf9	2026-11-06	Simplify app
+37658cff5f8348ffd15253464c61ba510742ed6c	ca071664c8a507fb0e09aaa731880c03b8104272	2026-11-06	Simplify app
+fbac51fba8622deaa88e336d3a1ce97163471bfb	c76f51517f4c5b55068af2a6eb8b83b86fef8ccf	2026-11-24	UI changes
+62cfb41cdfb72c016dc9490a5a62d81794a70b2a	9afb6521fa123d5355b701e002ac92de3bef169a	2026-11-24	P3: profile audit and mapping, FR Y-9C import, bank model 1.6.0 candidate, UI redesign
+c5b7eb147afb4b125a76d25e756aafba7b64daba	8704f0a94c8d6202c78d4f4b0e7379728b34701b	2026-11-26	P3: real-data 1.5 vs 1.6 comparison, SEC mapping v3 and bank zero-issuance rule
+b44221661cc2b1f350bad3ea31b604b21ada0cb3	6e20b80ab983660ec1f16457896eead75c8007bf	2026-12-07	P3: publish model 1.6.0 (banks on FR Y-9C, SEC mapping v3)
+2b15235be7e4147e568877eda6b08d0f97d80abe	b51eb6ce9755bffa1e86ab887899776459cee20a	2026-12-07	P3: validate bank rows of the first 1.6.0 publication on real data
+654e136af13964806bb0259d6b1deb041434327c	22e5373c25f4948fdfb3282f4dbdf320760b1f8a	2026-12-08	P3: bank accounting from FR Y-9C (mapping v2, preparation v6, model 1.7.0 candidate)
+327a3245498dd2b24e2c0c39c63b5ecf4cca9def	6c5577781780a9d82ae8f69eaf47adab3bfa2d94	2026-12-08	P3: import FR Y-9C 2025-09-30 and 2025-12-31 under mapping v2
+535316e2fd8495ed2094fe950c41a89d8a71a407	a25c49d062c8706e243614a05d209e888db15205	2026-12-09	P3: publish model 1.7.0 (bank accounting from FR Y-9C)
+f3def675e445bcf25dec215d44d27d9cd98ac125	5b611ed23e81135aea56503b56c553e8408fd6fb	2026-12-09	P3: REIT data inventory and ROADMAP cleanup
+b00a6e7cfa481b150263f3afe6e5eba3b816618d	d02e32c262a450b951ac7a719d368479a76f40c7	2026-12-09	Monthly publication command and forward performance report
+f489160ddcaf461cca45c715517f6d87125a8ccb	77f2649a33fd213a0f1b0aa9b6ccdb96d47085ea	2026-12-09	Monthly performance page: shared SQL function, endpoint and UI
+56112e86f08fe40c5fafe19aba67df5bd5bf2cac	8655ccc7f7af7edb7186fcc276f2586acf870e2e	2026-12-09	ROADMAP: P4 before the rest of P3; P6/P7 depend on model performance
+ae5369ce9e18807a7854fce1bfe9e701e77a5185	a71c7c3ba580940a7e6876548bcde40f9768bddf	2026-12-09	P4: data inventory and price provider check
+6c05acfc4c28bf21f957b6a8a03fa2bd9e5bb6a8	49801e910bc304280161b2567d3d1b29c906a783	2026-12-09	P4: historical membership sources; stale universe found for M
+77fa1049378d7d290374d2526ab168c0e22e5c8d	9506706ee285a620fa6cf9198612abcbb157a39d	2026-12-09	Monthly command: universe step with dated index snapshots
+852ac786164f011d74950c5b2f0aaf913c32fbc5	51db020f613720a702538f42588441f6887b98d0	2026-12-10	Monthly command: reviewed identity step for new members; P4 decisions
+0753294e15ca1acce5e865acefe6b66e0a1dde12	12a95edf4fe9c4c7a657a98c5c6f1bc1e71599c4	2026-12-10	P4: historical index membership reconstructed from Wikipedia
+12667c18cfa55ff7d1833f20978d02feb637da79	72986bba9601d362d5fe0b11f58b7686a33b5993	2026-12-10	P4: membership intervals checked against Alpaca bars
+71783087086d67d1f38c04dea4377637a953fcdb	be397777d8d13920820f75f96fd932b43b0de2e3	2026-12-10	P4: membership intervals linked to issuer CIK and CUSIP
+caf1ade685f9f8cd624fcd81e3a7f0d9aab208a5	8122ca7a0e93bce1325ac0e3a6534f4f2117df8f	2026-12-10	P4: reconstructed index membership imported into research tables (V035)
+b4e77ad59b46c02e952feccea1f20f100c43a731	efe6dacd906a4baa6aca38d73b15c37786fa384e	2026-12-10	P4: Alpaca terms checked for historical research
