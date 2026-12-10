@@ -66,7 +66,8 @@ Limite:
 - Identitatea se face după simbol. Un simbol refolosit de altă companie poate amesteca istorii, așa
   că legătura trebuie verificată (de exemplu prin CUSIP-ul din acțiunile corporative).
 - Notele de licență ale dataseturilor locale spun că nu sunt un dataset de cercetare istorică
-  licențiat; termenii Alpaca pentru această utilizare rămân de verificat.
+  licențiat; termenii Alpaca pentru această utilizare rămân de verificat. Verificați la 2026-12-10:
+  [Termenii Alpaca](#termenii-alpaca-pentru-cercetarea-istorică-2026-12-10).
 
 ## Concluzii pentru punctul de decizie
 
@@ -146,7 +147,8 @@ Deciziile utilizatorului pentru punctul de decizie din P4:
 - **Pragul de istoric:** aproximativ 10 ani (120 de luni complete, `MIN_HISTORY_MONTHS` în
   `quant_research.validation`), în loc de 180 de luni. Motivul: prețurile Alpaca încep în ianuarie 2016.
 
-Rămâne de verificat: termenii Alpaca pentru folosirea datelor în cercetarea istorică.
+Rămâne de verificat: termenii Alpaca pentru folosirea datelor în cercetarea istorică. Verificați la
+2026-12-10: [Termenii Alpaca](#termenii-alpaca-pentru-cercetarea-istorică-2026-12-10).
 
 ## Simboluri refolosite în istoricul Alpaca (2026-12-10)
 
@@ -712,3 +714,111 @@ reconstituire nouă.
   Reproducerea cere comenzile din secțiunile anterioare.
 - Rapoartele nu înregistrează SHA-256 al fișierului de revizuiri cu care au fost construite. Importul
   păstrează fișierul așa cum este la import.
+
+## Termenii Alpaca pentru cercetarea istorică (2026-12-10)
+
+Documentele publice Alpaca au fost citite integral pe 2026-12-10. Copiile descărcate sunt în
+`local-backups/p4/alpaca-terms-20261210/`, cu `SHA256SUMS`. Nu sunt în depozit, pentru că
+documentele Alpaca nu se redistribuie. Concluziile de mai jos sunt interpretarea proiectului, nu o
+consultanță juridică.
+
+### Documente
+
+| Document | Versiune | SHA-256 |
+|---|---|---|
+| [Alpaca Master Market Data Services User Agreement](https://files.alpaca.markets/disclosures/library/Alpaca+-+Market+Data+-+Master+Services+Agreement.pdf) (MSA) | Last Updated: Oct 19, 2026 | `b76fcd05…c8bb` |
+| [Alpaca Terms and Conditions](https://files.alpaca.markets/disclosures/library/TermsAndConditions.pdf) | fără dată | `2dc774d4…9859` |
+| [Alpaca Account Application and Customer Agreement](https://files.alpaca.markets/disclosures/library/AcctAppMarginAndCustAgmt.pdf) | V26.2026.07 | `d086d69f…fcf6` |
+| [About Market Data API](https://docs.alpaca.markets/us/docs/about-market-data-api) (planurile) | — | `14b0b1ae…a292` |
+| [Articolul de suport despre redistribuire](https://alpaca.markets/support/redistribute-alpaca-api) | — | `5c1772d0…9ece` |
+| [Disclosures](https://alpaca.markets/disclosures) și [Market Data](https://alpaca.markets/disclosures/market-data) (lista documentelor) | — | `adb023a6…80ab`, `a0479f6f…9e5c` |
+
+### Care acord se aplică
+
+- MSA 2(a): pentru datele de piață nu e nevoie de un cont de brokeraj.
+- MSA 2(b): pentru cine are și un cont de brokeraj, datele primite prin acel cont (inclusiv planul
+  „Basic”) rămân sub acordurile de brokeraj (Customer Agreement, Terms and Conditions), până când
+  Alpaca anunță trecerea lor sub MSA.
+- Colectorul folosește chei Trading API (calendarul vine de la `paper-api.alpaca.markets`). Tipul
+  contului nu se vede în depozit, iar `.env` nu a fost citit.
+
+Proiectul respectă deci cea mai restrictivă dintre condițiile celor două seturi, cum cere și MSA 3(d)
+(„Most Restrictive Term Applies”).
+
+### Ce este permis
+
+- **Planul Basic (gratuit):** istoric din 2016, fără ultimele 15 minute, 200 de cereri pe minut.
+  Colectorul cere bare zilnice SIP după închiderea pieței, deci se încadrează în plan.
+- **Utilizarea personală, necomercială:** MSA 6(b)(i) („if you are an individual, you may use Market
+  Data solely for your personal, non-commercial purposes”), secțiunea „Personal and Non-Commercial
+  Usage” din Terms and Conditions și secțiunea 30 din Customer Agreement. Stocarea în sistemele
+  proprii (baza locală, `local-backups/`) face parte din această utilizare: definiția redistribuirii
+  exclude persoana însăși „within your own systems”.
+- **Customer Output:** MSA 1 și 6(c). Analizele, modelele, semnalele și cercetarea care nu conțin
+  date de piață și nu permit recalcularea lor se pot folosi „for any lawful purpose”. Rezultatele
+  agregate ale backtestului (randamente de portofoliu, corelații rang–randament, rapoarte de
+  acoperire) sunt de acest tip.
+
+### Ce este interzis
+
+- **Redistribuirea**, cu definiția din MSA 1: „to make Market Data (including in any derived, delayed
+  or reformatted form) available, by any means, to any person or system other than you […], including
+  by display, data feed, API, file, website, application or Machine Context Interface”. Este
+  interzisă prin MSA 6(b)(iii) și 9(a). Customer Agreement 30 adaugă „I agree not to reproduce,
+  distribute, sell or commercially exploit the market data in any manner without written consent
+  from Alpaca”. Terms and Conditions interzic copierea, publicarea și afișarea publică „to any other
+  computer, server, web site or other medium”. Articolul de suport: „Unfortunately, you cannot
+  redistribute Alpaca API data for business purpose.”
+- **Valorile derivate care permit recalcularea prețului:** definiția „Market Data” din MSA 1 include
+  „any data derived from either […] that can be used to identify, recalculate, reverse engineer […]
+  or to create a substitute”. Capitalizarea, raportul P/E afișat lângă EPS și maximul și minimul pe
+  52 de săptămâni sunt deci date de piață, nu Customer Output.
+- **Instrumentele AI:** MSA 9(i) interzice punerea datelor la dispoziția unui „AI Tool that may
+  retain, train on or use Market Data for its own purposes” sau printr-un „Machine Context Interface”
+  (inclusiv servere MCP). „AI Tool” include modelele de limbaj și agenții software, operați de
+  utilizator sau de terți.
+- **Indicii și benchmarkurile:** MSA 9(e) interzice folosirea datelor pentru a crea sau calcula un
+  indice, benchmark sau produs financiar.
+- **Aplicațiile pentru alții:** Terms and Conditions cer o notificare scrisă cu 30 de zile înainte ca
+  o aplicație proprie să facă serviciul și conținutul disponibile altor persoane.
+- Terms and Conditions precizează că serviciul și conținutul sunt „intended for United States
+  residents only”. Eligibilitatea contului o decide Alpaca la deschidere.
+
+### Obligații
+
+- **Evidențe:** MSA 10(c) cere evidențe ale utilizatorilor, sistemelor și utilizărilor, păstrate
+  cel puțin 3 ani.
+- **Statutul de neprofesionist:** MSA 8(b) și 8(c). Statutul se declară, iar o schimbare se
+  anunță în 5 zile lucrătoare.
+- **Licențele directe:** MSA 7(b). Utilizatorul răspunde dacă o utilizare cere licență de la bursă.
+- **Ștergerea la încetare:** MSA 20(d). În 5 zile lucrătoare de la încetare se șterg toate datele
+  de piață, „including stored and historical copies”, cu excepția Customer Output. Asta înseamnă:
+  - prețurile și acțiunile corporative din bază;
+  - dump-urile din `local-backups/`;
+  - fișierele `alpaca-bars-*.json.gz`;
+  - valorile din publicații din care se poate recalcula prețul.
+
+### Consecințe pentru proiect
+
+1. **Cercetarea istorică locală (P4 și P5) este permisă** ca uz personal, necomercial, cu datele
+   stocate local. Termenii nu cer o sursă plătită pentru această etapă.
+2. **Rezultatele care se păstrează sau se arată altora sunt numai agregate** (Customer Output), nu
+   serii de prețuri. Randamentele grupelor de rang nu se publică drept indice sau benchmark.
+3. **Interfața web** rulează acum local, pentru un singur utilizator. Câmpurile `market.price`,
+   `high52w` și `low52w`, ca și valorile care permit recalcularea prețului (capitalizarea, rapoartele
+   de evaluare), sunt date de piață. Înaintea expunerii publice din P7 sau a unui cont pentru altă
+   persoană e nevoie de o licență de afișare sau de scoaterea acestor câmpuri.
+4. **Prețuri brute comise în depozit:**
+   - 22 de revizuiri din `infrastructure/reference-data/membership-history-reviews.json` citează
+     închideri și deschideri Alpaca în câmpul `evidence`;
+   - `infrastructure/reference-data/local-identity-reviews.json` citează două valori (SN).
+
+   Commiturile sunt și pe `origin`. Dacă depozitul este public, sunt câteva zeci de valori
+   redistribuite. Rescrierea fișierului de revizuiri îi schimbă SHA-256 (`83d5cf0e…ee8c`), care face
+   parte din `evidence_sha256` al reconstituirilor V035. Ștergerea din istoric cere rescrierea
+   istoricului Git. Decizia aparține utilizatorului. De acum, dovezile comise folosesc date, numere de
+   sesiuni și rapoarte de preț, nu prețuri.
+5. **Agenții AI:** în sesiunile P4, agentul a citit rapoarte locale cu valori izolate, de exemplu
+   prețurile din revizuiri. Regula prudentă: seriile brute rămân în bază și în fișierele locale și
+   sunt prelucrate de scripturi, iar agentul vede rezumate (date, numere, semnalări, rapoarte). Dacă
+   MSA 9(i) se aplică, depinde și de setările de date ale furnizorului AI, care nu se văd din depozit.

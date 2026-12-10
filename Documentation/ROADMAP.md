@@ -169,7 +169,17 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
   originale/revizuite, componențe datate, delistări și acțiuni corporative
   ([dovezi](evidence/p4/README.md#sursele-pentru-componența-istorică-2026-12-09)). Sursele alese
   sunt cele de mai sus.
-- [ ] Verificarea termenilor Alpaca pentru folosirea datelor în cercetarea istorică.
+- [x] Verificarea termenilor Alpaca pentru folosirea datelor în cercetarea istorică (2026-12-10,
+  [dovezi](evidence/p4/README.md#termenii-alpaca-pentru-cercetarea-istorică-2026-12-10)).
+  Cercetarea locală este permisă ca uz personal, necomercial, cu datele stocate local, iar
+  rezultatele agregate (Customer Output) se pot păstra și folosi. Sunt interzise:
+  - redistribuirea, inclusiv afișarea către alte persoane și valorile din care se poate recalcula
+    prețul;
+  - punerea datelor la dispoziția instrumentelor AI care le pot păstra sau folosi;
+  - indicii și benchmarkurile.
+
+  La încetarea accesului, datele de piață stocate se șterg. Rămâne decizia utilizatorului pentru
+  prețurile brute comise în fișierele de revizuiri.
 - [ ] **Componența istorică din Wikipedia**, cu proveniență (revizia paginii, SHA-256) și raport de
   validare. Raportul compară numărul de membri la fiecare dată, potrivirea cu instantaneele
   0827/0926 și cu cele lunare, delistările observate la Alpaca și rândurile ambigue (un singur
@@ -351,6 +361,9 @@ Constatări din rulările locale (P3): istoricul ajustat cere o recolectare comp
 - [ ] Deployment privat: volume persistente, secrete separate, restart automat, migrare controlată,
   monitorizarea restanțelor și a ultimei publicații; backup în afara mașinii și probă de restaurare.
 - [ ] Expunerea publică a backend-ului web/UI, ca etapă separată, cu TLS și controlul accesului.
+  Termenii Alpaca nu permit afișarea prețurilor, sau a valorilor din care se pot recalcula, altor
+  persoane fără licență ([termeni](evidence/p4/README.md#termenii-alpaca-pentru-cercetarea-istorică-2026-12-10)):
+  e nevoie de o licență de afișare sau de scoaterea acestor câmpuri.
 
 Criteriu de finalizare: cicluri zilnice automate și o publicație lunară verificată cap-coadă, plus
 o probă de oprire/repornire cu recuperare și alertare la cutoff ratat.
