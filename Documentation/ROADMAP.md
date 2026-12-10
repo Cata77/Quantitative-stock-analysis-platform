@@ -181,10 +181,20 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
   Rezultatul nu are anomalii și coincide exact cu instantaneele 0827/0926. Are 500 de companii
   (S&P 500) și 100 (Nasdaq-100) în afara ferestrelor explicate automat (spin-off, înlocuire
   întârziată) sau revizuite. Corecturile revizuite stau în
-  `infrastructure/reference-data/membership-history-reviews.json`. Rămân:
-  - verificarea cu delistările și barele Alpaca pe fiecare interval;
-  - CIK/CUSIP pentru foștii membri, cu identitate pe interval pentru tickerele refolosite;
-  - o verificare independentă pentru S&P 500 (instantaneele lui provin tot din Wikipedia);
+  `infrastructure/reference-data/membership-history-reviews.json`.
+  Verificarea cu barele Alpaca (2026-12-10, `quant_research.membership_bars`,
+  [dovezi](evidence/p4/README.md#verificarea-intervalelor-cu-barele-alpaca-2026-12-10)) a fost făcută
+  pe toate cele 995 de intervale. Fiecare are tranzacții sub tickerul zilei de la început până la
+  sfârșit, după 22 de schimbări de simbol revizuite (lipsă la Alpaca înainte de 2019-10) și 3
+  corecturi de rând. Au rămas 3 salturi de preț, toate revizuite. Constatări pentru prețurile
+  istorice:
+  - barele de după delistare au volum 0;
+  - unele spin-off-uri sunt înregistrate ca reverse split, deci ajustarea furnizorului trebuie
+    verificată.
+
+  Rămân:
+  - CIK/CUSIP pentru foștii membri, cu identitate pe interval pentru tickerele refolosite (FOXA/FOX
+    pe Nasdaq la 2019-03-19);
   - importul, care cere o migrare nouă pentru `import_mode`.
 - [ ] Pilot de 3–5 ani pentru verificarea fluxului, apoi istoricul disponibil din 2016
   (aproximativ 10 ani) pentru evaluare, condiționat de date verificabile. Pilotul nu aprobă modelul.

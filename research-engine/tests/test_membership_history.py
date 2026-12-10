@@ -491,3 +491,19 @@ def test_rejected_provider_symbol_changes_are_dropped_and_must_exist(tmp_path):
     assert result.members(date(2026, 5, 7)) == {"CUK"}          # what the rejection prevents
     report = mh.validate(result, (1, 1), date(2026, 1, 1), [], "sp500", tmp_path)
     assert [r["old"] for r in report["renamesWithCusipChange"]] == ["CUK"]
+
+
+def test_a_row_correction_can_restore_the_added_ticker_of_the_day(tmp_path):
+    correction = {"index": "SP500", "effective": "2017-07-07", "added": "BKR",
+                  "removed": "BHI", "setAdded": "BHGE", "evidence": EVIDENCE,
+                  "reviewed": "2026-12-10"}
+    path = write_reviews(tmp_path / "r.json", rowCorrections=[correction])
+    row = change(date(2017, 7, 7), "BKR", "BHI", row=205, added_link="Baker Hughes")
+    corrected, applied = mh.correct_rows([row], path)
+    assert (corrected[0].added, corrected[0].removed, corrected[0].added_link) == (
+        "BHGE", "BHI", "Baker Hughes")
+    renames = [mh.Rename(date(2019, 10, 18), "BHGE", "BKR", "LOCAL_REVIEW")]
+    result = mh.reconstruct("SP500", date(2020, 1, 1), {"BKR"}, corrected, renames,
+                            start=date(2017, 1, 1))
+    assert result.anomalies == [] and result.members(date(2017, 7, 6)) == {"BHI"}
+    assert result.members(date(2018, 1, 2)) == {"BHGE"}

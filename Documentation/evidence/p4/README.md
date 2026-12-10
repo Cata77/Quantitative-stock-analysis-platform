@@ -176,8 +176,9 @@ $py = ".\research-engine\.venv\Scripts\python.exe"
 ```
 
 Pentru aceleași revizii, `fetch --revisions <manifest.json>` le descarcă din nou exact pe acelea.
-Raportul acestei rulări (`build/validation.json`) are SHA-256 `ade84122…ec98f68`, iar fișierul de
-revizuiri folosit are `ed260445…eab17621`.
+Cifrele de mai jos sunt cele de după verificarea cu barele Alpaca (secțiunea următoare). Raportul
+(`build/validation.json`) are SHA-256 `8f41eda1…6ba2`, iar fișierul de revizuiri folosit are
+`6cd1cd75…990d`.
 
 ### Surse
 
@@ -234,7 +235,7 @@ din prima și din ultima ei zi:
 | | S&P 500 | Nasdaq-100 |
 |---|---|---|
 | Rânduri de schimbare | 416 | 228 |
-| Intervale de membru (din 2016-01-01) | 761 (751 de simboluri) | 211 (200 de simboluri) |
+| Intervale de membru (din 2016-01-01) | 780 (770 de simboluri) | 215 (204 simboluri) |
 | Membri curenți cu identificator | 503/503 (CIK) | 101/101 (ISIN) |
 | Anomalii | 0 | 0 |
 | Instantaneul 2026-08-27 | 503 = 503, identic | 102 = 102, identic |
@@ -242,7 +243,8 @@ din prima și din ultima ei zi:
 | Titluri la sfârșit de lună (131 / 129 de luni) | 503–505 | 101–107 |
 | Companii la sfârșit de lună | 500–501 | 100–102 |
 | Perioade cu alt număr de companii | 16, toate explicate (15 spin-off, 1 revizuită) | 7, toate explicate (6 spin-off, 1 înlocuire întârziată) |
-| Schimbări de simbol aplicate | 27 (25 Alpaca, 2 revizuite) | 2 (FB → META, FISV → FI) |
+| Schimbări de simbol aplicate | 48 (26 Alpaca, 22 revizuite) | 6 (2 Alpaca, 4 revizuite) |
+| Rânduri corectate | 1 | 3 |
 | Rânduri ambigue | 39 cu o singură parte, 7 tickere cu mai multe articole | 20 cu o singură parte, 9 tickere cu mai multe articole |
 
 Pe Nasdaq-100, cele 104–107 titluri din 2016–2017 sunt clase multiple ale acelorași companii:
@@ -260,6 +262,19 @@ Fiecare corectură este verificată cu barele literale Alpaca și cu numele ante
 
 - **UA → UAA și UA.C → UA, 2016-12-07** (CIK 1336917): clasa A a primit UAA, iar clasa C a preluat
   UA. Barele UA.C acoperă 2016-04-08 – 2016-12-06, iar cele UAA încep la 2016-12-07.
+- **Alte 22 de schimbări de simbol, dinainte de 2019-10 sau lipsă la Alpaca**, găsite de verificarea
+  cu barele: MHFI → SPGI, TSO → ANDV, COH → TPR, DLPH → APTV, PCLN → BKNG, HCN → WELL,
+  QVCA → QRTEA, CBG → CBRE, LUK → JEF, PX → LIN, KORS → CPRI, FOXA → TFCFA, FOX → TFCF, HRS → LHX,
+  TMK → GL, BHGE → BKR, SYMC → NLOK, CTRP → TCOM, CBS → VIAC, MYL → VTRS, LB → BBWI, PARA → PSKY.
+  Pentru fiecare, barele brute cu tranzacții arată ultima sesiune a vechiului simbol chiar înaintea
+  primei sesiuni a noului. Prețul continuă, cu excepția spin-off-urilor din aceeași zi: Delphi
+  Technologies la APTV, Victoria's Secret la BBWI.
+- **CBS → VIAC, 2020-02-13 (Alpaca), respinsă**: furnizorul o datează cu zece săptămâni mai târziu.
+  CBS se oprește la 2019-12-04, VIAC începe la 2019-12-05, iar schimbarea revizuită ține data reală.
+- **S&P 500, 2017-07-07, BKR → BHGE**: rândul folosește tickerul de mai târziu. Baker Hughes, a GE
+  company, s-a tranzacționat ca BHGE până la 2019-10-17.
+- **Nasdaq-100, 2018-12-24 și 2020-04-30, WTW → WLTW**: Willis Towers Watson a fost WLTW până la
+  2022-01-10. În 2018–2019, WTW era alt titlu.
 - **CUK → CCL, 2026-05-08, respinsă**: este linia de ADR-uri Carnival plc unită în CCL, nu o
   schimbare de simbol a membrului S&P. CCL (CIK 815097, în indice din 1998) se tranzacționează fără
   întrerupere peste dată, iar CUK se oprește la 2026-05-06. Anularea ei ar fi pus CUK în indice
@@ -288,16 +303,85 @@ Schimbări aplicate verificate fără corectură:
 
 - **Instantaneele S&P 500 nu sunt independente de Wikipedia.** Ambele vin din
   `datasets/s-and-p-500-companies`, care preia lista Wikipedia. Pentru S&P, verificarea independentă
-  este deocamdată numai structurală: numărul de companii, anomaliile, simbolurile din SEC și Alpaca.
+  este structurală (numărul de companii, anomaliile) și vine din piață: barele Alpaca pe fiecare
+  interval, descrise în secțiunea următoare.
   Instantaneele Nasdaq-100 vin din API-ul oficial Nasdaq.
 - **Nu există încă instantanee lunare** în baza de date: numai cele din 0827 și 0926. Primul
   instantaneu lunar vine din publicarea din decembrie.
-- **Urmează verificarea cu delistările Alpaca:** fiecare interval trebuie să aibă bare la început și
-  la sfârșit, iar o eliminare prin achiziție trebuie să coincidă cu ultima sesiune.
-- **Urmează legarea foștilor membri de CIK/CUSIP.** 248 de intervale S&P și 104 Nasdaq-100 au
+- **Urmează legarea foștilor membri de CIK/CUSIP.** 266 de intervale S&P și 108 Nasdaq-100 au
   numai articolul Wikipedia sau tickerul. Tickerele cu mai multe companii (CZR, DOW, Q, SNDK) cer
   identitatea pe interval, nu pe simbol. Un model numai cu tickere nu poate ține doi membri cu
   același simbol în aceeași zi, ca CB în ianuarie 2016.
 - **Importul în baza de date cere o migrare nouă.** `import_mode` permite azi numai
   `CURRENT_SNAPSHOT_FORWARD`, `CURRENT_CONSTITUENTS_BACKTEST` și `ETF_HOLDINGS_PROXY`. Datele
   derivate din Wikipedia păstrează atribuirea și licența CC BY-SA 4.0.
+
+## Verificarea intervalelor cu barele Alpaca (2026-12-10)
+
+Instrumentul este `quant_research.membership_bars`, cu teste în
+`research-engine/tests/test_membership_bars.py`. Fiecare interval de membru trebuie să se vadă în
+piață sub tickerul lui din ziua respectivă:
+
+- bare cu tranzacții din prima sesiune până în ultima;
+- fără goluri lungi;
+- fără salturi de preț care ar trăda două titluri lipite sub același ticker.
+
+Barele sunt închiderile zilnice SIP pentru tickerul literal (`asof=-`), ajustate la split.
+Calendarul sesiunilor este dat de barele SPY.
+
+```powershell
+& $py -m quant_research.membership_bars fetch --intervals local-backups/p4/membership/build --output local-backups/p4/membership/alpaca-bars-20261210.json.gz --end 2026-12-09
+& $py -m quant_research.membership_bars check --intervals local-backups/p4/membership/build --bars local-backups/p4/membership/alpaca-bars-20261210.json.gz --output local-backups/p4/membership/bars-check.json
+& $py -m quant_research.membership_bars verify-changes --output local-backups/p4/membership/evidence/symbol-changes-verified-20261210.json
+```
+
+`fetch --update` descarcă numai tickerele pe care fișierul existent nu le acoperă. Cele 818 tickere
+au 1.457.444 de bare (`alpaca-bars-20261210.json.gz`, SHA-256 `9f9b5536…6ff159` după ultima
+completare). Raportul `bars-check.json` are `8fd3cd97…344d`.
+
+### Ce a găsit
+
+Prima verificare a semnalat 23 de intervale cu început târziu. Toate erau schimbări de simbol de
+dinainte de 2019-10, pe care Alpaca nu le are: tickerul curent nu se tranzacționa la începutul
+intervalului (Booking a fost PCLN până la 2018-02-27). Am căutat simbolul vechi. Am verificat apoi
+fiecare schimbare pe barele brute: ultima tranzacție a vechiului simbol, prima a noului și prețul
+de-a lungul schimbării. Am adăugat 22 de schimbări revizuite (vezi „Corecturi revizuite”).
+`verify-changes` le reverifică pe toate 24. Singura semnalare, `NEW_TRADED_BEFORE` la UA.C → UA,
+este așteptată: în aceeași zi, UA era clasa A care a primit UAA.
+
+Verificarea a mai găsit două date greșite: CBS → VIAC la Alpaca, cu zece săptămâni mai târziu, și
+WTW în loc de WLTW în tabelul Nasdaq-100.
+
+### Rezultat
+
+| | Valoare |
+|---|---|
+| Intervale verificate | 995 |
+| Fără semnalări | 992 |
+| Semnalări revizuite | 3 salturi de preț (TGNA, WRK, CTVA) |
+| Intervale neexplicate | 0 |
+| Note `HELD_AFTER_DELISTING` | 5: COL, JNPR, NBL, RHT, XLNX. Ultima tranzacție a fost cu 4–5 sesiuni înaintea eliminării, la închiderea achiziției; indicele i-a înlocuit apoi. |
+| Note `ACQUIRED_STILL_TRADING` | 17. Indicele i-a scos înaintea închiderii tranzacției (ATVI, CERN, SNDK pe Nasdaq) sau motivul din rând descrie tranzacția altei companii. Toți s-au tranzacționat până la eliminare. |
+
+### Constatări despre datele Alpaca, importante pentru prețurile istorice
+
+- **Bare-substitut după delistare.** După delistare, Alpaca continuă să emită bare zilnice cu ultima
+  închidere, cu volum și număr de tranzacții 0 (SNDK, ADT, EMC, MON, XL în 2016–2018). O serie de
+  prețuri trebuie tăiată la ultima bară cu tranzacții. Altfel, un titlu delistat pare că se
+  tranzacționează la preț constant.
+- **Spin-off-uri înregistrate ca reverse split.** Pentru Tegna (Cars.com, 2017-06-01) și WestRock
+  (Ingevity, 2016-05-16), Alpaca are câte un reverse split (1/3, respectiv 0,1666). Închiderile
+  ajustate la split de dinaintea acestor date sunt deci înmulțite cu 3 și cu 6. Prețurile ajustate
+  pentru backtest nu se pot lua orbește din `adjustment=split`/`all`: trebuie verificate cu
+  acțiunile corporative brute.
+- **Date de procesare târzii.** CBS → VIAC are data de procesare 2020-02-13, în loc de 2019-12-05.
+- **Tickere refolosite.** Istoricul literal lipește titluri diferite: DLPH (Delphi Automotive, apoi
+  Delphi Technologies), FOXA/FOX (21st Century Fox, apoi Fox Corporation), DOC, BNY, META. Bara
+  singură nu dovedește identitatea.
+
+### Ce nu prinde verificarea
+
+O schimbare de identitate sub un ticker care se tranzacționează continuu, la un preț apropiat, nu
+apare nici ca gol, nici ca salt. Exemplu: pe Nasdaq-100, FOXA/FOX au trecut la 2019-03-19 de la
+21st Century Fox la Fox Corporation, fără un rând în tabel. Asta rămâne pentru legarea intervalelor
+de CIK/CUSIP.

@@ -156,6 +156,11 @@ Ieșirile merg în `local-backups/`: intervalele de membru, schimbările interpr
 comparația cu instantaneele datate și anomaliile. Fiecare perioadă cu alt număr de companii are o
 explicație. Comanda nu scrie în baza de date și nu aprobă singură componența
 ([dovezi](evidence/p4/README.md#componența-istorică-din-wikipedia--prima-reconstituire-2026-12-10)).
+`quant_research.membership_bars` verifică apoi fiecare interval pe barele Alpaca ale tickerului
+literal (`fetch`, `check`). Cere tranzacții de la început până la sfârșit, fără goluri sau salturi;
+semnalările se explică prin revizuiri (`barReviews`). Subcomanda `verify-changes` reverifică pe
+barele brute schimbările de simbol revizuite. Barele fără tranzacții sunt ignorate: Alpaca le emite
+după delistare.
 
 Datele locale și fixture-urile sintetice nu acoperă încă acest istoric.
 Rapoartele de diagnostic nu aprobă modelul; starea rămâne

@@ -564,8 +564,10 @@ def reject_renames(renames: list[Rename], path: Path = REVIEWS) -> tuple[list[Re
 
 
 def correct_rows(changes: list[Change], path: Path = REVIEWS) -> tuple[list[Change], list]:
-    """Apply reviewed row corrections, matched by index, date and added ticker (row numbers
-    move between revisions). Every correction must match exactly one row."""
+    """Apply reviewed row corrections, matched by index, date and tickers (row numbers move
+    between revisions). Every correction must match exactly one row. ``setRemoved`` fills a
+    missing removed side; ``setAdded`` replaces an added ticker written with a later symbol
+    (BKR for Baker Hughes, a GE company, which traded as BHGE until 2019-10-18)."""
     applied, result = [], list(changes)
     for entry in reviewed_entries(path, "rowCorrections"):
         matches = [i for i, c in enumerate(result) if c.index == entry["index"]
@@ -576,9 +578,14 @@ def correct_rows(changes: list[Change], path: Path = REVIEWS) -> tuple[list[Chan
                 raise ValueError(f"Row correction {entry} matches {len(matches)} rows")
             continue
         old = result[matches[0]]
-        result[matches[0]] = Change(**{**asdict(old), "removed": entry["setRemoved"],
-                                       "removed_name": entry.get("removedName", ""),
-                                       "removed_link": None})
+        fields = asdict(old)
+        if "setRemoved" in entry:      # a filled side has no article; a replaced one keeps it
+            fields |= {"removed": entry["setRemoved"],
+                       "removed_name": entry.get("removedName", old.removed_name),
+                       "removed_link": old.removed_link if old.removed else None}
+        if "setAdded" in entry:
+            fields |= {"added": entry["setAdded"]}
+        result[matches[0]] = Change(**fields)
         applied.append({**entry, "row": old.row})
     return result, applied
 
@@ -693,6 +700,12 @@ def build(directory: Path, output: Path, renames: list[Rename], start: date,
     report["symbolChanges"] = {
         "provider": len(renames), "reviewed": [rename_summary(r) for r in reviewed],
         "rejected": rejected, "ignoredWhenIssued": [rename_summary(r) for r in ignored]}
+    # A reviewed change the provider also has would be undone twice: it is refused, so that the
+    # review file keeps only what the provider lacks.
+    provided = {(r.effective, r.old, r.new) for r in renames}
+    duplicates = [r for r in reviewed if (r.effective, r.old, r.new) in provided]
+    if duplicates and renames:
+        raise ValueError(f"Reviewed symbol changes the provider already has: {duplicates}")
     renames += reviewed
     for code, (prefix, expected, companies) in INDICES.items():
         changes_page, current_page = pages[f"{prefix}_changes"], pages[f"{prefix}_current"]

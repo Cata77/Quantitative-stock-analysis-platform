@@ -1,6 +1,13 @@
 {
-  "description": "Reviewed corrections for the historical membership reconstructed from Wikipedia (quant_research.membership_history). symbolChanges: ticker changes of index members that the provider's name-change history (Alpaca, complete only from late 2019) lacks; Wikipedia's change tables use the ticker of the day, so a missing change shows as an anomaly. rejectedSymbolChanges: a provider symbol change that is not a ticker change of the index member and must not be undone. rowCorrections: a change row whose removed side is missing, matched by index, effective date and tickers. companyCountReviews: a period whose company count differs from the index size for a reason the ticker-level reconstruction cannot represent. Add an entry only with evidence from primary, provider or same-row data.",
+  "description": "Reviewed corrections for the historical membership reconstructed from Wikipedia (quant_research.membership_history). symbolChanges: ticker changes of index members that the provider's name-change history (Alpaca, complete only from late 2019) lacks; Wikipedia's change tables use the ticker of the day, so a missing change shows as an anomaly. rejectedSymbolChanges: a provider symbol change that is not a ticker change of the index member and must not be undone. rowCorrections: a change row whose removed side is missing, matched by index, effective date and tickers. companyCountReviews: a period whose company count differs from the index size for a reason the ticker-level reconstruction cannot represent. barReviews: a flag of the bar check (quant_research.membership_bars) on one interval, explained. Add an entry only with evidence from primary, provider or same-row data.",
   "symbolChanges": [
+    {
+      "effective": "2016-04-28",
+      "old": "MHFI",
+      "new": "SPGI",
+      "evidence": "Alpaca raw literal bars with trades: MHFI last traded 2016-04-27, SPGI first traded 2016-04-28 (open-to-last-close ratio 1.0125); SPGI has no trades before that day. MHFI has none from it.",
+      "reviewed": "2026-12-10"
+    },
     {
       "effective": "2016-12-07",
       "old": "UA",
@@ -16,6 +23,153 @@
       "cik": "0001336917",
       "evidence": "Under Armour class C, added to the S&P 500 as UA.C on 2016-04-08, trades as UA from 2016-12-07: Alpaca literal UA.C bars cover 2016-04-08..2016-12-06.",
       "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2017-08-01",
+      "old": "TSO",
+      "new": "ANDV",
+      "evidence": "Alpaca raw literal bars with trades: TSO last traded 2017-07-31, ANDV first traded 2017-08-01 (open-to-last-close ratio 1.0148); ANDV has no trades before that day. TSO has none from it.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2017-10-31",
+      "old": "COH",
+      "new": "TPR",
+      "evidence": "Alpaca raw literal bars with trades: COH last traded 2017-10-30, TPR first traded 2017-10-31 (open-to-last-close ratio 1.0088); TPR has no trades before that day. COH has none from it.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2017-12-05",
+      "old": "DLPH",
+      "new": "APTV",
+      "evidence": "Alpaca raw literal bars with trades: DLPH last traded 2017-12-04, APTV first traded 2017-12-05 (open-to-last-close ratio 0.8523); APTV has no trades before that day. Delphi Automotive was renamed Aptiv when it spun off Delphi Technologies, which took the DLPH ticker (DLPH trades again from 2017-12-05); the lower open is the spin-off.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2018-02-27",
+      "old": "PCLN",
+      "new": "BKNG",
+      "evidence": "Alpaca raw literal bars with trades: PCLN last traded 2018-02-26, BKNG first traded 2018-02-27 (open-to-last-close ratio 0.9886); BKNG has no trades before that day. PCLN has none from it.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2018-02-28",
+      "old": "HCN",
+      "new": "WELL",
+      "evidence": "Alpaca raw literal bars with trades: HCN last traded 2018-02-27, WELL first traded 2018-02-28 (open-to-last-close ratio 1.0513); WELL has no trades before that day. HCN has none from it.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2018-03-12",
+      "old": "QVCA",
+      "new": "QRTEA",
+      "evidence": "Alpaca raw literal bars with trades: QVCA last traded 2018-03-09, QRTEA first traded 2018-03-12 (open-to-last-close ratio 1.0); QRTEA has no trades before that day. QVCA has none from it.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2018-03-20",
+      "old": "CBG",
+      "new": "CBRE",
+      "evidence": "Alpaca raw literal bars with trades: CBG last traded 2018-03-19, CBRE first traded 2018-03-20 (open-to-last-close ratio 0.9089); CBRE has no trades before that day. CBG has none from it.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2018-05-24",
+      "old": "LUK",
+      "new": "JEF",
+      "evidence": "Alpaca raw literal bars with trades: LUK last traded 2018-05-23, JEF first traded 2018-05-24 (open-to-last-close ratio 0.9949); JEF has no trades before that day. LUK has none from it.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2018-10-31",
+      "old": "PX",
+      "new": "LIN",
+      "evidence": "Alpaca raw literal bars with trades: PX last traded 2018-10-30, LIN first traded 2018-10-31 (open-to-last-close ratio 0.9818); LIN has no trades before that day. PX has none from it. Praxair shares were exchanged one for one into Linde plc, which kept Praxair's place in the S&P 500 under LIN.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2019-01-02",
+      "old": "KORS",
+      "new": "CPRI",
+      "evidence": "Alpaca raw literal bars with trades: KORS last traded 2018-12-31, CPRI first traded 2019-01-02 (open-to-last-close ratio 0.9942); CPRI has no trades before that day. KORS has none from it.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2019-03-19",
+      "old": "FOX",
+      "new": "TFCF",
+      "evidence": "Alpaca raw literal bars with trades: FOX last traded 2019-03-18, TFCF first traded 2019-03-19 (open-to-last-close ratio 1.0008); TFCF has no trades before that day. Wikipedia's own row (2019-03-20) states the change of 21st Century Fox class B from FOX to TFCF on 2019-03-19; FOX trades from that day as Fox Corporation.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2019-03-19",
+      "old": "FOXA",
+      "new": "TFCFA",
+      "evidence": "Alpaca raw literal bars with trades: FOXA last traded 2019-03-18, TFCFA first traded 2019-03-19 (open-to-last-close ratio 0.9969); TFCFA has no trades before that day. Wikipedia's own row (2019-03-20) states the change of 21st Century Fox class A from FOXA to TFCFA on 2019-03-19; FOXA trades from that day as Fox Corporation.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2019-07-01",
+      "old": "HRS",
+      "new": "LHX",
+      "evidence": "Alpaca raw literal bars with trades: HRS last traded 2019-06-28, LHX first traded 2019-07-01 (open-to-last-close ratio 1.0033); LHX has no trades before that day. HRS has none from it. Harris was renamed L3Harris when it merged with L3 (LLL removed the same day).",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2019-08-09",
+      "old": "TMK",
+      "new": "GL",
+      "evidence": "Alpaca raw literal bars with trades: TMK last traded 2019-08-08, GL first traded 2019-08-09 (open-to-last-close ratio 1.0101); GL has no trades before that day. TMK has none from it.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2019-10-18",
+      "old": "BHGE",
+      "new": "BKR",
+      "evidence": "Alpaca raw literal bars with trades: BHGE last traded 2019-10-17, BKR first traded 2019-10-18 (open-to-last-close ratio 1.005); BKR has no trades before that day. BHGE has none from it. Baker Hughes, a GE company, was renamed Baker Hughes Company.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2019-11-05",
+      "old": "CTRP",
+      "new": "TCOM",
+      "evidence": "Alpaca raw literal bars with trades: CTRP last traded 2019-11-04, TCOM first traded 2019-11-05 (open-to-last-close ratio 1.002); TCOM has no trades before that day. CTRP has none from it.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2019-11-05",
+      "old": "SYMC",
+      "new": "NLOK",
+      "evidence": "Alpaca raw literal bars with trades: SYMC last traded 2019-11-04, NLOK first traded 2019-11-05 (open-to-last-close ratio 1.0038); NLOK has no trades before that day. SYMC has none from it.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2019-12-05",
+      "old": "CBS",
+      "new": "VIAC",
+      "evidence": "Alpaca raw literal bars with trades: CBS last traded 2019-12-04, VIAC first traded 2019-12-05 (open-to-last-close ratio 1.0056); VIAC has no trades before that day. CBS has none from it. CBS was renamed ViacomCBS when it acquired Viacom (VIAB removed the same day).",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2020-11-17",
+      "old": "MYL",
+      "new": "VTRS",
+      "evidence": "Alpaca raw literal bars with trades: MYL last traded 2020-11-16, VTRS first traded 2020-11-17 (open-to-last-close ratio 0.9707); VTRS has no trades before that day. MYL has none from it. Mylan N.V. shares were exchanged one for one into Viatris, which kept Mylan's place in the S&P 500 under VTRS.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2021-08-03",
+      "old": "LB",
+      "new": "BBWI",
+      "evidence": "Alpaca raw literal bars with trades: LB last traded 2021-08-02, BBWI first traded 2021-08-03 (open-to-last-close ratio 0.8071); BBWI has no trades before that day. LB has none from it. L Brands was renamed Bath & Body Works when it spun off Victoria's Secret; the lower open is the spin-off.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2025-08-07",
+      "old": "PARA",
+      "new": "PSKY",
+      "evidence": "Alpaca raw literal bars with trades: PARA last traded 2025-08-06, PSKY first traded 2025-08-07 (open-to-last-close ratio 1.0543); PSKY has no trades before that day. PARA has none from it. Paramount Global became Paramount Skydance.",
+      "reviewed": "2026-12-10"
     }
   ],
   "rejectedSymbolChanges": [
@@ -25,6 +179,13 @@
       "new": "CCL",
       "cik": "0000815097",
       "evidence": "Carnival plc's ADR line (CUK, CIK 1125259, SEC former name Carnival plc until 2026-05-18) merged into CCL; the S&P 500 member is Carnival Corp (CIK 815097, ticker CCL, in the index since 1998-12-11, renamed Carnival Corp Ltd.). Alpaca literal CCL bars run without a gap across 2026-05-08 (26 sessions 2026-04-15..2026-05-20) while CUK bars end 2026-05-06, so CCL never traded as CUK and undoing the change would put CUK in the index.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2020-02-13",
+      "old": "CBS",
+      "new": "VIAC",
+      "evidence": "The provider dates the change ten weeks late: Alpaca raw literal bars with trades show CBS last trading on 2019-12-04 and VIAC from 2019-12-05, the day CBS acquired Viacom and became ViacomCBS. The reviewed change on 2019-12-05 replaces it; applied, this record kept CBS as the member until 2020-02-13.",
       "reviewed": "2026-12-10"
     }
   ],
@@ -38,6 +199,33 @@
       "removedName": "Avago Technologies",
       "evidence": "The row's own reason states that Avago Technologies changed its name to Broadcom: the Avago security (AVGO) was the member replaced by Broadcom Limited (AVGO). Without the removed side the reconstruction has 99 companies in January 2016 instead of 100.",
       "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "effective": "2017-07-07",
+      "added": "BKR",
+      "removed": "BHI",
+      "setAdded": "BHGE",
+      "evidence": "The row names the added company by its later ticker: Baker Hughes, a GE company traded as BHGE from 2017-07-05 to 2019-10-17 and as BKR only from 2019-10-18 (Alpaca raw literal bars with trades; BKR has none before 2019-10-18).",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "effective": "2018-12-24",
+      "added": "WTW",
+      "removed": "VOD",
+      "setAdded": "WLTW",
+      "evidence": "Willis Towers Watson traded as WLTW until 2022-01-10 (Alpaca name change WLTW -> WTW; the S&P 500 table records the same change on 2022-01-10). Alpaca raw literal bars: WLTW trades every session 2018-12-03..2020-05-15, while WTW is another security (another price level, last trade 2019-04-18).",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "effective": "2020-04-30",
+      "added": "ZM",
+      "removed": "WTW",
+      "setRemoved": "WLTW",
+      "evidence": "The removed member is Willis Towers Watson, which traded as WLTW until 2022-01-10 (see the 2018-12-24 correction): WLTW trades up to the removal, WTW last traded on 2019-04-18 as another security.",
+      "reviewed": "2026-12-10"
     }
   ],
   "companyCountReviews": [
@@ -47,6 +235,32 @@
       "to": "2016-01-19",
       "companies": 499,
       "evidence": "Ticker reuse, not a missing member: until 2016-01-14 the S&P 500 held ACE Ltd (ACE, CIK 896159) and The Chubb Corp (CB, CIK 20171). ACE acquired Chubb and took its name and the CB ticker (SEC former name ACE Ltd until 2016-01-15; Alpaca literal ACE bars end 2016-01-14, while literal CB bars run on without a gap because the provider joins both securities). Wikipedia records the 2016-01-19 replacement as EXR for ACE. The ticker set before 2016-01-19 is right (ACE and CB, 505 securities); only the company key of CB, which is the current Chubb Ltd, makes ACE and CB look like one company. Month ends are not affected (the first one is 2016-01-31).",
+      "reviewed": "2026-12-10"
+    }
+  ],
+  "barReviews": [
+    {
+      "index": "SP500",
+      "symbol": "TGNA",
+      "from": "2016-01-01",
+      "flag": "JUMP",
+      "evidence": "Provider adjustment error, not a second security: Alpaca records Tegna's 2017-06-01 spin-off of Cars.com (1 CARS for 3 TGNA) as a 1-for-3 reverse split, so split-adjusted closes before that day are tripled (three times the raw close). Raw closes fall by about 35% that day, the value of the spin-off.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "WRK",
+      "from": "2016-01-01",
+      "flag": "JUMP",
+      "evidence": "Provider adjustment error, not a second security: Alpaca records WestRock's 2016-05-16 spin-off of Ingevity (1 NGVT for 6 WRK) as a reverse split with rate 0.1666, so split-adjusted closes before that day are multiplied by six (six times the raw close). Raw closes fall by about 7% that day.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "CTVA",
+      "from": "2019-06-03",
+      "flag": "JUMP",
+      "evidence": "A real spin-off: Corteva distributed Vylor (VYLR, 1 for 1, Alpaca spin_off ex-date 2026-10-01; the S&P 500 added VYLR that day). Raw and split-adjusted closes agree (a fall of about 84% that day), so most of the value moved to Vylor; CTVA left the index on 2026-10-06.",
       "reviewed": "2026-12-10"
     }
   ]
