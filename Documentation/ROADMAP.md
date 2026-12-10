@@ -1,6 +1,6 @@
 # Plan de îmbunătățire a platformei
 
-Actualizat: 2026-12-09. Document de lucru, reordonat pe măsură ce discutăm cerințele.
+Actualizat: 2026-12-10. Document de lucru, reordonat pe măsură ce discutăm cerințele.
 Taskurile deschise sunt planificate; documentul nu reprezintă implementarea lor. Detaliile
 etapelor încheiate sunt în rapoartele și dovezile legate din fiecare secțiune.
 
@@ -105,13 +105,27 @@ ale furnizorului (AES, KVUE, TECH, WBD).
   o descărcare de probă la 09.12 (503 / 101 membri; față de 26.09 au intrat OKTA, RKT, SN, TWLO, SKYD,
   VYLR în S&P 500 și MRNA în Nasdaq-100, au ieșit AES, CTVA, KVUE, PSKY, TECH, WBD; SKYD este PSKY
   redenumit). Pasul `raw` colectează acum cu componența de la sfârșitul lunii, ca istoricul ajustat
-  (altfel membrii noi nu aveau fereastra de lichiditate). **Problemă deschisă:** un instrument nou
-  primește la import `valid_from` = sfârșitul lunii, deci prețurile și legăturile SEC de dinainte nu
-  contează și membrii noi (acum OKTA, RKT, SN, TWLO, VYLR) ar fi excluși pentru istoric insuficient.
-  În septembrie, continuitatea a fost stabilită prin revizuirea `LOCAL_ALPACA_IDENTITY_REVIEW` (517
-  instrumente, `valid_from` 2025-08-01), care nu există ca script. Necesită o politică aprobată și
-  revizuiri cu dovezi, aplicate înaintea pasului `sec`. Rămâne și prima rulare reală, cu publicația
+  (altfel membrii noi nu aveau fereastra de lichiditate). Rămâne prima rulare reală, cu publicația
   din decembrie (02–04.01.2027), după reconstituirea anuală Nasdaq-100 din decembrie.
+- [x] **Continuitatea identității membrilor noi** (implementat 2026-12-10,
+  [utilizare](SCORE-PUBLICATION.md#publicarea-lunară)). Un instrument nou primea la import
+  `valid_from` = sfârșitul lunii. Din acest motiv, sesiunile anterioare nu aveau simbol efectiv
+  (colectorul le respingea barele), acțiunile din raportările SEC nu se legau de instrument, iar
+  membrii noi ar fi fost excluși pe motiv de istoric insuficient. Politica aprobată de utilizator
+  (2026-12-10): `validFrom = max(2025-08-01, sesiunea de listare)`, câte o revizuire cu dovezi pentru
+  fiecare instrument, în [`local-identity-reviews.json`](../infrastructure/reference-data/local-identity-reviews.json).
+  Pasul nou `identity`, între `universe` și `sec`, se oprește cu propuneri dacă lipsește o revizuire,
+  iar `sec`, `raw` și `adjusted` refuză să ruleze înainte de aplicare. Testat: regula de propunere,
+  acceptarea, aplicarea pe o bază de test (o singură tranzacție, reluare fără efecte duble, refuzul
+  suprapunerilor) și o probă pe date reale la 2026-12-10. Proba a găsit 7 membri noi față de
+  instantaneul din 26.09; toți au revizuiri acceptate:
+  - BE, OKTA, RKT, TWLO: valide de la 2025-08-01;
+  - VYLR: spin-off Corteva, valid de la 2026-10-01;
+  - P: Pure Storage, cu simbolul PSTG până la 17.04.2026;
+  - SN: SharkNinja, listat la 2023-07-31, deși Alpaca îi atribuie și istoricul Sanchez Energy.
+
+  Membrii intrați până la 31.12 primesc propuneri la rularea din ianuarie sau la o probă după
+  21.12, data reconstituirii Nasdaq-100.
 - [x] Raport lunar de randament al publicațiilor (implementat 2026-12-09,
   [utilizare](SCORE-PUBLICATION.md#randamentul-publicațiilor-lunare)): pentru fiecare publicație de
   sfârșit de lună, randamentul primelor și ultimelor 20% din clasament și al tuturor acțiunilor
@@ -132,33 +146,38 @@ Criteriu de finalizare: trei luni consecutive publicate cu comanda, fiecare repr
 
 Constatare: auditul publicației verifică o fereastră de 253 observații ajustate pentru Momentum și
 20 de sesiuni pentru lichiditate; nu este un inventar al întregii baze. Configurarea colectorilor
-nu dovedește că istoricul a fost descărcat. Validatorul actual cere cel puțin 180 de luni complete
-și rămâne `DIAGNOSTIC_ONLY`.
+nu dovedește că istoricul a fost descărcat. Validatorul cere cel puțin 120 de luni complete (decizia
+din 2026-12-10, înainte 180) și rămâne `DIAGNOSTIC_ONLY`.
 
 Se face înaintea restului din P3 (decizia utilizatorului, 2026-12-09): istoricul este singura cale
 de a evalua modelul fără a aștepta ani de publicații lunare.
 
-- [ ] **Punct de decizie la început:** se pot obține, la un cost acceptabil, componența istorică a
+- [x] **Punct de decizie la început:** se pot obține, la un cost acceptabil, componența istorică a
   S&P 500 și Nasdaq-100 (cu datele intrărilor și ieșirilor) și prețurile ajustate ale companiilor
-  delistate? Fără ele, backtestul nu este credibil (bias de supraviețuire), iar P4/P5 se revizuiesc
-  înaintea oricărei implementări. Răspunsul vine din primele două puncte de mai jos.
-  Stadiul la 2026-12-09 ([dovezi](evidence/p4/README.md#concluzii-pentru-punctul-de-decizie)):
-  raportările SEC sunt gratuite, cu data publicării; prețurile și acțiunile corporative, inclusiv
-  pentru delistate, există la Alpaca din ianuarie 2016 (~119 luni de scoruri, sub pragul de 180).
-  Rămân deschise sursa componenței istorice și pragul de ani.
+  delistate? Răspuns (2026-12-10, [dovezi](evidence/p4/README.md#decizii-2026-12-10)): da, fără
+  costuri de date. Raportările vin de la SEC, cu data publicării. Prețurile și acțiunile corporative,
+  inclusiv pentru delistate, vin de la Alpaca, din ianuarie 2016. Componența vine din Wikipedia, cu
+  validare cantitativă (decizia utilizatorului; Norgate nu se cumpără). Pragul proiectului devine
+  aproximativ 10 ani (120 de luni), iar validatorul acceptă componența reconstituită numai cu raportul
+  de validare.
 - [x] Inventar real al datelor (2026-12-09, [dovezi](evidence/p4/README.md)): prețuri din
   2025-08 (ajustate ~260 de sesiuni pe vintage), raportări SEC depuse din 2022 (setare locală;
   implicit 2010), FR Y-9C pe 5 trimestre, acțiuni corporative din 2025-06, componența indicilor
   numai curentă, calendar din 2025-08. Lipsuri curente: 6 instrumente cu sesiuni lipsă, 10 fără
   raportări SEC v3 (7 emitenți străini; BLDR, TAP și TTD au ieșit din S&P 500 în septembrie).
-- [ ] Evaluare a surselor istorice, licențelor și costurilor pentru prețuri, raportări
-  originale/revizuite, componențe datate, delistări și acțiuni corporative. Componența evaluată
-  la 2026-12-09 ([dovezi](evidence/p4/README.md#sursele-pentru-componența-istorică-2026-12-09)):
-  gratuit, Wikipedia pentru ambii indici (cu validare cantitativă); plătit, numai Norgate
-  Platinum acoperă ambii indici (630 USD/an, uz personal, cu restricții). Decizia utilizatorului
-  este deschisă.
-- [ ] Pilot de 3–5 ani pentru verificarea fluxului, apoi țintă de 15–20 ani pentru evaluare,
-  condiționată de date verificabile. Pilotul nu aprobă modelul.
+- [x] Evaluare a surselor istorice, licențelor și costurilor pentru prețuri, raportări
+  originale/revizuite, componențe datate, delistări și acțiuni corporative
+  ([dovezi](evidence/p4/README.md#sursele-pentru-componența-istorică-2026-12-09)). Sursele alese
+  sunt cele de mai sus.
+- [ ] Verificarea termenilor Alpaca pentru folosirea datelor în cercetarea istorică.
+- [ ] **Componența istorică din Wikipedia**, cu proveniență (revizia paginii, SHA-256) și raport de
+  validare. Raportul compară numărul de membri la fiecare dată, potrivirea cu instantaneele
+  0827/0926 și cu cele lunare, delistările observate la Alpaca și rândurile ambigue (un singur
+  simbol, simboluri refolosite). Identitatea se leagă de CIK/CUSIP, nu numai de simbol: Alpaca
+  lipește istoricul tickerelor refolosite (SN = Sanchez Energy + SharkNinja,
+  [dovezi](evidence/p4/README.md#simboluri-refolosite-în-istoricul-alpaca-2026-12-10)).
+- [ ] Pilot de 3–5 ani pentru verificarea fluxului, apoi istoricul disponibil din 2016
+  (aproximativ 10 ani) pentru evaluare, condiționat de date verificabile. Pilotul nu aprobă modelul.
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an
   de prețuri pentru Momentum, plus istoricul financiar pentru bilanțurile comparative).
 - [ ] Reconstrucția universului la fiecare dată, inclusiv companiile eliminate sau delistate; nu se
@@ -175,8 +194,8 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
 - [ ] Raport de acoperire pe lună/profil/sector și teste de integritate temporală.
 
 Criteriu de finalizare: pilot reproductibil, inventar de lipsuri și apoi istoric extins cu
-proveniență și evaluare în afara perioadei de dezvoltare. Durata singură nu aprobă modelul; gate-ul
-de 15 ani este o cerință a proiectului, nu o garanție statistică.
+proveniență și evaluare în afara perioadei de dezvoltare. Durata singură nu aprobă modelul; pragul
+de aproximativ 10 ani este o cerință a proiectului, nu o garanție statistică.
 
 Referință metodologică: [QuantConnect Research Guide](https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/research-guide).
 
@@ -323,8 +342,8 @@ model, reproducerea publicațiilor existente; pentru ingestie, verificarea relu�
 ## Reguli pentru actualizarea planului
 
 P0–P2c sunt încheiate. Prioritatea 1 este M: publicarea fiecărei luni, înaintea oricărui alt task.
-Urmează P4 (decizia utilizatorului, 2026-12-09), începând cu punctul de decizie asupra datelor
-istorice. Apoi P3 (corectura colectării pentru co-registranți, deciziile pentru REIT și asigurători)
+Urmează P4 (decizia utilizatorului, 2026-12-09); punctul de decizie asupra datelor istorice este
+închis (2026-12-10), iar lucrul continuă cu componența istorică din Wikipedia. Apoi P3 (corectura colectării pentru co-registranți, deciziile pentru REIT și asigurători)
 și P5, care depinde de infrastructura de backtesting. După schimbările de model planificate se
 îngheață versiunea finală și începe monitorizarea ei constantă. P6 și P7 se decid în funcție de
 performanța modelului; până atunci publicarea lunară rămâne manuală, pe mașina locală.

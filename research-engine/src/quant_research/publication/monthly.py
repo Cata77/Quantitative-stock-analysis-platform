@@ -12,11 +12,14 @@ of the data. ``run`` executes the steps in order, each resumable:
                 (``infrastructure/reference-data/prepare-current-snapshots.py``), imported as
                 snapshots effective on the month end and observed at the retrieval time; skipped
                 when this month's snapshots are already imported;
-2. ``sec``      SEC companyfacts refresh (sync-and-exit, mapping of the model's BANK policy);
-3. ``raw``      raw daily prices for the sessions before the month end (month-end membership);
-4. ``adjusted`` adjusted history with today's vintage (about 3 hours for 260 sessions);
-5. ``publish``  the run, with a cutoff fixed once and reused on retry;
-6. ``verify``   ``reproduce`` and ``compare`` of the published run.
+2. ``identity`` reviewed identity continuity of the members imported as new instruments
+                (``quant_research.publication.identity``): stops with proposals and evidence while
+                a new member has no accepted review, then extends their validity;
+3. ``sec``      SEC companyfacts refresh (sync-and-exit, mapping of the model's BANK policy);
+4. ``raw``      raw daily prices for the sessions before the month end (month-end membership);
+5. ``adjusted`` adjusted history with today's vintage (about 3 hours for 260 sessions);
+6. ``publish``  the run, with a cutoff fixed once and reused on retry;
+7. ``verify``   ``reproduce`` and ``compare`` of the published run.
 
 Collector steps fail on any failed item other than ``MISSING_SESSION`` (an absence the provider
 confirmed) and on unfinished items. The adjusted vintage is the New York date of its collection,
@@ -43,6 +46,7 @@ from uuid import UUID
 import psycopg
 
 from ..model.flexible import manifest
+from . import identity
 from .compare import compare
 from .inputs import NEW_YORK
 from .publish import SUPPORTED, publish, regulatory_mapping
@@ -50,7 +54,7 @@ from .reproduce import reproduce_document
 from .requests import current_request
 
 ROOT = Path(__file__).resolve().parents[4]
-STEPS = ("universe", "sec", "raw", "adjusted", "publish", "verify")
+STEPS = ("universe", "identity", "sec", "raw", "adjusted", "publish", "verify")
 PUBLICATION_DELAY = timedelta(minutes=16)   # DAILY_PRICE_PUBLICATION_DELAY of the collector
 ADJUSTED_SESSIONS = 260                     # momentum needs 253 adjusted observations
 RAW_SESSIONS = 25                           # score-date price and 20-session liquidity window
@@ -312,6 +316,7 @@ class Monthly:
             connection.read_only = True
             w = window(connection, self.month)
             data = data_state(connection, w.month_end)
+            data["identity"] = self.identity_status(connection, w.month_end)
             connection.rollback()
         return {"month": self.month, "monthEnd": w.month_end, "status": w.status(now),
                 "windowOpens": w.opens_after, "deadline": w.deadline,
@@ -319,6 +324,51 @@ class Monthly:
                 "secMapping": self.sec_mapping, "profileMapping": self.profile_mapping,
                 "regulatoryMapping": regulatory_mapping(self.model), "data": data,
                 "state": self.state()}
+
+    def identity_status(self, connection, month_end: date) -> dict:
+        reviews = identity.load_reviews()
+        return {"newMembers": [m.symbol for m in identity.new_members(connection, month_end)],
+                "pending": [m.symbol for m in identity.pending(connection, month_end, reviews)]}
+
+    def identity_step(self, w: Window) -> dict:
+        """Apply the accepted identity reviews of the new members, or stop with proposals."""
+        reviews = identity.load_reviews()
+        with self.connect(autocommit=True) as connection:
+            try:
+                doubts = identity.recheck(lambda: identity.Sources(self.env),
+                                          identity.new_members(connection, w.month_end),
+                                          reviews, w.month_end)
+            except OSError as failure:          # network: nothing was written
+                raise SystemExit(f"[identity] could not recheck the corporate actions after the "
+                                 f"review evidence ({failure}); rerun the step") from None
+            if doubts:
+                raise SystemExit(f"[identity] identity actions after the review evidence: "
+                                 f"{doubts}; review these members again before applying")
+            try:
+                result = identity.apply(connection, w.month_end, reviews)
+            except identity.IdentityReviewRequired as missing:
+                path = self.propose_identities(connection, w.month_end, reviews)
+                raise SystemExit(
+                    f"[identity] IDENTITY_REVIEW_REQUIRED: {missing}. Proposals: {path}. Read "
+                    "the evidence, accept with `python -m quant_research.publication.identity "
+                    f"accept --proposals {path} --symbols ...` (flagged entries need --note), "
+                    "then rerun the step") from None
+        print(f"[identity] {json.dumps(result)}", flush=True)
+        return result
+
+    def propose_identities(self, connection, month_end: date, reviews: dict) -> Path | str:
+        members = [m for m in identity.new_members(connection, month_end)
+                   if m.key not in reviews]
+        sessions = identity.sessions_between(connection, identity.IDENTITY_FLOOR, month_end)
+        try:
+            document = identity.proposal_document(identity.Sources(self.env), members,
+                                                  sessions, month_end)
+        except Exception as failure:          # evidence is advisory; the stop is not
+            return f"not written ({type(failure).__name__}: {failure})"
+        self.dir.mkdir(parents=True, exist_ok=True)
+        path = self.dir / "identity-proposals.json"
+        path.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+        return path
 
     def universe(self, w: Window, connection) -> dict:
         """Retrieve this month's membership once and import it; a retry imports the same files.
@@ -385,6 +435,10 @@ class Monthly:
         return json.loads(prepared.stdout)
 
     def collect(self, step: str, w: Window, connection) -> dict:
+        waiting = identity.pending(connection, w.month_end, identity.load_reviews())
+        if waiting:
+            raise SystemExit(f"[{step}] new members without an applied identity review: "
+                             f"{[m.symbol for m in waiting]}; run the 'identity' step first")
         started = datetime.now(UTC)
         today = started.astimezone(NEW_YORK).date()   # the collector's New York date
         if step == "sec":
@@ -434,6 +488,8 @@ class Monthly:
                                                    "PUBLIC_DATED_SNAPSHOT_<yyyymmdd>",
                                                    "<source uri>", 0, "<classification>"))
                         for code, prefix, _ in UNIVERSES]}
+                elif step == "identity":
+                    plan[step] = self.identity_status(connection, w.month_end)
                 elif step == "sec":
                     env = collector_env("sec", sec_mapping=self.sec_mapping)
                     plan[step] = {"window": [today, today], "command": compose_command(env)}
@@ -463,6 +519,8 @@ class Monthly:
                 if step == "universe":
                     state["steps"]["universe"] = self.universe(w, connection)
                     connection.commit()
+                elif step == "identity":
+                    state["steps"]["identity"] = self.identity_step(w)
                 elif step in ("sec", "raw", "adjusted"):
                     state["steps"][step] = self.collect(step, w, connection)
                     connection.commit()

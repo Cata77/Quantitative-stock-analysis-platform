@@ -27,7 +27,7 @@ $env:PYTHONPATH = 'research-engine/src'
 .\research-engine\.venv\Scripts\python.exe -m quant_research.publication.monthly plan --month 2026-12
 # Comenzile colectorului și ferestrele, fără a rula nimic.
 .\research-engine\.venv\Scripts\python.exe -m quant_research.publication.monthly run --month 2026-12 --dry-run
-# Toți pașii: universe, sec, raw, adjusted, publish, verify (sau un subset cu --steps).
+# Toți pașii: universe, identity, sec, raw, adjusted, publish, verify (sau un subset cu --steps).
 .\research-engine\.venv\Scripts\python.exe -m quant_research.publication.monthly run --month 2026-12
 ```
 
@@ -49,9 +49,46 @@ $env:PYTHONPATH = 'research-engine/src'
   (`LOCAL_REVIEW:<sector>`). Un membru nou fără revizuire oprește pasul cu `SECTOR_REVIEW_REQUIRED` și
   lista companiilor: se adaugă intrarea după verificarea activității companiei și se rulează din nou.
   Clasificarea importată este versiunea din `SCORING_MODEL_CLASSIFICATION_VERSION`.
-- **Identitatea:** descărcările se identifică onest (`QuantPlatform/0.1 ...`); Wikimedia blochează
-  User-Agent-urile care imită un browser. SEC cere o identitate cu contact: scriptul folosește
+- **Identificarea clientului:** descărcările se identifică onest (`QuantPlatform/0.1 ...`); Wikimedia
+  blochează User-Agent-urile care imită un browser. SEC cere o identitate cu contact: scriptul folosește
   `SEC_USER_AGENT` din `infrastructure/.env` (comanda lunară îl transmite), altfel copia publică.
+- **Continuitatea membrilor noi (pasul `identity`):** importul creează un membru nou ca instrument valid
+  de la sfârșitul lunii. Fără corectură, sesiunile anterioare nu au simbol efectiv (colectorul respinge
+  barele), acțiunile din raportările SEC de dinainte nu se leagă de instrument, iar o companie listată de
+  ani ar fi exclusă pentru istoric insuficient. Regula (decizia utilizatorului, 2026-12-10):
+  `validFrom = max(2025-08-01, sesiunea de listare)`. Sesiunea de listare este prima bară Alpaca sub
+  maparea simbolului de la sfârșitul lunii, iar 2025-08-01 este începutul validității locale
+  (`LOCAL_ALPACA_IDENTITY_REVIEW`). Se extind numai validitatea instrumentului și istoricul simbolurilor
+  (sursa `LOCAL_IDENTITY_REVIEW`). Componența rămâne datată la sfârșitul lunii, iar prețurile,
+  raportările și timestampurile nu se schimbă. Fiecare instrument nou cere o intrare acceptată în
+  [`local-identity-reviews.json`](../infrastructure/reference-data/local-identity-reviews.json), după
+  CIK/simbol. Fără ea, pasul se oprește cu `IDENTITY_REVIEW_REQUIRED` și scrie propuneri cu dovezi în
+  `identity-proposals.json` din directorul lunii. Pașii `sec`, `raw` și `adjusted` refuză să ruleze cât
+  timp un membru nou nu are revizuirea aplicată.
+- **Dovezile unei propuneri:** dovezile vin din SEC submissions (tickerele CIK-ului, prima raportare,
+  redenumiri, formularele 8-A/10-12B/25) și din Alpaca (prima bară, barele ferestrei sub simbolul mapat și
+  sub tickerul literal, acțiunile corporative). Semnalările cer o notă de cel puțin 20 de caractere la
+  acceptare: tickerul nu aparține CIK-ului, bare mai vechi decât emitentul (ticker refolosit), istoric
+  diferit între simbolul mapat și cel literal, acțiuni care pot schimba identitatea, înregistrări la bursă
+  în fereastră, sesiuni lipsă. Nu se semnalează o fuziune în care membrul este cumpărătorul, un spin-off
+  pe care îl distribuie și nici spin-off-ul care l-a creat, în ziua listării. La o schimbare de ticker,
+  propunerea completează simbolurile anterioare (`priorSymbols`).
+- **Revizuirea din timp:** revizuirile se pot face înaintea ferestrei, pe o descărcare de probă într-un
+  director temporar:
+
+  ```powershell
+  python -I infrastructure/reference-data/prepare-current-snapshots.py --snapshot-date 2026-12-31 --output-dir <temp>
+  python -m quant_research.publication.identity propose --snapshot-dir <temp> --snapshot-date 2026-12-31 --output <temp>\identity-proposals.json
+  python -m quant_research.publication.identity accept --proposals <temp>\identity-proposals.json --symbols BE,OKTA
+  python -m quant_research.publication.identity accept --proposals <temp>\identity-proposals.json --symbols SN --listing-session 2023-07-31 --note "..."
+  ```
+
+  La aplicare, pentru o revizuire mai veche decât sfârșitul lunii, pasul recitește acțiunile corporative
+  de după fereastra dovezilor și se oprește dacă apare una care poate schimba identitatea. O schimbare de
+  ticker schimbă cheia revizuirii, deci cere oricum o revizuire nouă. Aplicarea este o singură
+  tranzacție, cu rolul `quant_ingestion`, și se poate relua fără efecte duble. Refuză o revizuire care nu
+  se potrivește cu instrumentul importat (CIK, simbol, bursă, tip, clasă) și o extindere care se
+  suprapune cu alt ciclu de viață al aceleiași clase sau cu o listare a altui instrument.
 - **Limita instantaneului:** este componența observată la descărcare. Între sfârșitul lunii și fereastră
   nu există sesiuni, dar o schimbare anunțată pentru sesiunea următoare poate apărea deja în surse;
   diferențele afișate se verifică înaintea publicării.

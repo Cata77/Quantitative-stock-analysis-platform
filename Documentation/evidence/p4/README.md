@@ -134,3 +134,26 @@ Schimbările recente din Wikipedia explică lipsurile din universul curent:
   personal, ștergerea datelor la expirare și interdicția de a trimite conținutul brut unui cont
   AI personal, adică inclusiv acestui agent.
 - EODHD și FirstRate nu acoperă Nasdaq-100; Siblis nu își numește indicii.
+
+## Decizii (2026-12-10)
+
+Deciziile utilizatorului pentru punctul de decizie din P4:
+
+- **Componența istorică:** Wikipedia (S&P 500 și Nasdaq-100, CC BY-SA 4.0), cu validare cantitativă
+  înaintea folosirii: numărul de membri la fiecare dată, potrivirea cu instantaneele noastre datate și
+  cu delistările observate la Alpaca. Norgate nu se cumpără. Validatorul acceptă componența
+  reconstituită numai cu raportul de validare (`POINT_IN_TIME_RECONSTRUCTED_VALIDATED`).
+- **Pragul de istoric:** aproximativ 10 ani (120 de luni complete, `MIN_HISTORY_MONTHS` în
+  `quant_research.validation`), în loc de 180 de luni. Motivul: prețurile Alpaca încep în ianuarie 2016.
+
+Rămâne de verificat: termenii Alpaca pentru folosirea datelor în cercetarea istorică.
+
+## Simboluri refolosite în istoricul Alpaca (2026-12-10)
+
+Constatat la revizuirea identității membrilor noi (pasul `identity` al publicării lunare): pentru
+`SN`, Alpaca întoarce o singură serie continuă din 2016-01-04, atât cu maparea `asof`, cât și cu
+tickerul literal. Seria lipește Sanchez Energy (cotații OTC până la 2023-07-28) de
+SharkNinja (de la 2023-07-31; CIK 1957132, prima raportare SEC la 2023-03-30). Maparea
+`asof` nu separă deci companiile care au folosit același ticker. Concluzie pentru backtest: identitatea
+unei serii de prețuri se verifică independent de furnizor, de exemplu cu data primei raportări SEC a
+CIK-ului, cu CUSIP-ul din acțiunile corporative și cu salturile de preț la granița dintre emitenți.

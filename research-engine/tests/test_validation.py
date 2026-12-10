@@ -109,3 +109,29 @@ def test_rejects_impossible_forward_returns_and_nonfinite_expected_membership():
     data["expected_count"] = float("inf")
     with pytest.raises(ValueError, match="expected universe"):
         validate_panel(data)
+
+
+def history_gate(result):
+    return [g for g in result["unmet_evidence_gates"] if "months" in g]
+
+
+def membership_gate(result):
+    return [g for g in result["unmet_evidence_gates"] if "point-in-time membership" in g]
+
+
+def test_ten_years_of_monthly_signals_meet_the_history_gate():
+    data = panel()
+    assert history_gate(evaluate(data, evidence())) == []
+    shorter = data[data.signal_at < data.signal_at.max()]
+    assert history_gate(evaluate(shorter, evidence())) == [
+        "at least 120 months (about 10 years) of complete history"]
+
+
+def test_reconstructed_membership_needs_a_validation_report():
+    assert membership_gate(evaluate(panel(), evidence()))
+    reconstructed = {**evidence(), "universe_mode": "POINT_IN_TIME_RECONSTRUCTED_VALIDATED"}
+    assert membership_gate(evaluate(panel(), reconstructed))
+    assert membership_gate(evaluate(panel(), {**reconstructed,
+                                              "membership_validation_sha256": "a" * 64})) == []
+    licensed = {**evidence(), "universe_mode": "POINT_IN_TIME_LICENSED"}
+    assert membership_gate(evaluate(panel(), licensed)) == []

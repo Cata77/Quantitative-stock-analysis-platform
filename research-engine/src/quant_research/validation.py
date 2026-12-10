@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -13,6 +14,12 @@ import statsmodels.api as sm
 from scipy.stats import spearmanr
 
 COSTS = (5, 10, 25, 50)
+# Project gate, not a statistical guarantee (user decision 2026-12-10): about 10 years, since the
+# price source with delisted companies (Alpaca) starts in January 2016.
+MIN_HISTORY_MONTHS = 120
+# Point-in-time membership: licensed, or reconstructed from dated public changes (Wikipedia,
+# user decision 2026-12-10) with a passed quantitative validation identified by its SHA-256.
+POINT_IN_TIME_MODES = ("POINT_IN_TIME_LICENSED", "POINT_IN_TIME_RECONSTRUCTED_VALIDATED")
 TIME_COLUMNS = ("signal_at", "knowledge_at", "execution_at", "next_session_open", "exit_at",
                 "forward_end")
 VALUE_COLUMNS = ("score", "total_return", "forward_6m", "market_cap")
@@ -207,10 +214,15 @@ def evaluate(frame: pd.DataFrame, evidence: dict, partition: str = "validation",
                "sector/peer/regime concentration and predefined partition robustness",
                "liquidity/winsorization/peer/REIT/weight sensitivity experiments",
                "out-of-sample parity evidence and independent bias audit"]
-    if len(splits["development"] + splits["validation"] + splits["final"]) < 180:
-        missing.append("at least 15 years of complete history")
-    if evidence.get("universe_mode") != "POINT_IN_TIME_LICENSED":
-        missing.append("licensed point-in-time membership; current constituents are biased")
+    if len(splits["development"] + splits["validation"] + splits["final"]) < MIN_HISTORY_MONTHS:
+        missing.append(f"at least {MIN_HISTORY_MONTHS} months (about 10 years) of complete "
+                       "history")
+    mode = evidence.get("universe_mode")
+    validated = re.fullmatch(r"[0-9a-f]{64}", str(evidence.get("membership_validation_sha256")))
+    if mode not in POINT_IN_TIME_MODES or (
+            mode == "POINT_IN_TIME_RECONSTRUCTED_VALIDATED" and not validated):
+        missing.append("point-in-time membership (licensed, or reconstructed with a passed "
+                       "validation report); current constituents are biased")
     if evidence.get("synthetic", True):
         missing.append("real observations; synthetic fixtures cannot establish performance")
     if partition != "final":

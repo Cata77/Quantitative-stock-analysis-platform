@@ -139,6 +139,14 @@ momentul respectiv și randamente care includ delistări/acțiuni corporative.
 Se păstrează separarea 60/20/20 între dezvoltare, validare și testul final;
 deschiderea testului final este explicită. Se evaluează și costurile tranzacțiilor.
 
-Datele locale și fixture-urile sintetice nu acoperă un istoric complet de 15–20 ani.
+Pragurile validatorului (`quant_research.validation`, decizia utilizatorului din 2026-12-10):
+cel puțin 120 de luni complete, adică aproximativ 10 ani, pentru că prețurile Alpaca, inclusiv ale
+companiilor delistate, încep în ianuarie 2016. Componența trebuie să fie la momentul respectiv:
+licențiată (`POINT_IN_TIME_LICENSED`) sau reconstituită din schimbările publice datate (Wikipedia),
+cu un raport de validare trecut, identificat prin `membership_validation_sha256`
+(`POINT_IN_TIME_RECONSTRUCTED_VALIDATED`). Pragul este o cerință a proiectului, nu o garanție
+statistică.
+
+Datele locale și fixture-urile sintetice nu acoperă încă acest istoric.
 Rapoartele de diagnostic nu aprobă modelul; starea rămâne
 `FROZEN_RESEARCH_HYPOTHESIS` / `NOT_EVALUATED`.

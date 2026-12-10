@@ -1,0 +1,327 @@
+{
+  "source": "LOCAL_IDENTITY_REVIEW",
+  "description": "Reviewed identity continuity of instruments that joined the universe at a month end, keyed by SEC CIK/symbol. validFrom = max(2025-08-01, listing session) extends the instrument's lifecycle and symbol history, never its index membership. Accept an entry only after reading its evidence; flagged entries need a reviewNote. Applied by the monthly 'identity' step (quant_research.publication.identity).",
+  "reviews": {
+    "0001664703/BE": {
+      "symbol": "BE",
+      "cik": "0001664703",
+      "legalName": "Bloom Energy Corp",
+      "exchangeMic": "XNYS",
+      "securityType": "COMMON_STOCK",
+      "shareClass": "UNSPECIFIED",
+      "validFrom": "2025-08-01",
+      "listingSession": "2018-07-25",
+      "flags": [],
+      "evidence": {
+        "windowEnd": "2026-12-09",
+        "windowSessions": 342,
+        "windowBars": 342,
+        "missingSessions": [],
+        "literalTickerBars": 342,
+        "barsDifferingFromLiteral": 0,
+        "identityActions": [],
+        "identityDoubts": [],
+        "secName": "Bloom Energy Corp",
+        "secTickers": [
+          "BE"
+        ],
+        "secExchanges": [
+          "NYSE"
+        ],
+        "secFirstFiling": "2016-03-25",
+        "secRegistrationsInWindow": [],
+        "secRenamesInWindow": []
+      },
+      "proposedAt": "2026-12-10T07:48:34+00:00",
+      "reviewed": "2026-12-10"
+    },
+    "0001660134/OKTA": {
+      "symbol": "OKTA",
+      "cik": "0001660134",
+      "legalName": "Okta, Inc.",
+      "exchangeMic": "XNAS",
+      "securityType": "COMMON_STOCK",
+      "shareClass": "UNSPECIFIED",
+      "validFrom": "2025-08-01",
+      "listingSession": "2017-04-07",
+      "flags": [],
+      "evidence": {
+        "windowEnd": "2026-12-09",
+        "windowSessions": 342,
+        "windowBars": 342,
+        "missingSessions": [],
+        "literalTickerBars": 342,
+        "barsDifferingFromLiteral": 0,
+        "identityActions": [],
+        "identityDoubts": [],
+        "secName": "Okta, Inc.",
+        "secTickers": [
+          "OKTA"
+        ],
+        "secExchanges": [
+          "Nasdaq"
+        ],
+        "secFirstFiling": "2016-12-20",
+        "secRegistrationsInWindow": [],
+        "secRenamesInWindow": []
+      },
+      "proposedAt": "2026-12-10T07:48:36+00:00",
+      "reviewed": "2026-12-10"
+    },
+    "0001474432/P": {
+      "symbol": "P",
+      "cik": "0001474432",
+      "legalName": "Everpure, Inc.",
+      "exchangeMic": "XNYS",
+      "securityType": "COMMON_STOCK",
+      "shareClass": "UNSPECIFIED",
+      "validFrom": "2025-08-01",
+      "listingSession": "2016-01-04",
+      "flags": [
+        "SYMBOL_HISTORY_DIFFERS",
+        "IDENTITY_ACTIONS_IN_WINDOW",
+        "RENAMED_IN_WINDOW"
+      ],
+      "evidence": {
+        "windowEnd": "2026-12-09",
+        "windowSessions": 342,
+        "windowBars": 342,
+        "missingSessions": [],
+        "literalTickerBars": 164,
+        "barsDifferingFromLiteral": 178,
+        "identityActions": [
+          {
+            "type": "name_changes",
+            "id": "0824a8ad-1531-415e-96ee-6e9e1dcd1b8f",
+            "new_cusip": "74624M102",
+            "new_symbol": "P",
+            "old_cusip": "74624M102",
+            "old_symbol": "PSTG",
+            "process_date": "2026-04-17"
+          }
+        ],
+        "identityDoubts": [
+          {
+            "type": "name_changes",
+            "id": "0824a8ad-1531-415e-96ee-6e9e1dcd1b8f",
+            "new_cusip": "74624M102",
+            "new_symbol": "P",
+            "old_cusip": "74624M102",
+            "old_symbol": "PSTG",
+            "process_date": "2026-04-17"
+          }
+        ],
+        "secName": "Everpure, Inc.",
+        "secTickers": [
+          "P"
+        ],
+        "secExchanges": [
+          "NYSE"
+        ],
+        "secFirstFiling": "2009-11-03",
+        "secRegistrationsInWindow": [],
+        "secRenamesInWindow": [
+          {
+            "name": "Pure Storage, Inc.",
+            "from": "2015-05-15T04:00:00.000Z",
+            "to": "2026-01-09T05:00:00.000Z"
+          },
+          {
+            "name": "PURE Storage, Inc.",
+            "from": "2015-05-15T04:00:00.000Z",
+            "to": "2026-01-09T05:00:00.000Z"
+          }
+        ]
+      },
+      "priorSymbols": [
+        {
+          "symbol": "PSTG",
+          "exchangeMic": "XNYS",
+          "from": "2025-08-01",
+          "to": "2026-04-17"
+        }
+      ],
+      "proposedAt": "2026-12-10T07:48:38+00:00",
+      "reviewed": "2026-12-10",
+      "reviewNote": "Pure Storage, Inc. was renamed Everpure, Inc. (SEC former name until 2026-01-09); Alpaca records the ticker change PSTG -> P on 2026-04-17 with unchanged CUSIP 74624M102. Literal PSTG bars cover 2025-08-01..2026-04-16 (178) and literal P bars start 2026-04-17 (164): together the 342 mapped sessions. Same NYSE common stock throughout; PSTG kept as the prior symbol."
+    },
+    "0001805284/RKT": {
+      "symbol": "RKT",
+      "cik": "0001805284",
+      "legalName": "Rocket Companies, Inc.",
+      "exchangeMic": "XNYS",
+      "securityType": "COMMON_STOCK",
+      "shareClass": "UNSPECIFIED",
+      "validFrom": "2025-08-01",
+      "listingSession": "2020-08-06",
+      "flags": [],
+      "evidence": {
+        "windowEnd": "2026-12-09",
+        "windowSessions": 342,
+        "windowBars": 342,
+        "missingSessions": [],
+        "literalTickerBars": 342,
+        "barsDifferingFromLiteral": 0,
+        "identityActions": [
+          {
+            "type": "stock_mergers",
+            "acquiree_cusip": "62482R107",
+            "acquiree_rate": 1,
+            "acquiree_symbol": "COOP",
+            "acquirer_cusip": "77311W101",
+            "acquirer_rate": 11,
+            "acquirer_symbol": "RKT",
+            "effective_date": "2025-10-01",
+            "id": "eddfffea-7038-4fb9-9a37-d79b8af6bb91",
+            "process_date": "2025-10-01"
+          },
+          {
+            "type": "stock_mergers",
+            "acquiree_cusip": "62482R107",
+            "acquiree_rate": 1,
+            "acquiree_symbol": "COOP",
+            "acquirer_cusip": "77311W101",
+            "acquirer_rate": 11,
+            "acquirer_symbol": "RKT",
+            "effective_date": "2025-10-02",
+            "id": "bb0642f5-ce38-4e69-b139-7c5e3acbd389",
+            "payable_date": "2025-10-02",
+            "process_date": "2025-10-02"
+          }
+        ],
+        "identityDoubts": [],
+        "secName": "Rocket Companies, Inc.",
+        "secTickers": [
+          "RKT"
+        ],
+        "secExchanges": [
+          "NYSE"
+        ],
+        "secFirstFiling": "2020-03-06",
+        "secRegistrationsInWindow": [],
+        "secRenamesInWindow": []
+      },
+      "proposedAt": "2026-12-10T07:48:41+00:00",
+      "reviewed": "2026-12-10"
+    },
+    "0001957132/SN": {
+      "symbol": "SN",
+      "cik": "0001957132",
+      "legalName": "SharkNinja, Inc.",
+      "exchangeMic": "XNYS",
+      "securityType": "COMMON_STOCK",
+      "shareClass": "UNSPECIFIED",
+      "validFrom": "2025-08-01",
+      "listingSession": "2023-07-31",
+      "flags": [
+        "BARS_PREDATE_SEC_REGISTRANT"
+      ],
+      "evidence": {
+        "windowEnd": "2026-12-09",
+        "windowSessions": 342,
+        "windowBars": 342,
+        "missingSessions": [],
+        "literalTickerBars": 342,
+        "barsDifferingFromLiteral": 0,
+        "identityActions": [],
+        "identityDoubts": [],
+        "secName": "SharkNinja, Inc.",
+        "secTickers": [
+          "SN"
+        ],
+        "secExchanges": [
+          "NYSE"
+        ],
+        "secFirstFiling": "2023-03-30",
+        "secRegistrationsInWindow": [],
+        "secRenamesInWindow": []
+      },
+      "proposedAt": "2026-12-10T07:48:43+00:00",
+      "proposedListingSession": "2016-01-04",
+      "reviewed": "2026-12-10",
+      "reviewNote": "Alpaca maps SN back to Sanchez Energy (OTC, until 2023-07-28), even with the asof mapping. SharkNinja, Inc. (CIK 1957132, first SEC filing 2023-03-30) trades as SN from 2023-07-31. The validity window from 2025-08-01 holds only SharkNinja bars: 342 of 342 sessions, identical under the literal ticker."
+    },
+    "0001447669/TWLO": {
+      "symbol": "TWLO",
+      "cik": "0001447669",
+      "legalName": "TWILIO INC",
+      "exchangeMic": "XNYS",
+      "securityType": "COMMON_STOCK",
+      "shareClass": "UNSPECIFIED",
+      "validFrom": "2025-08-01",
+      "listingSession": "2016-06-23",
+      "flags": [],
+      "evidence": {
+        "windowEnd": "2026-12-09",
+        "windowSessions": 342,
+        "windowBars": 342,
+        "missingSessions": [],
+        "literalTickerBars": 342,
+        "barsDifferingFromLiteral": 0,
+        "identityActions": [],
+        "identityDoubts": [],
+        "secName": "TWILIO INC",
+        "secTickers": [
+          "TWLO"
+        ],
+        "secExchanges": [
+          "NYSE"
+        ],
+        "secFirstFiling": "2008-10-07",
+        "secRegistrationsInWindow": [],
+        "secRenamesInWindow": []
+      },
+      "proposedAt": "2026-12-10T07:48:45+00:00",
+      "reviewed": "2026-12-10"
+    },
+    "0002128626/VYLR": {
+      "symbol": "VYLR",
+      "cik": "0002128626",
+      "legalName": "Vylor Inc.",
+      "exchangeMic": "XNYS",
+      "securityType": "COMMON_STOCK",
+      "shareClass": "UNSPECIFIED",
+      "validFrom": "2026-10-01",
+      "listingSession": "2026-10-01",
+      "flags": [],
+      "evidence": {
+        "windowEnd": "2026-12-09",
+        "windowSessions": 49,
+        "windowBars": 49,
+        "missingSessions": [],
+        "literalTickerBars": 49,
+        "barsDifferingFromLiteral": 0,
+        "identityActions": [
+          {
+            "type": "spin_offs",
+            "due_bill_redemption_date": "2026-10-01",
+            "ex_date": "2026-10-01",
+            "id": "76d237c3-9b37-4f23-a04f-001b16dd28bb",
+            "new_cusip": "92892R108",
+            "new_rate": 1,
+            "new_symbol": "VYLR",
+            "payable_date": "2026-10-01",
+            "process_date": "2026-10-01",
+            "record_date": "2026-09-24",
+            "source_cusip": "22052L104",
+            "source_rate": 1,
+            "source_symbol": "CTVA"
+          }
+        ],
+        "identityDoubts": [],
+        "secName": "Vylor Inc.",
+        "secTickers": [
+          "VYLR"
+        ],
+        "secExchanges": [
+          "NYSE"
+        ],
+        "secFirstFiling": "2026-04-17",
+        "secRegistrationsInWindow": [],
+        "secRenamesInWindow": []
+      },
+      "proposedAt": "2026-12-10T07:48:47+00:00",
+      "reviewed": "2026-12-10"
+    }
+  }
+}
