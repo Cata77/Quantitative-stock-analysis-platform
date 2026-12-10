@@ -147,6 +147,16 @@ cu un raport de validare trecut, identificat prin `membership_validation_sha256`
 (`POINT_IN_TIME_RECONSTRUCTED_VALIDATED`). Pragul este o cerință a proiectului, nu o garanție
 statistică.
 
+Reconstituirea se face cu `quant_research.membership_history` (`fetch`, `renames`, `build`). Comanda
+lucrează pe revizii Wikipedia fixate, păstrate cu SHA-256, și pe schimbările de simbol Alpaca.
+Corecturile revizuite stau în
+[membership-history-reviews.json](../infrastructure/reference-data/membership-history-reviews.json).
+Ieșirile merg în `local-backups/`: intervalele de membru, schimbările interpretate și
+`validation.json`. Raportul conține numărul de titluri și de companii la fiecare sfârșit de lună,
+comparația cu instantaneele datate și anomaliile. Fiecare perioadă cu alt număr de companii are o
+explicație. Comanda nu scrie în baza de date și nu aprobă singură componența
+([dovezi](evidence/p4/README.md#componența-istorică-din-wikipedia--prima-reconstituire-2026-12-10)).
+
 Datele locale și fixture-urile sintetice nu acoperă încă acest istoric.
 Rapoartele de diagnostic nu aprobă modelul; starea rămâne
 `FROZEN_RESEARCH_HYPOTHESIS` / `NOT_EVALUATED`.

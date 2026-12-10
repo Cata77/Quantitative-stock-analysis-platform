@@ -157,3 +157,147 @@ SharkNinja (de la 2023-07-31; CIK 1957132, prima raportare SEC la 2023-03-30). M
 `asof` nu separă deci companiile care au folosit același ticker. Concluzie pentru backtest: identitatea
 unei serii de prețuri se verifică independent de furnizor, de exemplu cu data primei raportări SEC a
 CIK-ului, cu CUSIP-ul din acțiunile corporative și cu salturile de preț la granița dintre emitenți.
+
+## Componența istorică din Wikipedia — prima reconstituire (2026-12-10)
+
+Instrumentul este `quant_research.membership_history` (cu teste în
+`research-engine/tests/test_membership_history.py`). Nu scrie în baza de date și nu decide singur
+că datele sunt bune. Produce intervalele de membru, schimbările interpretate și un raport de
+validare, toate în `local-backups/p4/membership/` (ignorat de Git). Corecturile revizuite stau în
+[membership-history-reviews.json](../../../infrastructure/reference-data/membership-history-reviews.json),
+fiecare cu dovezi și data revizuirii.
+
+```powershell
+$env:PYTHONPATH = "research-engine/src"
+$py = ".\research-engine\.venv\Scripts\python.exe"
+& $py -m quant_research.membership_history fetch --output local-backups/p4/membership/wikipedia-20261210
+& $py -m quant_research.membership_history renames --output local-backups/p4/membership/alpaca-renames-20261210.json --end 2026-12-09
+& $py -m quant_research.membership_history build --input local-backups/p4/membership/wikipedia-20261210 --output local-backups/p4/membership/build --renames local-backups/p4/membership/alpaca-renames-20261210.json
+```
+
+Pentru aceleași revizii, `fetch --revisions <manifest.json>` le descarcă din nou exact pe acelea.
+Raportul acestei rulări (`build/validation.json`) are SHA-256 `ade84122…ec98f68`, iar fișierul de
+revizuiri folosit are `ed260445…eab17621`.
+
+### Surse
+
+Paginile Wikipedia sunt sub licența CC BY-SA 4.0. Au fost descărcate prin API-ul MediaWiki, cu un
+User-Agent generic, la 2026-12-10T08:11:53Z. Revizia și SHA-256 sunt ale răspunsului API salvat:
+
+| Pagină | Revizie | Data reviziei | SHA-256 |
+|---|---|---|---|
+| Historical components of the S&P 500 | [1390040279](https://en.wikipedia.org/w/index.php?oldid=1390040279) | 2026-12-07 | `cd205144…efe5e7` |
+| List of S&P 500 companies | [1390039731](https://en.wikipedia.org/w/index.php?oldid=1390039731) | 2026-12-07 | `dbd23b42…11529f` |
+| Historical components of the Nasdaq-100 | [1389527503](https://en.wikipedia.org/w/index.php?oldid=1389527503) | 2026-12-04 | `0accdeab…4eabb` |
+| List of NASDAQ-100 companies | [1381716526](https://en.wikipedia.org/w/index.php?oldid=1381716526) | 2026-10-24 | `843096df…7aaf2a` |
+
+Schimbările de simbol vin de la Alpaca (`/v1/corporate-actions`, `name_change`, 2016-01-01 –
+2026-12-09). Sunt 3549 de schimbări în 44 de răspunsuri, fiecare cu checksum
+(`alpaca-renames-20261210.json`, SHA-256 `01270147…20dd`). Furnizorul nu are schimbări de simbol
+înainte de 2017-04 și are foarte puține înainte de 2019-10: 2 în 2017, 2 în 2018.
+
+### Metoda
+
+Reconstituirea pornește de la lista curentă, la data reviziei ei, și merge înapoi în timp:
+
+- un rând efectiv în ziua `d` înseamnă că simbolul adăugat e membru din `d`, iar cel eliminat
+  până în `d`, exclusiv;
+- tabelele Wikipedia folosesc simbolul din ziua respectivă, așa că schimbările de simbol (FB → META)
+  se anulează și ele, în ziua efectivă, toate cele dintr-o zi împreună;
+- simbolurile when-issued (`HWM.WI` → `HWM`, `VTRSV` → `VTRS`) nu sunt schimbări de simbol: 184 sunt
+  ignorate. Una dintre ele a produs singura anomalie a primei rulări (ARNC, 2016-11-01).
+
+Nimic nu se repară în tăcere. În raport intră:
+
+- anomaliile: un simbol adăugat care nu e membru, unul eliminat care încă este, ambiguitățile;
+- rândurile fără dată și cele de după data listei;
+- rândurile cu o singură parte;
+- tickerele cu mai multe companii;
+- schimbările aplicate cu CUSIP diferit.
+
+Numărul de companii folosește emitentul, nu simbolul:
+
+- membrii curenți sunt identificați prin CIK (S&P 500) sau prin primele șase caractere CUSIP din
+  ISIN (Nasdaq-100);
+- foștii membri sunt identificați prin articolul Wikipedia, legat de un membru curent când e același
+  articol, altfel prin ticker.
+
+Fiecare perioadă în care numărul de companii diferă de 500 sau 100 se explică automat, cu rândurile
+din prima și din ultima ei zi:
+
+- `SPIN_OFF_WINDOW`: adăugare fără eliminare, adică spin-off ținut în indice până la o eliminare;
+- `DELAYED_REPLACEMENT`: eliminare urmată de o adăugare fără eliminare;
+- `REVIEWED`: perioadă explicată de o revizuire.
+
+### Rezultat
+
+| | S&P 500 | Nasdaq-100 |
+|---|---|---|
+| Rânduri de schimbare | 416 | 228 |
+| Intervale de membru (din 2016-01-01) | 761 (751 de simboluri) | 211 (200 de simboluri) |
+| Membri curenți cu identificator | 503/503 (CIK) | 101/101 (ISIN) |
+| Anomalii | 0 | 0 |
+| Instantaneul 2026-08-27 | 503 = 503, identic | 102 = 102, identic |
+| Instantaneul 2026-09-26 | 503 = 503, identic | 101 = 101, identic |
+| Titluri la sfârșit de lună (131 / 129 de luni) | 503–505 | 101–107 |
+| Companii la sfârșit de lună | 500–501 | 100–102 |
+| Perioade cu alt număr de companii | 16, toate explicate (15 spin-off, 1 revizuită) | 7, toate explicate (6 spin-off, 1 înlocuire întârziată) |
+| Schimbări de simbol aplicate | 27 (25 Alpaca, 2 revizuite) | 2 (FB → META, FISV → FI) |
+| Rânduri ambigue | 39 cu o singură parte, 7 tickere cu mai multe articole | 20 cu o singură parte, 9 tickere cu mai multe articole |
+
+Pe Nasdaq-100, cele 104–107 titluri din 2016–2017 sunt clase multiple ale acelorași companii:
+GOOG/GOOGL, FOX/FOXA, DISCA/DISCK, LBTYA/LBTYK, LMCA/LMCK, BATRA/BATRK. Pe emitenți, numărul este
+exact 100 în afara ferestrelor explicate. Ferestrele Nasdaq-100 sunt:
+
+- CEG (2022-02-02 – 2022-12-19, închisă de eliminarea NTES la reconstituire);
+- ANSS → TRI (2025-07-17 – 2025-07-28);
+- SOLS, VSNT;
+- HONA și SPCX (2026-06-29 – 2026-09-14), închisă de eliminarea EA și KHC.
+
+### Corecturi revizuite
+
+Fiecare corectură este verificată cu barele literale Alpaca și cu numele anterioare din SEC:
+
+- **UA → UAA și UA.C → UA, 2016-12-07** (CIK 1336917): clasa A a primit UAA, iar clasa C a preluat
+  UA. Barele UA.C acoperă 2016-04-08 – 2016-12-06, iar cele UAA încep la 2016-12-07.
+- **CUK → CCL, 2026-05-08, respinsă**: este linia de ADR-uri Carnival plc unită în CCL, nu o
+  schimbare de simbol a membrului S&P. CCL (CIK 815097, în indice din 1998) se tranzacționează fără
+  întrerupere peste dată, iar CUK se oprește la 2026-05-06. Anularea ei ar fi pus CUK în indice
+  până în mai 2026, fără ca vreo verificare să observe: instantaneele sunt ulterioare.
+- **Nasdaq-100, AVGO, 2016-02-01**: rândul nu are partea eliminată. Motivul din același rând spune
+  că titlul Avago a fost înlocuit de Broadcom Limited. Fără corectură, ianuarie 2016 avea 99 de
+  companii.
+- **S&P 500, 2016-01-01 – 2016-01-19, 499 de companii, perioadă revizuită**: este o refolosire de
+  ticker, nu un membru lipsă. ACE Ltd a cumpărat The Chubb Corp și a preluat numele și tickerul CB.
+  SEC are numele anterior ACE Ltd până la 2016-01-15, iar barele ACE se opresc la 2016-01-14.
+  Setul de simboluri (ACE, CB) este corect. Numai cheia de companie a lui CB, care e Chubb Ltd de
+  azi, le unește. Sfârșitul de lună nu este afectat.
+
+Schimbări aplicate verificate fără corectură:
+
+- **FLT → CPAY** (CUSIP diferit): Fleetcor redenumit Corpay. Barele FLT se opresc la 2024-03-22,
+  iar cele CPAY încep la 2024-03-25.
+- **Schimbările la care noul simbol avea barele altui titlu înainte**, cu preț foarte diferit de cel
+  al membrului: META (ETF-ul Roundhill), DOC (Physicians Realty, cumpărat de Healthpeak), BNY, FI,
+  GEN, CTRA. Acolo e vorba de refolosirea tickerului, nu de alt titlu al membrului.
+- **Cazuri cu preț apropiat**: HCP → PEAK (listat cu o zi înainte de data de procesare) și COR
+  (AmerisourceBergen → Cencora) sunt redenumiri cunoscute. O regulă automată după preț nu le
+  separă de cazul CCL; de aceea, verificarea rămâne o revizuire.
+
+### Limitări și pașii următori
+
+- **Instantaneele S&P 500 nu sunt independente de Wikipedia.** Ambele vin din
+  `datasets/s-and-p-500-companies`, care preia lista Wikipedia. Pentru S&P, verificarea independentă
+  este deocamdată numai structurală: numărul de companii, anomaliile, simbolurile din SEC și Alpaca.
+  Instantaneele Nasdaq-100 vin din API-ul oficial Nasdaq.
+- **Nu există încă instantanee lunare** în baza de date: numai cele din 0827 și 0926. Primul
+  instantaneu lunar vine din publicarea din decembrie.
+- **Urmează verificarea cu delistările Alpaca:** fiecare interval trebuie să aibă bare la început și
+  la sfârșit, iar o eliminare prin achiziție trebuie să coincidă cu ultima sesiune.
+- **Urmează legarea foștilor membri de CIK/CUSIP.** 248 de intervale S&P și 104 Nasdaq-100 au
+  numai articolul Wikipedia sau tickerul. Tickerele cu mai multe companii (CZR, DOW, Q, SNDK) cer
+  identitatea pe interval, nu pe simbol. Un model numai cu tickere nu poate ține doi membri cu
+  același simbol în aceeași zi, ca CB în ianuarie 2016.
+- **Importul în baza de date cere o migrare nouă.** `import_mode` permite azi numai
+  `CURRENT_SNAPSHOT_FORWARD`, `CURRENT_CONSTITUENTS_BACKTEST` și `ETF_HOLDINGS_PROXY`. Datele
+  derivate din Wikipedia păstrează atribuirea și licența CC BY-SA 4.0.

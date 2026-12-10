@@ -176,6 +176,16 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
   simbol, simboluri refolosite). Identitatea se leagă de CIK/CUSIP, nu numai de simbol: Alpaca
   lipește istoricul tickerelor refolosite (SN = Sanchez Energy + SharkNinja,
   [dovezi](evidence/p4/README.md#simboluri-refolosite-în-istoricul-alpaca-2026-12-10)).
+  Progres (2026-12-10, [dovezi](evidence/p4/README.md#componența-istorică-din-wikipedia--prima-reconstituire-2026-12-10)):
+  `quant_research.membership_history` reconstituie ambii indici din 2016 din revizii fixate.
+  Rezultatul nu are anomalii și coincide exact cu instantaneele 0827/0926. Are 500 de companii
+  (S&P 500) și 100 (Nasdaq-100) în afara ferestrelor explicate automat (spin-off, înlocuire
+  întârziată) sau revizuite. Corecturile revizuite stau în
+  `infrastructure/reference-data/membership-history-reviews.json`. Rămân:
+  - verificarea cu delistările și barele Alpaca pe fiecare interval;
+  - CIK/CUSIP pentru foștii membri, cu identitate pe interval pentru tickerele refolosite;
+  - o verificare independentă pentru S&P 500 (instantaneele lui provin tot din Wikipedia);
+  - importul, care cere o migrare nouă pentru `import_mode`.
 - [ ] Pilot de 3–5 ani pentru verificarea fluxului, apoi istoricul disponibil din 2016
   (aproximativ 10 ani) pentru evaluare, condiționat de date verificabile. Pilotul nu aprobă modelul.
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an

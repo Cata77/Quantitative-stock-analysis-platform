@@ -1,0 +1,53 @@
+{
+  "description": "Reviewed corrections for the historical membership reconstructed from Wikipedia (quant_research.membership_history). symbolChanges: ticker changes of index members that the provider's name-change history (Alpaca, complete only from late 2019) lacks; Wikipedia's change tables use the ticker of the day, so a missing change shows as an anomaly. rejectedSymbolChanges: a provider symbol change that is not a ticker change of the index member and must not be undone. rowCorrections: a change row whose removed side is missing, matched by index, effective date and tickers. companyCountReviews: a period whose company count differs from the index size for a reason the ticker-level reconstruction cannot represent. Add an entry only with evidence from primary, provider or same-row data.",
+  "symbolChanges": [
+    {
+      "effective": "2016-12-07",
+      "old": "UA",
+      "new": "UAA",
+      "cik": "0001336917",
+      "evidence": "Under Armour class A changed its ticker from UA to UAA: Alpaca literal UAA bars start 2016-12-07; UA.C bars end 2016-12-06 and UA continues as class C (SEC tickers of CIK 1336917: UAA, UA).",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "effective": "2016-12-07",
+      "old": "UA.C",
+      "new": "UA",
+      "cik": "0001336917",
+      "evidence": "Under Armour class C, added to the S&P 500 as UA.C on 2016-04-08, trades as UA from 2016-12-07: Alpaca literal UA.C bars cover 2016-04-08..2016-12-06.",
+      "reviewed": "2026-12-10"
+    }
+  ],
+  "rejectedSymbolChanges": [
+    {
+      "effective": "2026-05-08",
+      "old": "CUK",
+      "new": "CCL",
+      "cik": "0000815097",
+      "evidence": "Carnival plc's ADR line (CUK, CIK 1125259, SEC former name Carnival plc until 2026-05-18) merged into CCL; the S&P 500 member is Carnival Corp (CIK 815097, ticker CCL, in the index since 1998-12-11, renamed Carnival Corp Ltd.). Alpaca literal CCL bars run without a gap across 2026-05-08 (26 sessions 2026-04-15..2026-05-20) while CUK bars end 2026-05-06, so CCL never traded as CUK and undoing the change would put CUK in the index.",
+      "reviewed": "2026-12-10"
+    }
+  ],
+  "rowCorrections": [
+    {
+      "index": "NASDAQ100",
+      "effective": "2016-02-01",
+      "added": "AVGO",
+      "removed": "",
+      "setRemoved": "AVGO",
+      "removedName": "Avago Technologies",
+      "evidence": "The row's own reason states that Avago Technologies changed its name to Broadcom: the Avago security (AVGO) was the member replaced by Broadcom Limited (AVGO). Without the removed side the reconstruction has 99 companies in January 2016 instead of 100.",
+      "reviewed": "2026-12-10"
+    }
+  ],
+  "companyCountReviews": [
+    {
+      "index": "SP500",
+      "from": "2016-01-01",
+      "to": "2016-01-19",
+      "companies": 499,
+      "evidence": "Ticker reuse, not a missing member: until 2016-01-14 the S&P 500 held ACE Ltd (ACE, CIK 896159) and The Chubb Corp (CB, CIK 20171). ACE acquired Chubb and took its name and the CB ticker (SEC former name ACE Ltd until 2016-01-15; Alpaca literal ACE bars end 2016-01-14, while literal CB bars run on without a gap because the provider joins both securities). Wikipedia records the 2016-01-19 replacement as EXR for ACE. The ticker set before 2016-01-19 is right (ACE and CB, 505 securities); only the company key of CB, which is the current Chubb Ltd, makes ACE and CB look like one company. Month ends are not affected (the first one is 2016-01-31).",
+      "reviewed": "2026-12-10"
+    }
+  ]
+}
