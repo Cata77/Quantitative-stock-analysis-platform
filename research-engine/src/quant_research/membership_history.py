@@ -421,7 +421,11 @@ def anomaly(kind: str, change: Change, ticker: str) -> dict:
 
 
 def intervals(result: Reconstruction, changes: list[Change], start: date) -> list[dict]:
-    """Membership intervals per ticker, with the change rows that open and close them."""
+    """Membership intervals per ticker, with the change rows that open and close them.
+
+    A row that adds a ticker which was a member the day before starts a new interval: the
+    ticker passed to another security that day (FOXA on 2019-03-19, from 21st Century Fox,
+    renamed TFCFA, to Fox Corporation; AVGO on 2016-02-01 on the Nasdaq-100)."""
     opened_by = {(c.added, c.effective): c for c in changes if c.added and c.effective}
     closed_by = {(c.removed, c.effective): c for c in changes if c.removed and c.effective}
     spans: dict[str, list[list]] = defaultdict(list)
@@ -431,7 +435,7 @@ def intervals(result: Reconstruction, changes: list[Change], start: date) -> lis
             continue
         for ticker in members:
             runs = spans[ticker]
-            if runs and runs[-1][1] == begins:
+            if runs and runs[-1][1] == begins and (ticker, begins) not in opened_by:
                 runs[-1][1] = ends
             else:
                 runs.append([begins, ends])
@@ -590,15 +594,39 @@ def correct_rows(changes: list[Change], path: Path = REVIEWS) -> tuple[list[Chan
     return result, applied
 
 
-def company_keys(rows: list[dict], current: list[Constituent]) -> None:
+def link_continuations(rows: list[dict], renames: list[Rename]) -> None:
+    """An interval ended or begun by a symbol change, without an article of its own, takes the
+    article of the interval it continues (21st Century Fox as FOXA until 2019-03-19, then as
+    TFCFA): one security, one company."""
+    ending = {(r["symbol"], r["to"]): r for r in rows if r["to"]}
+    starting = {(r["symbol"], r["from"]): r for r in rows}
+    pairs = [(ending.get((n.old, n.effective.isoformat())),
+              starting.get((n.new, n.effective.isoformat()))) for n in renames]
+    pairs = [(a, b) for a, b in pairs if a is not None and b is not None]
+    changed = True
+    while changed:
+        changed = False
+        for before, after in pairs:
+            if bool(before["companyLink"]) != bool(after["companyLink"]):
+                link = before["companyLink"] or after["companyLink"]
+                before["companyLink"] = after["companyLink"] = link
+                changed = True
+
+
+def company_keys(rows: list[dict], current: list[Constituent],
+                 renames: Iterable[Rename] = ()) -> None:
     """Company of every interval: the current identifier (CIK, else ISIN) when the interval
-    or its Wikipedia article belongs to a current member, else the article, else the ticker."""
+    or its Wikipedia article belongs to a current member, else the article (shared along
+    symbol changes), else the ticker."""
     by_symbol = {c.symbol: c for c in current}
     by_link = {c.link: issuer(c) for c in current if c.link and issuer(c)}
     for row in rows:
         member = by_symbol.get(row["symbol"]) if not row["to"] else None
         if member and member.link:
             row["companyLink"] = row["companyLink"] or member.link
+    link_continuations(rows, list(renames))
+    for row in rows:
+        member = by_symbol.get(row["symbol"]) if not row["to"] else None
         link = row["companyLink"]
         row["cik"] = member.cik if member and member.cik else ""
         row["isin"] = member.isin if member and member.isin else ""
@@ -727,7 +755,7 @@ def build(directory: Path, output: Path, renames: list[Rename], start: date,
             "ambiguousRows": ambiguous_rows([c for c in changes
                                              if c.effective and c.effective > start])}
         rows = intervals(result, changes, start)
-        company_keys(rows, current)
+        company_keys(rows, current, result.renames_applied)
         counted = company_counts(rows, month_ends(start, result.anchor))
         reviewed_counts = load_count_reviews(code, reviews)
         deviations = company_deviations(rows, changes, companies, start, result.anchor)

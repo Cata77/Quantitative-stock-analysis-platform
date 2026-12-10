@@ -507,3 +507,33 @@ def test_a_row_correction_can_restore_the_added_ticker_of_the_day(tmp_path):
                             start=date(2017, 1, 1))
     assert result.anomalies == [] and result.members(date(2017, 7, 6)) == {"BHI"}
     assert result.members(date(2018, 1, 2)) == {"BHGE"}
+
+
+def test_a_ticker_added_while_it_was_a_member_starts_a_new_interval():
+    changes = [change(date(2019, 3, 20), removed="TFCFA", row=162),
+               change(date(2019, 3, 19), "FOXA", row=164)]
+    renames = [mh.Rename(date(2019, 3, 19), "FOXA", "TFCFA", "LOCAL_REVIEW")]
+    result = mh.reconstruct("SP500", date(2019, 6, 1), {"FOXA"}, changes, renames,
+                            start=date(2019, 1, 1))
+    assert result.members(date(2019, 3, 18)) == {"FOXA"}
+    assert result.members(date(2019, 3, 19)) == {"FOXA", "TFCFA"}
+    rows = [(r["symbol"], r["from"], r["to"], r["addedRow"])
+            for r in mh.intervals(result, changes, date(2019, 1, 1))]
+    assert rows == [("FOXA", "2019-01-01", "2019-03-19", ""), ("FOXA", "2019-03-19", "", 164),
+                    ("TFCFA", "2019-03-19", "2019-03-20", "")]
+
+
+def test_intervals_joined_by_a_symbol_change_share_their_article():
+    rows = [{"symbol": "PCLN", "companyLink": "", "from": "2016-01-01", "to": "2018-02-27"},
+            {"symbol": "BKNG", "companyLink": "", "from": "2018-02-27", "to": ""},
+            {"symbol": "FOXA", "companyLink": "", "from": "2016-01-01", "to": "2019-03-19"},
+            {"symbol": "TFCFA", "companyLink": "21st Century Fox", "from": "2019-03-19",
+             "to": "2019-03-20"}]
+    current = [mh.Constituent("BKNG", "Booking", cik="0001075531", link="Booking Holdings")]
+    renames = [mh.Rename(date(2018, 2, 27), "PCLN", "BKNG"),
+               mh.Rename(date(2019, 3, 19), "FOXA", "TFCFA")]
+    mh.company_keys(rows, current, renames)
+    assert [r["companyLink"] for r in rows] == ["Booking Holdings", "Booking Holdings",
+                                                "21st Century Fox", "21st Century Fox"]
+    assert rows[0]["companyKey"] == rows[1]["companyKey"] == "cik:0001075531"
+    assert rows[2]["companyKey"] == rows[3]["companyKey"] == "wiki:21st century fox"

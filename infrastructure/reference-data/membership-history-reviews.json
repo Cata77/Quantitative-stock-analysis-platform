@@ -1,5 +1,5 @@
 {
-  "description": "Reviewed corrections for the historical membership reconstructed from Wikipedia (quant_research.membership_history). symbolChanges: ticker changes of index members that the provider's name-change history (Alpaca, complete only from late 2019) lacks; Wikipedia's change tables use the ticker of the day, so a missing change shows as an anomaly. rejectedSymbolChanges: a provider symbol change that is not a ticker change of the index member and must not be undone. rowCorrections: a change row whose removed side is missing, matched by index, effective date and tickers. companyCountReviews: a period whose company count differs from the index size for a reason the ticker-level reconstruction cannot represent. barReviews: a flag of the bar check (quant_research.membership_bars) on one interval, explained. Add an entry only with evidence from primary, provider or same-row data.",
+  "description": "Reviewed corrections for the historical membership reconstructed from Wikipedia (quant_research.membership_history). symbolChanges: ticker changes of index members that the provider's name-change history (Alpaca, complete only from late 2019) lacks; Wikipedia's change tables use the ticker of the day, so a missing change shows as an anomaly. rejectedSymbolChanges: a provider symbol change that is not a ticker change of the index member and must not be undone. rowCorrections: a change row whose removed side is missing, matched by index, effective date and tickers. companyCountReviews: a period whose company count differs from the index size for a reason the ticker-level reconstruction cannot represent. barReviews: a flag of the bar check (quant_research.membership_bars) on one interval, explained. identityReviews: the issuer CIK of one interval (quant_research.membership_identity), in periods when the ticker passed to another issuer; a period starts on the first session of the new issuer's shares. identityFlagReviews: a flag of the identity check on one interval, explained. Add an entry only with evidence from primary, provider or same-row data.",
   "symbolChanges": [
     {
       "effective": "2016-04-28",
@@ -261,6 +261,1211 @@
       "from": "2019-06-03",
       "flag": "JUMP",
       "evidence": "A real spin-off: Corteva distributed Vylor (VYLR, 1 for 1, Alpaca spin_off ex-date 2026-10-01; the S&P 500 added VYLR that day). Raw and split-adjusted closes agree (a fall of about 84% that day), so most of the value moved to Vylor; CTVA left the index on 2026-10-06.",
+      "reviewed": "2026-12-10"
+    }
+  ],
+  "identityReviews": [
+    {
+      "index": "NASDAQ100",
+      "symbol": "AVGO",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001441634"
+        }
+      ],
+      "evidence": "Avago Technologies Limited until Broadcom Limited became the parent: 'Avago Ordinary Shares were suspended from trading on the NASDAQ prior to the open of trading on February 1, 2016' (Broadcom Limited 8-K12B, 2016-02-02). SEC CIK 1441634: Avago Technologies LTD, filings 2008-08-21..2017-02-14, Form 25 2016-01-29 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "AVGO",
+      "from": "2016-02-01",
+      "periods": [
+        {
+          "from": "2016-02-01",
+          "cik": "0001649338"
+        },
+        {
+          "from": "2018-04-05",
+          "cik": "0001730168"
+        }
+      ],
+      "evidence": "Broadcom Limited until the redomiciliation: 'Broadcom-Singapore's ordinary shares will be suspended from trading on NASDAQ prior to the open of trading on April 5, 2018' (Broadcom Inc. 8-K12B, 2018-04-04). SEC CIK 1649338: Broadcom Pte. Ltd. (formerly Broadcom Ltd, Pavonia Ltd), filings 2015-07-29..2019-02-08, Form 25 2018-04-04 25-NSE. SEC CIK 1730168: Broadcom Inc. (formerly Broadcom Ltd), filings 2018-02-06..2026-12-09, Form 25 2022-09-30 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "BATRA",
+      "from": "2016-04-18",
+      "periods": [
+        {
+          "from": "2016-04-18",
+          "cik": "0001560385"
+        }
+      ],
+      "evidence": "Liberty Braves Group tracking stock, Series A, issued by Liberty Media Corporation: a tracking stock is stock of its issuer, not a company. SEC CIK 1560385: Liberty Media Corp (formerly Liberty Spinco, Inc.), filings 2012-10-19..2026-12-09, Form 25 2016-04-18 25-NSE, 2016-06-17 25-NSE, 2020-06-05 25-NSE, 2023-07-18 25-NSE, 2023-08-03 25-NSE, 2024-09-09 25-NSE, 2025-12-15 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "BATRK",
+      "from": "2016-04-18",
+      "periods": [
+        {
+          "from": "2016-04-18",
+          "cik": "0001560385"
+        }
+      ],
+      "evidence": "Liberty Braves Group tracking stock, Series C, issued by Liberty Media Corporation: a tracking stock is stock of its issuer, not a company. SEC CIK 1560385: Liberty Media Corp (formerly Liberty Spinco, Inc.), filings 2012-10-19..2026-12-09, Form 25 2016-04-18 25-NSE, 2016-06-17 25-NSE, 2020-06-05 25-NSE, 2023-07-18 25-NSE, 2023-08-03 25-NSE, 2024-09-09 25-NSE, 2025-12-15 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "CA",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000356028"
+        }
+      ],
+      "evidence": "CA, Inc. (CA Technologies, formerly Computer Associates), acquired by Broadcom (removal 2018-11-05). SEC CIK 356028: CA, INC. (formerly COMPUTER ASSOCIATES INTERNATIONAL INC), filings 1994-02-08..2018-11-15, Form 25 2018-11-05 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "CELG",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000816284"
+        }
+      ],
+      "evidence": "Celgene Corporation, acquired by Bristol-Myers Squibb (removal 2019-11-21). SEC CIK 816284: CELGENE CORP /DE/, filings 1995-04-28..2020-07-13, Form 25 2019-11-20 25-NSE, 2019-12-02 25.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "ESRX",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001532063"
+        }
+      ],
+      "evidence": "Express Scripts Holding Company (the holding company since 2012-04-02, 8-K12B), acquired by Cigna (Form 25-NSE 2018-12-21); the article's item gives the pre-2012 Express Scripts, Inc. (CIK 885721). SEC CIK 1532063: Express Scripts Holding Co. (formerly Aristotle Holding, Inc.), filings 2011-10-06..2019-07-26, Form 25 2018-12-21 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "FOX",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001308161"
+        },
+        {
+          "from": "2019-03-19",
+          "cik": "0001754301"
+        }
+      ],
+      "evidence": "Twenty-First Century Fox Class B until Fox Corporation took the FOX symbol on 2019-03-19, when 21CF traded its last day as TFCF (S&P 500 change row of 2019-03-19, reviewed symbol change FOX to TFCF, Alpaca trades); 21CF filed Form 25-NSE on 2019-03-20. The Nasdaq-100 list records no change. SEC CIK 1308161: TWENTY-FIRST CENTURY FOX, INC. (formerly NEWS CORP), filings 2004-11-12..2019-04-10, Form 25 2019-03-20 25-NSE. SEC CIK 1754301: Fox Corp (formerly NEW FOX, INC.), filings 2018-10-09..2026-12-09.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "FOXA",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001308161"
+        },
+        {
+          "from": "2019-03-19",
+          "cik": "0001754301"
+        }
+      ],
+      "evidence": "Twenty-First Century Fox Class A until Fox Corporation took the FOXA symbol on 2019-03-19, when 21CF traded its last day as TFCFA (S&P 500 change row of 2019-03-19, reviewed symbol change FOXA to TFCFA, Alpaca trades); 21CF filed Form 25-NSE on 2019-03-20. The Nasdaq-100 list records no change. SEC CIK 1308161: TWENTY-FIRST CENTURY FOX, INC. (formerly NEWS CORP), filings 2004-11-12..2019-04-10, Form 25 2019-03-20 25-NSE. SEC CIK 1754301: Fox Corp (formerly NEW FOX, INC.), filings 2018-10-09..2026-12-09.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "LLTC",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000791907"
+        }
+      ],
+      "evidence": "Linear Technology Corporation, acquired by Analog Devices (removal from the Nasdaq-100 2016-10-19). SEC CIK 791907: LINEAR TECHNOLOGY CORP /CA/, filings 1994-08-05..2018-02-08, Form 25 2017-03-10 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "LMCA",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001560385"
+        }
+      ],
+      "evidence": "Liberty Media Group tracking stock, Series A, issued by Liberty Media Corporation (the 2016-04-15 recapitalization kept the issuer). SEC CIK 1560385: Liberty Media Corp (formerly Liberty Spinco, Inc.), filings 2012-10-19..2026-12-09, Form 25 2016-04-18 25-NSE, 2016-06-17 25-NSE, 2020-06-05 25-NSE, 2023-07-18 25-NSE, 2023-08-03 25-NSE, 2024-09-09 25-NSE, 2025-12-15 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "LMCK",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001560385"
+        }
+      ],
+      "evidence": "Liberty Media Group tracking stock, Series C, issued by Liberty Media Corporation (the 2016-04-15 recapitalization kept the issuer). SEC CIK 1560385: Liberty Media Corp (formerly Liberty Spinco, Inc.), filings 2012-10-19..2026-12-09, Form 25 2016-04-18 25-NSE, 2016-06-17 25-NSE, 2020-06-05 25-NSE, 2023-07-18 25-NSE, 2023-08-03 25-NSE, 2024-09-09 25-NSE, 2025-12-15 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "MRVL",
+      "from": "2020-12-21",
+      "periods": [
+        {
+          "from": "2020-12-21",
+          "cik": "0001058057"
+        },
+        {
+          "from": "2021-04-21",
+          "cik": "0001835632"
+        }
+      ],
+      "evidence": "'As of the open of trading on April 21, 2021, MTI Shares will trade on Nasdaq under the ticker symbol MRVL' (Marvell Technology, Inc. 8-K12B, 2021-04-20); Marvell Technology Group filed Form 15 on 2021-04-21. SEC CIK 1058057: MARVELL TECHNOLOGY GROUP LTD, filings 2000-03-23..2021-05-10. SEC CIK 1835632: Marvell Technology, Inc., filings 2020-12-22..2026-12-03.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "QRTEA",
+      "from": "2018-03-12",
+      "periods": [
+        {
+          "from": "2018-03-12",
+          "cik": "0001355096"
+        }
+      ],
+      "evidence": "Qurate Retail, Inc. Series A (formerly Liberty Interactive's QVC Group tracking stock); EDGAR now names the CIK Old QVC Group, Inc. SEC CIK 1355096: Old QVC Group, Inc. (formerly QVC Group, Inc., Qurate Retail, Inc., Liberty Interactive Corp, LIBERTY MEDIA CORP, Liberty Media Holding CORP), filings 2006-03-15..2026-11-10, Form 25 2006-06-09 25-NSE, 2006-06-12 25-NSE, 2011-09-23 25-NSE, 2012-10-09 25-NSE, 2018-03-09 25-NSE, 2025-05-27 25, 2026-06-08 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "QVCA",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001355096"
+        }
+      ],
+      "evidence": "QVC Group tracking stock of Liberty Interactive Corporation, which was renamed Qurate Retail, Inc. in 2018; EDGAR now names the CIK Old QVC Group, Inc. SEC CIK 1355096: Old QVC Group, Inc. (formerly QVC Group, Inc., Qurate Retail, Inc., Liberty Interactive Corp, LIBERTY MEDIA CORP, Liberty Media Holding CORP), filings 2006-03-15..2026-11-10, Form 25 2006-06-09 25-NSE, 2006-06-12 25-NSE, 2011-09-23 25-NSE, 2012-10-09 25-NSE, 2018-03-09 25-NSE, 2025-05-27 25, 2026-06-08 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "UAL",
+      "from": "2018-12-24",
+      "periods": [
+        {
+          "from": "2018-12-24",
+          "cik": "0000100517"
+        }
+      ],
+      "evidence": "United Airlines Holdings, Inc. (formerly United Continental Holdings, UAL Corp), the listed parent, as in today's S&P 500 list and SEC ticker map; the Wikidata CIK 319687 is the subsidiary United Airlines, Inc., with one Schedule 13G ever filed about it. SEC CIK 100517: United Airlines Holdings, Inc. (formerly United Continental Holdings, Inc., UAL CORP /DE/), filings 1994-02-14..2026-12-04, Form 25 2010-09-30 25, 2018-09-05 25.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "WBD",
+      "from": "2022-12-19",
+      "periods": [
+        {
+          "from": "2022-12-19",
+          "cik": "0001437107"
+        }
+      ],
+      "evidence": "Warner Bros. Discovery, Inc., the Discovery registrant renamed at the WarnerMedia combination. SEC CIK 1437107: Warner Bros. Discovery, Inc. (formerly Discovery, Inc., Discovery Communications, Inc.), filings 2008-06-11..2026-10-16, Form 25 2022-04-08 25-NSE, 2026-10-06 25, 2026-10-06 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "YHOO",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001011006"
+        }
+      ],
+      "evidence": "Yahoo! Inc., renamed Altaba after selling its operating business to Verizon (removal 2017-06-19). SEC CIK 1011006: ALTABA INC. (formerly YAHOO INC), filings 1996-08-14..2026-12-02, Form 25 2019-10-07 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "AA",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000004281"
+        }
+      ],
+      "evidence": "Alcoa Inc., which separated Alcoa Corporation on 2016-11-01 and renamed itself Arconic (AA to ARNC; later Howmet Aerospace). The 'Alcoa' article's item is the spun-off Alcoa Corporation (CIK 1675149, first filing 2016-06-29), not the member. SEC CIK 4281: Howmet Aerospace Inc. (formerly Arconic Inc., ALCOA INC., ALCOA INC, ALUMINUM CO OF AMERICA), filings 1994-02-03..2026-10-29, Form 25 2017-10-02 25-NSE, 2025-12-17 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "ADT",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001546640"
+        }
+      ],
+      "evidence": "The ADT Corporation, acquired by Apollo (Form 25-NSE 2016-05-02, removal 2016-05-03); the article's item is ADT Inc. (CIK 1703056), which Apollo listed in 2018. SEC CIK 1546640: ADT Corp, filings 2012-04-10..2016-06-14, Form 25 2016-05-02 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "APA",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000006769"
+        },
+        {
+          "from": "2021-03-01",
+          "cik": "0001841666"
+        }
+      ],
+      "evidence": "Holding company reorganization: 'On March 1, 2021, Apache completed the holding company reorganization' (APA Corporation 8-K12B, 2021-03-01); Apache filed Forms 15 on 2021-03-19. SEC CIK 6769: APACHE CORP, filings 1994-02-11..2025-01-13, Form 25 2013-09-23 25-NSE, 2014-04-01 25-NSE, 2020-06-08 25, 2021-03-04 25-NSE. SEC CIK 1841666: APA Corp, filings 2021-03-01..2026-11-05.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "APC",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000773910"
+        }
+      ],
+      "evidence": "Anadarko Petroleum Corporation, acquired by Occidental Petroleum (removal 2019-08-09); its Wikidata item has no CIK. SEC CIK 773910: ANADARKO PETROLEUM CORP, filings 1994-02-14..2026-02-05, Form 25 2018-06-07 25-NSE, 2019-08-09 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "AVGO",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001441634"
+        },
+        {
+          "from": "2016-02-01",
+          "cik": "0001649338"
+        },
+        {
+          "from": "2018-04-05",
+          "cik": "0001730168"
+        }
+      ],
+      "evidence": "Avago Technologies until Broadcom Limited became the parent: 'Avago Ordinary Shares were suspended from trading on the NASDAQ prior to the open of trading on February 1, 2016' (8-K12B, 2016-02-02). Broadcom Limited until the redomiciliation: 'Broadcom-Singapore's ordinary shares will be suspended from trading on NASDAQ prior to the open of trading on April 5, 2018' (Broadcom Inc. 8-K12B, 2018-04-04). SEC CIK 1441634: Avago Technologies LTD, filings 2008-08-21..2017-02-14, Form 25 2016-01-29 25-NSE. SEC CIK 1649338: Broadcom Pte. Ltd. (formerly Broadcom Ltd, Pavonia Ltd), filings 2015-07-29..2019-02-08, Form 25 2018-04-04 25-NSE. SEC CIK 1730168: Broadcom Inc. (formerly Broadcom Ltd), filings 2018-02-06..2026-12-09, Form 25 2022-09-30 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "BCR",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000009892"
+        }
+      ],
+      "evidence": "C. R. Bard, Inc., acquired by Becton Dickinson (removal 2018-01-03); EDGAR names it BARD C R INC /NJ/, which a search for 'CR Bard' misses. SEC CIK 9892: BARD C R INC /NJ/, filings 1994-01-19..2018-02-13, Form 25 2017-12-29 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "BG",
+      "from": "2023-03-15",
+      "periods": [
+        {
+          "from": "2023-03-15",
+          "cik": "0001144519"
+        },
+        {
+          "from": "2023-11-01",
+          "cik": "0001996862"
+        }
+      ],
+      "evidence": "Redomestication: 'Prior to the opening of trading on the NYSE on November 1, 2023, the BLTD Shares were suspended from trading, and the Bunge Global Shares were listed and commenced trading on the NYSE under the ticker symbol BG on the same day' (Bunge Global 8-K12G3, 2023-11-01). SEC CIK 1144519: BUNGELTD (formerly BUNGE LTD, Bunge LTD), filings 2001-07-13..2023-12-11, Form 25 2023-11-01 25-NSE. SEC CIK 1996862: Bunge Global SA, filings 2023-11-01..2026-12-04.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "BHI",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000808362"
+        }
+      ],
+      "evidence": "Baker Hughes Incorporated, which became Baker Hughes, a GE company LLC on 2017-07-03 (8-K12B) with Form 25-NSE on 2017-07-05; the article's item is Baker Hughes Company (CIK 1701605), the new parent the S&P listed as BHGE from 2017-07-07. SEC CIK 808362: Baker Hughes Holdings LLC (formerly BAKER HUGHES a GE Co LLC, BAKER HUGHES INC), filings 1994-02-08..2026-11-30, Form 25 2017-07-05 25-NSE, 2021-12-06 25.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "BLK",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001364742"
+        },
+        {
+          "from": "2024-10-01",
+          "cik": "0002012383"
+        }
+      ],
+      "evidence": "Holding company reorganization at the GIP acquisition, effective as of October 1, 2024 (New BlackRock 8-K12B, 2024-10-01); the former parent, now BlackRock Finance, Inc., filed Form 25-NSE on 2024-10-02. SEC CIK 1364742: BlackRock Finance, Inc. (formerly BlackRock Inc., BlackRock, Inc., New BlackRock, Inc.), filings 2006-06-09..2025-04-04, Form 25 2024-09-23 25, 2024-10-02 25-NSE. SEC CIK 2012383: BlackRock, Inc. (formerly BlackRock, Inc., BlackRock Funding, Inc. /DE), filings 2024-02-20..2026-12-09.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "BMS",
+      "from": "2019-06-07",
+      "periods": [
+        {
+          "from": "2019-06-07",
+          "cik": "0000011199"
+        }
+      ],
+      "evidence": "Bemis Company, acquired by Amcor (removal 2019-06-11); EDGAR now names the CIK Amcor Flexibles North America, formerly BEMIS CO INC. SEC CIK 11199: Amcor Flexibles North America, Inc. (formerly BEMIS CO INC), filings 1994-03-24..2026-03-09, Form 25 2019-06-11 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "BRCM",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001054374"
+        }
+      ],
+      "evidence": "Broadcom Corporation, acquired by Avago, which became Broadcom Limited (removal 2016-02-01). SEC CIK 1054374: BROADCOM CORP, filings 1998-02-05..2020-07-06, Form 25 2016-02-01 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "BXLT",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001620546"
+        }
+      ],
+      "evidence": "Baxalta Incorporated, acquired by Shire (removal 2016-06-03). SEC CIK 1620546: Baxalta Inc, filings 2014-12-10..2019-02-07, Form 25 2016-06-03 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "CA",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000356028"
+        }
+      ],
+      "evidence": "CA, Inc. (CA Technologies, formerly Computer Associates), acquired by Broadcom (removal 2018-11-06). SEC CIK 356028: CA, INC. (formerly COMPUTER ASSOCIATES INTERNATIONAL INC), filings 1994-02-08..2018-11-15, Form 25 2018-11-05 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "CAM",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000941548"
+        }
+      ],
+      "evidence": "Cameron International Corporation (formerly Cooper Cameron), acquired by Schlumberger (Form 25-NSE 2016-04-04, the removal date); the Wikidata CIK 1281057 is another registrant with filings only in 2004-2005. SEC CIK 941548: CAMERON INTERNATIONAL CORP (formerly COOPER CAMERON CORP), filings 1995-08-10..2016-04-14, Form 25 2016-04-04 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "CBS",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000813828"
+        }
+      ],
+      "evidence": "CBS Corporation, renamed ViacomCBS at the 2019-12-04 merger and Paramount Global in 2022: one registrant until Paramount Skydance (CIK 2041610) became the issuer on 2025-08-07, the date of this CIK's Form 25-NSE. The chain from today's PSKY carried the newer CIK back to 2016. SEC CIK 813828: Paramount Global (formerly ViacomCBS Inc., CBS CORP, VIACOM INC), filings 1994-01-07..2026-07-31, Form 25 2010-12-21 25-NSE, 2012-03-28 25-NSE, 2016-01-19 25-NSE, 2019-12-04 25, 2024-03-28 25-NSE, 2025-08-07 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "CDAY",
+      "from": "2021-09-20",
+      "periods": [
+        {
+          "from": "2021-09-20",
+          "cik": "0001725057"
+        }
+      ],
+      "evidence": "Ceridian HCM Holding Inc., renamed Dayforce, Inc. with the symbol change CDAY to DAY on 2024-02-01: one CIK under both names. SEC CIK 1725057: Dayforce, Inc. (formerly Ceridian HCM Holding Inc.), filings 2018-01-12..2026-05-15, Form 25 2026-02-04 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "CELG",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000816284"
+        }
+      ],
+      "evidence": "Celgene Corporation, acquired by Bristol-Myers Squibb (removal 2019-11-21). SEC CIK 816284: CELGENE CORP /DE/, filings 1995-04-28..2020-07-13, Form 25 2019-11-20 25-NSE, 2019-12-02 25.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "CI",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000701221"
+        },
+        {
+          "from": "2018-12-21",
+          "cik": "0001739940"
+        }
+      ],
+      "evidence": "'New Cigna common stock will commence trading on the NYSE on December 21, 2018 under the symbol CI' (8-K12B, 2018-12-20); the former Cigna, now Cigna Holding Co, filed Form 25-NSE on 2018-12-21. SEC CIK 701221: Cigna Holding Co (formerly CIGNA CORP), filings 1994-01-04..2019-07-26, Form 25 2018-12-21 25-NSE. SEC CIK 1739940: Cigna Group (formerly Cigna Corp, Halfmoon Parent, Inc.), filings 2018-05-16..2026-12-07.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "CPGX",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001629995"
+        }
+      ],
+      "evidence": "Columbia Pipeline Group, Inc., acquired by TransCanada (removal 2016-07-05); the interval's article link is a section of TC Energy's article, whose item is the acquirer. SEC CIK 1629995: Columbia Pipeline Group, Inc., filings 2015-02-06..2017-02-27, Form 25 2016-07-01 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "CSRA",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001646383"
+        }
+      ],
+      "evidence": "CSRA Inc., acquired by General Dynamics (removal 2018-04-04). SEC CIK 1646383: CSRA Inc. (formerly Computer Sciences Government Services Inc.), filings 2015-07-10..2018-05-10, Form 25 2018-04-04 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "CVC",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001053112"
+        }
+      ],
+      "evidence": "Cablevision Systems Corporation, acquired by Altice (removal 2016-06-22). SEC CIK 1053112: CABLEVISION SYSTEMS CORP /NY (formerly CABLEVISIONS SYSTEM CORP /NY, CSC PARENT CORP), filings 1998-01-20..2016-07-06, Form 25 2016-06-21 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "DAY",
+      "from": "2024-02-01",
+      "periods": [
+        {
+          "from": "2024-02-01",
+          "cik": "0001725057"
+        }
+      ],
+      "evidence": "Dayforce, Inc. (formerly Ceridian HCM Holding), taken private (removal 2026-02-09). SEC CIK 1725057: Dayforce, Inc. (formerly Ceridian HCM Holding Inc.), filings 2018-01-12..2026-05-15, Form 25 2026-02-04 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "DD",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000030554"
+        }
+      ],
+      "evidence": "E. I. du Pont de Nemours and Company (now EIDP, Inc.), a DowDuPont subsidiary from 2017-09-01, the date of its Form 25-NSE and of the removal; the article's item is DuPont de Nemours, Inc. (CIK 1666700, formerly DowDuPont). SEC CIK 30554: EIDP, Inc. (formerly DUPONT E I DE NEMOURS & CO), filings 1994-01-06..2026-11-12, Form 25 2017-09-01 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "DIS",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001001039"
+        },
+        {
+          "from": "2019-03-20",
+          "cik": "0001744489"
+        }
+      ],
+      "evidence": "On the 21st Century Fox merger effective date, March 20, 2019, TWDC Holdco 613 Corp. became The Walt Disney Company (8-K12B, 2019-03-20); the former parent, now TWDC Enterprises 18 Corp., filed Form 25-NSE that day. SEC CIK 1001039: TWDC Enterprises 18 Corp. (formerly WALT DISNEY CO/, DC HOLDCO INC), filings 1995-09-20..2026-02-12, Form 25 2019-03-20 25-NSE. SEC CIK 1744489: Walt Disney Co (formerly TWDC Holdco 613 Corp, TWDC Holdco 613 Corp.), filings 2018-06-25..2026-12-08.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "DNB",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001115222"
+        }
+      ],
+      "evidence": "The Dun & Bradstreet Corporation, removed from the S&P 500 on 2017-04-05 and a registrant afterwards. SEC CIK 1115222: DUN & BRADSTREET CORP/NW (formerly NEW D&B CORP), filings 2000-06-27..2024-02-09, Form 25 2019-02-08 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "DOW",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000029915"
+        }
+      ],
+      "evidence": "The Dow Chemical Company, which became a subsidiary of DowDuPont on 2017-09-01, the removal date, and kept filing as a subsidiary. SEC CIK 29915: DOW CHEMICAL CO /DE/, filings 1994-05-16..2026-12-07, Form 25 2007-01-19 25, 2012-07-26 25, 2013-08-15 25-NSE, 2017-09-01 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "EMC",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000790070"
+        }
+      ],
+      "evidence": "EMC Corporation, acquired by Dell (removal 2016-09-08); the name search also returns EMCOR and EMCORE, other companies. SEC CIK 790070: EMC CORP, filings 1994-02-14..2026-09-11, Form 25 2016-09-07 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "ESRX",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001532063"
+        }
+      ],
+      "evidence": "Express Scripts Holding Company (the holding company since 2012-04-02, 8-K12B), acquired by Cigna (Form 25-NSE 2018-12-21); the article's item gives the pre-2012 Express Scripts, Inc. (CIK 885721), whose filings stop in 2018 as a subsidiary. SEC CIK 1532063: Express Scripts Holding Co. (formerly Aristotle Holding, Inc.), filings 2011-10-06..2019-07-26, Form 25 2018-12-21 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "EVHC",
+      "from": "2016-12-02",
+      "periods": [
+        {
+          "from": "2016-12-02",
+          "cik": "0001678531"
+        }
+      ],
+      "evidence": "Envision Healthcare Corporation, formed by the AmSurg merger in December 2016, taken private by KKR (removal 2018-10-11). SEC CIK 1678531: Envision Healthcare Corp (formerly New Amethyst Corp.), filings 2016-08-04..2019-02-14, Form 25 2017-07-05 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "FTI",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001135152"
+        },
+        {
+          "from": "2017-01-17",
+          "cik": "0001681459"
+        }
+      ],
+      "evidence": "FMC Technologies until its combination with Technip into TechnipFMC plc; FMC Technologies' Form 25-NSE is dated 2017-01-17, the first NYSE session of TechnipFMC under FTI. SEC CIK 1135152: FMC TECHNOLOGIES INC, filings 2001-02-20..2017-02-14, Form 25 2017-01-17 25-NSE. SEC CIK 1681459: TechnipFMC plc (formerly TechnipFMC Ltd), filings 2016-08-10..2026-11-23.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "FTR",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000020520"
+        }
+      ],
+      "evidence": "Frontier Communications Corporation (removal 2017-03-20); the same CIK files today as Frontier Communications Parent. SEC CIK 20520: Frontier Communications Parent, Inc. (formerly FRONTIER COMMUNICATIONS CORP, CITIZENS COMMUNICATIONS CO, CITIZENS UTILITIES CO), filings 1994-01-05..2026-02-12, Form 25 2004-08-25 25, 2011-12-15 25, 2018-06-29 25-NSE, 2020-04-29 25-NSE, 2026-01-20 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "GGP",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001496048"
+        }
+      ],
+      "evidence": "GGP Inc. (General Growth Properties after its 2010 reorganization), acquired by Brookfield Property Partners (removal 2018-08-28); EDGAR now names the CIK Brookfield Property REIT. SEC CIK 1496048: Brookfield Property REIT Inc. (formerly GGP Inc., General Growth Properties, Inc., New GGP, Inc.), filings 2010-07-15..2021-08-30, Form 25 2018-08-28 25-NSE, 2021-07-26 25-NSE, 2021-08-18 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "GMCR",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000909954"
+        }
+      ],
+      "evidence": "Keurig Green Mountain, Inc. (formerly Green Mountain Coffee Roasters), taken private by JAB (removal 2016-03-07). SEC CIK 909954: KEURIG GREEN MOUNTAIN, INC. (formerly GREEN MOUNTAIN COFFEE ROASTERS INC, GREEN MOUNTAIN COFFEE INC), filings 1996-05-28..2016-04-11, Form 25 2016-03-03 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "GME",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001326380"
+        }
+      ],
+      "evidence": "GameStop Corp. (removal 2016-04-25); the Wikidata CIK 1360557 is GameStop, Inc., with a single filing in 2006. SEC CIK 1326380: GameStop Corp. (formerly GSC Holdings Corp.), filings 2005-05-23..2026-12-08, Form 25 2014-10-29 25, 2026-10-30 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "HAR",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000800459"
+        }
+      ],
+      "evidence": "Harman International Industries, acquired by Samsung (removal 2017-03-16). SEC CIK 800459: HARMAN INTERNATIONAL INDUSTRIES INC /DE/, filings 1994-02-11..2017-03-31, Form 25 2017-03-13 25-NSE, 2017-03-20 25.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "HFC",
+      "from": "2018-06-18",
+      "periods": [
+        {
+          "from": "2018-06-18",
+          "cik": "0000048039"
+        }
+      ],
+      "evidence": "HollyFrontier Corporation (removal 2021-06-04); HF Sinclair (CIK 1915657, the article's item) became its parent only on 2022-03-14. SEC CIK 48039: HollyFrontier Corp (formerly HOLLY CORP), filings 1994-02-16..2023-02-13, Form 25 2022-03-15 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "HOT",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000316206"
+        }
+      ],
+      "evidence": "Starwood Hotels & Resorts Worldwide, acquired by Marriott (removal 2016-09-22). SEC CIK 316206: STARWOOD HOTELS & RESORTS WORLDWIDE, LLC (formerly STARWOOD HOTEL & RESORTS WORLDWIDE, INC, STARWOOD HOTEL & RESORTS WORLDWIDE INC, STARWOOD LODGING CORP, HOTEL INVESTORS CORP), filings 1994-05-17..2017-06-23, Form 25 2016-09-23 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "JCI",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000053669"
+        },
+        {
+          "from": "2016-09-06",
+          "cik": "0000833444"
+        }
+      ],
+      "evidence": "Johnson Controls, Inc. until its merger with Tyco International plc, which took the name Johnson Controls International plc and the JCI listing; Johnson Controls, Inc. filed Form 25-NSE on 2016-09-06, the day TYC left the index. Without the split JCI and TYC shared one CIK before that day. SEC CIK 53669: JOHNSON CONTROLS INC, filings 1994-02-14..2017-02-13, Form 25 2012-04-04 25-NSE, 2016-09-06 25-NSE. SEC CIK 833444: Johnson Controls International plc (formerly TYCO INTERNATIONAL plc, TYCO INTERNATIONAL LTD, TYCO INTERNATIONAL LTD /BER/, ADT LIMITED), filings 1995-02-09..2026-12-09, Form 25 2014-11-17 25-NSE, 2017-01-04 25, 2017-04-03 25-NSE, 2017-07-17 25-NSE, 2017-11-03 25-NSE, 2018-01-16 25-NSE, 2020-03-30 25-NSE, 2020-12-04 25-NSE, 2021-03-02 25-NSE, 2021-09-01 25-NSE, 2023-01-17 25-NSE, 2023-09-15 25-NSE, 2024-07-02 25-NSE, 2025-02-25 25-NSE, 2026-02-17 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "K",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000055067"
+        }
+      ],
+      "evidence": "Kellogg Company, renamed Kellanova in 2023, acquired by Mars (removal 2025-12-11). SEC CIK 55067: KELLANOVA (formerly KELLOGG CO), filings 1994-02-14..2026-02-17, Form 25 2021-05-24 25-NSE, 2022-11-17 25-NSE, 2024-05-17 25-NSE, 2025-03-10 25-NSE, 2025-12-11 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "KVUE",
+      "from": "2023-08-25",
+      "periods": [
+        {
+          "from": "2023-08-25",
+          "cik": "0001944048"
+        }
+      ],
+      "evidence": "Kenvue Inc., separated from Johnson & Johnson in 2023 (removal 2026-10-30). SEC CIK 1944048: Kenvue Inc. (formerly JNTL, Inc.), filings 2022-08-30..2026-11-12, Form 25 2026-11-02 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "LLTC",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000791907"
+        }
+      ],
+      "evidence": "Linear Technology Corporation, acquired by Analog Devices (removal 2017-03-13). SEC CIK 791907: LINEAR TECHNOLOGY CORP /CA/, filings 1994-08-05..2018-02-08, Form 25 2017-03-10 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "MBC",
+      "from": "2022-12-15",
+      "periods": [
+        {
+          "from": "2022-12-15",
+          "cik": "0001941365"
+        }
+      ],
+      "evidence": "MasterBrand, Inc., spun off by Fortune Brands and held from its distribution on 2022-12-15 until 2022-12-19; the interval's article link is Fortune Brands' (CIK 1519751), which made MBC and FBHS one CIK. EDGAR entity search 'MasterBrand'. SEC CIK 1941365: MasterBrand, Inc., filings 2022-08-17..2026-12-03.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "MJN",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001452575"
+        }
+      ],
+      "evidence": "Mead Johnson Nutrition Company, acquired by Reckitt Benckiser (removal 2017-06-19). SEC CIK 1452575: Mead Johnson Nutrition Co, filings 2008-12-19..2018-02-14, Form 25 2017-06-15 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "MNK",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001567892"
+        }
+      ],
+      "evidence": "Mallinckrodt plc (removal 2017-07-26); EDGAR now names the CIK Keenova Therapeutics plc, formerly Mallinckrodt plc. SEC CIK 1567892: Keenova Therapeutics plc (formerly Mallinckrodt plc), filings 2013-02-01..2026-12-08, Form 25 2020-10-13 25-NSE, 2023-09-06 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "MON",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001110783"
+        }
+      ],
+      "evidence": "Monsanto Company, acquired by Bayer (removal 2018-06-07). SEC CIK 1110783: MONSANTO CO /NEW/, filings 2000-05-12..2018-06-18, Form 25 2018-06-07 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "MYL",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001623613"
+        }
+      ],
+      "evidence": "Mylan N.V. (now Mylan II B.V.) until it combined with Upjohn into Viatris (Form 25-NSE 2020-11-16, the last day of the interval being 2020-11-16); Viatris Inc. (CIK 1792044) registered in 2019 and the chain from VTRS carried its CIK back. SEC CIK 1623613: Mylan II B.V. (formerly Mylan N.V., New Moon B.V.), filings 2014-11-05..2026-06-15, Form 25 2020-11-16 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "PARA",
+      "from": "2022-02-17",
+      "periods": [
+        {
+          "from": "2022-02-17",
+          "cik": "0000813828"
+        }
+      ],
+      "evidence": "Paramount Global, the former CBS Corporation and ViacomCBS, until Paramount Skydance became the issuer on 2025-08-07 (this CIK's Form 25-NSE that day, the end of the interval). SEC CIK 813828: Paramount Global (formerly ViacomCBS Inc., CBS CORP, VIACOM INC), filings 1994-01-07..2026-07-31, Form 25 2010-12-21 25-NSE, 2012-03-28 25-NSE, 2016-01-19 25-NSE, 2019-12-04 25, 2024-03-28 25-NSE, 2025-08-07 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "PCL",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000849213"
+        }
+      ],
+      "evidence": "Plum Creek Timber Company, merged into Weyerhaeuser (removal 2016-02-22); not its operating partnership Plum Creek Timberlands. SEC CIK 849213: PLUM CREEK TIMBER CO INC (formerly PLUM CREEK TIMBER CO L P), filings 1994-03-14..2016-03-04, Form 25 2006-12-29 25, 2016-02-22 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "PX",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000884905"
+        }
+      ],
+      "evidence": "Praxair, Inc. (now Linde Inc.), a subsidiary of Linde plc from the 2018 combination (Form 25-NSE 2018-10-31, the removal date); Linde plc (CIK 1707925) is the LIN member from that day. SEC CIK 884905: LINDE INC (formerly PRAXAIR INC), filings 1995-02-14..2026-05-05, Form 25 2018-10-31 25-NSE, 2018-11-01 25.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "RIG",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001451505"
+        }
+      ],
+      "evidence": "Transocean Ltd., the Swiss parent since its 2008 redomestication (8-K12B 2008-12-19); the Wikidata CIK 1083269 is the subsidiary Transocean International Ltd. SEC CIK 1451505: Transocean Ltd., filings 2008-12-19..2026-12-08, Form 25 2023-01-30 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "SCG",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000754737"
+        }
+      ],
+      "evidence": "SCANA Corporation, acquired by Dominion Energy (removal 2019-01-02). SEC CIK 754737: SCANA CORP, filings 1994-01-13..2019-03-01, Form 25 2015-02-03 25-NSE, 2019-01-02 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "SE",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001373835"
+        }
+      ],
+      "evidence": "Spectra Energy Corp, acquired by Enbridge (removal 2017-02-28); not its partnership Spectra Energy Partners. SEC CIK 1373835: Spectra Energy Corp. (formerly Gas SpinCo, Inc.), filings 2006-09-07..2018-02-14, Form 25 2017-02-27 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "SPLS",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000791519"
+        }
+      ],
+      "evidence": "Staples, Inc., taken private by Sycamore Partners (removal 2017-09-18). SEC CIK 791519: STAPLES INC, filings 1994-10-07..2021-11-08, Form 25 2017-09-12 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "STJ",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000203077"
+        }
+      ],
+      "evidence": "St. Jude Medical, Inc., acquired by Abbott (removal 2017-01-05); EDGAR now names the CIK St Jude Medical, LLC. SEC CIK 203077: ST JUDE MEDICAL, LLC (formerly ST JUDE MEDICAL INC), filings 1994-01-04..2017-03-07, Form 25 2017-01-04 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "TSS",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000721683"
+        }
+      ],
+      "evidence": "Total System Services, Inc. (TSYS), acquired by Global Payments (removal 2019-09-23). SEC CIK 721683: TOTAL SYSTEM SERVICES INC, filings 1995-03-10..2019-09-30, Form 25 2019-09-18 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "TWC",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001377013"
+        }
+      ],
+      "evidence": "Time Warner Cable Inc., acquired by Charter (removal 2016-05-18); EDGAR now names the CIK Spectrum Management Holding Company, LLC, formerly TIME WARNER CABLE INC. SEC CIK 1377013: SPECTRUM MANAGEMENT HOLDING COMPANY, LLC (formerly TIME WARNER CABLE INC.), filings 2006-10-18..2026-08-21, Form 25 2016-05-18 25-NSE, 2016-07-15 25.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "TWTR",
+      "from": "2018-06-07",
+      "periods": [
+        {
+          "from": "2018-06-07",
+          "cik": "0001418091"
+        }
+      ],
+      "evidence": "Twitter, Inc., taken private (removal 2022-11-01). SEC CIK 1418091: TWITTER, INC. (formerly Twitter Inc), filings 2007-11-30..2022-12-02, Form 25 2022-10-28 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "TYC",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000833444"
+        }
+      ],
+      "evidence": "Tyco International plc, the legal acquirer in the September 2016 merger with Johnson Controls, Inc., renamed Johnson Controls International plc; EDGAR former names TYCO INTERNATIONAL plc and LTD. SEC CIK 833444: Johnson Controls International plc (formerly TYCO INTERNATIONAL plc, TYCO INTERNATIONAL LTD, TYCO INTERNATIONAL LTD /BER/, ADT LIMITED), filings 1995-02-09..2026-12-09, Form 25 2014-11-17 25-NSE, 2017-01-04 25, 2017-04-03 25-NSE, 2017-07-17 25-NSE, 2017-11-03 25-NSE, 2018-01-16 25-NSE, 2020-03-30 25-NSE, 2020-12-04 25-NSE, 2021-03-02 25-NSE, 2021-09-01 25-NSE, 2023-01-17 25-NSE, 2023-09-15 25-NSE, 2024-07-02 25-NSE, 2025-02-25 25-NSE, 2026-02-17 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "VIAC",
+      "from": "2019-12-05",
+      "periods": [
+        {
+          "from": "2019-12-05",
+          "cik": "0000813828"
+        }
+      ],
+      "evidence": "ViacomCBS Inc., the former CBS Corporation (renamed Paramount Global in 2022); same registrant as the CBS and PARA intervals. SEC CIK 813828: Paramount Global (formerly ViacomCBS Inc., CBS CORP, VIACOM INC), filings 1994-01-07..2026-07-31, Form 25 2010-12-21 25-NSE, 2012-03-28 25-NSE, 2016-01-19 25-NSE, 2019-12-04 25, 2024-03-28 25-NSE, 2025-08-07 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "WBD",
+      "from": "2022-04-11",
+      "periods": [
+        {
+          "from": "2022-04-11",
+          "cik": "0001437107"
+        }
+      ],
+      "evidence": "Warner Bros. Discovery, Inc., the Discovery registrant renamed at the WarnerMedia combination. SEC CIK 1437107: Warner Bros. Discovery, Inc. (formerly Discovery, Inc., Discovery Communications, Inc.), filings 2008-06-11..2026-10-16, Form 25 2022-04-08 25-NSE, 2026-10-06 25, 2026-10-06 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "WRK",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001636023"
+        },
+        {
+          "from": "2018-11-05",
+          "cik": "0001732845"
+        }
+      ],
+      "evidence": "Holding company reorganization with the KapStone acquisition: mergers effective November 2, 2018, and 'WRKCo common stock ... will be suspended from trading on the NYSE prior to the open of trading on November 5, 2018' (new WestRock 8-K12B, 2018-11-07). The new WestRock filed Form 25-NSE on 2024-07-08, when Smurfit Westrock became the issuer; the chain from SW had carried CIK 2005951 back. SEC CIK 1636023: WRKCo Inc. (formerly WestRock Co, Rome-Milan Holdings, Inc.), filings 2015-03-10..2026-11-20, Form 25 2018-11-05 25-NSE. SEC CIK 1732845: WestRock Co (formerly Whiskey Holdco, Inc.), filings 2018-03-28..2026-11-20, Form 25 2024-07-08 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "WYN",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001361658"
+        }
+      ],
+      "evidence": "Wyndham Worldwide Corporation, renamed Wyndham Destinations when it spun off Wyndham Hotels on 2018-06-01 (removal 2018-05-31); now Travel + Leisure Co. SEC CIK 1361658: Travel & Leisure Co. (formerly Travel & Leisure Co., Wyndham Destinations, Inc., WYNDHAM WORLDWIDE CORP), filings 2006-05-11..2026-12-04.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "XEC",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001168054"
+        }
+      ],
+      "evidence": "Cimarex Energy Co. (removal 2020-03-03), later merged with Cabot into Coterra. SEC CIK 1168054: CIMAREX ENERGY CO (formerly HELMERICH & PAYNE EXPLORATION & PRODUCTION CO), filings 2002-02-25..2021-10-12, Form 25 2021-10-01 25-NSE.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "XL",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000875159"
+        }
+      ],
+      "evidence": "XL Group Ltd, acquired by AXA (removal 2018-09-14); not Destination XL Group. SEC CIK 875159: XL GROUP LTD (formerly XL GROUP PLC, XL CAPITAL LTD, EXEL LTD), filings 1996-02-13..2019-02-13, Form 25 2010-07-01 25-NSE, 2016-07-25 25-NSE, 2018-09-12 25-NSE, 2018-09-24 25.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "XOM",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000034088"
+        },
+        {
+          "from": "2026-07-02",
+          "cik": "0002115436"
+        }
+      ],
+      "evidence": "Redomiciliation merger effective July 1, 2026: 'on July 2, 2026, shares of ExxonMobil Holdings Corporation Common Stock will commence trading under the current ExxonMobil ticker symbol XOM' (8-K12B, 2026-07-01); Exxon Mobil Corporation filed Form 25-NSE on 2026-07-02. SEC CIK 34088: EXXON MOBIL CORP (formerly EXXON CORP), filings 1994-03-04..2026-10-27, Form 25 2024-06-26 25-NSE, 2026-07-02 25-NSE. SEC CIK 2115436: ExxonMobil Holdings Corp, filings 2026-07-01..2026-11-30.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "XRX",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0000108772"
+        },
+        {
+          "from": "2019-08-01",
+          "cik": "0001770450"
+        }
+      ],
+      "evidence": "Holding company reorganization: 'On August 1, 2019, Xerox shares are expected to commence trading on NYSE under the symbol XRX' (Xerox Holdings 8-K12B, 2019-07-31); Xerox Corp filed Form 25 on 2019-07-31. SEC CIK 108772: XEROX CORP, filings 1994-02-11..2026-11-13, Form 25 2019-07-31 25, 2019-08-01 25-NSE. SEC CIK 1770450: Xerox Holdings Corp, filings 2019-03-15..2026-11-27, Form 25 2021-09-20 25.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "YHOO",
+      "from": "2016-01-01",
+      "periods": [
+        {
+          "from": "2016-01-01",
+          "cik": "0001011006"
+        }
+      ],
+      "evidence": "Yahoo! Inc., renamed Altaba after selling its operating business to Verizon (removal 2017-06-19). SEC CIK 1011006: ALTABA INC. (formerly YAHOO INC), filings 1996-08-14..2026-12-02, Form 25 2019-10-07 25-NSE.",
+      "reviewed": "2026-12-10"
+    }
+  ],
+  "identityFlagReviews": [
+    {
+      "index": "SP500",
+      "symbol": "FRC",
+      "from": "2019-01-02",
+      "flag": "PERIODIC_GAP",
+      "evidence": "First Republic Bank had no holding company: a bank files its Exchange Act reports with its banking regulator (section 12(i)), here the FDIC, not on EDGAR. EDGAR's CIK 1132979 holds only Schedules 13G about it since 2018.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "PSKY",
+      "from": "2025-08-07",
+      "flag": "NO_OWNERSHIP_REPORTS",
+      "evidence": "The registrant is the issuer, not a subsidiary: SEC's ticker map and the registrant's own record list CIK 2041610 for SKYD (NYSE), the symbol PSKY took on 2026-10-06, with periodic reports since 2025-05-14. The only ownership report about it is a Schedule 13D/A of 2026-10-08; Paramount Skydance is a controlled company with few holders above 5%.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "NASDAQ100",
+      "symbol": "ARM",
+      "from": "2024-06-24",
+      "flag": "NO_OWNERSHIP_REPORTS",
+      "evidence": "The registrant is the issuer: SEC's ticker map lists CIK 1973239 (ARM HOLDINGS PLC /UK) for ARM on Nasdaq, with 6-K and 20-F reports since 2023-11. The only ownership report about it is a Schedule 13G of 2024-02-14; Arm is majority-owned by SoftBank Group and its listed float is a minority of the shares.",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "index": "SP500",
+      "symbol": "SBNY",
+      "from": "2021-12-20",
+      "flag": "PERIODIC_GAP",
+      "evidence": "Signature Bank had no holding company: a bank files its Exchange Act reports with its banking regulator (section 12(i)), here the FDIC, not on EDGAR. EDGAR's CIK 1288784 holds only Schedules 13G/13D about it since 2018.",
       "reviewed": "2026-12-10"
     }
   ]

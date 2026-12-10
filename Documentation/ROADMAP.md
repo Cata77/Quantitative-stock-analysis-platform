@@ -184,7 +184,7 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
   `infrastructure/reference-data/membership-history-reviews.json`.
   Verificarea cu barele Alpaca (2026-12-10, `quant_research.membership_bars`,
   [dovezi](evidence/p4/README.md#verificarea-intervalelor-cu-barele-alpaca-2026-12-10)) a fost făcută
-  pe toate cele 995 de intervale. Fiecare are tranzacții sub tickerul zilei de la început până la
+  pe toate cele 995 de intervale (998 după împărțirile de mai jos). Fiecare are tranzacții sub tickerul zilei de la început până la
   sfârșit, după 22 de schimbări de simbol revizuite (lipsă la Alpaca înainte de 2019-10) și 3
   corecturi de rând. Au rămas 3 salturi de preț, toate revizuite. Constatări pentru prețurile
   istorice:
@@ -192,10 +192,18 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
   - unele spin-off-uri sunt înregistrate ca reverse split, deci ajustarea furnizorului trebuie
     verificată.
 
-  Rămân:
-  - CIK/CUSIP pentru foștii membri, cu identitate pe interval pentru tickerele refolosite (FOXA/FOX
-    pe Nasdaq la 2019-03-19);
-  - importul, care cere o migrare nouă pentru `import_mode`.
+  Legarea de emitenți (2026-12-10, `quant_research.membership_identity`,
+  [dovezi](evidence/p4/README.md#legarea-intervalelor-de-emitenți-cik-și-cusip-2026-12-10)) dă
+  fiecărui interval CIK-ul emitentului, din lista S&P, harta SEC, Wikidata, lanțurile de schimbări
+  de simbol și 85 de revizuiri. Toate cele 998 de intervale au CIK. 15 intervale sunt împărțite unde
+  tickerul a trecut la alt emitent: reorganizări de holding (CI, DIS, XRX, APA, BG, BLK, XOM, MRVL,
+  WRK, AVGO), fuziuni (FTI, JCI) și FOXA/FOX pe Nasdaq. Nu rămân semnalări neexplicate. Numărul de
+  companii pe CIK e explicat peste tot. CUSIP-ul vine de pe coperta rapoartelor Schedule 13G/13D
+  (un singur CUSIP pentru 728 din 794 de perioade S&P și 191 din 220 Nasdaq; restul păstrează
+  linia de timp observată: CUSIP schimbat, mai multe clase, fără coperte).
+
+  Rămâne importul, care cere o migrare nouă pentru `import_mode` și un loc pentru perioadele de
+  identitate.
 - [ ] Pilot de 3–5 ani pentru verificarea fluxului, apoi istoricul disponibil din 2016
   (aproximativ 10 ani) pentru evaluare, condiționat de date verificabile. Pilotul nu aprobă modelul.
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an

@@ -161,6 +161,16 @@ literal (`fetch`, `check`). Cere tranzacții de la început până la sfârșit,
 semnalările se explică prin revizuiri (`barReviews`). Subcomanda `verify-changes` reverifică pe
 barele brute schimbările de simbol revizuite. Barele fără tranzacții sunt ignorate: Alpaca le emite
 după delistare.
+`quant_research.membership_identity` leagă fiecare interval de emitentul lui, prin CIK-ul SEC
+(`fetch`, `build`, `covers`). Candidații vin din lista S&P 500 curentă, din harta SEC a tickerelor,
+din Wikidata (P5531, CC0), prin lanțurile de schimbări de simbol și din revizuiri
+(`identityReviews`, care pot împărți un interval când tickerul trece la alt emitent). CIK-ul ales
+trebuie să se potrivească istoricului de filinguri SEC: înregistrat înainte de început, cu rapoarte
+periodice și cu rapoarte Schedule 13G/13D despre el. Semnalările rămase se explică prin
+`identityFlagReviews`. Numărul de companii se recalculează pe CIK. `covers` citește CUSIP-ul de pe
+coperta rapoartelor Schedule 13G/13D din perioadă, validat prin cifra de control. Comanda nu scrie
+în baza de date
+([dovezi](evidence/p4/README.md#legarea-intervalelor-de-emitenți-cik-și-cusip-2026-12-10)).
 
 Datele locale și fixture-urile sintetice nu acoperă încă acest istoric.
 Rapoartele de diagnostic nu aprobă modelul; starea rămâne

@@ -178,7 +178,8 @@ $py = ".\research-engine\.venv\Scripts\python.exe"
 Pentru aceleași revizii, `fetch --revisions <manifest.json>` le descarcă din nou exact pe acelea.
 Cifrele de mai jos sunt cele de după verificarea cu barele Alpaca (secțiunea următoare). Raportul
 (`build/validation.json`) are SHA-256 `8f41eda1…6ba2`, iar fișierul de revizuiri folosit are
-`6cd1cd75…990d`.
+`6cd1cd75…990d`. Fișierul a primit apoi secțiunile de identitate (vezi legarea de emitenți);
+secțiunile citite de reconstituire nu s-au schimbat.
 
 ### Surse
 
@@ -235,7 +236,7 @@ din prima și din ultima ei zi:
 | | S&P 500 | Nasdaq-100 |
 |---|---|---|
 | Rânduri de schimbare | 416 | 228 |
-| Intervale de membru (din 2016-01-01) | 780 (770 de simboluri) | 215 (204 simboluri) |
+| Intervale de membru (din 2016-01-01) | 782 (770 de simboluri) | 216 (204 simboluri) |
 | Membri curenți cu identificator | 503/503 (CIK) | 101/101 (ISIN) |
 | Anomalii | 0 | 0 |
 | Instantaneul 2026-08-27 | 503 = 503, identic | 102 = 102, identic |
@@ -308,10 +309,9 @@ Schimbări aplicate verificate fără corectură:
   Instantaneele Nasdaq-100 vin din API-ul oficial Nasdaq.
 - **Nu există încă instantanee lunare** în baza de date: numai cele din 0827 și 0926. Primul
   instantaneu lunar vine din publicarea din decembrie.
-- **Urmează legarea foștilor membri de CIK/CUSIP.** 266 de intervale S&P și 108 Nasdaq-100 au
-  numai articolul Wikipedia sau tickerul. Tickerele cu mai multe companii (CZR, DOW, Q, SNDK) cer
-  identitatea pe interval, nu pe simbol. Un model numai cu tickere nu poate ține doi membri cu
-  același simbol în aceeași zi, ca CB în ianuarie 2016.
+- **Legarea foștilor membri de CIK/CUSIP** este făcută în secțiunea
+  [Legarea intervalelor de emitenți](#legarea-intervalelor-de-emitenți-cik-și-cusip-2026-12-10):
+  fiecare interval are CIK-ul emitentului, pe perioade când tickerul a trecut la alt emitent.
 - **Importul în baza de date cere o migrare nouă.** `import_mode` permite azi numai
   `CURRENT_SNAPSHOT_FORWARD`, `CURRENT_CONSTITUENTS_BACKTEST` și `ETF_HOLDINGS_PROXY`. Datele
   derivate din Wikipedia păstrează atribuirea și licența CC BY-SA 4.0.
@@ -337,7 +337,8 @@ Calendarul sesiunilor este dat de barele SPY.
 
 `fetch --update` descarcă numai tickerele pe care fișierul existent nu le acoperă. Cele 818 tickere
 au 1.457.444 de bare (`alpaca-bars-20261210.json.gz`, SHA-256 `9f9b5536…6ff159` după ultima
-completare). Raportul `bars-check.json` are `8fd3cd97…344d`.
+completare). Raportul `bars-check.json` are `06b8c184…aa17` după împărțirea intervalelor din
+secțiunea despre CIK (`8fd3cd97…344d` înainte).
 
 ### Ce a găsit
 
@@ -356,8 +357,8 @@ WTW în loc de WLTW în tabelul Nasdaq-100.
 
 | | Valoare |
 |---|---|
-| Intervale verificate | 995 |
-| Fără semnalări | 992 |
+| Intervale verificate | 998 (995 înaintea împărțirii FOXA, FOX și AVGO; vezi secțiunea despre CIK) |
+| Fără semnalări | 995 |
 | Semnalări revizuite | 3 salturi de preț (TGNA, WRK, CTVA) |
 | Intervale neexplicate | 0 |
 | Note `HELD_AFTER_DELISTING` | 5: COL, JNPR, NBL, RHT, XLNX. Ultima tranzacție a fost cu 4–5 sesiuni înaintea eliminării, la închiderea achiziției; indicele i-a înlocuit apoi. |
@@ -383,5 +384,248 @@ WTW în loc de WLTW în tabelul Nasdaq-100.
 
 O schimbare de identitate sub un ticker care se tranzacționează continuu, la un preț apropiat, nu
 apare nici ca gol, nici ca salt. Exemplu: pe Nasdaq-100, FOXA/FOX au trecut la 2019-03-19 de la
-21st Century Fox la Fox Corporation, fără un rând în tabel. Asta rămâne pentru legarea intervalelor
-de CIK/CUSIP.
+21st Century Fox la Fox Corporation, fără un rând în tabel. Aceste cazuri sunt rezolvate de
+legarea intervalelor de CIK (secțiunea următoare).
+
+## Legarea intervalelor de emitenți: CIK și CUSIP (2026-12-10)
+
+Instrumentul este `quant_research.membership_identity`, cu teste în
+`research-engine/tests/test_membership_identity.py`. Tickerul nu identifică emitentul. Un ticker
+poate trece la alt emitent fără întrerupere: FOXA la 2019-03-19 sau XOM la 2026-07-02, la holdingul
+nou. Datele SEC pe care le citește modelul sunt indexate după CIK. De aceea, fiecare interval de
+membru primește CIK-ul emitentului său, iar CUSIP-ul acolo unde îl arată documentele SEC. Comanda
+nu scrie în baza de date.
+
+```powershell
+& $py -m quant_research.membership_identity fetch --intervals local-backups/p4/membership/build --output local-backups/p4/membership/identity-sources-20261210.json.gz
+& $py -m quant_research.membership_identity build --intervals local-backups/p4/membership/build --sources local-backups/p4/membership/identity-sources-20261210.json.gz --output local-backups/p4/membership/identity
+& $py -m quant_research.membership_identity covers --identity local-backups/p4/membership/identity --sources local-backups/p4/membership/identity-sources-20261210.json.gz --output local-backups/p4/membership/identity-covers-20261210.json.gz
+& $py -m quant_research.membership_identity build --intervals local-backups/p4/membership/build --sources local-backups/p4/membership/identity-sources-20261210.json.gz --covers local-backups/p4/membership/identity-covers-20261210.json.gz --output local-backups/p4/membership/identity
+```
+
+`fetch --earlier <fișier>` refolosește răspunsurile unui fișier din aceeași zi și descarcă numai ce
+lipsește. Așa se adaugă CIK-urile unor revizuiri noi. `covers --earlier` reia o citire întreruptă.
+Cererile către SEC folosesc `SEC_USER_AGENT` din `.env`, cerut de SEC. Valoarea nu intră în
+fișiere.
+
+### Surse
+
+- **Wikidata** (CC0): elementul fiecăruia dintre cele 781 de articole Wikipedia ale intervalelor,
+  prin `pageprops`, cu redirecționările urmate. 780 de articole au element, iar 644 de elemente au
+  CIK (P5531).
+- **SEC** (domeniu public): harta tickerelor curente (`company_tickers.json`) și istoricul de
+  filinguri al celor 1052 de CIK-uri candidate (`data.sec.gov/submissions`, cu paginile mai vechi
+  până la 2015). Se păstrează filingurile de succesiune 8-K12B/8-K12G3, rapoartele periodice,
+  Formularele 25/15 și rapoartele Schedule 13G/13D despre emitent. Căutarea de entități EDGAR a
+  primit 147 de texte pentru 106 intervale nerezolvate.
+
+Fișierul final de surse are 1917 răspunsuri, fiecare cu SHA-256: răspunsurile Wikidata din prima
+preluare (09:46:03Z), răspunsurile SEC din preluările de la 10:06:53Z și 10:14:44Z și harta
+tickerelor de la 10:16:28Z (`identity-sources-20261210.json.gz`, `01f7d17c…7c44`). Copertele
+Schedule 13G/13D sunt în `identity-covers-20261210.json.gz` (`3c89fe13…585d`, 3661 de răspunsuri,
+ultimul la 10:48:32Z). Raportul `identity/identity.json` are `dbcabd89…2d94`, iar fișierul de
+revizuiri are `83d5cf0e…ee8c`.
+
+### Metoda
+
+Candidații pentru CIK vin din cinci surse:
+
+1. CIK-ul din lista S&P 500 curentă (membrii curenți);
+2. harta SEC a tickerelor curente (membrii curenți);
+3. Wikidata, prin articolul intervalului;
+4. intervalul continuat printr-o schimbare de simbol, din aproape în aproape;
+5. pentru un interval închis fără alți candidați, deținătorul actual al tickerului în harta SEC,
+   numai dacă istoricul lui acoperă intervalul.
+
+Câștigă CIK-ul numit de cele mai multe surse, apoi cel care se potrivește mai bine istoricului.
+Astfel, CIK-ul nou al unui membru curent nu este ascuns de un CIK Wikidata mai vechi. Semnalarea
+care urmează cere o împărțire. Potrivirea cu istoricul SEC produce semnalările:
+
+- `REGISTRANT_AFTER_START`: primul filing al CIK-ului este după începutul perioadei;
+- `REGISTRANT_GONE_BEFORE_END`: ultimul filing este cu mult înaintea sfârșitului;
+- `PERIODIC_GAP`: peste 400 de zile fără 10-K, 10-Q, 20-F, 40-F sau 6-K în perioadă;
+- `NO_OWNERSHIP_REPORTS`: o perioadă de peste 400 de zile fără niciun Schedule 13G/13D despre CIK.
+  Deținătorii a peste 5% dintr-o clasă listată raportează pe aceste formulare. O filială care își
+  depune singură rapoartele periodice nu are astfel de rapoarte, deci nu e emitentul listat;
+- `SOURCES_DISAGREE`: surse cu CIK-uri diferite. Este informativă când CIK-ul ales se potrivește.
+
+Pentru fiecare perioadă semnalată, raportul propune candidați din căutarea EDGAR. Pentru un emitent
+înregistrat în timpul intervalului, propune și o împărțire la filingul de succesiune. Propunerile nu
+se aplică singure. O filială care își depune rapoartele se potrivește istoricului la fel de bine ca
+emitentul.
+
+O revizuire (`identityReviews`) atribuie un CIK sau împarte intervalul în perioade cu CIK-uri
+diferite. Data împărțirii este prima sesiune în care titlul reprezintă acțiunile noului emitent,
+citată din 8-K12B/8-K12G3 (de exemplu „New Cigna common stock will commence trading on the NYSE on
+December 21, 2018”) sau din data Formularului 25 al vechiului emitent. O semnalare care rămâne
+justificată se explică prin `identityFlagReviews`. Ambele secțiuni refuză intrările învechite: o
+revizuire fără interval sau cu perioade în afara lui oprește rularea. Numărul de companii se
+recalculează pe CIK, cu aceleași explicații ca în reconstituire.
+
+Două schimbări în `membership_history` au venit din acest pas:
+
+- **Un rând care adaugă un titlu deja membru deschide un interval nou.** Pe S&P 500, FOXA și FOX au
+  la 2019-03-19 câte două intervale, 21st Century Fox și Fox Corporation. Pe Nasdaq-100, AVGO are
+  Avago până la 2016-02-01 și Broadcom Limited de atunci. Intervalele sunt acum 782 pe S&P 500 și
+  216 pe Nasdaq-100. Verificarea cu barele Alpaca, refăcută, are 998 de intervale: 995 fără
+  semnalări, 3 revizuite, 0 neexplicate (`bars-check.json`, `06b8c184…aa17`).
+- **Articolul se transmite de-a lungul schimbărilor de simbol.** Un interval fără articol propriu ia
+  articolul intervalului pe care îl continuă: 21st Century Fox ca FOXA până la 2019-03-19, apoi ca
+  TFCFA o zi. Cheile de companie nu mai despart același titlu în două companii.
+
+### Rezultat
+
+| | S&P 500 | Nasdaq-100 |
+|---|---|---|
+| Intervale | 782 | 216 |
+| Perioade de identitate | 794 | 220 |
+| Cu CIK | 794 | 220 |
+| Lista S&P și harta SEC, de acord (cu Wikidata) | 495 (453) | — |
+| Harta SEC (cu Wikidata) | — | 99 (83) |
+| Numai Wikidata | 198 | 88 |
+| Lanț de schimbări de simbol | 5 | 1 |
+| Deținătorul actual al tickerului în harta SEC | 17 | 10 |
+| Din revizuiri | 79 de perioade (67 de revizuiri) | 22 de perioade (18 revizuiri) |
+| Semnalări neexplicate | 0 | 0 |
+| Membri curenți: CIK-ul din listă = cel din harta SEC | 503/503 | — |
+| Companii la sfârșit de lună, pe CIK | 500–501 | 100–102 |
+| Perioade cu alt număr de companii | 17, toate explicate (16 spin-off, 1 revizuită) | 7, toate explicate (6 spin-off, 1 înlocuire întârziată) |
+
+Singurele CIK-uri comune unor intervale concurente sunt clase ale aceluiași emitent:
+
+- GOOG/GOOGL, FOX/FOXA, NWS/NWSA, DISCA/DISCK, UA/UA.C/UAA, LBTYA/LBTYK;
+- acțiunile de urmărire Liberty Media (LMCA/LMCK, BATRA/BATRK);
+- fereastra revizuită ACE/CB din ianuarie 2016.
+
+### Revizuiri
+
+Cele 85 de revizuiri de identitate se împart în trei grupe; li se adaugă 4 semnalări justificate.
+
+**Ticker trecut la alt emitent, 15 împărțiri.** Fără ele, istoricul de dinainte ar fi fost citit din
+filingurile CIK-ului nou, care încep la reorganizare.
+
+| Titlu | Emitenți și data trecerii | Dovada |
+|---|---|---|
+| AVGO (S&P) | Avago 1441634 → Broadcom Ltd 1649338 (2016-02-01) → Broadcom Inc. 1730168 (2018-04-05) | 8-K12B 2016-02-02 și 2018-04-04 |
+| AVGO (Nasdaq, din 2016-02-01) | Broadcom Ltd → Broadcom Inc. (2018-04-05) | 8-K12B 2018-04-04 |
+| FOXA, FOX (Nasdaq) | 21st Century Fox 1308161 → Fox Corp 1754301 (2019-03-19) | rândul S&P din aceeași zi, Formularul 25 al 21CF din 2019-03-20 |
+| FTI | FMC Technologies 1135152 → TechnipFMC 1681459 (2017-01-17) | Formularul 25 FMC Technologies |
+| JCI | Johnson Controls, Inc. 53669 → Johnson Controls International plc 833444 (2016-09-06) | Formularul 25 din ziua în care TYC iese |
+| CI | Cigna 701221 → The Cigna Group 1739940 (2018-12-21) | 8-K12B 2018-12-20 |
+| WRK | WestRock (WRKCo) 1636023 → WestRock 1732845 (2018-11-05) | 8-K12B 2018-11-07 |
+| DIS | TWDC Enterprises 18 1001039 → The Walt Disney Company 1744489 (2019-03-20) | 8-K12B 2019-03-20 |
+| XRX | Xerox Corp 108772 → Xerox Holdings 1770450 (2019-08-01) | 8-K12B 2019-07-31 |
+| APA | Apache 6769 → APA Corp 1841666 (2021-03-01) | 8-K12B 2021-03-01 |
+| MRVL (Nasdaq) | Marvell Technology Group 1058057 → Marvell Technology, Inc. 1835632 (2021-04-21) | 8-K12B 2021-04-20 |
+| BG | Bunge Ltd 1144519 → Bunge Global 1996862 (2023-11-01) | 8-K12G3 2023-11-01 |
+| BLK | BlackRock 1364742 → BlackRock, Inc. nou 2012383 (2024-10-01) | 8-K12B 2024-10-01 |
+| XOM | Exxon Mobil 34088 → ExxonMobil Holdings 2115436 (2026-07-02) | 8-K12B 2026-07-01 |
+
+Platforma folosește deja CIK-ul nou al XOM (corecturile de continuitate din P2). Pasul de față
+adaugă istoricul de dinainte.
+
+**CIK Wikidata al altei entități, 17 intervale.** Elementul articolului desemnează uneori:
+
+- compania desprinsă (AA: Alcoa Corp, nu Alcoa Inc./Arconic);
+- succesorul (ADT Inc., Baker Hughes Co, DuPont de Nemours, HF Sinclair, Viatris, Linde plc,
+  Paramount Skydance);
+- o filială (Transocean International, United Airlines, Inc.);
+- un CIK aproape gol (Cameron 1281057, GameStop, Inc. 1360557, Express Scripts dinainte de 2012);
+- alt articol (MBC, prin articolul Fortune Brands).
+
+Lanțul de la PSKY de azi ducea CIK-ul Paramount Skydance înapoi până la CBS din 2016. CBS, VIAC și
+PARA sunt un singur emitent, CIK 813828, până la 2025-08-07.
+
+**Fără CIK în Wikidata, 53 de intervale.** CIK-ul vine din căutarea EDGAR sau din CIK-ul cunoscut.
+Este verificat prin numele SEC, numele anterioare și Formularul 25 de la eliminare. Exemple: APC,
+BCR (EDGAR: BARD C R INC /NJ/), CELG, EMC (nu EMCOR), TWC, YHOO (Altaba). Acțiunile de urmărire
+Liberty Media și QVC Group primesc CIK-ul emitentului lor.
+
+**Semnalări justificate, 4.**
+
+- FRC și SBNY: `PERIODIC_GAP`. Băncile fără holding își depun rapoartele la FDIC (secțiunea 12(i)),
+  nu pe EDGAR.
+- PSKY și ARM: `NO_OWNERSHIP_REPORTS`. Sunt companii controlate, cu un singur raport 13G/13D.
+
+Trei erori au trecut de semnalările de potrivire, pentru că CIK-ul greșit avea istoric complet:
+
+- **JCI** avea pe tot intervalul CIK-ul Johnson Controls International plc, adică al fostei Tyco,
+  achizitorul legal la fuziunea din 2016. JCI și TYC ar fi avut același CIK înainte de
+  2016-09-06. Eroarea a ieșit la atribuirea CIK-ului lui TYC.
+- **MBC** avea CIK-ul Fortune Brands, prin articolul intervalului. A ieșit la verificarea
+  CIK-urilor comune unor intervale concurente.
+- **UAL pe Nasdaq-100** era filiala United Airlines, Inc., cu un singur raport 13G în toată
+  istoria. A ieșit la căutarea perioadelor fără rapoarte 13G/13D, din care a rezultat semnalarea
+  `NO_OWNERSHIP_REPORTS`.
+
+O comparație a numelor Wikipedia și SEC nu a găsit alte nepotriviri decât abrevieri (ADP, IBM,
+TSYS).
+
+### CUSIP
+
+`covers` citește coperta rapoartelor Schedule 13G/13D depuse în fiecare perioadă de identitate:
+până la 4 pe perioadă, răspândite în timp, întâi 13G, apoi 13D. CUSIP-ul se ia din câmpul copertei,
+cu cifra de control verificată, iar textul copertei (primele 4000 de caractere) se păstrează pentru
+reanaliză. Lista SEC a filingurilor unui CIK conține și rapoartele depuse de companie ca deținător:
+JPMorgan, Amgen sau Truist despre alte companii. Prima trecere a dat astfel CUSIP-uri străine
+pentru bănci și pentru companiile cu participații. De aceea:
+
+- se sar filingurile al căror număr de acces începe cu CIK-ul însuși, adică cele depuse de companie;
+- contează numai copertele al căror „Name of Issuer” este registrantul, cu numele curent sau cu unul
+  anterior (McGraw Hill Financial pentru S&P Global).
+
+Două surse ale furnizorilor completează și verifică rezultatul:
+
+- CUSIP-ul nou dintr-o schimbare de simbol Alpaca, datat la schimbare. CUSIP-ul „vechi” al
+  înregistrării Alpaca este adesea deja cel nou (CTL, UTX, HCP, WRK), deci nu se folosește.
+- ISIN-ul unui membru Nasdaq-100 curent, datat la data listei. Se aplică numai ultimei perioade a
+  intervalului.
+
+S-au citit 3523 de coperte, fără eșecuri; 3423 au un CUSIP valid, iar 3999 de folosiri sunt despre
+emitentul perioadei. Copertele pot servi perioade din ambii indici.
+
+| | S&P 500 | Nasdaq-100 |
+|---|---|---|
+| Perioade de identitate | 794 | 220 |
+| Un singur CUSIP, din coperte (`SINGLE`) | 726 | 187 |
+| Numai din furnizor (`PROVIDER`) | 2 | 2 |
+| CUSIP schimbat în perioadă (`SEQUENTIAL`) | 26 | 9 |
+| Mai multe clase deodată (`CONCURRENT`) | 10 | 6 |
+| Emitent cu mai multe clase membre (`SHARED_CIK`) | 17 | 14 |
+| Fără CUSIP (`NONE`) | 13 | 2 |
+| Cu un CUSIP atribuit perioadei | 728 (91,7%) | 191 (86,8%) |
+
+Verificarea cu furnizorii:
+
+- Copertele confirmă 25 dintre cele 27 de CUSIP-uri noi Alpaca. Celelalte două (BNY, SKYD, 2026)
+  nu au încă o copertă.
+- Copertele confirmă 90 dintre cele 95 de ISIN-uri Nasdaq-100. Trei nu au coperte: ARM, GILD și
+  ASML. La ASML, singura copertă folosește CUSIP-ul de dinainte de 2012 (N07059202).
+- La HON și TRI, copertele de până în 2026 au alt CUSIP decât ISIN-ul din lista de 2026-10-24.
+  Sunt semnalate `CUSIP_SOURCES_DISAGREE` și rămân deschise. Nu blochează identitatea, care e pe
+  CIK.
+
+`SEQUENTIAL` adună schimbări reale de CUSIP: split-uri și reverse split-uri (GE, LRCX, ANET,
+SMCI), redomicilieri (CCL, STX, TEL) și fuziuni (CHTR 2016). Adună însă și coperte ale altei clase a
+aceluiași emitent (BRK.B cu clasa A, CBS cu clasa A). `CONCURRENT` și `SHARED_CIK` sunt emitenți
+cu mai multe clase: Alphabet, Fox, News Corp, Comcast, Brown-Forman, Viacom, Under Armour,
+Liberty. Pentru toate acestea, perioada păstrează linia de timp observată, fără un CUSIP unic. Cele
+15 perioade `NONE` sunt:
+
+- ferestre fără niciun raport în ele: câteva zile la BMS, FOSL, MBC și VSNT, opt luni la BG în 2023;
+- membri noi din 2026: SN, VYLR, CASY;
+- PSKY, companie controlată;
+- un emitent străin: SHPG;
+- companii ale căror coperte alese nu au trecut filtrul de emitent: AMP, BLK până în 2024, GILD,
+  VFC, DD în 2016–2017.
+
+### Limitări
+
+- CIK-ul ales se potrivește istoricului SEC și rapoartelor de proprietate, dar cele aproximativ
+  650 de perioade din surse automate nu au fost citite una câte una. Verificările de control prind
+  CIK-uri de filiale, de succesori și de entități goale, nu și un emitent greșit cu istoric complet.
+  Un asemenea caz ar cere ca Wikidata să indice alt emitent listat în aceeași perioadă, ca la MBC.
+- Data împărțirii are precizia unei sesiuni. Este cea declarată în 8-K12B sau data Formularului 25
+  (BLK: data intrării în vigoare, fără o frază despre tranzacționare).
+- Importul în baza de date cere în continuare migrarea pentru `import_mode` și un loc pentru
+  perioadele de identitate.
