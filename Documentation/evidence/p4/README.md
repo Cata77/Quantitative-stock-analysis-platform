@@ -1059,3 +1059,173 @@ Testele cu baza de date (`QUANT_DB_TESTS=1`) verifică importul pe o colecție m
 - Companyfacts conține doar faptele XBRL ale raportării care le-a adus. Valorile comparative
   retratate apar sub accesiunea raportării noi, deci sunt cunoscute de la acceptarea ei.
 - Hash-urile faptelor din producție nu pot fi comparate între rulări Java diferite (vezi mai sus).
+
+## Prețurile istorice ale membrilor (2026-12-11)
+
+Pasul 2 al pilotului: barele zilnice SIP brute, acțiunile corporative și calendarul Alpaca pentru
+fiecare perioadă din componența reconstituită (V035), din 2016, cu ajustarea calculată de pipeline.
+Codul este în `quant_research.price_history` (`fetch`, `check`, `import`), cu teste în
+`research-engine/tests/test_price_history.py` și, cu baza de date,
+`tests/integration/test_price_history_db.py`. Termenii Alpaca interzic redistribuirea prețurilor:
+arhivele și rapoartele rămân în `local-backups/p4/prices/`, iar aici apar numai date, numere și
+rapoarte între două prețuri.
+
+### Liniile de preț
+
+O perioadă din componență cere tickerul zilei între 400 de zile înainte (253 de sesiuni pentru
+Momentum) și 220 de zile după ea (randamentele pe șase luni). Tickerul se urmărește peste
+schimbările de simbol și se oprește unde aparținea altui titlu. Perioadele ale căror bare
+tranzacționate se suprapun pe același ticker formează o linie.
+
+- **Volum:** 1.014 perioade dau 1.016 părți. S&P 500 a ținut sub UA întâi clasa A, apoi clasa C,
+  iar Wikipedia a păstrat FBHS după ce titlul a devenit FBIN. Rezultă 779 de linii, pe 857 de
+  tickere și 2.751 de sesiuni.
+- **Linii compuse:** 59 de linii trec prin mai multe tickere, iar 13 au mai mulți emitenți (CIK),
+  toți revizuiți.
+- **Tickere refolosite:** o planificare pe ferestre ar fi unit Dow Chemical cu Dow Inc. (DOW) sau
+  Alcoa Inc. cu Alcoa Corporation (AA). Liniile se formează de aceea după barele tranzacționate, nu
+  după ferestrele cerute.
+
+### Descărcarea
+
+`fetch` a citit pe 2026-12-11 calendarul, acțiunile corporative (34 de cereri, până la 2027-04-09,
+fiindcă Alpaca datează unele dividende după data plății) și barele brute și ajustate ale celor 857
+de tickere (`local-backups/p4/prices/bundles-20261211`, 105 MB, câte o arhivă cu SHA-256 per
+răspuns, plus `manifest.json`). Fereastra este 2016-01-01 – 2026-12-10 și nu a avut eșecuri. Trei
+workeri au împărțit o spațiere de 0,31 s între cereri. Cu un singur worker, răspunsurile lente
+limitau descărcarea la ~14 tickere pe minut.
+
+### Ajustarea și verificarea
+
+Pipeline-ul calculează factorii. Închiderile ajustate Alpaca servesc doar la comparație. Fiecare
+dintre cei 1.514.185 de pași dintre două bare tranzacționate ale aceluiași ticker se compară cu ele:
+
+| Rezultat | Pași |
+|---|---|
+| Identic (diferență relativă ≤ 0,001) | 1.514.115 |
+| Dividend listat de Alpaca sub două CUSIP-uri și aplicat de două ori | 28 |
+| Spin-off evaluat altfel de Alpaca | 24 |
+| Spin-off neajustat de Alpaca | 5 |
+| Acțiune revizuită | 11 |
+| Diferență explicată de o revizie de semnalare (KIM 2020-04-01, AZN 2026-02-02) | 2 |
+
+Constatările despre datele Alpaca:
+
+- **Dividendul:** factorul Alpaca este 1 − D/închiderea anterioară. Pipeline-ul folosește aceeași
+  formulă.
+- **Dubluri:** după o schimbare de CUSIP (reorganizări în holding sau redomicilieri la APA, LIN,
+  MRVL, BG, STX și FRT; separarea AIV; consolidările SLG), Alpaca listează același dividend sub
+  CUSIP-ul vechi și sub cel nou și îl aplică de două ori. Linia îl
+  aplică o dată și păstrează dublura neaplicată, cu trimitere la original.
+- **Spin-off-uri ca split-uri:** Alpaca înregistrează unele spin-off-uri ca reverse split cu rata
+  veche 1. Cazurile sunt AA 2016-11-01, WRK 2016-05-16, TGNA 2017-06-01, DLPH 2017-12-05, EQT
+  2018-11-13, ARNC 2020-04-01 și UTX 2020-04-03. La UTX, Carrier lipsește cu totul. Verificarea
+  prețurilor refuză aceste „split-uri”, iar reviziile le tratează ca spin-off-uri.
+- **Spin-off-uri ca valori proprii:** altele apar ca split cu o rată neîntreagă. DWDP 2019-04-02
+  (1000:1487) și DD 2019-06-03 (10000:4725) se aplică, fiindcă prețurile se mișcă după ele. La AIV
+  2020-12-15, rata 1000:9295 dublează spin-off-ul listat separat și se ignoră.
+- **Evaluarea spin-off-urilor:** Alpaca le evaluează după alte prețuri decât prima închidere a
+  copilului: MMM/SOLV −5%, FTV/RAL −12%, IP/SMDS chiar un factor negativ. Pipeline-ul folosește
+  P/(P + acțiuni × închiderea copilului), cu ambele închideri din aceeași zi. Randamentul
+  deținătorului peste ex-date trebuie să rămână între ±15%.
+- **Acțiuni lipsă:** Alpaca nu are dividendul de clasă C al Under Armour (2016-04-08),
+  recapitalizarea Liberty Media în acțiuni-tracker (LMCA/LMCK, 2016-04-18) și spin-off-ul nVent
+  (PNR, 2018-05-01). Nici închiderile ei ajustate nu le reflectă, deci comparația nu le vede. Le
+  prinde pragul de 1,5× pentru salturile închiderii ajustate. Reviziile le adaugă.
+- **Același schimb, de două ori:** SIRI 2024-09-10 (1 la 10) apare și ca reverse split, și ca
+  fuziune SIRI → SIRI; fuziunea se ignoră. Schimburile în același ticker se tratează ca split-uri:
+  reorganizările 1:1 WELL, PEAK, KIM, PSA și ADR-urile AZN (1 la 0,5, neajustate de Alpaca).
+- **Schimbări de simbol:** Alpaca nu are niciuna înainte de sfârșitul lui 2019. Reviziile adaugă
+  TYC → JCI, AA → ARNC → HWM, AMSG → EVHC, Q → IQV, DWDP → DD și DISCA → WBD și resping WBDWV → WBD
+  (tickerul când-emis).
+
+### Reviziile
+
+`infrastructure/reference-data/price-history-reviews.json` are 97 de intrări, fiecare cu dovadă și
+dată:
+
+- **8 schimbări de simbol**, dintre care o respingere;
+- **16 schimbări de emitent:**
+  - 14 continuări 1:1, cu 8-K12B sau 8-K12G3 pentru APA, AVGO (2016, 2018), LIN, WRK 2018, XOM,
+    XRX, MRVL și BG; BLK, CI, DIS, FTI și VTRS au avut o acțiune nouă pe acțiune;
+  - 2 titluri noi: SW (1 acțiune + 5 USD) și PSKY (numerar sau acțiuni, la alegere);
+- **15 acțiuni Alpaca tratate altfel:** 11 spin-off-uri, 3 ignorate (RJF 2023-04-13, SIRI, AIV)
+  și consolidarea HON 2026-06-29;
+- **6 acțiuni adăugate;**
+- **52 de semnalări explicate:**
+  - 47 de salturi reale de piață, cu cauza lor: căderea petrolului din 2020-03-09, criza băncilor
+    regionale din 2023, raportări cu 10-Q acceptat în ziua sau seara dinaintea saltului;
+  - 3 linii noi în fereastră (UA.C, BATRA, BATRK);
+  - 2 diferențe față de Alpaca (KIM, AZN).
+
+Doi copii nu au bare utilizabile:
+
+- **Millrose (LEN, 2025-01-21):** tranzacționează abia din 2025-02-07, deci părintele și copilul se
+  evaluează la închiderile acelei zile.
+- **Technip Energies (FTI, 2021-02-16):** se tranzacționează doar la Paris. Se evaluează la valoarea
+  declarată de TechnipFMC (12,67 EUR, cursul VWAP din 2021-02-16), la ~1,21 USD/EUR.
+
+### Ieșirile
+
+108 linii se opresc din tranzacționare în fereastra lor. 67 nu au o acțiune terminală la Alpaca:
+fuziuni dinainte de 2020, unde Alpaca are puține înregistrări, plus DISCK, RTN, WCG, ABMD și băncile
+falimentare SIVB, FRC, SBNY. Ele sunt listate în validarea colecției. Randamentele ulterioare (pasul
+6) trebuie să le evalueze din altă sursă.
+
+### Aplicarea pe baza locală (2026-12-11)
+
+1. **Backup verificat:** `local-backups/p4-v037-20261211/`, făcut cu `infrastructure/backup/backup.sh`
+   în containerul TimescaleDB (client 18.4). Dump-ul are 4,01 GB și SHA-256 `869ba82b…d430`,
+   verificat după copierea pe gazdă. `pg_restore --list` are 598 de intrări.
+2. **Migrarea:** serviciul `database-migrations`. Cele 41 de fișiere SQL din imagine sunt identice
+   (SHA-256) cu cele din depozit. Schema a trecut de la v036 la v037
+   (`local-backups/migrate-v037-20261211.log`).
+3. **Importul:** colecția `e3a8f3fd-fa13-47fc-9370-b7ee35f285f0`, cu `evidence_sha256`
+   `48f45b9a…0682` (`local-backups/p4/prices/import-20261211.out`). Conține:
+   - 2.751 de sesiuni;
+   - 779 de linii, care servesc 1.016 părți de perioadă;
+   - 1.515.028 de bare;
+   - 18.987 de acțiuni, dintre care 6 adăugate prin revizie.
+
+   Ca la V036, containerul a avut temporar o limită de 3,5 GB.
+
+   O primă încercare a fost oprită în timpul scrierii, ca docstring-ul modulului să descrie metoda
+   finală. Amprenta colecției include codul modulului. Tranzacția s-a anulat, iar tabelele au
+   rămas goale.
+4. **Al doilea import:** nu a schimbat nimic: aceeași colecție, `imported: false`
+   (`local-backups/p4/prices/import-again-20261211.out`). După import, limita containerului a
+   revenit la 8 GB.
+
+Verificarea datelor scrise, citite cu rolul `quant_research`:
+
+- **Perioadele:** toate cele 1.014 au cel puțin o linie.
+- **Disponibilitatea:** nicio bară nu are alt `available_at` decât închiderea sesiunii + 16
+  minute. Calendarul are 22 de închideri devreme.
+- **Tratamentele:**
+
+  | Tratament | Acțiuni |
+  |---|---|
+  | Aplicate | 18.648 |
+  | Informative | 249 |
+  | Neaplicate | 38 |
+  | Terminale | 52 |
+- **Raportul ajustat peste distribuirile revizuite:**
+
+  | Eveniment | Raport brut | Raport ajustat |
+  |---|---|---|
+  | LMCA 2016-04-18 | 0,4872 | 0,9716 |
+  | UA 2016-04-08 | 0,5065 | 1,0185 |
+  | TGNA 2017-06-01 | 0,6466 | 1,0296 |
+  | PNR 2018-05-01 | 0,6662 | 1,0039 |
+  | UTX → RTX 2020-04-03 | 0,5805 | 1,0523 |
+- **Accesul:** `quant_web` și `quant_ingestion` sunt refuzate.
+
+### Limitări
+
+- Spin-off-urile se evaluează la prima închidere a copilului. Este o aproximare: piața îl poate
+  evalua altfel în primele zile.
+- Pragul de 1,5× prinde distribuirile mari lipsă. O distribuire lipsă de sub o treime din valoare,
+  pe care nici Alpaca nu o ajustează, poate trece neobservată.
+- Fuziunile fără acțiune terminală lasă linia fără valoarea de ieșire (vezi mai sus).
+- Dividendele în numerar se iau așa cum le listează Alpaca. O sumă greșită care apare la fel în
+  închiderile ei ajustate nu e detectată.

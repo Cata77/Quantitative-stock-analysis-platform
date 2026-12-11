@@ -24,10 +24,13 @@ GRANT SELECT,INSERT,UPDATE ON public.users TO quant_web;
 GRANT SELECT,INSERT,UPDATE,DELETE ON public.portfolios TO quant_web;
 GRANT USAGE ON SCHEMA reference,research,operations,market_data,fundamentals TO quant_web;
 GRANT SELECT ON ALL TABLES IN SCHEMA reference,research TO quant_web;
--- P4 (V035, V036): the reconstructed index membership and the historical SEC filings are
--- research data, not part of the publication.
+-- P4 (V035-V037): the reconstructed index membership, the historical SEC filings and the
+-- historical prices are research data, not part of the publication. The prices are Alpaca market
+-- data, which its terms forbid showing to other people.
 REVOKE ALL ON research.membership_reconstructions,research.membership_periods FROM quant_web;
 REVOKE ALL ON research.sec_collections,research.sec_filings,research.sec_facts FROM quant_web;
+REVOKE ALL ON research.price_collections,research.price_sessions,research.price_lines,
+    research.price_line_periods,research.price_bars,research.price_actions FROM quant_web;
 -- P2b: RSI of a publication reads only the adjusted daily bars; no other market or fundamentals table.
 GRANT SELECT ON market_data.daily_bar_observations TO quant_web;
 -- P2b: EBITDA_FROM_SOURCE_V1 reads D&A from the retained SEC response behind the published

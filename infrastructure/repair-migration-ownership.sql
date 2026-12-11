@@ -58,6 +58,21 @@ BEGIN
         ALTER FUNCTION research.check_sec_collection() OWNER TO quant_migrator;
         ALTER FUNCTION research.check_sec_collection_open() OWNER TO quant_migrator;
     END IF;
+    -- V037 (P4 historical prices), revoked by name like V035.
+    IF to_regclass('research.price_collections') IS NOT NULL THEN
+        ALTER TABLE research.price_collections OWNER TO quant_migrator;
+        ALTER TABLE research.price_sessions OWNER TO quant_migrator;
+        ALTER TABLE research.price_lines OWNER TO quant_migrator;
+        ALTER TABLE research.price_line_periods OWNER TO quant_migrator;
+        ALTER TABLE research.price_bars OWNER TO quant_migrator;
+        ALTER TABLE research.price_actions OWNER TO quant_migrator;
+    END IF;
+    IF to_regprocedure('research.guard_price_collection()') IS NOT NULL THEN
+        ALTER FUNCTION research.guard_price_collection() OWNER TO quant_migrator;
+        ALTER FUNCTION research.check_price_collection() OWNER TO quant_migrator;
+        ALTER FUNCTION research.check_price_collection_open() OWNER TO quant_migrator;
+        ALTER FUNCTION research.check_price_bars_open() OWNER TO quant_migrator;
+    END IF;
 END $$;
 
 COMMIT;

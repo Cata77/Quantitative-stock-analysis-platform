@@ -126,6 +126,35 @@ la paritate cu faptele Java ([Research Engine](RESEARCH-ENGINE.md)). Decizia uti
 - Scrie `quant_scoring` (`SELECT`, `INSERT`), citește `quant_research`. `quant_web` și
   `quant_ingestion` nu au acces.
 
+## Prețurile istorice (V037, P4)
+
+V037 adaugă `research.price_collections`, `price_sessions`, `price_lines`, `price_line_periods`,
+`price_bars` și `price_actions`. Ele conțin barele zilnice brute SIP Alpaca și acțiunile corporative
+ale membrilor componenței reconstituite (V035), din 2016, pentru scorurile istorice și randamentele
+ulterioare. Le scrie numai `quant_research.price_history import`
+([Research Engine](RESEARCH-ENGINE.md)). `market_data.*` și `reference.*` nu se schimbă. Termenii
+Alpaca interzic redistribuirea prețurilor: ele rămân în baza locală, iar depozitul public păstrează
+numai date calendaristice, numere și semnalări.
+
+- O linie este un titlu, pe datele de care au nevoie perioadele lui din componență: un an înainte,
+  pentru Momentum, și câteva luni după, pentru randamentele ulterioare. Linia trece peste
+  schimbările de simbol. `price_line_periods` leagă perioadele de linii, cu intervalul servit; o
+  perioadă al cărei ticker a trecut la alt titlu în interiorul ei (UA în S&P 500) are două linii.
+- Ajustarea se calculează în pipeline, nu se ia de la Alpaca. Fiecare acțiune aplicată are un
+  factor de preț, iar fiecare bară produsul factorilor acțiunilor cu ex-date ulterioară
+  (`adjustment_factor`). Închiderea ajustată la data d este `close * adjustment_factor / factorul
+  barei din d`, deci numără numai acțiunile până la d. `price_actions` păstrează și acțiunile
+  neaplicate (cu motivul), fuziunile și eliminările care închid un titlu. O acțiune care lipsește
+  la Alpaca și e adăugată prin revizie are `action_id` `review:<tip>:<simbol>:<dată>`.
+- `available_at` este închiderea sesiunii + 16 minute, politica aprobată de utilizator
+  ([ROADMAP](ROADMAP.md), P4). Schema refuză orice altă valoare. Calendarul colecției (cu
+  închiderile devreme) este în `price_sessions`, iar momentul descărcării în colecție.
+- O colecție este imuabilă, cu aceleași reguli ca V036: fără actualizări, ștergeri sau `TRUNCATE`,
+  rânduri numai în tranzacția care creează colecția și numărul declarat de rânduri verificat la
+  commit.
+- Scrie `quant_scoring` (`SELECT`, `INSERT`), citește `quant_research`. `quant_web` și
+  `quant_ingestion` nu au acces.
+
 ## Roluri după P2s (V026, 2026-11-06)
 
 V026 reduce identitățile aplicației la procesele rămase. Drepturile curente sunt în
@@ -135,7 +164,7 @@ V026 reduce identitățile aplicației la procesele rămase. Drepturile curente 
 |---|---|---|
 | `quant_ingestion` | Colectorul, inclusiv procesarea canonică | Scrie referințe, staging, outbox, inbox, DLQ, `market_data`, `fundamentals`, acoperire, proiecția legacy `public.market_bars`/`fundamental_snapshots`; execută reconcilierea |
 | `quant_scoring` | Publicarea Python | Scrie `research`, inserează revizuiri în `operations.input_reviews`, citește inputurile; fără scrieri canonice și fără reconciliere |
-| `quant_web` | Backend-ul web | `public.users` (fără `DELETE`), `public.portfolios`, citirea publicațiilor, a referințelor, a barelor zilnice (RSI) și a faptelor/filingurilor/răspunsurilor SEC (EBITDA); fără componența reconstituită (V035) și raportările SEC istorice (V036) |
+| `quant_web` | Backend-ul web | `public.users` (fără `DELETE`), `public.portfolios`, citirea publicațiilor, a referințelor, a barelor zilnice (RSI) și a faptelor/filingurilor/răspunsurilor SEC (EBITDA); fără componența reconstituită (V035), raportările SEC istorice (V036) și prețurile istorice (V037) |
 | `quant_research` | Cercetare | Numai citire, neschimbat |
 
 `quant_auth`, `quant_portfolio` și `quant_screener` nu mai au niciun grant (ca
@@ -215,7 +244,7 @@ Procesul central Flyway deține schema comună a aplicației. Aplică migrările
 3. Aplică versiunile SQL noi și migrările repetabile modificate.
 4. Se oprește cu succes; serviciile dependente pot porni.
 
-Schema sursă ajunge la **V036**. V020 introduce revizuiri imuabile ale inputurilor
+Schema sursă ajunge la **V037**. V020 introduce revizuiri imuabile ale inputurilor
 pentru [P2](P2-DATA-PREPARATION.md). Migrarea centrală folosește rolul `quant_migrator`;
 serviciile obișnuite au permisiuni limitate pe domeniul lor.
 Tabelele sunt rezumate în [Application.md](Application.md).
@@ -241,7 +270,7 @@ Schema și funcțiile sunt în [db/migration](../database-migrations/src/main/re
 Dacă view-urile/funcțiile repetabile dintr-o instalare veche au rămas deținute de
 administrator, acesta aplică o singură dată
 [repair-migration-ownership.sql](../infrastructure/repair-migration-ownership.sql).
-Scriptul transferă view-urile și funcțiile repetabile, plus tabelul și funcția V020, tabelele V027 și obiectele V035–V036
+Scriptul transferă view-urile și funcțiile repetabile, plus tabelul și funcția V020, tabelele V027 și obiectele V035–V037
 dacă există, către `quant_migrator`; apoi se reia Flyway cu
 rolul normal. Istoricul Flyway își păstrează ownerul.
 

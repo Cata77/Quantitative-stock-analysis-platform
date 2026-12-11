@@ -219,6 +219,53 @@ așa, nu se consideră diferență o raportare acceptată după ce producția a 
 din `.env`. Arhivele rămân în `local-backups/`
 ([dovezi](evidence/p4/README.md#istoricul-sec-al-membrilor-2026-12-11)).
 
+`quant_research.price_history` aduce prețurile și acțiunile corporative ale acelorași membri, din
+2016 (pasul 2 al pilotului). Fiecare perioadă din componență primește o linie de preț. Linia este
+tickerul zilei, extins cu 400 de zile înainte (253 de sesiuni pentru Momentum) și 220 după
+(randamentele pe șase luni). Ea urmează schimbările de simbol ale titlului (ale Alpaca, cele
+revizuite pentru componență și cele revizuite aici) și se oprește unde tickerul aparținea altui
+titlu. Perioadele ale căror bare tranzacționate împart un ticker în aceleași zile formează o
+singură linie. O linie cu mai mulți emitenți cere o revizie care confirmă că titlul a continuat
+(reorganizare de holding, 1:1).
+
+- **Descărcarea (`fetch`).** Se iau barele zilnice SIP brute ale tickerului literal (`asof=-`),
+  barele ajustate Alpaca (numai pentru comparație), acțiunile corporative și calendarul Alpaca,
+  fiecare răspuns cu SHA-256. Descărcarea se reia de unde a rămas. Trei workeri împart o spațiere
+  de 0,31 s, sub limita de 200 de cereri pe minut.
+- **Ajustarea.** O calculează pipeline-ul. Barele fără tranzacții, pe care Alpaca le emite după
+  delistare, se elimină, iar o linie se taie la primul gol lung din afara perioadelor ei. Factorii
+  de preț sunt:
+  - pentru dividendul în numerar, 1 − D/închiderea anterioară (formula Alpaca, verificată);
+  - pentru split, dividendul în acțiuni și schimbul de acțiuni sub același ticker (ADR-urile AZN),
+    rata veche/rata nouă, aplicată numai dacă închiderile brute se mișcă în același sens;
+  - pentru spin-off, P/(P + Σ acțiuni ale copilului per acțiune × închiderea copilului), cu
+    părintele și copiii la prima închidere a copiilor. Astfel, randamentul deținătorului peste
+    ex-date este exact.
+
+  Același eveniment listat sub două CUSIP-uri (după o reorganizare în holding) se aplică o dată.
+- **Verificarea (`check`).** Fiecare pas dintre două bare tranzacționate se compară cu
+  închiderile ajustate Alpaca. Sunt explicate automat:
+  - dublurile pe care Alpaca le aplică de două ori;
+  - spin-off-urile pe care Alpaca nu le ajustează sau le evaluează altfel. La acestea se verifică
+    în schimb randamentul deținătorului peste ex-date (cel mult ±15%).
+
+  Orice altă diferență devine semnalare. La fel salturile de peste 1,5× ale închiderii ajustate,
+  care prind și distribuirile lipsă de la ambele surse (clasa C a Under Armour, nVent). Tot
+  semnalări sunt split-urile care nu apar în prețuri și liniile care încep după primele raportări
+  SEC ale emitentului. Fiecare semnalare cere o revizie în
+  `infrastructure/reference-data/price-history-reviews.json`. Revizia poate:
+  - adăuga sau respinge o schimbare de simbol;
+  - decide dacă un ticker trecut la alt CIK a rămas același titlu;
+  - trata altfel o acțiune Alpaca (spin-off cu copiii lui, aplicare, ignorare);
+  - adăuga o acțiune care lipsește;
+  - explica o semnalare.
+
+  O revizie care nu se potrivește cu nimic este refuzată. Raportul listează și ieșirile din
+  tranzacționare fără o acțiune terminală la Alpaca, pe care randamentele ulterioare trebuie să le
+  evalueze din altă sursă.
+- **Importul (`import`).** Scrie o colecție imuabilă în V037 ([Database](DATABASE-MIGRATIONS.md)).
+  Prețurile rămân local: rapoartele și dovezile păstrează date calendaristice, numere și semnalări.
+
 Datele locale și fixture-urile sintetice nu acoperă încă acest istoric.
 Rapoartele de diagnostic nu aprobă modelul; starea rămâne
 `FROZEN_RESEARCH_HYPOTHESIS` / `NOT_EVALUATED`.

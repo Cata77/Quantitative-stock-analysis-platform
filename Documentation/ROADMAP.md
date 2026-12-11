@@ -256,9 +256,24 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
        doar prin marcajul SEC `frame`.
 
      Detalii în [dovezi](evidence/p4/README.md#istoricul-sec-al-membrilor-2026-12-11).
-  2. [ ] Prețurile brute și acțiunile corporative Alpaca pentru fiecare interval (din 2016), cu
-     ajustarea calculată la fiecare dată. Ea trebuie verificată, pentru că Alpaca înregistrează unele
-     spin-off-uri ca reverse split, iar după delistare emite bare fără tranzacții.
+  2. [x] Prețurile brute și acțiunile corporative Alpaca pentru fiecare interval (din 2016), cu
+     ajustarea calculată la fiecare dată (`quant_research.price_history`, V037). Gata pe
+     2026-12-11, colecția `e3a8f3fd…`:
+     - **Volum:** 779 de linii de preț pentru cele 1.014 perioade, 1,5 milioane de bare zilnice
+       SIP și 19.000 de acțiuni corporative.
+     - **Verificarea:** factorii se calculează local. Fiecare pas se compară cu ajustarea Alpaca,
+       iar salturile de peste 1,5× ale închiderii ajustate devin semnalări.
+     - **Revizii:** 97, toate cu dovadă:
+       - spin-off-urile înregistrate ca reverse split;
+       - dividendele listate de două ori;
+       - distribuirile lipsă (Under Armour, Liberty Media, nVent);
+       - schimbările de simbol dinainte de 2020;
+       - reorganizările în holding;
+       - 47 de salturi reale de piață.
+     - **Rămas pentru pasul 6:** 67 de ieșiri fără acțiune terminală la Alpaca, mai ales fuziuni
+       dinainte de 2020.
+
+     Detalii în [dovezi](evidence/p4/README.md#prețurile-istorice-ale-membrilor-2026-12-11).
   3. [ ] Sectoarele la fiecare sfârșit de lună, din reviziile Wikipedia.
   4. [ ] Profilurile: SIC SEC și `sec-sic-profiles-v2`. Pentru bănci, FR Y-9C istoric (FFIEC) sau
      o excludere explicită în pilot.
