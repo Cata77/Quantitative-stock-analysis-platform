@@ -1,6 +1,6 @@
 # Plan de îmbunătățire a platformei
 
-Actualizat: 2026-12-10. Document de lucru, reordonat pe măsură ce discutăm cerințele.
+Actualizat: 2026-12-11. Document de lucru, reordonat pe măsură ce discutăm cerințele.
 Taskurile deschise sunt planificate; documentul nu reprezintă implementarea lor. Detaliile
 etapelor încheiate sunt în rapoartele și dovezile legate din fiecare secțiune.
 
@@ -232,15 +232,56 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
   Rămâne comparația cu instantaneele lunare: primul vine din publicarea din decembrie
   (2027-01-02/03). Schimbările de după ancoră (2026-12-07 pentru S&P 500, 2026-10-24 pentru
   Nasdaq-100) intră cu o reconstituire nouă.
-- [ ] Pilot de 3–5 ani pentru verificarea fluxului, apoi istoricul disponibil din 2016
+- [ ] **Pilot de 3–5 ani** pentru verificarea fluxului, apoi istoricul disponibil din 2016
   (aproximativ 10 ani) pentru evaluare, condiționat de date verificabile. Pilotul nu aprobă modelul.
+  Deciziile utilizatorului (2026-12-11):
+  - **Arhitectura:** un pipeline Python de cercetare, separat de producție. Datele se descarcă
+    local, cu SHA-256, și se importă în tabele `research.*`. Colectorul Java, instrumentele din
+    `reference.*` și tabelele `fundamentals.*` rămân neschimbate.
+  - **Disponibilitatea istorică:** vezi punctul despre politica de disponibilitate de mai jos.
+  - **Sectoarele:** coloana GICS din reviziile Wikipedia ale listelor S&P 500 și Nasdaq-100,
+    valabile la fiecare sfârșit de lună. Golurile se completează prin revizuiri locale.
+  - **Perioada pilotului:** 2017-01 – 2021-12 (60 de luni). Este în întregime în partiția de
+    dezvoltare. Testul final, ultimele ~24 de luni ale istoricului, rămâne închis.
+
+  Pașii pilotului:
+  1. [x] Istoricul SEC al tuturor CIK-urilor din componența reconstituită (773), din 2010: un port
+     Python al regulilor colectorului (`quant_research.sec_canonical`), verificat la paritate cu
+     faptele Java, plus descărcarea și importul în V036 (`quant_research.sec_history`).
+     Gata pe 2026-12-11, colecția `28244023…`:
+     - **Volum:** 44.506 raportări și 2,5 milioane de fapte.
+     - **Excluderi:** 44 de raportări inconsistente din 2010–2021, la 38 de CIK-uri, sunt excluse
+       individual.
+     - **Comparația cu producția:** fereastra ei se regăsește integral; 50 de raportări diferă
+       doar prin marcajul SEC `frame`.
+
+     Detalii în [dovezi](evidence/p4/README.md#istoricul-sec-al-membrilor-2026-12-11).
+  2. [ ] Prețurile brute și acțiunile corporative Alpaca pentru fiecare interval (din 2016), cu
+     ajustarea calculată la fiecare dată. Ea trebuie verificată, pentru că Alpaca înregistrează unele
+     spin-off-uri ca reverse split, iar după delistare emite bare fără tranzacții.
+  3. [ ] Sectoarele la fiecare sfârșit de lună, din reviziile Wikipedia.
+  4. [ ] Profilurile: SIC SEC și `sec-sic-profiles-v2`. Pentru bănci, FR Y-9C istoric (FFIEC) sau
+     o excludere explicită în pilot.
+  5. [ ] Secțiunea transversală istorică pentru fiecare lună, în formatul inputurilor de producție,
+     sub politica de disponibilitate, scorată cu pregătirea v6 și modelul 1.7.0.
+  6. [ ] Randamentele ulterioare (execuție la deschiderea următoare, dividende, delistări), panoul
+     pentru `quant_research.validation` și raportul de acoperire.
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an
   de prețuri pentru Momentum, plus istoricul financiar pentru bilanțurile comparative).
 - [ ] Reconstrucția universului la fiecare dată, inclusiv companiile eliminate sau delistate; nu se
   folosesc cele 518 instrumente actuale ca univers fix.
-- [ ] Politică explicită de disponibilitate istorică: data publicării și data descărcării rămân
-  distincte. Importul de azi nu permite automat scoruri în trecut; reconstrucția cere dovezi
-  istorice, fără falsificarea timestampurilor.
+- [x] **Politică explicită de disponibilitate istorică** (decizia utilizatorului, 2026-12-11). Data
+  publicării și data descărcării rămân distincte. Importul de azi nu face nimic cunoscut în trecut, iar
+  timestampurile nu se modifică. Regulile, pe surse:
+  - **SEC:** o valoare este cunoscută din momentul în care EDGAR a acceptat raportarea care a adus-o
+    (`acceptanceDateTime`). O raportare ulterioară, ca un amendament sau o valoare comparativă, o
+    înlocuiește de la propria acceptare.
+  - **Prețurile:** bara sesiunii d este cunoscută la închidere + 16 minute.
+  - **Acțiunile corporative:** se aplică de la ex-date.
+  - **Componența:** contează de la data efectivă.
+  - **Sectorul:** este cel din revizia listei valabile la acea dată.
+
+  Momentul descărcării (`retrieved_at`) se păstrează separat. Implementarea vine cu pașii pilotului.
 - [ ] Scoruri lunare reproductibile și randamente ulterioare, cu reguli explicite pentru selecție,
   ponderare, rebalansare, execuție, dividende, splituri, delistări, comisioane și slippage.
 - [ ] Evaluarea rankingului (corelația rang–randament, grupe superioare/inferioare) separat de
@@ -402,7 +443,8 @@ model, reproducerea publicațiilor existente; pentru ingestie, verificarea relu�
 
 P0–P2c sunt încheiate. Prioritatea 1 este M: publicarea fiecărei luni, înaintea oricărui alt task.
 Urmează P4 (decizia utilizatorului, 2026-12-09); punctul de decizie asupra datelor istorice este
-închis (2026-12-10), iar lucrul continuă cu componența istorică din Wikipedia. Apoi P3 (corectura colectării pentru co-registranți, deciziile pentru REIT și asigurători)
+închis (2026-12-10). Componența istorică este importată (V035), iar lucrul continuă cu pilotul
+2017–2021 (deciziile din 2026-12-11). Apoi P3 (corectura colectării pentru co-registranți, deciziile pentru REIT și asigurători)
 și P5, care depinde de infrastructura de backtesting. După schimbările de model planificate se
 îngheață versiunea finală și începe monitorizarea ei constantă. P6 și P7 se decid în funcție de
 performanța modelului; până atunci publicarea lunară rămâne manuală, pe mașina locală.

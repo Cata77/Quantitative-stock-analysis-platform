@@ -912,3 +912,150 @@ versiune a modelului, care îl va înlocui cu date sintetice.
   existente le păstrează. Ștergerea completă a copiilor din cache cere o cerere la suportul GitHub.
 - Detectarea folosește nume de câmpuri și tipare de text. Un preț scris altfel, în proză sau
   într-un tabel, poate scăpa.
+
+## Istoricul SEC al membrilor (2026-12-11)
+
+Primul pas al pilotului 2017–2021 (deciziile utilizatorului din 2026-12-11, [ROADMAP](../../ROADMAP.md)):
+raportările SEC ale tuturor CIK-urilor din componența reconstituită (V035), depuse din 2010, într-un
+pipeline Python separat de colector. Codul este în `quant_research.sec_canonical` (portul regulilor
+Java) și `quant_research.sec_history` (`fetch`, `parity`, `check`, `import`), cu teste în
+`research-engine/tests/test_sec_canonical.py`, `test_sec_history.py` și, cu baza de date,
+`tests/integration/test_sec_history_db.py`.
+
+### Paritatea cu colectorul Java
+
+`parity` reparsează artefactele SEC stocate de colectarea de producție `sec-us-gaap-v3` (rularea
+`faa6c3ae…`, raportări depuse 2022-01-01 – 2026-12-02) și compară rezultatul cu tabelele
+`fundamentals.*` scrise de Java (`local-backups/p4/sec/parity-v3-20261211.json`):
+
+| | Python | Java |
+|---|---|---|
+| Emitenți (CIK) | 515 | 515 |
+| Raportări | 9.974 | 9.974 |
+| Raportări identice, inclusiv `revision_hash` | 9.974 | |
+| Fapte | 572.076 | 572.076 |
+| Fapte cu același conținut | 572.076 | |
+
+Nicio raportare sau niciun fapt nu apare într-o singură parte.
+
+- **Mai multe artefacte pentru un CIK:** News Corp (1564708), Alphabet (1652044) și Fox (1754301) au
+  câte un artefact pentru fiecare clasă de acțiuni. Raportările sunt stocate o singură dată, deci
+  paritatea se face pe CIK, cu toate artefactele lui.
+- **Hash-ul faptului sursă:** în Java, `source_fact_hash` serializează contextul faptului în ordinea
+  de iterare a unui `Map.copyOf`, care se schimbă la fiecare pornire a JVM. Același fapt are deci alt
+  hash după o repornire. Idempotența nu e afectată: faptele se scriu numai pentru o revizie nouă a
+  raportării, iar `revision_hash` (JSON canonic, chei sortate) e stabil. În Python contextul se
+  sortează, iar hash-urile din `sourceFactHashes` ale reconcilierii se compară prin faptele la care
+  trimit. Niciun hash de fapt nu coincide (`factHashEqual` = 0), iar conținutul coincide integral.
+
+### Descărcarea
+
+`fetch` a citit pe 2026-12-11, pentru 773 de CIK-uri, submissions (paginile care se suprapun cu
+fereastra) și companyfacts (`local-backups/p4/sec/bundles-20261211`, câte o arhivă per CIK, cu
+SHA-256 per răspuns, plus `manifest.json`). Fereastra este 2010-01-01 – 2026-12-11. JPMorgan (68
+de pagini din 2010) și Morgan Stanley (43) depășesc limita implicită de 40 a colectorului, din cauza
+prospectelor pentru note structurate. Ele au fost descărcate separat, cu `--max-pages 80`; limita
+refuză un emitent și nu trunchiază niciunul.
+
+### Verificarea
+
+`check` pe colecția completă nu găsește nicio problemă (`local-backups/p4/sec/import-check-20261211.json`,
+`evidence_sha256` `40f681c9…5477`). Arhivele au fost descărcate între 07:51:52Z și 08:03:42Z.
+
+| | Număr |
+|---|---|
+| Emitenți (CIK) | 773 |
+| Raportări (10-K, 10-Q și amendamentele lor) | 44.506 |
+| Fapte | 2.497.873 |
+| Fapte valide | 2.320.419 |
+
+Problemele per CIK, păstrate cu colecția:
+
+- **Raportări excluse (38 de CIK-uri, 44 de raportări, depuse 2010–2021):** colectorul ar fi respins
+  tot emitentul, deci 38 de istorice complete, printre care IBM, KLA și Duke Energy. Cauzele:
+  - 30 de raportări au fapte cu forma 10-K sau 10-Q sub o accesiune pe care submissions o dă drept
+    10-K/A sau 10-Q/A;
+  - 10 au data depunerii diferită cu 1–3 zile (de exemplu vineri în submissions, luni în fapte);
+  - 2 sunt rapoarte de tranziție (10-KT, 10-QT) etichetate 10-K, respectiv 10-Q;
+  - 2 au accesiuni absente din submissions.
+
+  Valorile lor devin cunoscute abia din raportările următoare, prin comparative.
+- **Fără raportări suportate (15):** emitenți care nu depun 10-K/10-Q în fereastră, de exemplu
+  emitenți străini (20-F/40-F).
+- **Fără companyfacts (2):** SEC nu are date XBRL pentru acești CIK.
+
+Comparația cu colectarea de producție, în fereastra ei (2022-01-01 – 2026-12-02, 508 emitenți
+comuni):
+
+- **9.924 de raportări** au același `revision_hash`.
+- **50 diferă doar prin marcajele `frame`:** revizia stocată de producție, recitită din propriul
+  artefact, are același conținut fără `frame`. SEC mută acest marcaj pe faptele raportării celei mai
+  noi pentru aceeași perioadă calendaristică. Prima verificare a găsit 45 de astfel de raportări, cu
+  398 de fapte diferite numai prin `frame`.
+- **2 raportări au fost acceptate de EDGAR** pe 2026-12-02, după 21:00Z, adică după ce producția
+  descărcase emitenții.
+
+Nu există raportări numai în producție sau numai în istoric, nici revizii cu alt conținut.
+
+Observație pentru producție: o colectare nouă va salva ca revizie nouă orice raportare veche căreia
+SEC i-a mutat un `frame`, cu același `accepted_at` și aceleași valori. Scorurile nu se schimbă:
+`scoring-inputs.sql` alege, la egalitate de `accepted_at`, colectarea mai nouă. Rămân doar rânduri
+duplicate.
+
+### Aplicarea pe baza locală (2026-12-11)
+
+1. **Backup verificat:** `local-backups/p4-v036-20261211/`, făcut cu `infrastructure/backup/backup.sh`
+   în containerul TimescaleDB (client 18.4). Dump-ul are 3,87 GB și SHA-256 `b35429f8…0d36`, verificat
+   după copierea pe gazdă. `pg_restore --list` are 550 de intrări.
+2. **Migrarea:** serviciul `database-migrations`, cu V036 și `R__security_grants.sql` identice (SHA-256)
+   cu cele din depozit. Schema a trecut de la v035 la v036 (`local-backups/migrate-v036-20261211.log`).
+   Drepturile efective sunt ca la V035:
+   - `quant_web` și `quant_ingestion` nu au acces;
+   - `quant_research` doar citește;
+   - `quant_scoring` scrie (`UPDATE` și `DELETE` vin din grantul pe toată schema și sunt blocate de
+     triggere);
+   - proprietarul este `quant_migrator`.
+3. **Importul:** colecția `28244023-2462-4f5e-86ec-ce4aaedcf050`, cu `evidence_sha256`
+   `40f681c9…5477` (`local-backups/p4/sec/import-20261211.out`). Conține 773 de emitenți, 44.506
+   raportări și 2.497.873 de fapte, dintre care 2.320.419 valide. Importul a durat ~15 minute.
+   Un al doilea import nu a schimbat nimic.
+
+Verificarea datelor scrise, citite cu rolul `quant_research`:
+
+- **Emitenți:** 756 au raportări, adică 773 minus cei 15 fără raportări suportate și cei 2 fără
+  companyfacts. Cele 55 de probleme per CIK sunt păstrate cu colecția.
+- **Raportări:** acceptate între 2010-01-05 și 2026-12-10, între 2.500 și 2.700 pe an. 1.094 sunt
+  amendamente. Niciuna nu are `accepted_at` după `retrieved_at`.
+- **Fapte:** acoperă 28 de metrici.
+
+Două încercări anterioare nu au ajuns la commit. Tranzacția s-a anulat de fiecare dată, iar
+tabelele au rămas goale.
+
+- **Prima** a fost oprită de Claude Code din lipsă de memorie pe stația locală (15,4 GB RAM), după
+  550 de CIK-uri. Cache-ul de fișiere al VM-ului Docker creștea cu fiecare pagină scrisă de
+  PostgreSQL, iar `vmmemWSL` lua memoria din Windows. Pentru import, containerul TimescaleDB a primit
+  temporar o limită de 3,5 GB (`docker update --memory`). Kernelul a reciclat cache-ul înăuntrul ei,
+  iar Windows a păstrat ~2 GB liberi. După import limita a fost ridicată la 8 GB, peste memoria
+  VM-ului.
+- **A doua** a fost de zece ori mai lentă (400 de CIK-uri în 57 de minute) și a fost oprită. După
+  anularea primei încercări, autovacuum găsise `sec_filings` gol. Planul verificării cheii externe
+  fapt → raportare a devenit atunci o scanare secvențială: fiecare fapt parcurgea toate raportările
+  scrise înaintea lui. Importul rulează acum cu `SET LOCAL enable_seqscan = off`.
+
+Testele cu baza de date (`QUANT_DB_TESTS=1`) verifică importul pe o colecție mică:
+
+- importul o singură dată și citirea după `accepted_at`;
+- imuabilitatea colecției și refuzul unei colecții care crește după commit;
+- oprirea la arhive lipsă sau modificate;
+- refuzul unei raportări acceptate după descărcare.
+
+### Limitări
+
+- Portul este verificat pe raportările depuse din 2022, fereastra colectării de producție. Înainte de
+  2022, regulile sunt aceleași, dar nu există o referință Java independentă.
+- `accepted_at`, momentul acceptării în EDGAR, nu apare în companyfacts. Se ia din submissions, din
+  intrarea cu același număr de accesiune, ca în colector. Un amendament (`/A`) trimite la ultima
+  raportare de aceeași formă și cu aceeași dată de raportare acceptată înaintea lui.
+- Companyfacts conține doar faptele XBRL ale raportării care le-a adus. Valorile comparative
+  retratate apar sub accesiunea raportării noi, deci sunt cunoscute de la acceptarea ei.
+- Hash-urile faptelor din producție nu pot fi comparate între rulări Java diferite (vezi mai sus).

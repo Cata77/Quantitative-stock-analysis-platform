@@ -190,6 +190,35 @@ Scrierea folosește rolul publicării Python (`quant_scoring`). Tabelele nu sunt
 publicarea lunară sau de backend-ul web
 ([dovezi](evidence/p4/README.md#importul-în-baza-de-date-v035-2026-12-10)).
 
+Raportările SEC istorice (pilotul P4, deciziile utilizatorului din 2026-12-11) vin dintr-un pipeline
+Python separat de colector. `quant_research.sec_canonical` portează, fără I/O, regulile colectorului
+Java:
+
+- parserul companyfacts (`SecCompanyFactsParser`), cu aceleași forme, fereastră și concepte;
+- reconcilierea capitalului comun fără preferențiale;
+- stările de calitate, metrica, multiplicatorul și prioritatea, din `fundamentals.source_metric_mappings`;
+- hash-ul reviziei unei raportări.
+
+`quant_research.sec_history parity` reparsează artefactele SEC stocate de o colectare de producție
+și compară rezultatul cu raportările și faptele scrise de Java. Hash-ul faptului sursă din Java
+depinde de rularea JVM (ordinea `Map.copyOf`), așa că se compară conținutul; cel din Python sortează
+contextul. `fetch` descarcă, pentru fiecare CIK din componența reconstituită, istoricul de
+submissions și companyfacts, câte o arhivă gzip cu SHA-256 per răspuns, plus un manifest.
+Descărcarea se reia de unde a rămas și păstrează fereastra din manifest. Mai mulți workeri împart
+aceeași spațiere de 0,12 s între cereri. `--max-pages` (implicit 40, ca în colector) refuză un
+emitent cu mai multe pagini de submissions; nu trunchiază niciunul. `check`
+parsează arhivele și le compară cu colectarea de producție în fereastra ei.
+
+Colectorul respinge tot emitentul dacă un fapt nu se potrivește cu submissions (formă sau dată
+diferită, accesiune absentă). Pentru istoric, `check` exclude doar raportarea respectivă și
+înregistrează motivul. Comparația cu producția ignoră marcajele `frame`. SEC le mută pe faptele
+raportării celei mai noi, deci conținutul unei raportări vechi se schimbă între descărcări. Tot
+așa, nu se consideră diferență o raportare acceptată după ce producția a descărcat emitentul.
+
+`import` scrie o colecție imuabilă în V036 ([Database](DATABASE-MIGRATIONS.md)). Cererile către SEC folosesc `SEC_USER_AGENT`
+din `.env`. Arhivele rămân în `local-backups/`
+([dovezi](evidence/p4/README.md#istoricul-sec-al-membrilor-2026-12-11)).
+
 Datele locale și fixture-urile sintetice nu acoperă încă acest istoric.
 Rapoartele de diagnostic nu aprobă modelul; starea rămâne
 `FROZEN_RESEARCH_HYPOTHESIS` / `NOT_EVALUATED`.

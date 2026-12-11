@@ -47,6 +47,17 @@ BEGIN
         ALTER FUNCTION research.guard_membership_reconstruction() OWNER TO quant_migrator;
         ALTER FUNCTION research.check_membership_reconstruction() OWNER TO quant_migrator;
     END IF;
+    -- V036 (P4 historical SEC filings), revoked by name like V035.
+    IF to_regclass('research.sec_collections') IS NOT NULL THEN
+        ALTER TABLE research.sec_collections OWNER TO quant_migrator;
+        ALTER TABLE research.sec_filings OWNER TO quant_migrator;
+        ALTER TABLE research.sec_facts OWNER TO quant_migrator;
+    END IF;
+    IF to_regprocedure('research.guard_sec_collection()') IS NOT NULL THEN
+        ALTER FUNCTION research.guard_sec_collection() OWNER TO quant_migrator;
+        ALTER FUNCTION research.check_sec_collection() OWNER TO quant_migrator;
+        ALTER FUNCTION research.check_sec_collection_open() OWNER TO quant_migrator;
+    END IF;
 END $$;
 
 COMMIT;
