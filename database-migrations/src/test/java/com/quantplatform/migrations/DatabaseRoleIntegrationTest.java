@@ -43,7 +43,7 @@ class DatabaseRoleIntegrationTest {
         }
         var flyway=Flyway.configure().dataSource(url,"quant_migrator","isolated-test-migration-password")
             .defaultSchema("operations").schemas("operations").locations("classpath:db/migration").load();
-        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(42);
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(43);
         assertThat(flyway.migrate().migrationsExecuted).isZero();
     }
     @Test void administratorOwnedRepeatablesCanBeRepairedForRestrictedMigrations() throws Exception {
@@ -197,6 +197,12 @@ class DatabaseRoleIntegrationTest {
         allowed("quant_scoring","INSERT INTO research.sec_filing_headers SELECT * FROM research.sec_filing_headers WHERE false");
         denied("quant_web","SELECT * FROM research.sec_header_collections WHERE false");
         denied("quant_ingestion","SELECT * FROM research.sec_filing_headers WHERE false");
+        // P4 (V039): the historical sectors of the members, like the membership.
+        allowed("quant_research","SELECT * FROM research.member_sectors WHERE false");
+        denied("quant_research","INSERT INTO research.member_sectors SELECT * FROM research.member_sectors WHERE false");
+        allowed("quant_scoring","INSERT INTO research.member_sectors SELECT * FROM research.member_sectors WHERE false");
+        denied("quant_web","SELECT * FROM research.sector_collections WHERE false");
+        denied("quant_ingestion","SELECT * FROM research.member_sectors WHERE false");
         denied("quant_research","SELECT password_hash FROM public.users");
         denied("quant_research","SELECT operations.reconcile_ingestion_coverage('forbidden')");
         // P2s: the Elasticsearch indexer (V025) and the merged web services (V026) keep no privileges.

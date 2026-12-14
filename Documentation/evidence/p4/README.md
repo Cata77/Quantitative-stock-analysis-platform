@@ -1361,3 +1361,172 @@ Verificarea datelor scrise, citite cu rolul `quant_research`:
   abia la raportarea următoare.
 - Băncile sunt excluse din pilot (vezi mai sus). Asigurătorii, REIT-urile și FINANCIAL au aceleași
   limite ca în producție ([ROADMAP](../../ROADMAP.md), P3).
+
+## Sectoarele istorice ale membrilor (2026-12-14)
+
+Pasul 3 al pilotului atribuie fiecărui membru sectorul GICS valabil la fiecare sfârșit de lună.
+Sursa este revizia Wikipedia a listelor, salvată înainte de sfârșitul acelei zile, ora
+New York-ului. Regula este cea din producție:
+
+- **membrii S&P 500** iau sectorul din lista S&P;
+- **membrii doar din Nasdaq-100** îl iau din tabelul Nasdaq-100 sau dintr-o revizuire locală.
+
+Codul este în `quant_research.sector_history` (`fetch`, `check`, `import`), cu teste în
+`research-engine/tests/test_sector_history.py` și, cu baza de date,
+`tests/integration/test_sector_history_db.py`. Arhivele și rapoartele sunt în
+`local-backups/p4/sectors/`. Wikipedia este sub licența CC BY-SA 4.0.
+
+### Descărcarea
+
+`fetch` a citit pe 2026-12-14, între 09:21:50Z și 09:25:23Z, istoricul celor trei pagini:
+
+| Pagină | Revizii listate |
+|---|---|
+| Lista S&P 500 | 2.500 |
+| Lista Nasdaq-100 | 29, mult timp o redirecționare |
+| Articolul Nasdaq-100 | 1.500 |
+
+A ales revizia valabilă la fiecare dintre cele 132 de sfârșituri de lună, 2015-12 – 2026-11, și a
+descărcat conținutul celor 268 de revizii distincte în loturi de câte 10
+(`local-backups/p4/sectors/revisions-20261214`, 33 MB, 36 de răspunsuri cu SHA-256). Luna 2015-12
+nu are membri: servește doar căutării în urmă.
+
+Nicio revizie S&P nu a fost inutilizabilă. O primă variantă, cu câte o cerere per revizie, primea
+429 de la Wikipedia și ar fi durat ~2,5 ore. Ea a fost oprită și înlocuită.
+
+### Ce dau sursele
+
+- **Lista S&P 500** are coloanele GICS Sector și CIK în toate reviziile.
+- **Pagina listei Nasdaq-100** nu are nicio lună cu un tabel GICS utilizabil.
+- **Articolul Nasdaq-100:**
+  - are coloana GICS între 2020-12 și 2025-09 (58 de luni);
+  - înainte de 2020-12, tabelul nu avea sector;
+  - din 2025-10, articolul și lista arată industrii ICB, nu GICS.
+- **Adoptarea schimbărilor GICS pe Wikipedia:**
+  - Real Estate, creat de GICS din 2016-09-01, apare în lista S&P abia în revizia din 2016-11. În
+    2016-09 și 2016-10, REIT-urile S&P (AMT, CCI) sunt încă Financials, iar Equinix e IT.
+  - Communication Services apare chiar din 2018-09.
+  - Reclasificarea din 2023-03 apare în aceeași lună.
+- **Numele de sector:** se păstrează cele din acea vreme. Wikipedia scrie uneori
+  „Telecommunications Services” și „Communications Services”; cele două grafii se mapează explicit
+  la numele GICS.
+
+### Verificarea
+
+`check` nu găsește nicio problemă (`local-backups/p4/sectors/check-20261214.json`,
+`evidence_sha256` `27df8520…3be4`). Toate cele 67.831 de luni-membru (CIK × sfârșit de lună) au un
+sector:
+
+| Sursă și potrivire | Luni-membru |
+|---|---|
+| Lista S&P a lunii, după CIK | 65.076 |
+| Lista S&P a lunii, după simbol | 399 |
+| O listă S&P anterioară, după CIK | 9 |
+| Articolul Nasdaq-100 al lunii, după simbol | 1.116 |
+| Un articol Nasdaq-100 anterior, după simbol | 139 |
+| Revizuire locală | 1.087 |
+| Corectură locală | 5 |
+
+- **Potrivirile S&P după simbol:** aparțin a 25 de companii, mai ales reorganizări în holding (MDT,
+  MYL, LLL, CI, DIS, AVGO, APA). Wikipedia păstrează pentru ele CIK-ul vechii entități.
+- **O listă anterioară:**
+  - se folosește când membrul lipsește din lista lunii: a fost scos înainte de data efectivă sau
+    tabelul Nasdaq nu mai are GICS;
+  - nu are limită de vechime, fiindcă e informație cunoscută la acea dată. Vechimea maximă este de
+    14 luni, la membrii doar din Nasdaq-100 de după 2025-09;
+  - se potrivește după simbol numai în perioada de membru a companiei. Altfel, noul Sandisk (SNDK,
+    2025) ar fi luat sectorul vechiului SanDisk, membru S&P până în 2016.
+- **Comparația cu producția:** sectorul istoric coincide cu instantaneele de producție
+  `sp500-2026-08-27.csv` și `sp500-2026-09-26.csv` la toate cele 503 companii, la 2026-08-31 și
+  2026-09-30.
+- **Diferențe față de articolul Nasdaq-100:** sunt 27 de luni-membru, la 5 membri din ambii
+  indici, în 2023-03 – 2023-08. Articolul Nasdaq a întârziat reclasificarea din 2023, iar sectorul
+  S&P are prioritate, ca în producție.
+- **Schimbările de sector:** sunt 98, aproape toate la cele trei schimbări GICS (2016-11 pe
+  Wikipedia, 2018-09, 2023-03). Nu rămâne nicio schimbare anulată în cel mult două luni.
+
+Luni-membru pe sector în pilot (2017-01 – 2021-12):
+
+| Sector | Luni-membru |
+|---|---|
+| Information Technology | 4.602 |
+| Consumer Discretionary | 4.416 |
+| Industrials | 4.201 |
+| Financials | 3.999 |
+| Health Care | 3.825 |
+| Consumer Staples | 2.012 |
+| Real Estate | 1.875 |
+| Energy | 1.695 |
+| Utilities | 1.686 |
+| Materials | 1.591 |
+| Communication Services | 1.057 |
+| Telecommunication Services | 111 |
+
+### Revizuirile
+
+`infrastructure/reference-data/sector-history-reviews.json` are 69 de intrări, acceptate de
+utilizator pe 2026-12-14. Fiecare are perioada, sectorul, temeiul și dovada, cu numărul reviziei
+Wikipedia. O revizuire este cunoaștere de azi, nu din acea lună: rândurile ei nu au `available_at`.
+
+| Temei | Intrări | Cazuri |
+|---|---|---|
+| `LATER_LIST` | 41 | Sectorul din prima listă ulterioară. Membri S&P adăugați chiar la sfârșit de lună, înainte ca lista să fie actualizată (LIN, CE, BIO, TYL, TDY, TER, ETSY, CTLT, SNDK, CRH, CVNA, OKTA), și membri doar din Nasdaq-100 înainte de 2020-12, a căror subindustrie nu s-a mutat |
+| `GICS_CHANGE` | 8 | Sectorul ulterior, dus înapoi peste schimbarea din 2018-09-29 așa cum s-a mutat aceeași subindustrie la membrii S&P (Alphabet, EA, Discovery, Comcast, AT&T, eBay): Baidu și NetEase din IT, Sirius și Liberty Global din Consumer Discretionary, T-Mobile și Vodafone din Telecommunication Services, MercadoLibre din IT în Consumer Discretionary; SBA în Real Estate din 2016-09-01 |
+| `PEERS` | 7 | Companii care nu apar în nicio listă cu GICS: Vodafone, BioMarin, Qurate, Liberty Media, Liberty Global, Shire, Insmed, după membrii S&P cu aceeași activitate |
+| `PRODUCTION_REVIEW` | 7 | Membri doar din Nasdaq-100 din perioada ICB (ALNY, FER, NBIS, ALAB, CRWV, RKLB, SPCX), după `local-sector-reviews.json` |
+| `CORRECTION` | 5 | Erori de editare din lista S&P, valabile o lună (detalii mai jos) |
+| `NO_SOURCE` | 1 | SBA, 2016-01 – 2016-08: n-a fost nici în S&P 500, nici în S&P 400, așa că rămâne fără sector (8 luni-membru, în afara pilotului) |
+
+Corecturile:
+
+- **Revizia 843790751 (2018-05):** inversează sectoarele lui Wynn Resorts (Health Care) și
+  ABIOMED (Consumer Discretionary, Hotels, Resorts & Cruise Lines), adăugat în acea lună.
+- **Revizia 889061070 (2019-03):** trece Visa și Mastercard la Financials / „Credit Card Services”
+  și Weyerhaeuser la Materials / „Lumber & Wood Production”. Niciuna nu este o subindustrie GICS,
+  iar revizia următoare revine. Visa și Mastercard au trecut la Financials abia în 2023.
+
+### Aplicarea pe baza locală (2026-12-14)
+
+1. **Backup verificat:** `local-backups/p4-v039-20261214/`, făcut cu `infrastructure/backup/backup.sh`
+   în containerul TimescaleDB (client 18.4). Dump-ul are 4,06 GB și SHA-256 `d4c473b4…13e7`, verificat
+   după copierea pe gazdă. `pg_restore --list` are 666 de intrări.
+
+   La fel ca la V038, `web-ui` și `web-backend` au fost oprite, iar containerul TimescaleDB a fost
+   limitat temporar la 3,5 GB. IntelliJ a fost închis, ca Windows să aibă 5,2 GB liberi.
+2. **Migrarea:** serviciul `database-migrations`. Cele 43 de fișiere SQL din imagine sunt identice
+   (SHA-256) cu cele din depozit. Schema a trecut de la v038 la v039
+   (`local-backups/migrate-v039-20261214.log`).
+3. **Importul:** colecția `7a2163fb-23ac-4e36-b933-556e2c77f44e`, cu `evidence_sha256`
+   `27df8520…3be4`, pentru 2015-12 – 2026-11 (`local-backups/p4/sectors/import-20261214.out`).
+   Conține 67.831 de luni-membru și cele 69 de revizuiri.
+4. **Al doilea import:** nu a schimbat nimic: aceeași colecție, `imported: false`
+   (`local-backups/p4/sectors/import-again-20261214.out`). Limita containerului a revenit la 8 GB,
+   iar containerele web au fost repornite.
+
+Verificarea datelor scrise, citite cu rolul `quant_research`:
+
+- **Sursele:**
+
+  | Sursă | Potrivire | Luni-membru |
+  |---|---|---|
+  | `SP500` | `CIK` | 65.085, dintre care 9 dintr-o listă anterioară |
+  | `SP500` | `SYMBOL` | 399 |
+  | `NASDAQ100_ARTICLE` | `SYMBOL` | 1.255, dintre care 139 dintr-o listă anterioară |
+  | `LOCAL_REVIEW` | `REVIEW` | 1.087, dintre care 8 fără sector |
+  | `LOCAL_REVIEW` | `CORRECTION` | 5 |
+- **Disponibilitatea:** nicio revizie folosită nu e salvată după sfârșitul zilei de sfârșit de
+  lună, ora New York-ului.
+- **Accesul:**
+  - `quant_web` și `quant_ingestion` sunt refuzate;
+  - `quant_scoring` are `DELETE` din grantul pe toată schema, dar ștergerea este refuzată de
+    trigger.
+
+### Limitări
+
+- Wikipedia este un intermediar pentru GICS, nu clasificarea licențiată. Erorile de editare care
+  durează mai mult de două luni sau care nu revin nu sunt detectate automat.
+- Real Estate apare pe Wikipedia cu două luni întârziere (2016-09 și 2016-10, înaintea pilotului).
+- Revizuirile `LATER_LIST`, `GICS_CHANGE`, `PEERS` și `PRODUCTION_REVIEW` folosesc cunoștințe
+  ulterioare lunii. Ele privesc 1,6% din lunile-membru și 2,6% în pilot (796 din 31.070), aproape
+  toate la membri doar din Nasdaq-100 dinainte de 2020-12.
+- Din 2025-10, membrii noi doar din Nasdaq-100 depind de revizuiri, până când apare o sursă GICS.

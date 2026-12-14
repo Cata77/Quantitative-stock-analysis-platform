@@ -83,6 +83,16 @@ BEGIN
         ALTER FUNCTION research.check_sec_header_collection() OWNER TO quant_migrator;
         ALTER FUNCTION research.check_sec_header_collection_open() OWNER TO quant_migrator;
     END IF;
+    -- V039 (P4 historical GICS sectors of the members), revoked by name like V035.
+    IF to_regclass('research.sector_collections') IS NOT NULL THEN
+        ALTER TABLE research.sector_collections OWNER TO quant_migrator;
+        ALTER TABLE research.member_sectors OWNER TO quant_migrator;
+    END IF;
+    IF to_regprocedure('research.guard_sector_collection()') IS NOT NULL THEN
+        ALTER FUNCTION research.guard_sector_collection() OWNER TO quant_migrator;
+        ALTER FUNCTION research.check_sector_collection() OWNER TO quant_migrator;
+        ALTER FUNCTION research.check_sector_collection_open() OWNER TO quant_migrator;
+    END IF;
 END $$;
 
 COMMIT;

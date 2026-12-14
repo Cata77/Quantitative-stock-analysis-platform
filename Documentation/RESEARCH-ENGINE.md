@@ -290,6 +290,33 @@ O bancă (BANK) are nevoie de ancora FR Y-9C. Pilotul nu are Y-9C istoric (deciz
 fără fapte reglementare, și apar separat în raportul de acoperire
 ([dovezi](evidence/p4/README.md#profilurile-istorice-ale-membrilor-2026-12-14)).
 
+`quant_research.sector_history` dă sectorul GICS al membrilor la fiecare sfârșit de lună (pasul 3
+al pilotului). Regula este cea din producție, aplicată listei valabile în acea lună: un membru S&P
+500 ia sectorul din lista S&P, iar un membru doar din Nasdaq-100 îl ia din tabelul Nasdaq-100 sau
+dintr-o revizuire locală.
+
+- **Descărcarea (`fetch`).** Se citește istoricul a trei pagini: lista S&P 500, lista Nasdaq-100
+  (mult timp o redirecționare) și articolul Nasdaq-100, care a ținut tabelul componenței înaintea
+  listei. Pentru fiecare sfârșit de lună se alege revizia salvată înainte de sfârșitul zilei, ora
+  New York-ului. Conținutul se descarcă în loturi, cu SHA-256 per răspuns. O revizie S&P fără tabel
+  utilizabil cedează locul ultimei revizii utilizabile dinaintea ei.
+- **Verificarea (`check`).** Membrul se caută întâi în lista lunii: după CIK, apoi după simbol.
+  Dacă lipsește din ea, se caută în cea mai recentă listă anterioară care îl conține. O listă
+  anterioară se potrivește după CIK sau, după simbol, numai în perioada de membru a companiei,
+  pentru că simbolul putea aparține altei companii (SanDisk, SNDK).
+
+  Golurile cer o revizuire datată în `infrastructure/reference-data/sector-history-reviews.json`.
+  O corectură (`CORRECTION`) înlocuiește o eroare de editare din listă numai pentru lunile ei.
+  Raportul arată:
+  - sursele și vechimea listelor folosite;
+  - schimbările de sector și pe cele anulate în cel mult două luni;
+  - diferențele față de tabelul Nasdaq-100;
+  - comparația cu instantaneele de producție.
+- **Importul (`import`).** Scrie o colecție imuabilă în V039 ([Database](DATABASE-MIGRATIONS.md)).
+
+Numele de sector rămân cele din vremea respectivă: Telecommunication Services până în 2018-09 și
+Real Estate din 2016 ([dovezi](evidence/p4/README.md#sectoarele-istorice-ale-membrilor-2026-12-14)).
+
 Datele locale și fixture-urile sintetice nu acoperă încă acest istoric.
 Rapoartele de diagnostic nu aprobă modelul; starea rămâne
 `FROZEN_RESEARCH_HYPOTHESIS` / `NOT_EVALUATED`.

@@ -1,0 +1,704 @@
+{
+  "source": "LOCAL_REVIEW",
+  "description": "Reviewed GICS sectors of index members for month-ends where no Wikipedia list revision of that time gives one (P4, step 3; quant_research.sector_history). A review applies to the member-months in [from, to). It names the evidence and is knowledge of today, not of the month: the import marks it as a local review without an available_at. Not licensed GICS classification.",
+  "bases": {
+    "LATER_LIST": "the company's sector in the next list that has it, the business unchanged",
+    "GICS_CHANGE": "a later list's sector, carried back across a GICS change the way the same sub-industry moved for S&P members in the list revisions",
+    "PEERS": "no list shows the company with a sector; the sector of the S&P members with the same business in the list of that time, named in the evidence",
+    "PRODUCTION_REVIEW": "the reviewed sector of local-sector-reviews.json (production)",
+    "NO_SOURCE": "no GICS source found; the member stays without a sector",
+    "CORRECTION": "replaces a list value that is an editing error: the revisions before and after agree with each other and with GICS, named in the evidence"
+  },
+  "reviews": [
+    {
+      "cik": "0001560385",
+      "symbol": "BATRA/BATRK/LMCA/LMCK",
+      "from": "2016-01-01",
+      "to": "2016-06-01",
+      "sector": "Consumer Discretionary",
+      "basis": "PEERS",
+      "evidence": "media holding (SiriusXM, Atlanta Braves); Media was Consumer Discretionary until 2018: Discovery and Comcast in S&P 500 list revision 727141812 (2016-06-30)",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001329099",
+      "symbol": "BIDU",
+      "from": "2016-01-01",
+      "to": "2018-09-29",
+      "sector": "Information Technology",
+      "basis": "GICS_CHANGE",
+      "evidence": "Interactive Media & Services came from Internet Software & Services (Information Technology): Alphabet (GOOGL) in S&P 500 list revision 857297425 (2018-08-31), Communication Services in S&P 500 list revision 861235961 (2018-09-30)",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001329099",
+      "symbol": "BIDU",
+      "from": "2018-09-29",
+      "to": "2020-12-01",
+      "sector": "Communication Services",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Communication Services / Interactive Media & Services",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001048477",
+      "symbol": "BMRN",
+      "from": "2016-01-01",
+      "to": "2020-12-01",
+      "sector": "Health Care",
+      "basis": "PEERS",
+      "evidence": "biotechnology company, like Vertex and Regeneron (Biotechnology, Health Care in S&P 500 list revision 727141812 (2016-06-30) and later lists)",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001015922",
+      "symbol": "CHKP",
+      "from": "2016-01-01",
+      "to": "2020-12-01",
+      "sector": "Information Technology",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Information Technology / Application Software",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001091667",
+      "symbol": "CHTR",
+      "from": "2016-01-01",
+      "to": "2016-09-01",
+      "sector": "Consumer Discretionary",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 741981720 (2016-09-30, month-end 2016-09-30) lists it by cik as Consumer Discretionary / Cable & Satellite",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001269238",
+      "symbol": "CTRP/TCOM",
+      "from": "2016-01-01",
+      "to": "2020-12-01",
+      "sector": "Consumer Discretionary",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Consumer Discretionary / Internet & Direct Marketing Retail",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001001082",
+      "symbol": "DISH",
+      "from": "2016-01-01",
+      "to": "2017-03-01",
+      "sector": "Consumer Discretionary",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 773224549 (2017-04-01, month-end 2017-03-31) lists it by cik as Consumer Discretionary / Cable & Satellite",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000879169",
+      "symbol": "INCY",
+      "from": "2016-01-01",
+      "to": "2017-02-01",
+      "sector": "Health Care",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 767962013 (2017-02-28, month-end 2017-02-28) lists it by cik as Health Care / Biotechnology",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001549802",
+      "symbol": "JD",
+      "from": "2016-01-01",
+      "to": "2020-12-01",
+      "sector": "Consumer Discretionary",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Consumer Discretionary / Internet & Direct Marketing Retail",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001570585",
+      "symbol": "LBTYA/LBTYK",
+      "from": "2016-01-01",
+      "to": "2018-09-29",
+      "sector": "Consumer Discretionary",
+      "basis": "PEERS",
+      "evidence": "cable operator, like Comcast (Cable & Satellite, Consumer Discretionary in S&P 500 list revision 857297425 (2018-08-31))",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001570585",
+      "symbol": "LBTYA/LBTYK",
+      "from": "2018-09-29",
+      "to": "2020-12-01",
+      "sector": "Communication Services",
+      "basis": "GICS_CHANGE",
+      "evidence": "Cable & Satellite moved to Communication Services at the 2018 GICS change: Comcast in S&P 500 list revision 861235961 (2018-09-30)",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000743316",
+      "symbol": "MXIM",
+      "from": "2016-01-01",
+      "to": "2018-12-01",
+      "sector": "Information Technology",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 876243364 (2019-01-01, month-end 2018-12-31) lists it by cik as Information Technology / Semiconductors",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001513761",
+      "symbol": "NCLH",
+      "from": "2016-01-01",
+      "to": "2017-10-01",
+      "sector": "Consumer Discretionary",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 808078947 (2017-10-31, month-end 2017-10-31) lists it by cik as Consumer Discretionary / Hotels, Resorts & Cruise Lines",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001413447",
+      "symbol": "NXPI",
+      "from": "2016-01-01",
+      "to": "2020-12-01",
+      "sector": "Information Technology",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Information Technology / Semiconductors",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001355096",
+      "symbol": "QRTEA/QVCA",
+      "from": "2016-01-01",
+      "to": "2018-12-01",
+      "sector": "Consumer Discretionary",
+      "basis": "PEERS",
+      "evidence": "video and online retailer (QVC, HSN); Internet & Direct Marketing Retail, Consumer Discretionary before and after the 2018 change: Amazon in S&P 500 list revision 857297425 (2018-08-31) and S&P 500 list revision 861235961 (2018-09-30)",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001034054",
+      "symbol": "SBAC",
+      "from": "2016-01-01",
+      "to": "2016-09-01",
+      "sector": null,
+      "basis": "NO_SOURCE",
+      "evidence": "SBA became a REIT in 2016; no list shows its sector before the 2016 GICS change (it was in neither the S&P 500 nor the S&P 400), so it is left without one",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001034054",
+      "symbol": "SBAC",
+      "from": "2016-09-01",
+      "to": "2017-03-01",
+      "sector": "Real Estate",
+      "basis": "GICS_CHANGE",
+      "evidence": "GICS created Real Estate (REITs) effective 2016-09-01; the S&P 500 list shows SBA as Real Estate / Specialized REITs from revision 786648328 (2017-06-30). Wikipedia adopted Real Estate only in its 2016-11 revision, so tower REITs (AMT, CCI) are still Financials there in 2016-09 and 2016-10",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000908937",
+      "symbol": "SIRI",
+      "from": "2016-01-01",
+      "to": "2018-09-29",
+      "sector": "Consumer Discretionary",
+      "basis": "GICS_CHANGE",
+      "evidence": "Broadcasting was Consumer Discretionary until the 2018 GICS change: Discovery (DISCA) in S&P 500 list revision 857297425 (2018-08-31), Communication Services in S&P 500 list revision 861235961 (2018-09-30)",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000908937",
+      "symbol": "SIRI",
+      "from": "2018-09-29",
+      "to": "2020-12-01",
+      "sector": "Communication Services",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Communication Services / Broadcasting",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001283699",
+      "symbol": "TMUS",
+      "from": "2016-01-01",
+      "to": "2018-09-29",
+      "sector": "Telecommunication Services",
+      "basis": "GICS_CHANGE",
+      "evidence": "Wireless Telecommunication Services; that sub-industry was Telecommunication Services until the 2018 GICS change (AT&T, Verizon in S&P 500 list revision 857297425 (2018-08-31))",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001283699",
+      "symbol": "TMUS",
+      "from": "2018-09-29",
+      "to": "2019-07-01",
+      "sector": "Communication Services",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 906900594 (2019-07-19, month-end 2019-07-31) lists it by cik as Communication Services / Wireless Telecommunication Services",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001318605",
+      "symbol": "TSLA",
+      "from": "2016-01-01",
+      "to": "2020-12-01",
+      "sector": "Consumer Discretionary",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 997494787 (2020-12-31, month-end 2020-12-31) lists it by cik as Consumer Discretionary / Automobile Manufacturers",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001403568",
+      "symbol": "ULTA",
+      "from": "2016-01-01",
+      "to": "2016-04-01",
+      "sector": "Consumer Discretionary",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 717406907 (2016-04-27, month-end 2016-04-30) lists it by cik as Consumer Discretionary / Specialty Stores",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000839923",
+      "symbol": "VOD",
+      "from": "2016-01-01",
+      "to": "2018-09-29",
+      "sector": "Telecommunication Services",
+      "basis": "PEERS",
+      "evidence": "wireless and fixed telecom operator, like AT&T and Verizon (Integrated Telecommunication Services, Telecommunication Services in S&P 500 list revision 857297425 (2018-08-31))",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000839923",
+      "symbol": "VOD",
+      "from": "2018-09-29",
+      "to": "2018-12-01",
+      "sector": "Communication Services",
+      "basis": "GICS_CHANGE",
+      "evidence": "Telecommunication Services became Communication Services at the 2018 GICS change: AT&T and Verizon in S&P 500 list revision 861235961 (2018-09-30)",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001110646",
+      "symbol": "NTES",
+      "from": "2016-03-01",
+      "to": "2018-09-29",
+      "sector": "Information Technology",
+      "basis": "GICS_CHANGE",
+      "evidence": "Interactive Home Entertainment came from Home Entertainment Software (Information Technology): Electronic Arts and Activision Blizzard in S&P 500 list revision 857297425 (2018-08-31), Communication Services in S&P 500 list revision 861235961 (2018-09-30)",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001110646",
+      "symbol": "NTES",
+      "from": "2018-09-29",
+      "to": "2020-12-01",
+      "sector": "Communication Services",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Communication Services / Interactive Home Entertainment",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000936402",
+      "symbol": "SHPG",
+      "from": "2016-10-01",
+      "to": "2018-12-01",
+      "sector": "Health Care",
+      "basis": "PEERS",
+      "evidence": "biopharmaceutical company, like Allergan and Biogen (Health Care in S&P 500 list revision 857297425 (2018-08-31))",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001099590",
+      "symbol": "MELI",
+      "from": "2017-06-01",
+      "to": "2018-09-29",
+      "sector": "Information Technology",
+      "basis": "GICS_CHANGE",
+      "evidence": "online marketplace; eBay moved from Internet Software & Services (Information Technology) in S&P 500 list revision 857297425 (2018-08-31) to Internet & Direct Marketing Retail (Consumer Discretionary) in S&P 500 list revision 861235961 (2018-09-30)",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001099590",
+      "symbol": "MELI",
+      "from": "2018-09-29",
+      "to": "2020-12-01",
+      "sector": "Consumer Discretionary",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Consumer Discretionary / Internet & Direct Marketing Retail",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000937966",
+      "symbol": "ASML",
+      "from": "2017-12-01",
+      "to": "2020-12-01",
+      "sector": "Information Technology",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Information Technology / Semiconductor Equipment",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000946581",
+      "symbol": "TTWO",
+      "from": "2017-12-01",
+      "to": "2018-03-01",
+      "sector": "Information Technology",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 833052312 (2018-03-29, month-end 2018-03-31) lists it by cik as Information Technology / Home Entertainment Software",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001327811",
+      "symbol": "WDAY",
+      "from": "2017-12-01",
+      "to": "2020-12-01",
+      "sector": "Information Technology",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Information Technology / Application Software",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001707925",
+      "symbol": "LIN",
+      "from": "2018-10-01",
+      "to": "2018-11-01",
+      "sector": "Materials",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 871436585 (2018-12-01, month-end 2018-11-30) lists it by cik as Materials / Industrial Gases",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001306830",
+      "symbol": "CE",
+      "from": "2018-12-01",
+      "to": "2019-01-01",
+      "sector": "Materials",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 881219160 (2019-02-01, month-end 2019-01-31) lists it by cik as Materials / Specialty Chemicals",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001397187",
+      "symbol": "LULU",
+      "from": "2018-12-01",
+      "to": "2020-12-01",
+      "sector": "Consumer Discretionary",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Consumer Discretionary / Apparel, Accessories & Luxury Goods",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001057352",
+      "symbol": "CSGP",
+      "from": "2019-12-01",
+      "to": "2020-07-01",
+      "sector": "Industrials",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 1113365991 (2022-10-01, month-end 2022-09-30) lists it by cik as Industrials / Research & Consulting Services",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001060736",
+      "symbol": "SGEN",
+      "from": "2019-12-01",
+      "to": "2020-12-01",
+      "sector": "Health Care",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Health Care / Biotechnology",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001353283",
+      "symbol": "SPLK",
+      "from": "2019-12-01",
+      "to": "2020-12-01",
+      "sector": "Information Technology",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Information Technology / Application Software",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001093557",
+      "symbol": "DXCM",
+      "from": "2020-04-01",
+      "to": "2020-05-01",
+      "sector": "Health Care",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 959337467 (2020-05-28, month-end 2020-05-31) lists it by cik as Health Care / Health Care Equipment",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001585521",
+      "symbol": "ZM",
+      "from": "2020-04-01",
+      "to": "2020-12-01",
+      "sector": "Information Technology",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Information Technology / Application Software",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000012208",
+      "symbol": "BIO",
+      "from": "2020-06-01",
+      "to": "2020-07-01",
+      "sector": "Health Care",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 970059090 (2020-07-29, month-end 2020-07-31) lists it by cik as Health Care / Life Sciences Tools & Services",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001261333",
+      "symbol": "DOCU",
+      "from": "2020-06-01",
+      "to": "2020-12-01",
+      "sector": "Information Technology",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Information Technology / Application Software",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001094285",
+      "symbol": "TDY",
+      "from": "2020-06-01",
+      "to": "2020-07-01",
+      "sector": "Industrials",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 970059090 (2020-07-29, month-end 2020-07-31) lists it by cik as Industrials / Aerospace & Defense",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000860731",
+      "symbol": "TYL",
+      "from": "2020-06-01",
+      "to": "2020-07-01",
+      "sector": "Information Technology",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 970059090 (2020-07-29, month-end 2020-07-31) lists it by cik as Information Technology / Application Software",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001682852",
+      "symbol": "MRNA",
+      "from": "2020-07-01",
+      "to": "2020-12-01",
+      "sector": "Health Care",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Health Care / Biotechnology",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001737806",
+      "symbol": "PDD",
+      "from": "2020-08-01",
+      "to": "2020-12-01",
+      "sector": "Consumer Discretionary",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Consumer Discretionary / Internet & Direct Marketing Retail",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001596783",
+      "symbol": "CTLT",
+      "from": "2020-09-01",
+      "to": "2020-10-01",
+      "sector": "Health Care",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 986445016 (2020-10-31, month-end 2020-10-31) lists it by cik as Health Care / Pharmaceuticals",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001370637",
+      "symbol": "ETSY",
+      "from": "2020-09-01",
+      "to": "2020-10-01",
+      "sector": "Consumer Discretionary",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 986445016 (2020-10-31, month-end 2020-10-31) lists it by cik as Consumer Discretionary / Internet & Direct Marketing Retail",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000097210",
+      "symbol": "TER",
+      "from": "2020-09-01",
+      "to": "2020-10-01",
+      "sector": "Information Technology",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 986445016 (2020-10-31, month-end 2020-10-31) lists it by cik as Information Technology / Semiconductor Equipment",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001418135",
+      "symbol": "KDP",
+      "from": "2020-10-01",
+      "to": "2020-12-01",
+      "sector": "Consumer Staples",
+      "basis": "LATER_LIST",
+      "evidence": "Nasdaq-100 article revision 997557066 (2021-01-01, month-end 2020-12-31) lists it by symbol as Consumer Staples / Soft Drinks",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0002023554",
+      "symbol": "SNDK",
+      "from": "2025-11-01",
+      "to": "2025-12-01",
+      "sector": "Information Technology",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 1330532963 (2026-01-01, month-end 2025-12-31) lists it by cik as Information Technology / Technology Hardware, Storage & Peripherals",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001178670",
+      "symbol": "ALNY",
+      "from": "2025-12-01",
+      "to": "2026-12-01",
+      "sector": "Health Care",
+      "basis": "PRODUCTION_REVIEW",
+      "evidence": "local-sector-reviews.json, reviewed 2026-09-26; the Nasdaq-100 tables show ICB industries, not GICS, from 2025-10",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000849395",
+      "symbol": "CRH",
+      "from": "2025-12-01",
+      "to": "2026-01-01",
+      "sector": "Materials",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 1335000805 (2026-01-26, month-end 2026-01-31) lists it by cik as Materials / Construction Materials",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001690820",
+      "symbol": "CVNA",
+      "from": "2025-12-01",
+      "to": "2026-01-01",
+      "sector": "Consumer Discretionary",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 1335000805 (2026-01-26, month-end 2026-01-31) lists it by cik as Consumer Discretionary / Automotive Retail",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001468522",
+      "symbol": "FER",
+      "from": "2025-12-01",
+      "to": "2026-12-01",
+      "sector": "Industrials",
+      "basis": "PRODUCTION_REVIEW",
+      "evidence": "local-sector-reviews.json, reviewed 2026-09-26; the Nasdaq-100 tables show ICB industries, not GICS, from 2025-10",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001104506",
+      "symbol": "INSM",
+      "from": "2025-12-01",
+      "to": "2026-06-01",
+      "sector": "Health Care",
+      "basis": "PEERS",
+      "evidence": "biotechnology company, like Vertex and Regeneron (Biotechnology, Health Care in S&P 500 list revision 1330532963 (2025-12-31))",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001736297",
+      "symbol": "ALAB",
+      "from": "2026-06-01",
+      "to": "2026-12-01",
+      "sector": "Information Technology",
+      "basis": "PRODUCTION_REVIEW",
+      "evidence": "local-sector-reviews.json, reviewed 2026-09-26; the Nasdaq-100 tables show ICB industries, not GICS, from 2025-10",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001769628",
+      "symbol": "CRWV",
+      "from": "2026-06-01",
+      "to": "2026-12-01",
+      "sector": "Information Technology",
+      "basis": "PRODUCTION_REVIEW",
+      "evidence": "local-sector-reviews.json, reviewed 2026-09-26; the Nasdaq-100 tables show ICB industries, not GICS, from 2025-10",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001513845",
+      "symbol": "NBIS",
+      "from": "2026-06-01",
+      "to": "2026-12-01",
+      "sector": "Information Technology",
+      "basis": "PRODUCTION_REVIEW",
+      "evidence": "local-sector-reviews.json, reviewed 2026-09-26; the Nasdaq-100 tables show ICB industries, not GICS, from 2025-10",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001819994",
+      "symbol": "RKLB",
+      "from": "2026-06-01",
+      "to": "2026-12-01",
+      "sector": "Industrials",
+      "basis": "PRODUCTION_REVIEW",
+      "evidence": "local-sector-reviews.json, reviewed 2026-09-26; the Nasdaq-100 tables show ICB industries, not GICS, from 2025-10",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001181412",
+      "symbol": "SPCX",
+      "from": "2026-07-01",
+      "to": "2026-12-01",
+      "sector": "Industrials",
+      "basis": "PRODUCTION_REVIEW",
+      "evidence": "local-sector-reviews.json, reviewed 2026-09-26; the Nasdaq-100 tables show ICB industries, not GICS, from 2025-10",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001660134",
+      "symbol": "OKTA",
+      "from": "2026-10-01",
+      "to": "2026-11-01",
+      "sector": "Information Technology",
+      "basis": "LATER_LIST",
+      "evidence": "S&P 500 list revision 1384572480 (2026-11-08, month-end 2026-11-30) lists it by cik as Information Technology / Application Software",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001174922",
+      "symbol": "WYNN",
+      "from": "2018-05-01",
+      "to": "2018-06-01",
+      "sector": "Consumer Discretionary",
+      "basis": "CORRECTION",
+      "evidence": "S&P 500 list revision 843790751 lists Wynn Resorts as Health Care / Health Care Equipment, the row of ABIOMED; revisions 838979851 and 848091676 before and after it list Consumer Discretionary",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000815094",
+      "symbol": "ABMD",
+      "from": "2018-05-01",
+      "to": "2018-06-01",
+      "sector": "Health Care",
+      "basis": "CORRECTION",
+      "evidence": "S&P 500 list revision 843790751 lists ABIOMED, added that month, as Consumer Discretionary / Hotels, Resorts & Cruise Lines, the sector of Wynn Resorts; the next revision 848091676 lists Health Care",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001403161",
+      "symbol": "V",
+      "from": "2019-03-01",
+      "to": "2019-04-01",
+      "sector": "Information Technology",
+      "basis": "CORRECTION",
+      "evidence": "S&P 500 list revision 889061070 lists Visa as Financials / Credit Card Services, not a GICS sub-industry name; Visa and Mastercard moved to Financials only at the 2023 GICS change; revisions 885359982 and 894904201 before and after it list Information Technology",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0001141391",
+      "symbol": "MA",
+      "from": "2019-03-01",
+      "to": "2019-04-01",
+      "sector": "Information Technology",
+      "basis": "CORRECTION",
+      "evidence": "S&P 500 list revision 889061070 lists Mastercard as Financials / Credit Card Services, not a GICS sub-industry name; Visa and Mastercard moved to Financials only at the 2023 GICS change; revisions 885359982 and 894904201 before and after it list Information Technology",
+      "reviewed": "2026-12-14"
+    },
+    {
+      "cik": "0000106535",
+      "symbol": "WY",
+      "from": "2019-03-01",
+      "to": "2019-04-01",
+      "sector": "Real Estate",
+      "basis": "CORRECTION",
+      "evidence": "S&P 500 list revision 889061070 lists Weyerhaeuser as Materials / Lumber & Wood Production, not a GICS sub-industry name; Visa and Mastercard moved to Financials only at the 2023 GICS change; revisions 885359982 and 894904201 before and after it list Real Estate",
+      "reviewed": "2026-12-14"
+    }
+  ]
+}

@@ -274,7 +274,18 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
        dinainte de 2020.
 
      Detalii în [dovezi](evidence/p4/README.md#prețurile-istorice-ale-membrilor-2026-12-11).
-  3. [ ] Sectoarele la fiecare sfârșit de lună, din reviziile Wikipedia.
+  3. [x] Sectoarele la fiecare sfârșit de lună, din reviziile Wikipedia. Gata pe 2026-12-14
+     (`quant_research.sector_history`, V039), colecția `7a2163fb…`:
+     - **Acoperirea:** 67.831 de luni-membru (2016-01 – 2026-11), toate cu sector. 98,4% vin din
+       revizia listei S&P sau a articolului Nasdaq-100 valabilă în acea lună.
+     - **Revizuiri:** 69 de revizuiri locale cu dovadă, acceptate de utilizator, acoperă restul:
+       membri doar din Nasdaq-100 înainte de 2020-12 sau din perioada ICB (din 2025-10) și membri
+       S&P adăugați chiar la sfârșit de lună. 5 dintre ele corectează erori de editare din lista
+       S&P (2018-05, 2019-03). SBA rămâne fără sector în 2016-01 – 2016-08.
+     - **Comparația cu producția:** coincide cu instantaneele din 2026-08 și 2026-09 la toate cele
+       503 companii.
+
+     Detalii în [dovezi](evidence/p4/README.md#sectoarele-istorice-ale-membrilor-2026-12-14).
   4. [x] Profilurile: SIC SEC și `sec-sic-profiles-v2`. Pentru bănci, FR Y-9C istoric (FFIEC) sau
      o excludere explicită în pilot. Gata pe 2026-12-14 (`quant_research.sec_profiles`, V038),
      colecția `e3a5a8d7…`:

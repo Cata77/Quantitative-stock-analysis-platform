@@ -174,6 +174,30 @@ Le scrie numai `quant_research.sec_profiles import` ([Research Engine](RESEARCH-
 - Scrie `quant_scoring` (`SELECT`, `INSERT`), citește `quant_research`. `quant_web` și
   `quant_ingestion` nu au acces.
 
+## Sectoarele istorice ale membrilor (V039, P4)
+
+V039 adaugă `research.sector_collections` și `research.member_sectors`: sectorul GICS al fiecărui
+membru (CIK) la fiecare sfârșit de lună, din reviziile Wikipedia ale listelor valabile atunci. Le
+scrie numai `quant_research.sector_history import` ([Research Engine](RESEARCH-ENGINE.md)).
+
+- O colecție leagă cele două reconstituiri de componență (V035) folosite și intervalul de luni.
+  Păstrează manifestul descărcării, fișierul de revizuiri locale și raportul verificării.
+- Un rând dintr-o listă (`SP500`, `NASDAQ100_LIST`, `NASDAQ100_ARTICLE`) are:
+  - sectorul GICS și textul din listă;
+  - potrivirea (`CIK` sau `SYMBOL`);
+  - revizia și momentul ei (`available_at`), salvate înainte de sfârșitul zilei de sfârșit de
+    lună, ora New York-ului;
+  - `list_month`, când s-a folosit lista unei luni anterioare.
+- Un rând `LOCAL_REVIEW` (`REVIEW` sau `CORRECTION`) nu are revizie și nici `available_at`: este
+  cunoaștere de azi, nu din acea lună. Sectorul poate fi NULL numai la o revizuire fără sursă.
+- Numele de sector sunt cele GICS din acea vreme, inclusiv Telecommunication Services până în
+  2018-09.
+- O colecție este imuabilă, cu regulile V036. La commit trebuie să aibă exact câte un rând pentru
+  fiecare CIK membru la fiecare sfârșit de lună din interval, în oricare dintre cele două
+  reconstituiri, și niciun alt rând.
+- Scrie `quant_scoring` (`SELECT`, `INSERT`), citește `quant_research`. `quant_web` și
+  `quant_ingestion` nu au acces.
+
 ## Roluri după P2s (V026, 2026-11-06)
 
 V026 reduce identitățile aplicației la procesele rămase. Drepturile curente sunt în
@@ -183,7 +207,7 @@ V026 reduce identitățile aplicației la procesele rămase. Drepturile curente 
 |---|---|---|
 | `quant_ingestion` | Colectorul, inclusiv procesarea canonică | Scrie referințe, staging, outbox, inbox, DLQ, `market_data`, `fundamentals`, acoperire, proiecția legacy `public.market_bars`/`fundamental_snapshots`; execută reconcilierea |
 | `quant_scoring` | Publicarea Python | Scrie `research`, inserează revizuiri în `operations.input_reviews`, citește inputurile; fără scrieri canonice și fără reconciliere |
-| `quant_web` | Backend-ul web | `public.users` (fără `DELETE`), `public.portfolios`, citirea publicațiilor, a referințelor, a barelor zilnice (RSI) și a faptelor/filingurilor/răspunsurilor SEC (EBITDA); fără componența reconstituită (V035), raportările SEC istorice (V036) cu antetele lor (V038) și prețurile istorice (V037) |
+| `quant_web` | Backend-ul web | `public.users` (fără `DELETE`), `public.portfolios`, citirea publicațiilor, a referințelor, a barelor zilnice (RSI) și a faptelor/filingurilor/răspunsurilor SEC (EBITDA); fără componența reconstituită (V035) cu sectoarele membrilor (V039), raportările SEC istorice (V036) cu antetele lor (V038) și prețurile istorice (V037) |
 | `quant_research` | Cercetare | Numai citire, neschimbat |
 
 `quant_auth`, `quant_portfolio` și `quant_screener` nu mai au niciun grant (ca
@@ -263,7 +287,7 @@ Procesul central Flyway deține schema comună a aplicației. Aplică migrările
 3. Aplică versiunile SQL noi și migrările repetabile modificate.
 4. Se oprește cu succes; serviciile dependente pot porni.
 
-Schema sursă ajunge la **V038**. V020 introduce revizuiri imuabile ale inputurilor
+Schema sursă ajunge la **V039**. V020 introduce revizuiri imuabile ale inputurilor
 pentru [P2](P2-DATA-PREPARATION.md). Migrarea centrală folosește rolul `quant_migrator`;
 serviciile obișnuite au permisiuni limitate pe domeniul lor.
 Tabelele sunt rezumate în [Application.md](Application.md).
@@ -289,7 +313,7 @@ Schema și funcțiile sunt în [db/migration](../database-migrations/src/main/re
 Dacă view-urile/funcțiile repetabile dintr-o instalare veche au rămas deținute de
 administrator, acesta aplică o singură dată
 [repair-migration-ownership.sql](../infrastructure/repair-migration-ownership.sql).
-Scriptul transferă view-urile și funcțiile repetabile, plus tabelul și funcția V020, tabelele V027 și obiectele V035–V038
+Scriptul transferă view-urile și funcțiile repetabile, plus tabelul și funcția V020, tabelele V027 și obiectele V035–V039
 dacă există, către `quant_migrator`; apoi se reia Flyway cu
 rolul normal. Istoricul Flyway își păstrează ownerul.
 
