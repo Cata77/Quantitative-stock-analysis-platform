@@ -1229,3 +1229,135 @@ Verificarea datelor scrise, citite cu rolul `quant_research`:
 - Fuziunile fără acțiune terminală lasă linia fără valoarea de ieșire (vezi mai sus).
 - Dividendele în numerar se iau așa cum le listează Alpaca. O sumă greșită care apare la fel în
   închiderile ei ajustate nu e detectată.
+
+## Profilurile istorice ale membrilor (2026-12-14)
+
+Pasul 4 al pilotului: profilul fiecărui membru la fiecare sfârșit de lună, din SIC-ul emitentului
+la data raportării, nu din SIC-ul de azi. Codul este în `quant_research.sec_profiles` (`fetch`,
+`check`, `import`), cu teste în `research-engine/tests/test_sec_profiles.py` și, cu baza de date,
+`tests/integration/test_sec_profiles_db.py`. Arhivele și rapoartele sunt în
+`local-backups/p4/profiles/`. Antetele EDGAR sunt date publice SEC, fără prețuri.
+
+### De ce antetele
+
+SIC-ul din `research.sec_filings` (V036) este cel dat de API-ul submissions la descărcare, același
+pe toate raportările unui CIK, ca în colector. Pentru o lună din trecut ar fi informație din viitor.
+Antetul `.hdr.sgml` al fiecărei raportări păstrează `ASSIGNED-SIC` din ziua acceptării. 1.334 din
+cele 44.506 raportări au în antet alt SIC decât cel de azi.
+
+### Descărcarea
+
+`fetch` a luat antetele celor 44.506 raportări ale colecției SEC `28244023…` pentru 756 de CIK-uri
+(`local-backups/p4/profiles/headers-20261211`, câte o arhivă gzip per CIK, cu SHA-256 per antet,
+plus `manifest.json`). Descărcarea a pornit pe 2026-12-11 la 13:58Z. A fost oprită de Claude Code
+din lipsă de memorie pe stația locală după 418 CIK-uri și reluată pe 2026-12-14, cu doi workeri.
+Ultimul antet a fost descărcat la 08:32Z. 19 CIK-uri au primit erori 502/504 de la SEC și au fost
+descărcate la reluări. Toate cele 73 de antete ale ultimului CIK eșuat răspundeau normal la o
+verificare separată.
+
+### Verificarea
+
+`check` nu găsește nicio problemă (`local-backups/p4/profiles/check-20261214.json`,
+`evidence_sha256` `58836fd2…3aa8`). Fiecare antet aparține raportării sale: aceeași accesiune,
+același formular, aceeași oră de acceptare, iar CIK-ul este printre cei care depun.
+
+Constatările, informative:
+
+- **Mai mulți emitenți (2.951 de raportări):** rapoarte combinate cu filiale, de exemplu American
+  Electric Power. SIC-ul se ia din blocul CIK-ului membru.
+- **Fără SIC atribuit (3 raportări):** primele trei raportări Ingersoll-Rand plc (Trane
+  Technologies), din 2010. Nu afectează pilotul: din 2010-11-01 antetul are SIC 3822.
+
+**Schimbările de SIC:** 58, la 54 de CIK-uri, între 2010 și 2026. 13 schimbă profilul:
+
+| Companie | Acceptare | SIC | Profil |
+|---|---|---|---|
+| Weyerhaeuser | 2011-02-25 | 2400 → 6798 | GENERAL → EQUITY_REIT |
+| American Tower | 2012-02-29 | 4899 → 6798 | GENERAL → EQUITY_REIT |
+| Crown Castle | 2014-11-07 | 4899 → 6798 | GENERAL → EQUITY_REIT |
+| Iron Mountain | 2015-04-30 | 4220 → 6798 | GENERAL → EQUITY_REIT |
+| Equinix | 2015-10-30 | 4813 → 6798 | GENERAL → EQUITY_REIT |
+| SBA Communications | 2017-03-01 | 4899 → 6798 | GENERAL → EQUITY_REIT |
+| Leucadia / Jefferies | 2019-04-09 | 2011 → 6211 | GENERAL → FINANCIAL |
+| Alliance Data / Bread Financial | 2024-02-20 | 7389 → 6141 | GENERAL → FINANCIAL |
+| Broadridge | 2011-05-10 | 6199 → 7389 | FINANCIAL → GENERAL |
+| Ingersoll-Rand (Trane) | 2010-11-01 | fără → 3822 | → GENERAL |
+| GS Acquisition / Vertiv | 2020-03-11 | 6770 → 3679 | FINANCIAL → GENERAL |
+| Churchill Capital IV / Lucid | 2021-05-14 | 6770 → 3711 | FINANCIAL → GENERAL |
+| Vector Acquisition / Rocket Lab | 2021-05-24 | 6770 → 3760 | FINANCIAL → GENERAL |
+
+Ultimele trei sunt SPAC-uri (SIC 6770) care au devenit companii operaționale.
+
+### Profilurile în pilot
+
+Regula este cea din producție (`scoring-inputs.sql`): SIC-ul ultimei raportări acceptate până la
+sfârșitul zilei de sfârșit de lună (ora New York-ului), mapat cu `sec-sic-profiles-v2`. Componența
+este reconstituirea din V035.
+
+| Profil | Luni-membru 2017-01 – 2021-12 |
+|---|---|
+| GENERAL | 24.644 |
+| EQUITY_REIT | 1.813 |
+| INSURER | 1.473 |
+| BANK | 1.341 |
+| FINANCIAL | 1.332 |
+| Nicio raportare cunoscută (`NO_FILING`) | 467 |
+| Total | 31.070 |
+
+`NO_FILING` cuprinde emitenții fără 10-K/10-Q (de exemplu cei străini, cu 20-F/40-F) și membrii
+intrați înaintea primei lor raportări.
+
+**Efectul SIC-ului de azi:** cu el, 123 de luni-membru din 2016–2026 ar avea alt profil, la 4
+membri:
+
+| Companie | Luni | Profil istoric | Cu SIC-ul de azi |
+|---|---|---|---|
+| Alliance Data (2016-01 – 2020-05) | 53 | GENERAL | FINANCIAL |
+| Leucadia (2016-01 – 2019-03) | 39 | GENERAL | FINANCIAL |
+| Yahoo (2016-01 – 2017-05) | 17 | GENERAL | nemapat (submissions nu mai dă un SIC) |
+| SBA Communications (2016-01 – 2017-02) | 14 | GENERAL | EQUITY_REIT |
+
+Celelalte schimbări către REIT au avut loc înainte de 2016, deci nu afectează fereastra.
+
+**Băncile:** decizia utilizatorului din 2026-12-11 le exclude din pilot. Cele 1.341 de luni-membru
+BANK rămân nescorate, cu `MISSING_REGULATORY_ANCHOR`, și apar separat în raportul de acoperire.
+FR Y-9C istoric (FFIEC NIC) se adaugă înaintea evaluării pe 10 ani
+([ROADMAP](../../ROADMAP.md)).
+
+### Aplicarea pe baza locală (2026-12-14)
+
+1. **Backup verificat:** `local-backups/p4-v038-20261214/`, făcut cu `infrastructure/backup/backup.sh`
+   în containerul TimescaleDB (client 18.4). Dump-ul are 4,06 GB și SHA-256 `a48549ea…6d11`, verificat
+   după copierea pe gazdă. `pg_restore --list` are 642 de intrări.
+
+   O primă încercare a fost oprită de Claude Code din lipsă de memorie: cache-ul de pagini al
+   VM-ului Docker crescuse până la 0,4 GB liberi în Windows. `pg_dump` a fost oprit în container, iar
+   dump-ul parțial a fost șters. A doua încercare a rulat cu `web-ui` și `web-backend` oprite și cu
+   containerul TimescaleDB limitat temporar la 3,5 GB. După import limita a revenit la 8 GB, iar
+   containerele web au fost repornite.
+2. **Migrarea:** serviciul `database-migrations`. Cele 42 de fișiere SQL din imagine sunt identice
+   (SHA-256) cu cele din depozit. Schema a trecut de la v037 la v038
+   (`local-backups/migrate-v038-20261214.log`).
+3. **Importul:** colecția `e3a5a8d7-c688-4189-8e08-e9a8fa86ac04`, cu `evidence_sha256`
+   `58836fd2…3aa8` și maparea `sec-sic-profiles-v2`
+   (`local-backups/p4/profiles/import-20261214.out`). Conține 44.506 antete pentru 756 de CIK-uri.
+4. **Al doilea import:** nu a schimbat nimic: aceeași colecție, `imported: false`
+   (`local-backups/p4/profiles/import-again-20261214.out`).
+
+Verificarea datelor scrise, citite cu rolul `quant_research`:
+
+- **Antetele:** 44.506, adică câte unul pentru fiecare raportare; 3 fără SIC.
+- **Momentul descărcării:** niciun antet nu are `retrieved_at` înaintea acceptării raportării.
+- **Accesul:**
+  - `quant_web` și `quant_ingestion` sunt refuzate;
+  - `quant_scoring` are `UPDATE` și `DELETE` din grantul pe toată schema, ca la V036, dar o
+    ștergere este refuzată de trigger (verificat într-o tranzacție anulată).
+
+### Limitări
+
+- `ASSIGNED-SIC` este clasificarea SEC, nu GICS. Sectoarele vin separat, din reviziile Wikipedia
+  (pasul 3).
+- Antetul dă SIC-ul din ziua acceptării. O reclasificare SEC între două raportări devine vizibilă
+  abia la raportarea următoare.
+- Băncile sunt excluse din pilot (vezi mai sus). Asigurătorii, REIT-urile și FINANCIAL au aceleași
+  limite ca în producție ([ROADMAP](../../ROADMAP.md), P3).

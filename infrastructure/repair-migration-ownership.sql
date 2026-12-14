@@ -73,6 +73,16 @@ BEGIN
         ALTER FUNCTION research.check_price_collection_open() OWNER TO quant_migrator;
         ALTER FUNCTION research.check_price_bars_open() OWNER TO quant_migrator;
     END IF;
+    -- V038 (P4 EDGAR headers of the historical SEC filings), revoked by name like V035.
+    IF to_regclass('research.sec_header_collections') IS NOT NULL THEN
+        ALTER TABLE research.sec_header_collections OWNER TO quant_migrator;
+        ALTER TABLE research.sec_filing_headers OWNER TO quant_migrator;
+    END IF;
+    IF to_regprocedure('research.guard_sec_header_collection()') IS NOT NULL THEN
+        ALTER FUNCTION research.guard_sec_header_collection() OWNER TO quant_migrator;
+        ALTER FUNCTION research.check_sec_header_collection() OWNER TO quant_migrator;
+        ALTER FUNCTION research.check_sec_header_collection_open() OWNER TO quant_migrator;
+    END IF;
 END $$;
 
 COMMIT;

@@ -119,6 +119,8 @@ la paritate cu faptele Java ([Research Engine](RESEARCH-ENGINE.md)). Decizia uti
 - `accepted_at` este momentul acceptării în EDGAR, iar `retrieved_at` cel al descărcării. Schema
   refuză o raportare acceptată după descărcare. Scorurile istorice citesc `accepted_at`, sub politica
   aprobată de utilizator ([ROADMAP](ROADMAP.md), P4).
+- `sic` este SIC-ul dat de API-ul submissions la descărcare, același pe toate raportările unui CIK.
+  Pentru profilul la o dată trecută se folosește SIC-ul din antetul raportării (V038).
 - O colecție este imuabilă. Actualizările, ștergerile și `TRUNCATE` sunt refuzate. Raportările și
   faptele intră numai în tranzacția care creează colecția. Verificarea se face o dată pe instrucțiune
   (un `COPY` de milioane de fapte), nu pe rând. La commit, numărul de raportări și de fapte trebuie
@@ -155,6 +157,23 @@ numai date calendaristice, numere și semnalări.
 - Scrie `quant_scoring` (`SELECT`, `INSERT`), citește `quant_research`. `quant_web` și
   `quant_ingestion` nu au acces.
 
+## Antetele raportărilor SEC istorice (V038, P4)
+
+V038 adaugă `research.sec_header_collections` și `research.sec_filing_headers`: antetul EDGAR al
+fiecărei raportări dintr-o colecție SEC (V036), pentru SIC-ul emitentului din ziua acceptării.
+Le scrie numai `quant_research.sec_profiles import` ([Research Engine](RESEARCH-ENGINE.md)).
+
+- Un rând leagă raportarea din V036 (cheie externă pe colecția SEC, CIK și accesiune) de
+  `assigned_sic`, numele emitentului din antet și SHA-256 al antetului. `assigned_sic` este NULL
+  când antetul nu atribuie un SIC; atunci nicio regulă nu mapează raportarea.
+- Profilul unui membru la o dată este maparea (`sec-sic-profiles-v2` în pilot) aplicată SIC-ului
+  ultimei raportări acceptate până atunci, ca în `scoring-inputs.sql`. Colecția păstrează maparea
+  folosită la verificare și raportul ei (profilurile lunare, schimbările de SIC).
+- O colecție este imuabilă, cu regulile V036. La commit trebuie să aibă câte un antet pentru fiecare
+  raportare a colecției SEC, nici mai mult, nici mai puțin.
+- Scrie `quant_scoring` (`SELECT`, `INSERT`), citește `quant_research`. `quant_web` și
+  `quant_ingestion` nu au acces.
+
 ## Roluri după P2s (V026, 2026-11-06)
 
 V026 reduce identitățile aplicației la procesele rămase. Drepturile curente sunt în
@@ -164,7 +183,7 @@ V026 reduce identitățile aplicației la procesele rămase. Drepturile curente 
 |---|---|---|
 | `quant_ingestion` | Colectorul, inclusiv procesarea canonică | Scrie referințe, staging, outbox, inbox, DLQ, `market_data`, `fundamentals`, acoperire, proiecția legacy `public.market_bars`/`fundamental_snapshots`; execută reconcilierea |
 | `quant_scoring` | Publicarea Python | Scrie `research`, inserează revizuiri în `operations.input_reviews`, citește inputurile; fără scrieri canonice și fără reconciliere |
-| `quant_web` | Backend-ul web | `public.users` (fără `DELETE`), `public.portfolios`, citirea publicațiilor, a referințelor, a barelor zilnice (RSI) și a faptelor/filingurilor/răspunsurilor SEC (EBITDA); fără componența reconstituită (V035), raportările SEC istorice (V036) și prețurile istorice (V037) |
+| `quant_web` | Backend-ul web | `public.users` (fără `DELETE`), `public.portfolios`, citirea publicațiilor, a referințelor, a barelor zilnice (RSI) și a faptelor/filingurilor/răspunsurilor SEC (EBITDA); fără componența reconstituită (V035), raportările SEC istorice (V036) cu antetele lor (V038) și prețurile istorice (V037) |
 | `quant_research` | Cercetare | Numai citire, neschimbat |
 
 `quant_auth`, `quant_portfolio` și `quant_screener` nu mai au niciun grant (ca
@@ -244,7 +263,7 @@ Procesul central Flyway deține schema comună a aplicației. Aplică migrările
 3. Aplică versiunile SQL noi și migrările repetabile modificate.
 4. Se oprește cu succes; serviciile dependente pot porni.
 
-Schema sursă ajunge la **V037**. V020 introduce revizuiri imuabile ale inputurilor
+Schema sursă ajunge la **V038**. V020 introduce revizuiri imuabile ale inputurilor
 pentru [P2](P2-DATA-PREPARATION.md). Migrarea centrală folosește rolul `quant_migrator`;
 serviciile obișnuite au permisiuni limitate pe domeniul lor.
 Tabelele sunt rezumate în [Application.md](Application.md).
@@ -270,7 +289,7 @@ Schema și funcțiile sunt în [db/migration](../database-migrations/src/main/re
 Dacă view-urile/funcțiile repetabile dintr-o instalare veche au rămas deținute de
 administrator, acesta aplică o singură dată
 [repair-migration-ownership.sql](../infrastructure/repair-migration-ownership.sql).
-Scriptul transferă view-urile și funcțiile repetabile, plus tabelul și funcția V020, tabelele V027 și obiectele V035–V037
+Scriptul transferă view-urile și funcțiile repetabile, plus tabelul și funcția V020, tabelele V027 și obiectele V035–V038
 dacă există, către `quant_migrator`; apoi se reia Flyway cu
 rolul normal. Istoricul Flyway își păstrează ownerul.
 

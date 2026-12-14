@@ -266,6 +266,30 @@ singură linie. O linie cu mai mulți emitenți cere o revizie care confirmă c�
 - **Importul (`import`).** Scrie o colecție imuabilă în V037 ([Database](DATABASE-MIGRATIONS.md)).
   Prețurile rămân local: rapoartele și dovezile păstrează date calendaristice, numere și semnalări.
 
+`quant_research.sec_profiles` dă profilul membrilor la fiecare dată (pasul 4 al pilotului).
+SIC-ul din V036 este cel dat de API-ul submissions la descărcare, ca în colector. Pentru o dată
+trecută ar fi informație din viitor: Equinix, Iron Mountain și SBA au devenit REIT după 2015. EDGAR
+păstrează însă, la fiecare raportare, antetul difuzat la acceptare, iar `ASSIGNED-SIC` din antet
+este SIC-ul emitentului din acea zi.
+
+- **Descărcarea (`fetch`).** Se ia antetul (`.hdr.sgml`) fiecărei raportări din colecția SEC, câte
+  o arhivă gzip per CIK, cu SHA-256 per antet. Descărcarea se reia de unde a rămas; patru workeri
+  împart spațierea de 0,12 s.
+- **Verificarea (`check`).** Antetul trebuie să fie al raportării: același număr de accesiune,
+  același formular, aceeași oră de acceptare (în antet, ora New York-ului), iar emitentul trebuie
+  să fie printre cei care depun. Altfel importul se oprește. Un antet fără SIC sau cu mai mulți
+  emitenți (rapoarte combinate) se raportează. Raportul arată și:
+  - schimbările de SIC dintre raportări consecutive;
+  - profilul membrilor la fiecare sfârșit de lună, după regula din producție (`scoring-inputs.sql`):
+    SIC-ul ultimei raportări acceptate până atunci, mapat cu `sec-sic-profiles-v2`;
+  - lunile-membru pe care SIC-ul de azi le-ar fi mapat altfel.
+- **Importul (`import`).** Scrie o colecție imuabilă în V038 ([Database](DATABASE-MIGRATIONS.md)).
+
+O bancă (BANK) are nevoie de ancora FR Y-9C. Pilotul nu are Y-9C istoric (decizia utilizatorului,
+2026-12-11), așa că băncile rămân nescorate cu `MISSING_REGULATORY_ANCHOR`, ca o bancă din producție
+fără fapte reglementare, și apar separat în raportul de acoperire
+([dovezi](evidence/p4/README.md#profilurile-istorice-ale-membrilor-2026-12-14)).
+
 Datele locale și fixture-urile sintetice nu acoperă încă acest istoric.
 Rapoartele de diagnostic nu aprobă modelul; starea rămâne
 `FROZEN_RESEARCH_HYPOTHESIS` / `NOT_EVALUATED`.

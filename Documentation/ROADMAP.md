@@ -275,8 +275,21 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
 
      Detalii în [dovezi](evidence/p4/README.md#prețurile-istorice-ale-membrilor-2026-12-11).
   3. [ ] Sectoarele la fiecare sfârșit de lună, din reviziile Wikipedia.
-  4. [ ] Profilurile: SIC SEC și `sec-sic-profiles-v2`. Pentru bănci, FR Y-9C istoric (FFIEC) sau
-     o excludere explicită în pilot.
+  4. [x] Profilurile: SIC SEC și `sec-sic-profiles-v2`. Pentru bănci, FR Y-9C istoric (FFIEC) sau
+     o excludere explicită în pilot. Gata pe 2026-12-14 (`quant_research.sec_profiles`, V038),
+     colecția `e3a5a8d7…`:
+     - **Sursa:** antetul EDGAR al fiecăreia dintre cele 44.506 raportări dă SIC-ul din ziua
+       acceptării. SIC-ul de azi ar fi informație din viitor: 1.334 de raportări au alt SIC.
+     - **Schimbări:** 58 de schimbări de SIC la 54 de CIK-uri, dintre care 13 schimbă profilul
+       (Weyerhaeuser, companiile de turnuri, Equinix și Iron Mountain devin REIT; SPAC-urile devin GENERAL).
+     - **Pilotul:** 31.070 de luni-membru, dintre care 1.341 BANK și 467 fără nicio raportare
+       cunoscută.
+
+     Detalii în [dovezi](evidence/p4/README.md#profilurile-istorice-ale-membrilor-2026-12-14).
+     - **Decizia pentru bănci** (utilizatorul, 2026-12-11): sunt excluse explicit din pilot.
+       Rândurile BANK rămân nescorate, cu `MISSING_REGULATORY_ANCHOR`, și apar separat în raportul
+       de acoperire.
+     - [ ] FR Y-9C istoric, descărcat manual din FFIEC NIC, se adaugă înaintea evaluării pe 10 ani.
   5. [ ] Secțiunea transversală istorică pentru fiecare lună, în formatul inputurilor de producție,
      sub politica de disponibilitate, scorată cu pregătirea v6 și modelul 1.7.0.
   6. [ ] Randamentele ulterioare (execuție la deschiderea următoare, dividende, delistări), panoul
