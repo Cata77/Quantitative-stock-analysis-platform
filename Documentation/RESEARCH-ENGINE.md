@@ -141,10 +141,23 @@ din bilanț, la data activelor totale:
   minoritarilor sau un bilanț care nu se închide.
 - **Capitalul comun** este capitalul părintelui când preferențialele sunt zero prin aceste reguli.
 
-Datoria rămâne neschimbată: conceptele alternative includ leasingul sau împrumuturile pe termen scurt.
+În 1.9.0 datoria rămâne neschimbată.
 
 Evaluate pe pilotul P4, partiția de dezvoltare, 1.8.0 și 1.9.0 nu trec niciun prag de performanță
 ([dovezi](evidence/p4/README.md#evaluarea-pilotului-pe-190-2026-12-15)).
+
+Modelul 1.10.0 (`flexible_v110`, candidat din 2026-12-15, nici el publicat) are aceleași formule, ponderi
+și praguri ca 1.9.0. Citește maparea `sec-us-gaap-v6` (V042) și folosește pregătirea
+`canonical-preparation-v9` (`model/debt.py`). Pentru companiile GENERAL, v9 completează o parte lipsă a
+datoriei pe termen lung, la data activelor totale, în această ordine:
+1. **Din total:** `LongTermDebt` minus partea raportată, din aceeași raportare, numai când totalul este mai
+   mare.
+2. **Din linia cu leasing financiar:** `LongTermDebtAndCapitalLeaseObligations` sau partea ei curentă.
+   Scorul primește `LIMITATION:DEBT_MAY_INCLUDE_FINANCE_LEASES`. Linia necurentă nu se folosește când este
+   egală cu totalul și există datorie curentă, ca să nu se numere de două ori.
+
+O parte raportată nu se înlocuiește și nicio datorie nu se presupune zero. `DebtCurrent` nu intră, pentru
+că include împrumuturi pe termen scurt. Performanța lui 1.10.0 nu a fost calculată.
 
 ## Rulare din rădăcina repo-ului
 

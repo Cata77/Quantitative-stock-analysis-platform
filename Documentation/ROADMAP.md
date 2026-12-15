@@ -361,8 +361,12 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
        [dovezi](evidence/p4/README.md#datoria-raportată-sub-alte-concepte-2026-12-15)), fără model și fără
        performanță. Cu totalul `LongTermDebt` și liniile cu leasing financiar, `ebit_ev` ar avea
        inputurile la 99 de companii de producție în loc de 57, iar `roic` la 89 în loc de 49.
-     - [ ] Decizia utilizatorului: dacă se construiește un candidat cu aceste reguli. A doua schimbă
-       definiția datoriei.
+     - [x] **Modelul candidat 1.10.0** (decizia utilizatorului, 2026-12-15;
+       [dovezi](evidence/p4/README.md#modelul-1100-2026-12-15)): maparea v6 (V042) și pregătirea v9, cu
+       cele două reguli. La 2019-12, `ebit_ev` trece de la 62 la 97 de companii, iar `roic` de la 46 la
+       69. Nu se publică, iar performanța lui nu a fost calculată.
+     - [ ] Decizia utilizatorului: dacă 1.10.0 se evaluează pe pilot. Ar fi a treia evaluare pe aceeași
+       partiție de dezvoltare.
 
      Detalii în [dovezi](evidence/p4/README.md#evaluarea-pilotului-pe-partiția-de-dezvoltare-2026-12-15).
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an
@@ -441,7 +445,7 @@ Criteriu de finalizare: fiecare profil activat are date, formule și cazuri veri
 
 ### P5 — Evaluarea modelului și a politicii pentru metricile lipsă
 
-Formula flexibilă a fost implementată în P2 (modelele 1.3–1.9). P5 păstrează evaluarea istorică și
+Formula flexibilă a fost implementată în P2 (modelele 1.3–1.10). P5 păstrează evaluarea istorică și
 compararea variantelor; creșterea acoperirii nu demonstrează singură performanța predictivă.
 Depinde de infrastructura din P4.
 

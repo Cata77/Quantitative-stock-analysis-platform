@@ -230,6 +230,21 @@ V041 adaugă maparea `sec-us-gaap-v5`: copia lui `sec-us-gaap-v4` plus:
 V041 permite v5 în `research.sec_collections`. Colectorul nu acceptă v5
 ([dovezi](evidence/p4/README.md#modelul-190-2026-12-15)).
 
+## Maparea SEC v6 (V042, P4)
+
+V042 adaugă maparea `sec-us-gaap-v6`: copia lui `sec-us-gaap-v5` plus trei concepte de datorie pe termen
+lung, fiecare cu metrica lui:
+
+| Concept | Metrică |
+|---|---|
+| `LongTermDebt` | `LONG_TERM_DEBT_TOTAL` |
+| `LongTermDebtAndCapitalLeaseObligationsCurrent` | `DEBT_WITH_LEASES_CURRENT` |
+| `LongTermDebtAndCapitalLeaseObligations` | `DEBT_WITH_LEASES_NONCURRENT` |
+
+Nu sunt rezerve pentru `DEBT_CURRENT` și `DEBT_NONCURRENT`: regula care le folosește este în pregătirea
+v9. V042 permite v6 în `research.sec_collections`. Colectorul nu acceptă v6
+([dovezi](evidence/p4/README.md#modelul-1100-2026-12-15)).
+
 ## Roluri după P2s (V026, 2026-11-06)
 
 V026 reduce identitățile aplicației la procesele rămase. Drepturile curente sunt în

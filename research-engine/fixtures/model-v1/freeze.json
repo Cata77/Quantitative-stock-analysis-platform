@@ -6,7 +6,8 @@
     "1.6.0": "34027687083c5dc6bd6274fd25bcfa0546ea4cc4649d62d4e4df4aa45f1359d9",
     "1.7.0": "7de357ea0ef85a4d8fed526273b19e90fb471a4c9448a61078e3d0e60e22d819",
     "1.8.0": "640612595de3c8a9328f7cacd17b20856991fbde65567c1300e01472a19fe0ac",
-    "1.9.0": "d40c63fdd75d0b267e9c96f822f151f9add9e188d02c029868b7ddf2a5d66d5d"
+    "1.9.0": "d40c63fdd75d0b267e9c96f822f151f9add9e188d02c029868b7ddf2a5d66d5d",
+    "1.10.0": "4fcdffa7faaf60dc0c27f8c925f7164ab32fe4192cb1cd12d235c4dae1bdf450"
   },
   "files": {
     "database-migrations/src/main/resources/db/migration/V020__audited_input_reviews.sql": "8a7b6ca6b81804eda0071aa155e9f56cbffbcd470f3a43d00a92fd72dfec5858",
@@ -14,6 +15,9 @@
     "database-migrations/src/main/resources/db/migration/V022__price_momentum_filing_independence.sql": "2e962cf6041ae91da1b1f6b0c05b7b674e5b2f164362fa4fba4cd5584c678dfb",
     "database-migrations/src/main/resources/db/migration/V023__security_policy_share_classes_depositary_receipts.sql": "c7af3704fbadbf8be9db472c18a9e58ea921fd6fe658a0eb5331c7c8a771e38c",
     "research-engine/fixtures/model-v1.0-archive/scoring-service/src/main/java/com/quantplatform/scoring/inputs/ScoringInput.java": "ecadb33a75e8e5e6c75fdc20499407b45933b7d43d7584b1635419d0493575d8",
+    "research-engine/fixtures/model-v1.10/build_fixture.py": "6947b8d536b5736d20fbf167f7fd66947012fd38ca3a96740d608b24a688755b",
+    "research-engine/fixtures/model-v1.10/expected.json": "d4df3aad1c03091b3c3022d11c644c04a0810f014120b7deb54651030b581723",
+    "research-engine/fixtures/model-v1.10/prepared.json": "42ba8254baba462678aa548d15b262a7e0b44c9335378c99e6d8a53d963b989a",
     "research-engine/fixtures/model-v1.2-preparation-v3-archive/scoring-service/src/main/java/com/quantplatform/scoring/calculation/MonthEndScoringCoordinator.java": "b96ad3d9124cced33ad63bcce456b84948561ad85443f4914524e8abe083a78f",
     "research-engine/fixtures/model-v1.2-preparation-v3-archive/scoring-service/src/main/java/com/quantplatform/scoring/inputs/ScoringInputRequest.java": "6d6da382c2e6a459d13a4cc4361dd81a80d9ddaa0ee434e50188921b954ce72c",
     "research-engine/fixtures/model-v1.2-preparation-v3-archive/scoring-service/src/main/java/com/quantplatform/scoring/model/FrozenModel.java": "3de7223c423e1aeb1b3e723d17099c038663f86a09f5a88252bea74bcec6a7cf",
@@ -61,12 +65,16 @@
     "research-engine/src/quant_research/flexible_comparison.py": "f517acb2fafb9b4be8c8a3777c05d36d630d7c5c43f9f54318ae643a26ac9fea",
     "research-engine/src/quant_research/model/__init__.py": "4fe769c31ece5ca1e52bc8ff6fd7e5440c2700a9fa1f3d770ed3396c0a656631",
     "research-engine/src/quant_research/model/balances.py": "fea02a06faf219b996968e3ac5598ec70e65e0cdedb8283b229230fcc4e43fba",
-    "research-engine/src/quant_research/model/bank.py": "c3ddd9d73c4cccf78417b242c9ac98813fb9338d7d7ab156af5088b25d495122",
+    "research-engine/src/quant_research/model/bank.py": "3478218bf649045c74bba3fd943ccd40c0316714f1314c1e2b6b5ce65c76f11d",
     "research-engine/src/quant_research/model/cli.py": "f3ac4cf8853249f61365885d35164e240094a995a30dce4f7d12fdd9e2796976",
+    "research-engine/src/quant_research/model/debt.py": "024ef2b8e33e73907d01107c5eb994a26a9a89420f9899843e705df86a9e302f",
     "research-engine/src/quant_research/model/engine.py": "5d731b6b4e2cd7ba02dd0e437f7eef828a5409aca14ed668bdac3511b4b82a60",
-    "research-engine/src/quant_research/model/flexible.py": "1920b3e7b1d2016109a5249a00ad0f3385f96572be1f249db9701613b3e748e1",
+    "research-engine/src/quant_research/model/flexible.py": "857ce4cecdba32d3bd068e354fd68cf16d5af5ab40807f556b963f45cd71952f",
     "research-engine/src/quant_research/model/flexible/manifest.canonical.json": "c92776898dc572ffdb8da5310fe247b0d5a29dc169675e7ee132df6194d6e2cf",
     "research-engine/src/quant_research/model/flexible/manifest.json": "13dc6e0f205290a0efa474ec16514247a79aa0e3c83e8660d67ca2807f09630d",
+    "research-engine/src/quant_research/model/flexible_v110/manifest.canonical.json": "4fcdffa7faaf60dc0c27f8c925f7164ab32fe4192cb1cd12d235c4dae1bdf450",
+    "research-engine/src/quant_research/model/flexible_v110/manifest.json": "1eb774eeb912da8de7b72064c99538da2029db74dc5aa264fb83e6f83642240a",
+    "research-engine/src/quant_research/model/flexible_v110/manifest.sha256": "de8da7a544aa5ca922a98035783c0ac7d0fef68eca18be7b9e343ba790a0aeb0",
     "research-engine/src/quant_research/model/flexible_v14/manifest.canonical.json": "6eba49f0785ae1fd6d311461e2952cf139dc1f8054042103cea4c23f83fa9c53",
     "research-engine/src/quant_research/model/flexible_v14/manifest.json": "b3f67f509f8d5381810ff6cf189506263347acc130ff059ec26932e198b73515",
     "research-engine/src/quant_research/model/flexible_v14/manifest.sha256": "6ea0e5d57c51a2eb9d2ced9462725d6f43d23681aced056e82082075ca2ef4cf",
@@ -90,7 +98,7 @@
     "research-engine/src/quant_research/model/manifest.py": "78a59672d633a354bdf36b62e4f331b4355503926a0cc96677475c878978d3af",
     "research-engine/src/quant_research/model/manifest.schema.json": "2f9f3cec2e848be8562716c290332de23f7f598f5d2126e0ae0da11e3964875a",
     "research-engine/src/quant_research/model/manifest.sha256": "6a2745d84f017e395abb1c1be65746085c32099c8b24dc95a76ecb4c64d0ecdd",
-    "research-engine/src/quant_research/model/periods.py": "ebd4a0bfd0833e4f14e5f6aebee0620b674f342e95276b3efa625e56201b215f",
+    "research-engine/src/quant_research/model/periods.py": "15d6875578b9f8969f1bb5171ab549fcbb465fbb02ff7595960c1af31c773286",
     "research-engine/src/quant_research/model/preparation.py": "5fe266c5c8b979acf4e58e10928421c0d1c990447aa9b5dae414d9c7ba2cfb11",
     "research-engine/src/quant_research/publication/sql/current-collection-outcomes.sql": "a1d0a0ca771b6828e48ee442aefa6f8bb61952246bb514d5eae4e62ea7481727",
     "research-engine/src/quant_research/publication/sql/scoring-inputs.sql": "e9161f27a38a25fe49d7a428305637d63be94b328e5edfd70c850e2687ff967a",
@@ -101,6 +109,7 @@
     "research-engine/tests/test_flexible_model.py": "4b04bea7412873bec9b310f4273098e517eebda44f3fcd7243d8c2c92771e023",
     "research-engine/tests/test_model.py": "b58eec8b619cee722cdb436482aabf2200e8c521284bd4dfcb491d277fbec2c1",
     "research-engine/tests/test_model_periods.py": "ab3d9a39f7c55441b3cb087617b9a98572e47e4ebb0fd7f4d5493293dcfd6ed9",
+    "research-engine/tests/test_model_v110.py": "814b8a7ef23b8b7f432b7c5f517c7f8934c2635b07da914c3439676d0d077284",
     "research-engine/tests/test_model_v18.py": "5a9bd349dbc1545f51d4ddd746b73e41b5df43ff67d80cd5c55ca552316a3401",
     "research-engine/tests/test_model_v19.py": "09a9ad2e3f6e587159db6fee3576a78afcdbee858cafcdd05c50eefd820f7de5",
     "research-engine/tests/test_preparation.py": "4acf13df65b332c62f3f018f4c40539e41f7abf28ed40d962eba4d82ce81ae05",
@@ -459,6 +468,58 @@
           "after": "09a9ad2e3f6e587159db6fee3576a78afcdbee858cafcdd05c50eefd820f7de5"
         }
       }
+    },
+    "model_1_10_0": {
+      "date": "2026-12-15",
+      "reason": "P4, unpublished candidate 1.10.0 (user decision 2026-12-15): model 1.9.0 on SEC mapping sec-us-gaap-v6 (V042: LongTermDebt and the two long-term debt lines combined with finance leases). Preparation v9 is v8 plus debt.py: a missing part of a GENERAL company's long-term debt comes from the total of the same filing, else from the combined line (LIMITATION on the score). Same profiles, formulas, preprocessing and weights; its golden fixture is the 1.9.0 prepared rows. Preparations up to v8 and models 1.2.0-1.9.0 are unchanged. The rules were fixed on correctness and coverage; they follow the development evaluation of 1.9.0, but no performance of 1.10.0 was computed.",
+      "previous_freeze": "../model-v1.10-freeze-archive/freeze-before-model-1-10.json",
+      "previous_source_tree_sha256": "1e3d87cee601187543f9f13154e0507826e7af7579f91a4be4302423f6e39109",
+      "files": {
+        "research-engine/fixtures/model-v1.10/build_fixture.py": {
+          "before": null,
+          "after": "6947b8d536b5736d20fbf167f7fd66947012fd38ca3a96740d608b24a688755b"
+        },
+        "research-engine/fixtures/model-v1.10/expected.json": {
+          "before": null,
+          "after": "d4df3aad1c03091b3c3022d11c644c04a0810f014120b7deb54651030b581723"
+        },
+        "research-engine/fixtures/model-v1.10/prepared.json": {
+          "before": null,
+          "after": "42ba8254baba462678aa548d15b262a7e0b44c9335378c99e6d8a53d963b989a"
+        },
+        "research-engine/src/quant_research/model/bank.py": {
+          "before": "c3ddd9d73c4cccf78417b242c9ac98813fb9338d7d7ab156af5088b25d495122",
+          "after": "3478218bf649045c74bba3fd943ccd40c0316714f1314c1e2b6b5ce65c76f11d"
+        },
+        "research-engine/src/quant_research/model/debt.py": {
+          "before": null,
+          "after": "024ef2b8e33e73907d01107c5eb994a26a9a89420f9899843e705df86a9e302f"
+        },
+        "research-engine/src/quant_research/model/flexible.py": {
+          "before": "1920b3e7b1d2016109a5249a00ad0f3385f96572be1f249db9701613b3e748e1",
+          "after": "857ce4cecdba32d3bd068e354fd68cf16d5af5ab40807f556b963f45cd71952f"
+        },
+        "research-engine/src/quant_research/model/flexible_v110/manifest.canonical.json": {
+          "before": null,
+          "after": "4fcdffa7faaf60dc0c27f8c925f7164ab32fe4192cb1cd12d235c4dae1bdf450"
+        },
+        "research-engine/src/quant_research/model/flexible_v110/manifest.json": {
+          "before": null,
+          "after": "1eb774eeb912da8de7b72064c99538da2029db74dc5aa264fb83e6f83642240a"
+        },
+        "research-engine/src/quant_research/model/flexible_v110/manifest.sha256": {
+          "before": null,
+          "after": "de8da7a544aa5ca922a98035783c0ac7d0fef68eca18be7b9e343ba790a0aeb0"
+        },
+        "research-engine/src/quant_research/model/periods.py": {
+          "before": "ebd4a0bfd0833e4f14e5f6aebee0620b674f342e95276b3efa625e56201b215f",
+          "after": "15d6875578b9f8969f1bb5171ab549fcbb465fbb02ff7595960c1af31c773286"
+        },
+        "research-engine/tests/test_model_v110.py": {
+          "before": null,
+          "after": "814b8a7ef23b8b7f432b7c5f517c7f8934c2635b07da914c3439676d0d077284"
+        }
+      }
     }
   },
   "manifest_sha256": "b3b36a0a46e97f953652c63a774f34c64b1f4f66076d95e4362f4d4ca0183839",
@@ -467,5 +528,5 @@
   "preprocessing_version": "canonical-preparation-v3",
   "source_base_commit": "45e410955b7483d0f05bab1617692f3413630671",
   "source_commit_note": "P2 preparation revision; legacy source files preserved relative to model-v1.2-profiles-v1-archive. Historical test remains closed.",
-  "source_tree_sha256": "1e3d87cee601187543f9f13154e0507826e7af7579f91a4be4302423f6e39109"
+  "source_tree_sha256": "aadcff2363fd2f8f2c3d5b5b8eaf7f55a51059a2ed318a4586eeb8d7c9153b56"
 }

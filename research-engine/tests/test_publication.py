@@ -167,4 +167,4 @@ def test_candidates_are_not_published_until_the_collector_uses_their_mapping():
     from quant_research.publication.monthly import default_model
     from quant_research.publication.publish import SUPPORTED
 
-    assert not {"1.8.0", "1.9.0"} & SUPPORTED and default_model() == "1.7.0"
+    assert not {"1.8.0", "1.9.0", "1.10.0"} & SUPPORTED and default_model() == "1.7.0"

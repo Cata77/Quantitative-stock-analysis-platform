@@ -265,6 +265,15 @@ POLICY_V8 = {
     "conservation_buffer_rule": "manifest:1.9.0:bank_policy.capital_conservation_buffer",
     "issuance_mappings": ["sec-us-gaap-v5"],
 }
+# Preparation v9 (P4, model 1.10.0, user decision 2026-12-15): v8 on SEC mapping sec-us-gaap-v6,
+# plus the long-term debt of GENERAL rows (debt.py). The issuance concepts are again the same.
+VERSION_V9 = "canonical-preparation-v9"
+POLICY_V9 = {
+    **POLICY_V8,
+    "minimum_rule": "manifest:1.10.0:bank_policy.cet1_minimum",
+    "conservation_buffer_rule": "manifest:1.10.0:bank_policy.capital_conservation_buffer",
+    "issuance_mappings": ["sec-us-gaap-v6"],
+}
 Y9C_TTM = "FR_Y9C_YTD_PLUS_PRIOR_YEAR_MINUS_PRIOR_YTD_V1"
 Y9C_COMMON_EQUITY = "FR_Y9C_HOLDING_COMPANY_EQUITY_MINUS_PERPETUAL_PREFERRED_V1"
 Y9C_NET_INCOME_COMMON = "FR_Y9C_NET_INCOME_MINUS_PREFERRED_DIVIDENDS_DECLARED_V1"

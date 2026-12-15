@@ -114,18 +114,22 @@ def from_cross_section(
         POLICY_V6,
         POLICY_V7,
         POLICY_V8,
+        POLICY_V9,
         VERSION_V6,
         VERSION_V7,
         VERSION_V8,
+        VERSION_V9,
         enrich_bank,
         enrich_bank_v6,
         floor_negative_issuance,
     )
     from .bank import VERSION as BANK_VERSION
+    from .debt import enrich_debt
     from .preparation import CURRENT_VERSION, PREVIOUS_VERSION, enrich, enrich_v4
 
     if preprocessing_version not in ("profiles-v1", PREVIOUS_VERSION, CURRENT_VERSION,
-                                     BANK_VERSION, VERSION_V6, VERSION_V7, VERSION_V8):
+                                     BANK_VERSION, VERSION_V6, VERSION_V7, VERSION_V8,
+                                     VERSION_V9):
         raise ValueError("Unknown preprocessing version")
     request = section["request"]
     cutoff = timestamp(request["knowledgeCutoff"])
@@ -260,18 +264,21 @@ def from_cross_section(
             floor_negative_issuance(row)
             enrich_bank(row, item, request["knowledgeCutoff"], POLICY,
                         request.get("mappingVersion"))
-    if preprocessing_version in (VERSION_V6, VERSION_V7, VERSION_V8):
+    if preprocessing_version in (VERSION_V6, VERSION_V7, VERSION_V8, VERSION_V9):
         # v6 = v5 for every other profile; BANK rows take their accounting inputs from the
         # FR Y-9C at its latest report date (P3, model 1.7.0). v7 = v6 under the policy of
         # model 1.8.0 (SEC mapping v4). v8 = v7 under the policy of model 1.9.0 (SEC mapping v5)
-        # plus the zero balances of GENERAL rows.
+        # plus the zero balances of GENERAL rows. v9 = v8 under the policy of model 1.10.0 (SEC
+        # mapping v6) plus their long-term debt.
         bank_policy = {VERSION_V6: POLICY_V6, VERSION_V7: POLICY_V7,
-                       VERSION_V8: POLICY_V8}[preprocessing_version]
+                       VERSION_V8: POLICY_V8, VERSION_V9: POLICY_V9}[preprocessing_version]
         for row, item in zip(rows, section["inputs"], strict=True):
             enrich_v4(row, item, request["knowledgeCutoff"])
             floor_negative_issuance(row)
             enrich_bank_v6(row, item, request["knowledgeCutoff"], bank_policy,
                            request.get("mappingVersion"))
-            if preprocessing_version == VERSION_V8:
+            if preprocessing_version in (VERSION_V8, VERSION_V9):
                 enrich_zero_balances(row, item, request["knowledgeCutoff"])
+            if preprocessing_version == VERSION_V9:
+                enrich_debt(row, item, request["knowledgeCutoff"])
     return request["knowledgeCutoff"], rows

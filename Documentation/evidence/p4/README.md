@@ -2096,3 +2096,48 @@ utilizatorului.
 Separat: dintre cele 158 de companii de producție cu datoria completă, 49 au și împrumuturi pe termen scurt
 pe care modelul nu le numără, iar la 18 acestea trec de 10% din datoria totală. Includerea lor este o
 schimbare de formulă.
+
+## Modelul 1.10.0 (2026-12-15)
+
+Candidatul completează datoria pe termen lung cu regulile recomandate mai sus. Formulele, ponderile și
+pragurile sunt cele din 1.9.0. Amprenta manifestului este `4fcdffa7…f450`, iar revizia de înghețare
+`model_1_10_0`. **Performanța lui nu a fost calculată.** Regulile au fost alese pe corectitudine și
+acoperire, dar după ce rezultatul lui 1.9.0 pe partiția de dezvoltare era cunoscut.
+
+### Regulile
+
+Se aplică numai părții care nu are nicio valoare raportată la data activelor totale:
+1. **Din total:** `LongTermDebt` minus partea raportată, numai când totalul este mai mare. Față de analiză,
+   modelul cere în plus ca ambele valori să vină din aceeași raportare.
+2. **Din linia cu leasing financiar**, cu `LIMITATION:DEBT_MAY_INCLUDE_FINANCE_LEASES` pe scor.
+
+O verificare în plus (`debt_double_count.py`) a arătat că linia necurentă cu leasing este uneori întreaga
+datorie: în 28 din 388 de perioade, la 3 companii. Adunată cu partea curentă, ar număra-o de două ori. De
+aceea nu se folosește când este egală cu totalul `LongTermDebt` și există datorie curentă. Când compania
+nu raportează totalul, cazul rămâne nedetectat.
+
+### Datele
+
+- **Backup și migrare:** `local-backups/p4-v042-20261215/`, dump de 4,37 GB cu SHA-256 verificat pe gazdă;
+  V042 este aplicată local.
+- **Colecția SEC v6:** `1a917f93-d6ee-4855-a6f0-5eb44ae185fc`, din aceleași pachete ca v5: 44.506 raportări
+  și 3.007.693 de fapte.
+- **Antetele:** `4420eb70-416d-4d0c-91e0-3d362a76fb90`, arhiva existentă reambalată; raportările sunt
+  identice.
+
+### Acoperirea la 2019-12-31
+
+| Companii GENERAL (414 eligibile) | 1.9.0 | 1.10.0 |
+|---|---|---|
+| Datoria completă | 152 | 243 |
+| `ebit_ev` | 62 | 97 |
+| `roic` | 46 | 69 |
+| Scoruri COMPLETE | 23 | 28 |
+
+- Celelalte cinci metrici au aceeași acoperire. Nicio valoare pregătită în 1.9.0 nu se schimbă și niciuna
+  nu dispare, iar profilurile în afară de GENERAL nu primesc valori noi.
+- 125 de scoruri poartă limitarea pentru leasing. Din total vin 14 valori la data curentă.
+- **Recalcularea separată** (`check_v110.py`), direct din companyfacts: toate cele 388 de valori completate,
+  curente și din anul anterior, sunt egale. Datoria completată nu depășește datoriile totale (sau activele,
+  când datoriile nu sunt raportate) la nicio companie.
+- A fost construită numai această lună. Celelalte 59 nu au fost verificate.

@@ -23,7 +23,8 @@ FIXTURES = {"1.5.0": ROOT / "research-engine/fixtures/model-v1.5",
             "1.6.0": ROOT / "research-engine/fixtures/model-v1.6",
             "1.7.0": ROOT / "research-engine/fixtures/model-v1.7",
             "1.8.0": ROOT / "research-engine/fixtures/model-v1.8",
-            "1.9.0": ROOT / "research-engine/fixtures/model-v1.9"}
+            "1.9.0": ROOT / "research-engine/fixtures/model-v1.9",
+            "1.10.0": ROOT / "research-engine/fixtures/model-v1.10"}
 PACKAGE = Path(__file__).resolve().parent
 SOURCES = sorted([
     *PACKAGE.parent.joinpath("model").glob("*.py"),

@@ -36,7 +36,7 @@ from .publication.inputs import instant, parse_instant
 FORMS = frozenset({"10-K", "10-Q", "10-K/A", "10-Q/A"})
 # v4 (P4, V040) adds pre-2018 fallbacks and parses like v2; only research collections use it.
 SEC_MAPPINGS = frozenset({"sec-us-gaap-v1", "sec-us-gaap-v2", "sec-us-gaap-v3", "sec-us-gaap-v4",
-                          "sec-us-gaap-v5"})
+                          "sec-us-gaap-v5", "sec-us-gaap-v6"})
 RECONCILIATION_VERSION = "common-equity-zero-preferred-v1"
 RECONCILED_TAXONOMY = "quant-reconciled"
 NON_NEGATIVE = frozenset({"CAPEX", "DILUTED_WEIGHTED_SHARES", "BASIC_WEIGHTED_SHARES",
