@@ -111,7 +111,9 @@ def from_cross_section(
     from .bank import (
         POLICY,
         POLICY_V6,
+        POLICY_V7,
         VERSION_V6,
+        VERSION_V7,
         enrich_bank,
         enrich_bank_v6,
         floor_negative_issuance,
@@ -120,7 +122,7 @@ def from_cross_section(
     from .preparation import CURRENT_VERSION, PREVIOUS_VERSION, enrich, enrich_v4
 
     if preprocessing_version not in ("profiles-v1", PREVIOUS_VERSION, CURRENT_VERSION,
-                                     BANK_VERSION, VERSION_V6):
+                                     BANK_VERSION, VERSION_V6, VERSION_V7):
         raise ValueError("Unknown preprocessing version")
     request = section["request"]
     cutoff = timestamp(request["knowledgeCutoff"])
@@ -255,12 +257,14 @@ def from_cross_section(
             floor_negative_issuance(row)
             enrich_bank(row, item, request["knowledgeCutoff"], POLICY,
                         request.get("mappingVersion"))
-    if preprocessing_version == VERSION_V6:
+    if preprocessing_version in (VERSION_V6, VERSION_V7):
         # v6 = v5 for every other profile; BANK rows take their accounting inputs from the
-        # FR Y-9C at its latest report date (P3, model 1.7.0).
+        # FR Y-9C at its latest report date (P3, model 1.7.0). v7 = v6 under the policy of
+        # model 1.8.0 (SEC mapping v4).
+        bank_policy = POLICY_V7 if preprocessing_version == VERSION_V7 else POLICY_V6
         for row, item in zip(rows, section["inputs"], strict=True):
             enrich_v4(row, item, request["knowledgeCutoff"])
             floor_negative_issuance(row)
-            enrich_bank_v6(row, item, request["knowledgeCutoff"], POLICY_V6,
+            enrich_bank_v6(row, item, request["knowledgeCutoff"], bank_policy,
                            request.get("mappingVersion"))
     return request["knowledgeCutoff"], rows

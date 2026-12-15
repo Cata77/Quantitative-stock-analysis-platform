@@ -213,7 +213,8 @@ Un concept de rezervă se folosește numai când raportarea nu are, pentru aceea
 conceptul din v3. V040 permite v4 și în `research.sec_collections`.
 
 Maparea v1–v3 rămâne neschimbată. Colectorul nu acceptă v4, iar modelul 1.7.0 cere în continuare
-v3. Faptele v4 există deocamdată numai în colecțiile de cercetare
+v3. Modelul 1.8.0 citește v4, dar este un candidat neînregistrat în bază
+([Research Engine](RESEARCH-ENGINE.md)). Faptele v4 există deocamdată numai în colecțiile de cercetare
 ([dovezi](evidence/p4/README.md#maparea-sec-v4-pentru-istoric-2026-12-14)).
 
 ## Roluri după P2s (V026, 2026-11-06)

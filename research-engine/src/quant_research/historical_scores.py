@@ -4,7 +4,7 @@ For every month-end, ``build`` assembles the members' input rows from the resear
 (V035 membership, V036 SEC facts, V037 prices, V038 filing headers, V039 sectors) with
 ``sql/historical-inputs.sql``. The rows have the contract of ``scoring-inputs.sql``. Then it
 prepares them with the model's preparation (``canonical-preparation-v6``) and scores them with
-model 1.7.0, through the same functions as a publication.
+model 1.7.0 (or the model given by ``--model``), through the same functions as a publication.
 
 Timing is the production month-end rule (``NEXT_OPEN_MINUS_30M_V1``):
 - the score date is the last session of the month;
@@ -385,14 +385,15 @@ def _write_gz(path: Path, text: str) -> str:
 
 
 def build(connection, months: list[date], output: Path, primaries_path: Path = PRIMARY_CLASSES,
-          progress=lambda text: None, sec_mapping: str | None = None) -> dict:
+          progress=lambda text: None, sec_mapping: str | None = None,
+          model_version: str = MODEL_VERSION) -> dict:
     """Build, prepare and score every month; resumes the months already written."""
     (output / "inputs").mkdir(parents=True, exist_ok=True)
     (output / "scores").mkdir(exist_ok=True)
     (output / "months").mkdir(exist_ok=True)
     primaries_sha, primaries = load_primaries(primaries_path)
     with connection.cursor() as cursor:
-        found = collections(cursor, sec_mapping=sec_mapping)
+        found = collections(cursor, model_version, sec_mapping)
         membership = load_membership(cursor, found)
     summaries = {}
     for month in months:
@@ -411,7 +412,7 @@ def build(connection, months: list[date], output: Path, primaries_path: Path = P
         with connection.transaction():
             canonical = section(connection, found, timing, rows, sectors_at, filed_from,
                                 primaries_sha)
-        document, prepared, report = score(canonical)
+        document, prepared, report = score(canonical, model_version)
         summary = summarize(timing, canonical, prepared, report, document, problems)
         name = timing.score_date.isoformat()
         summary["inputFileSha256"] = _write_gz(output / "inputs" / f"{name}.json.gz", document)
@@ -422,7 +423,7 @@ def build(connection, months: list[date], output: Path, primaries_path: Path = P
         summaries[month.isoformat()] = summary
         progress(f"{name}: {summary['securities']} securities, {summary['eligible']} scored, "
                  f"{summary['seconds']} s")
-    result = {"model": MODEL_VERSION, "preparation": manifest(MODEL_VERSION)
+    result = {"model": model_version, "preparation": manifest(model_version)
               ["preparation_version"], "collections": found.to_json(),
               "secMapping": found.mapping, "primaryClassesSha256": primaries_sha,
               "querySha256": source_sha256(QUERY), "sourceSha256": source_sha256(),
@@ -585,6 +586,7 @@ def main(argv: list[str] | None = None) -> int:
     making.add_argument("--output", type=Path, required=True)
     making.add_argument("--from", dest="start", type=date.fromisoformat, default=PILOT[0])
     making.add_argument("--through", type=date.fromisoformat, default=PILOT[1])
+    making.add_argument("--model", default=MODEL_VERSION, choices=("1.7.0", "1.8.0"))
     making.add_argument("--sec-mapping", help="replace the model's SEC mapping (experiment)")
     checking = commands.add_parser("compare", help="compare with a production publication")
     checking.add_argument("--run-id", required=True)
@@ -595,7 +597,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "build":
             result = build(connection, month_ends(args.start, args.through), args.output,
                            progress=lambda text: print(text, file=sys.stderr, flush=True),
-                           sec_mapping=args.sec_mapping)
+                           sec_mapping=args.sec_mapping, model_version=args.model)
             print(json.dumps({"months": len(result["months"]),
                               "problems": result["problems"]}, indent=2))
         else:

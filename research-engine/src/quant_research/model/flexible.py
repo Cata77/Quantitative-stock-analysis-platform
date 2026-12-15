@@ -28,11 +28,13 @@ SOFT_V15 = {
     "MULTI_CLASS_ISSUER_CAPITALIZATION_UNAVAILABLE",
 }
 DIRECTORIES = {"1.3.0": "flexible", "1.4.0": "flexible_v14", "1.5.0": "flexible_v15",
-               "1.6.0": "flexible_v16", "1.7.0": "flexible_v17"}
+               "1.6.0": "flexible_v16", "1.7.0": "flexible_v17",
+               "1.8.0": "flexible_v18"}
 # Version 1.6 = 1.5 plus BANK formulas anchored on FR Y-9C capital (P3). A bank whose CET1
 # anchor or requirement is unavailable keeps price momentum only; a requirement breach blocks.
 # Version 1.7 = 1.6 scored identically, on preparation v6 (bank accounting from the FR Y-9C).
-BANK_MODELS = {"1.6.0", "1.7.0"}
+# Version 1.8 = 1.7 scored identically, on SEC mapping sec-us-gaap-v4 and preparation v7 (P4).
+BANK_MODELS = {"1.6.0", "1.7.0", "1.8.0"}
 V15_POLICY = {"1.5.0", *BANK_MODELS}
 BANK_ANCHOR = {"MISSING_PROFILE_ANCHOR", "MISSING_CET1_REQUIREMENT"}
 

@@ -183,10 +183,9 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
   au fost scoase din tot istoricul publicat
   ([curățarea](evidence/p4/README.md#curățarea-depozitului-public-2026-12-10)): istoric rescris de la
   `8112502`, cu [harta commiturilor](evidence/p4/commit-map-20261210.tsv), iar un test blochează
-  prețurile noi. Rămâne o excepție, `research-engine/fixtures/preparation-v4/canonical.json`
-  (6 valori), parte din înghețarea modelului 1.7.0.
-  - [ ] La următoarea versiune a modelului, fixture-ul `preparation-v4/canonical.json` se înlocuiește
-    cu date sintetice și iese din înghețare.
+  prețurile noi.
+  - [x] Ultima excepție, fixture-ul `preparation-v4/canonical.json` (6 valori), a ieșit din depozit și
+    din înghețare odată cu modelul 1.8.0 (2026-12-15). Rămâne în istoricul Git deja publicat.
 - [ ] **Componența istorică din Wikipedia**, cu proveniență (revizia paginii, SHA-256) și raport de
   validare. Raportul compară numărul de membri la fiecare dată, potrivirea cu instantaneele
   0827/0926 și cu cele lunare, delistările observate la Alpaca și rândurile ambigue (un singur
@@ -314,9 +313,11 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
        2017, cu v3, doar 50% dintre companiile GENERAL scorate au toate trei familiile.
        `sec-us-gaap-v4` adaugă conceptele ca rezervă și urcă ponderea la 68% în 2017 (71–72% în
        2021). Construcția v4 este doar în cercetare.
-     - [ ] Decizia utilizatorului: dacă pilotul se evaluează cu v4, prin modelul 1.8.0 (aceleași
-       formule, maparea v4, fixture, certificare). Atunci trebuie decis și dacă producția trece la
-       v4 după publicația din decembrie.
+     - [x] **Decizia pentru v4** (utilizatorul, 2026-12-15): pilotul se evaluează cu v4, prin modelul
+       1.8.0 (aceleași formule, pregătirea v7, fixture, certificare;
+       [dovezi](evidence/p4/README.md#modelul-180-2026-12-15)).
+     - [ ] Decizia utilizatorului, după publicația din decembrie pe 1.7.0: dacă producția trece la
+       1.8.0. Ar cere v4 în colector, o colectare SEC nouă și o migrare care înregistrează modelul.
 
      Detalii în [dovezi](evidence/p4/README.md#secțiunea-transversală-istorică-2026-12-14).
   6. [x] Randamentele ulterioare (execuție la deschiderea următoare, dividende, delistări), panoul
@@ -333,7 +334,8 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
        fost calculată, ca decizia despre v4 să se ia pe acoperire, nu pe rezultat.
 
      Detalii în [dovezi](evidence/p4/README.md#randamentele-ulterioare-și-panoul-2026-12-15).
-  7. [ ] Evaluarea pilotului pe partiția de dezvoltare, după decizia de la pasul 5 (v3 sau v4).
+  7. [ ] Evaluarea pilotului pe partiția de dezvoltare, cu modelul 1.8.0 (decizia de la pasul 5).
+     Înainte: ultimele 16 luni de scoruri pe 1.8.0 (2020-09 – 2021-12) și panoul lor.
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an
   de prețuri pentru Momentum, plus istoricul financiar pentru bilanțurile comparative).
 - [ ] Reconstrucția universului la fiecare dată, inclusiv companiile eliminate sau delistate; nu se
@@ -410,7 +412,7 @@ Criteriu de finalizare: fiecare profil activat are date, formule și cazuri veri
 
 ### P5 — Evaluarea modelului și a politicii pentru metricile lipsă
 
-Formula flexibilă a fost implementată în P2 (modelele 1.3–1.7). P5 păstrează evaluarea istorică și
+Formula flexibilă a fost implementată în P2 (modelele 1.3–1.8). P5 păstrează evaluarea istorică și
 compararea variantelor; creșterea acoperirii nu demonstrează singură performanța predictivă.
 Depinde de infrastructura din P4.
 

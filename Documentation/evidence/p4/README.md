@@ -867,6 +867,10 @@ iar hash-ul arborelui (`985b66c5…`) e înregistrat în V033. Auditul publicaț
 `verify_freeze`, deci o modificare ar bloca publicarea lunară. Fișierul rămâne până la următoarea
 versiune a modelului, care îl va înlocui cu date sintetice.
 
+**Rezolvat pe 2026-12-15.** Fișierul a ieșit din depozit și din înghețare odată cu modelul 1.8.0. Nu
+îl mai citea niciun test: pregătirea v4 este acoperită cu date sintetice de
+`research-engine/tests/test_preparation_v4.py`. Fișierul rămâne în istoricul Git deja publicat.
+
 ### Rescrierea istoricului
 
 - **Copii locale:** `local-backups/git-history-20261210/before-market-data-rewrite.bundle`
@@ -1680,9 +1684,8 @@ a 65 de companii.
 - **Scorurile:** 262 dintre cele 512 scoruri rămân identice. Corelația rangurilor dintre v3 și v4
   este 0,991.
 
-Modelul 1.7.0 cere în continuare v3. Folosirea v4 în publicații cere un model nou (1.8.0, aceleași
-formule), cu fixture, certificare și acordul utilizatorului. Regula băncilor pentru emisiunea zero
-trebuie atunci extinsă la v4.
+Modelul 1.7.0 cere în continuare v3. Folosirea v4 cere un model nou:
+[1.8.0](#modelul-180-2026-12-15).
 
 ## Randamentele ulterioare și panoul (2026-12-15)
 
@@ -1767,3 +1770,33 @@ Performanța modelului **nu** a fost calculată. Alegerea între v3 și v4 trebu
   bază pe parte.
 - Validatorul împarte pilotul 60/20/20. Tot pilotul este însă în partiția de dezvoltare a istoricului
   de ~10 ani.
+
+## Modelul 1.8.0 (2026-12-15)
+
+Utilizatorul a ales maparea v4 pentru evaluarea pilotului, pe acoperire, înainte ca vreo performanță să
+fie calculată. Modelul 1.8.0 are aceleași profiluri, formule, ponderi și praguri ca 1.7.0. Diferă
+numai:
+- maparea SEC: `sec-us-gaap-v4`;
+- pregătirea: `canonical-preparation-v7`, adică v6 cu regula emisiunii zero a băncilor aplicată pe v4.
+
+Amprenta manifestului este `64061259…e0ac`, iar revizia de înghețare este `model_1_8_0`.
+
+### Verificările
+
+- **Fixture-ul:** aceleași rânduri pregătite ca la 1.7.0 dau aceleași rezultate, iar certificarea trece.
+- **Publicațiile existente:** documentele publicațiilor `950bea6b` (1.6.0) și `c8a1f026` (1.7.0) se
+  reproduc identic cu noul cod.
+- **Pilotul:** `historical_scores build --model 1.8.0` a construit 44 din 60 de luni (2017-01 – 2020-08).
+  În toate 44, raportul este identic cu cel al experimentului v4 pe 1.7.0, în afară de versiune și de
+  amprenta manifestului. Construcția a fost oprită de lipsa memoriei; ultimele 16 luni rămân de
+  construit, iar comanda reia de unde a rămas (`local-backups/p4/scores/pilot-1.8.0-20261215`).
+
+### Starea
+
+1.8.0 este un candidat pentru cercetare. Nu este înregistrat în bază și comanda lunară nu îl alege,
+deci publicația din decembrie rămâne pe 1.7.0. Trecerea producției pe 1.8.0 cere:
+1. acordul utilizatorului;
+2. v4 în colector (`FilingFacts.SEC_MAPPINGS`) și în `publication/inputs.py`;
+3. o colectare SEC pe v4;
+4. o migrare care înregistrează modelul și îl adaugă la modelele flexibile;
+5. 1.8.0 în `SUPPORTED`.

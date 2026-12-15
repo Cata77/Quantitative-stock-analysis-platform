@@ -118,6 +118,16 @@ raportului se numără de la momentul în care a devenit disponibil.
 Cererea de date poartă `regulatoryMapping` numai când este setat. Fără câmp, interogarea citește
 `ffiec-y9c-v1`, deci cererile stocate se reconstruiesc identic.
 
+Modelul 1.8.0 (`flexible_v18`, candidat din 2026-12-15) scorează exact ca 1.7.0, dar citește maparea
+SEC `sec-us-gaap-v4` (v3 plus trei concepte de rezervă, V040). Pregătirea lui este
+`canonical-preparation-v7`: v6, cu regula emisiunii zero a băncilor aplicată pe v4. A fost făcut
+pentru pilotul P4 și **nu se publică**:
+- nu este înregistrat în `research.model_versions`;
+- lipsește din `SUPPORTED`, deci comanda lunară rămâne pe 1.7.0;
+- colectorul și cererile de publicare nu acceptă încă v4.
+
+Trecerea producției pe 1.8.0 este o decizie separată a utilizatorului.
+
 ## Rulare din rădăcina repo-ului
 
 ```powershell
@@ -324,7 +334,8 @@ Real Estate din 2016 ([dovezi](evidence/p4/README.md#sectoarele-istorice-ale-mem
 
 `quant_research.historical_scores` construiește, pentru fiecare sfârșit de lună (pasul 5 al
 pilotului), secțiunea transversală a membrilor, în contractul `scoring-inputs.sql`. O pregătește și
-o scorează prin aceleași funcții ca o publicație (pregătirea v6, modelul 1.7.0).
+o scorează prin aceleași funcții ca o publicație (implicit modelul 1.7.0; `--model 1.8.0` pentru evaluarea
+pilotului).
 
 - **Datele:** vin din colecțiile de cercetare V035–V039, prin `sql/historical-inputs.sql`.
 - **Momentul:** regula lunară din producție. Data scorului este ultima sesiune a lunii, iar

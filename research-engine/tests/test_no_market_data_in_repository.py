@@ -15,10 +15,6 @@ ROOT = Path(__file__).resolve().parents[2]
 SCANNED = ("Documentation", "infrastructure/reference-data", "research-engine/fixtures")
 # Synthetic model fixtures: invented instruments and round prices.
 SYNTHETIC = re.compile(r"^research-engine/fixtures/model-v1")
-# Part of the frozen model 1.7.0 (research-engine/fixtures/model-v1/freeze.json): changing it
-# breaks the freeze that monthly publication verifies. It leaves with the next model version.
-FROZEN = {"research-engine/fixtures/preparation-v4/canonical.json"}
-
 PRICE_KEYS = {
     "close", "open", "high", "low", "vwap", "price", "lastprice", "closeprice", "rawclose",
     "adjustedclose", "momentumold", "momentumrecent", "high52w", "low52w", "marketcap",
@@ -76,7 +72,7 @@ def scanned_files():
     for folder in SCANNED:
         for path in sorted((ROOT / folder).rglob("*")):
             name = path.relative_to(ROOT).as_posix()
-            if path.suffix in (".json", ".md") and not SYNTHETIC.match(name) and name not in FROZEN:
+            if path.suffix in (".json", ".md") and not SYNTHETIC.match(name):
                 yield name
 
 

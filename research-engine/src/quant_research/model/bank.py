@@ -246,6 +246,16 @@ POLICY_V6 = {
     "conservation_buffer_rule": "manifest:1.7.0:bank_policy.capital_conservation_buffer",
     "regulatory_mapping": "ffiec-y9c-v2",
 }
+# Preparation v7 (P4, model 1.8.0, user decision 2026-12-15): v6 on SEC mapping sec-us-gaap-v4,
+# which is v3 plus fallback concepts. Both read the same issuance concepts, so an absent issuance
+# counts as zero under v4 exactly as it did under v3. Nothing else changes.
+VERSION_V7 = "canonical-preparation-v7"
+POLICY_V7 = {
+    **POLICY_V6,
+    "minimum_rule": "manifest:1.8.0:bank_policy.cet1_minimum",
+    "conservation_buffer_rule": "manifest:1.8.0:bank_policy.capital_conservation_buffer",
+    "issuance_mappings": ["sec-us-gaap-v4"],
+}
 Y9C_TTM = "FR_Y9C_YTD_PLUS_PRIOR_YEAR_MINUS_PRIOR_YTD_V1"
 Y9C_COMMON_EQUITY = "FR_Y9C_HOLDING_COMPANY_EQUITY_MINUS_PERPETUAL_PREFERRED_V1"
 Y9C_NET_INCOME_COMMON = "FR_Y9C_NET_INCOME_MINUS_PREFERRED_DIVIDENDS_DECLARED_V1"
