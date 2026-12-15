@@ -143,6 +143,9 @@ din bilanț, la data activelor totale:
 
 Datoria rămâne neschimbată: conceptele alternative includ leasingul sau împrumuturile pe termen scurt.
 
+Evaluate pe pilotul P4, partiția de dezvoltare, 1.8.0 și 1.9.0 nu trec niciun prag de performanță
+([dovezi](evidence/p4/README.md#evaluarea-pilotului-pe-190-2026-12-15)).
+
 ## Rulare din rădăcina repo-ului
 
 ```powershell

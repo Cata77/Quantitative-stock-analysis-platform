@@ -340,7 +340,8 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
      - **Descompunerea exploratorie:** familia Value are IC −0,072 (t = −2,68); Quality și Momentum au
        0,02, nesemnificativ.
      - **Metrici lipsă:** `ebit_ev` și `roic` nu intră practic în niciun scor GENERAL, nici în pilot,
-       nici în publicația `c8a1f026`.
+       nici în publicația `c8a1f026`. Pe toate cele 36 de luni, `ebit_ev` apare în 6 și `roic` în 5,
+       la cel mult 27 de companii.
      - [x] Cauza (2026-12-15,
        [dovezi](evidence/p4/README.md#de-ce-lipsesc-ebit_ev-și-roic-2026-12-15)): conceptul de dobândă
        s-a schimbat (77 din 412 companii îl mai au), preferențialele și interesele minoritare omise nu
@@ -351,7 +352,11 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
        dobânda sub conceptul nou și zero pentru preferențialele și interesele minoritare omise. La
        2019-12, `ebit_ev` trece de la 0 la 62 de companii, `roic` de la 0 la 46, iar `book_market` de
        la 139 la 284. Nu se publică.
-     - [ ] Evaluarea pilotului pe 1.9.0, pe aceeași partiție de dezvoltare.
+     - [x] Evaluarea pilotului pe 1.9.0, pe aceeași partiție de dezvoltare (2026-12-15,
+       [dovezi](evidence/p4/README.md#evaluarea-pilotului-pe-190-2026-12-15)). **Nici 1.9.0 nu trece vreun
+       prag de performanță:** IC pe 6 luni −0,024 (t = −0,73), iar top 20 este sub ponderarea egală cu
+       0,28% pe lună. Diferența de IC față de 1.8.0 nu este semnificativă (t = −0,90), iar Value rămâne
+       negativă (t = −3,17). Validarea și testul final nu au fost evaluate.
      - [ ] Datoria raportată sub alte concepte: decizie separată, pentru că schimbă definiția.
 
      Detalii în [dovezi](evidence/p4/README.md#evaluarea-pilotului-pe-partiția-de-dezvoltare-2026-12-15).

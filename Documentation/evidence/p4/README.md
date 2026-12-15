@@ -1965,3 +1965,74 @@ Pe companyfacts ale companiilor GENERAL din universul actual, cu perioade de la 
 
 Nicio valoare pregătită în 1.8.0 nu se schimbă și niciuna nu dispare; 1.9.0 doar adaugă. Celelalte
 patru metrici au aceeași acoperire.
+
+## Evaluarea pilotului pe 1.9.0 (2026-12-15)
+
+Aceeași partiție de dezvoltare (2017-01 – 2019-12), aceleași praguri și același validator ca la
+[1.8.0](#evaluarea-pilotului-pe-partiția-de-dezvoltare-2026-12-15). Perioada 2020–2021 are scoruri și
+randamente construite, dar performanța ei nu a fost evaluată. Cifrele complete sunt în
+[pilot-evaluation-1.9.0-20261215.json](pilot-evaluation-1.9.0-20261215.json).
+
+### Verificările
+
+- **Scorurile:** 60 de luni, fără probleme. Față de 1.8.0, nicio valoare pregătită nu se schimbă și
+  niciuna nu dispare, în nicio lună.
+- **Panoul:** 29.933 de rânduri, cu 31 mai multe decât la 1.8.0 (22 în partiția de dezvoltare): titluri
+  care au devenit eligibile. Nicio informație de după cutoff. Rândurile comune din partiția de
+  dezvoltare au aceleași randamente.
+- **Placebo:** IC −0,009 (t = −1,96), chiar sub pragul de 2.
+- **IC-ul** recalculat separat de validator are aceeași valoare.
+
+### Acoperirea pe cele 36 de luni
+
+Numărul lunar de companii GENERAL cu metrica în scor, minim–maxim, din 406–421:
+
+| Metrică | 1.8.0 | 1.9.0 |
+|---|---|---|
+| `ebit_ev` | 0–27 (peste zero în 6 luni) | 54–85 |
+| `roic` | 0–22 (peste zero în 5 luni) | 43–75 |
+| `book_market` | 122–143 | 272–290 |
+| Scoruri COMPLETE | 0–12 (peste zero în 5 luni) | 19–39 |
+
+### Rezultatul
+
+**Nici 1.9.0 nu trece vreun prag de performanță.** Trece doar acoperirea membrilor.
+
+| Verificare | Prag | 1.8.0 | 1.9.0 |
+|---|---|---|---|
+| IC de rang pe 6 luni | ≥ 0,02 | −0,017 | −0,024 |
+| t al IC (HAC, 31 de luni) | ≥ 2 | −0,59 | −0,73 |
+| t al diferenței Q1 − Q5, la 10 bps | ≥ 2 | −0,33 | −0,91 |
+| Quintile în ordine descrescătoare | da | nu | nu |
+| Top 20 față de ponderarea egală, la 10 bps | > 0 | −0,61% pe lună | −0,28% pe lună |
+| Information ratio top 20 | > 0 | −1,20 | −0,55 |
+| Câștig la 25 bps | > 0 | negativ | negativ |
+
+**Între cele două modele nu se vede o diferență dovedită.** Pe aceleași titluri, IC-ul lunar al 1.9.0
+minus cel al 1.8.0 este −0,007 pe 6 luni (t = −0,90) și +0,002 pe o lună (t = 0,41). Top 20 pierde mai
+puțin, dar Q1 − Q5 este mai slab. Scorurile rămân apropiate: corelația medie a rangurilor este 0,90, iar
+în medie 15 din 20 de titluri sunt comune în top 20.
+
+### Descompunerea (exploratorie)
+
+| Familie | IC 6 luni 1.8.0 | t | IC 6 luni 1.9.0 | t |
+|---|---|---|---|---|
+| Value (50%) | −0,072 | −2,68 | −0,079 | −3,17 |
+| Quality (30%) | 0,025 | 0,84 | 0,026 | 0,88 |
+| Momentum (20%) | 0,022 | 1,09 | 0,022 | 1,09 |
+
+- **Reparația datelor nu schimbă semnul familiei Value.** Metricile care lipseau nu explică deci
+  rezultatul slab, cel puțin la acoperirea atinsă acum.
+- **Pe ani**, IC-ul pe 6 luni este 0,049 (2017), −0,099 (2018) și −0,021 (2019, 7 luni).
+- **Scorurile COMPLETE** au IC 0,087 (t = 1,96), dar numai în 17 luni care au cel puțin 30 de
+  asemenea titluri. Grupul este mic, lunile nu sunt consecutive și tăietura a fost văzută după rezultat.
+  Nu este o dovadă că formula completă funcționează.
+
+### Limite
+
+- 94,3% dintre rânduri rămân PARTIAL. `ebit_ev` și `roic` există la cel mult o cincime din companii, în
+  principal din cauza datoriei: la 2019-12, ea lipsește la 262 din cele 352 de companii fără `ebit_ev`,
+  iar dobânda la 150. Formula completă rămâne deci netestată.
+- Este a doua evaluare pe aceeași partiție. Fiecare variantă nouă încercată aici crește șansa unui
+  rezultat bun din întâmplare, de aceea 2020–2021 rămâne închisă.
+- Rămân valabile limitele evaluării 1.8.0: 36 de luni, fără bănci, stare `DIAGNOSTIC_ONLY`.
