@@ -334,8 +334,17 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
        fost calculată, ca decizia despre v4 să se ia pe acoperire, nu pe rezultat.
 
      Detalii în [dovezi](evidence/p4/README.md#randamentele-ulterioare-și-panoul-2026-12-15).
-  7. [ ] Evaluarea pilotului pe partiția de dezvoltare, cu modelul 1.8.0 (decizia de la pasul 5).
-     Înainte: ultimele 16 luni de scoruri pe 1.8.0 (2020-09 – 2021-12) și panoul lor.
+  7. [x] Evaluarea pilotului pe partiția de dezvoltare (2017-01 – 2019-12), cu modelul 1.8.0. Gata pe
+     2026-12-15. **Niciun prag de performanță nu este trecut:** IC pe 6 luni −0,017 (t = −0,59), iar
+     top 20 este sub ponderarea egală cu 0,61% pe lună. Validarea și testul final nu au fost evaluate.
+     - **Descompunerea exploratorie:** familia Value are IC −0,072 (t = −2,68); Quality și Momentum au
+       0,02, nesemnificativ.
+     - **Metrici lipsă:** `ebit_ev` și `roic` nu intră practic în niciun scor GENERAL, nici în pilot,
+       nici în publicația `c8a1f026`.
+     - [ ] De urmărit, înainte de variantele din P5: ce componente lipsesc la `ebit_ev` și `roic`
+       (sursă, mapare sau derivare).
+
+     Detalii în [dovezi](evidence/p4/README.md#evaluarea-pilotului-pe-partiția-de-dezvoltare-2026-12-15).
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an
   de prețuri pentru Momentum, plus istoricul financiar pentru bilanțurile comparative).
 - [ ] Reconstrucția universului la fiecare dată, inclusiv companiile eliminate sau delistate; nu se

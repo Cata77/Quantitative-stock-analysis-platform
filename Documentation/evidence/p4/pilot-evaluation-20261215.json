@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-15",
+  "model": "1.8.0",
+  "scoresManifestSha256": "b71372f45b1918482b3983c4e5955c94de6e28e5d5bc4e746e28bb8809d378c8",
+  "panelSha256": "6eece05c46b862bd78d8072c36a53c5e51d508dac288906de7b24b1255c90884",
+  "validator": {
+    "status": "DIAGNOSTIC_ONLY",
+    "production_ready": false,
+    "partition": "development",
+    "model_manifest_sha256": "640612595de3c8a9328f7cacd17b20856991fbde65567c1300e01472a19fe0ac",
+    "final_test_opened": false,
+    "rank_ic_6m": {
+      "mean": -0.017153238650665415,
+      "t": -0.5940226499714194,
+      "observations": 31
+    },
+    "market_cap_coverage": 0.9134717635865003,
+    "performance_by_cost_bps_per_side": {
+      "5": {
+        "mean_monthly_return": {
+          "top20": 0.0042488838399899875,
+          "q1": 0.007537722941101354,
+          "q2": 0.008761765797487282,
+          "q3": 0.011030699138741983,
+          "q4": 0.013266123803998007,
+          "q5": 0.00839242481486164,
+          "equal_weight": 0.010074747672844232,
+          "cap_weight": 0.014443665583900901,
+          "sector_neutral": 0.0077289644160370525
+        },
+        "top20_active_mean": -0.0058258638328542445,
+        "top20_information_ratio": -1.1381429864372246,
+        "top_minus_bottom": {
+          "mean": -0.0008547018737602872,
+          "t": -0.3237409303508364,
+          "observations": 36
+        }
+      },
+      "10": {
+        "mean_monthly_return": {
+          "top20": 0.003908167222688629,
+          "q1": 0.007321845473770193,
+          "q2": 0.00837403541516994,
+          "q3": 0.010601949953387344,
+          "q4": 0.012883811572545222,
+          "q5": 0.008181404867045359,
+          "equal_weight": 0.010031985635759586,
+          "cap_weight": 0.014371390099491455,
+          "sector_neutral": 0.007504899909055211
+        },
+        "top20_active_mean": -0.006123818413070957,
+        "top20_information_ratio": -1.1995970711006476,
+        "top_minus_bottom": {
+          "mean": -0.0008595593932751659,
+          "t": -0.3254619316329645,
+          "observations": 36
+        }
+      },
+      "25": {
+        "mean_monthly_return": {
+          "top20": 0.0028867358166935076,
+          "q1": 0.0066745271753995295,
+          "q2": 0.007211792901102536,
+          "q3": 0.009316700477671778,
+          "q4": 0.01173769467767856,
+          "q5": 0.007548652936755458,
+          "equal_weight": 0.009903784741497699,
+          "cap_weight": 0.01415487536581504,
+          "sector_neutral": 0.006833028354333998
+        },
+        "top20_active_mean": -0.007017048924804191,
+        "top20_information_ratio": -1.3855252607871953,
+        "top_minus_bottom": {
+          "mean": -0.000874125761355929,
+          "t": -0.3305858355383237,
+          "observations": 36
+        }
+      },
+      "50": {
+        "mean_monthly_return": {
+          "top20": 0.0011866348420691687,
+          "q1": 0.005596676788588233,
+          "q2": 0.005277707618547937,
+          "q3": 0.007177788569923817,
+          "q4": 0.009830106157460486,
+          "q5": 0.006495051680786259,
+          "equal_weight": 0.009690398242916294,
+          "cap_weight": 0.013795051351744877,
+          "sector_neutral": 0.005714285799270919
+        },
+        "top20_active_mean": -0.008503763400847124,
+        "top20_information_ratio": -1.7002951567954008,
+        "top_minus_bottom": {
+          "mean": -0.0008983748921980265,
+          "t": -0.3389899034349219,
+          "observations": 36
+        }
+      }
+    },
+    "computed_checks": {
+      "rank_ic": false,
+      "rank_ic_t": false,
+      "spread_t": false,
+      "quintile_monotonicity": false,
+      "top20_active": false,
+      "information_ratio": false,
+      "cost_25bps": false,
+      "union_coverage": true
+    },
+    "unmet_evidence_gates": [
+      "reviewed point-in-time corporate-action and delisting lineage",
+      "profile-specific expected membership and coverage evidence",
+      "sector/peer/regime concentration and predefined partition robustness",
+      "liquidity/winsorization/peer/REIT/weight sensitivity experiments",
+      "out-of-sample parity evidence and independent bias audit",
+      "at least 120 months (about 10 years) of complete history",
+      "sealed final out-of-sample evaluation"
+    ],
+    "walk_forward_windows": [
+      {
+        "train_start": "2017-02-01 14:00:00+00:00",
+        "train_end": "2018-07-02 13:00:00+00:00",
+        "test_start": "2019-01-02 14:00:00+00:00",
+        "test_end": "2019-12-02 14:00:00+00:00"
+      },
+      {
+        "train_start": "2017-02-01 14:00:00+00:00",
+        "train_end": "2019-07-01 13:00:00+00:00",
+        "test_start": "2020-01-02 14:00:00+00:00",
+        "test_end": "2020-12-01 14:00:00+00:00"
+      },
+      {
+        "train_start": "2017-02-01 14:00:00+00:00",
+        "train_end": "2020-07-01 13:00:00+00:00",
+        "test_start": "2021-01-04 14:00:00+00:00",
+        "test_end": "2021-01-04 14:00:00+00:00"
+      }
+    ],
+    "panel_sha256": "6eece05c46b862bd78d8072c36a53c5e51d508dac288906de7b24b1255c90884",
+    "evidence_sha256": "d17e6ea009672f5e98f8581c8c8c7a8ea039b7ff7e63d479425cf6c473c81bc5"
+  },
+  "exploratoryDiagnostics": {
+    "partition": "development",
+    "firstScoreDate": "2017-01-31",
+    "lastScoreDate": "2019-12-31",
+    "rows": 17867,
+    "check": {
+      "ic6m": {
+        "mean": -0.0172,
+        "t": -0.59,
+        "months": 31
+      },
+      "panelScoreIsComposite": true,
+      "rank1HasHighestScore": true
+    },
+    "ic1m": {
+      "mean": -0.0121,
+      "t": -0.8,
+      "months": 36
+    },
+    "ic6mByFamily": {
+      "value": {
+        "mean": -0.0722,
+        "t": -2.68,
+        "months": 31
+      },
+      "quality": {
+        "mean": 0.0248,
+        "t": 0.84,
+        "months": 31
+      },
+      "momentum": {
+        "mean": 0.0221,
+        "t": 1.09,
+        "months": 31
+      }
+    },
+    "ic1mByFamily": {
+      "value": {
+        "mean": -0.0354,
+        "t": -2.02,
+        "months": 36
+      },
+      "quality": {
+        "mean": 0.0072,
+        "t": 0.63,
+        "months": 36
+      },
+      "momentum": {
+        "mean": 0.0066,
+        "t": 0.34,
+        "months": 36
+      }
+    },
+    "ic6mByGroup": {
+      "GENERAL": {
+        "mean": -0.0292,
+        "t": -1.16,
+        "months": 31
+      },
+      "COMPLETE": {
+        "mean": null,
+        "t": null,
+        "months": 0
+      },
+      "PARTIAL": {
+        "mean": -0.0169,
+        "t": -0.58,
+        "months": 31
+      }
+    },
+    "ic6mMeanByYear": {
+      "2017": {
+        "mean": 0.0401,
+        "months": 12
+      },
+      "2018": {
+        "mean": -0.0747,
+        "months": 12
+      },
+      "2019": {
+        "mean": -0.0168,
+        "months": 7
+      }
+    },
+    "grossTopMinusBottomMonthlyByYear": {
+      "2017": 0.0047,
+      "2018": -0.0026,
+      "2019": -0.0047
+    },
+    "partialShare": {
+      "top20": 1.0,
+      "all": 0.997
+    }
+  }
+}

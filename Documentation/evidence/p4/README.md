@@ -1786,10 +1786,9 @@ Amprenta manifestului este `64061259…e0ac`, iar revizia de înghețare este `m
 - **Fixture-ul:** aceleași rânduri pregătite ca la 1.7.0 dau aceleași rezultate, iar certificarea trece.
 - **Publicațiile existente:** documentele publicațiilor `950bea6b` (1.6.0) și `c8a1f026` (1.7.0) se
   reproduc identic cu noul cod.
-- **Pilotul:** `historical_scores build --model 1.8.0` a construit 44 din 60 de luni (2017-01 – 2020-08).
-  În toate 44, raportul este identic cu cel al experimentului v4 pe 1.7.0, în afară de versiune și de
-  amprenta manifestului. Construcția a fost oprită de lipsa memoriei; ultimele 16 luni rămân de
-  construit, iar comanda reia de unde a rămas (`local-backups/p4/scores/pilot-1.8.0-20261215`).
+- **Pilotul:** `historical_scores build --model 1.8.0` a construit cele 60 de luni
+  (`local-backups/p4/scores/pilot-1.8.0-20261215`). În toate, raportul este identic cu cel al
+  experimentului v4 pe 1.7.0, în afară de versiune și de amprenta manifestului.
 
 ### Starea
 
@@ -1800,3 +1799,68 @@ deci publicația din decembrie rămâne pe 1.7.0. Trecerea producției pe 1.8.0 
 3. o colectare SEC pe v4;
 4. o migrare care înregistrează modelul și îl adaugă la modelele flexibile;
 5. 1.8.0 în `SUPPORTED`.
+
+## Evaluarea pilotului pe partiția de dezvoltare (2026-12-15)
+
+Pasul 7 al pilotului: modelul 1.8.0, prin `quant_research.validation --partition development`, cu
+pragurile fixate dinainte. Panoul are aceeași amprentă ca panoul v4 (`6eece05c…`). Partiția are 36 de
+luni (2017-01 – 2019-12) și 17.867 de rânduri, fără bănci. Partițiile de validare (2020) și finală
+(2021) nu au fost evaluate. Cifrele complete sunt în
+[pilot-evaluation-20261215.json](pilot-evaluation-20261215.json).
+
+### Rezultatul
+
+**Modelul nu trece niciun prag de performanță.** Trece doar cel de acoperire.
+
+| Verificare | Prag | Rezultat |
+|---|---|---|
+| IC de rang pe 6 luni | ≥ 0,02 | −0,017 |
+| t al IC (HAC) | ≥ 2 | −0,59 (31 de luni) |
+| t al diferenței Q1 − Q5, la 10 bps | ≥ 2 | −0,33 |
+| Quintile în ordine descrescătoare | da | nu; Q4 este cea mai bună |
+| Top 20 față de ponderarea egală, la 10 bps | > 0 | −0,61% pe lună |
+| Information ratio top 20 | > 0 | −1,20 |
+| Câștig la 25 bps | > 0 | negativ |
+| Acoperirea membrilor | ≥ 90% | trece |
+
+IC-ul și diferența Q1 − Q5 nu se deosebesc statistic de zero. Pe această perioadă, modelul nu arată
+nici putere predictivă, nici o inversare dovedită.
+
+### Verificarea independentă
+
+[pilot_diagnostics.py](pilot_diagnostics.py) recalculează IC-ul separat de validator și obține aceeași
+valoare. Scorul din panou este compozitul publicat, iar rangul 1 are cel mai mare scor în fiecare lună.
+
+### Descompunerea (exploratorie)
+
+A fost aleasă după ce rezultatul a fost văzut. Explică, dar nu justifică singură o schimbare.
+
+| Familie | IC 6 luni | t | IC 1 lună | t |
+|---|---|---|---|---|
+| Value (50%) | −0,072 | −2,68 | −0,035 | −2,02 |
+| Quality (30%) | 0,025 | 0,84 | 0,007 | 0,63 |
+| Momentum (20%) | 0,022 | 1,09 | 0,007 | 0,34 |
+
+- **Familia Value trage compozitul în jos** și are ponderea cea mai mare. Sunt numai trei ani, un
+  singur regim de piață.
+- **Pe ani**, IC-ul mediu pe 6 luni este 0,040 (2017), −0,075 (2018) și −0,017 (2019, 7 luni).
+
+### Metricile care lipsesc
+
+99,7% dintre rânduri sunt PARTIAL. În lunile verificate (2017-01, 2018-06, 2019-12), niciun scor
+GENERAL nu are toate cele 7 metrici:
+- `ebit_ev` și `roic` nu se normalizează la nicio companie. Cauza este aproape mereu `NOT_REPORTED`;
+  la puținele companii care au valoarea, grupul este prea mic (`NO_COMPATIBLE_COHORT`);
+- `book_market` lipsește la aproximativ două treimi.
+
+Publicația de producție `c8a1f026` (1.7.0, 2026-12-08) are același tipar: 405 din 405 scoruri GENERAL
+sunt PARTIAL, iar `ebit_ev` și `roic` lipsesc la toate. Deci nu este un defect al pilotului. În fapt,
+Value înseamnă mai ales FCF/capitalizare, iar Quality nu conține ROIC. Pilotul măsoară modelul așa cum
+rulează, nu formula completă. Componentele care lipsesc nu au fost încă identificate.
+
+### Limite
+
+- 36 de luni și 31 de observații IC suprapuse pe 6 luni sunt prea puține pentru un verdict.
+- Băncile lipsesc din pilot, iar capitalizarea există la 91% dintre rânduri.
+- Starea rămâne `DIAGNOSTIC_ONLY`. Orice variantă aleasă pe aceste luni trebuie confirmată pe date
+  nefolosite.
