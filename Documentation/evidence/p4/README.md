@@ -1856,7 +1856,8 @@ GENERAL nu are toate cele 7 metrici:
 Publicația de producție `c8a1f026` (1.7.0, 2026-12-08) are același tipar: 405 din 405 scoruri GENERAL
 sunt PARTIAL, iar `ebit_ev` și `roic` lipsesc la toate. Deci nu este un defect al pilotului. În fapt,
 Value înseamnă mai ales FCF/capitalizare, iar Quality nu conține ROIC. Pilotul măsoară modelul așa cum
-rulează, nu formula completă. Componentele care lipsesc nu au fost încă identificate.
+rulează, nu formula completă. Cauza este în
+[secțiunea următoare](#de-ce-lipsesc-ebit_ev-și-roic-2026-12-15).
 
 ### Limite
 
@@ -1864,3 +1865,61 @@ rulează, nu formula completă. Componentele care lipsesc nu au fost încă iden
 - Băncile lipsesc din pilot, iar capitalizarea există la 91% dintre rânduri.
 - Starea rămâne `DIAGNOSTIC_ONLY`. Orice variantă aleasă pe aceste luni trebuie confirmată pe date
   nefolosite.
+
+## De ce lipsesc `ebit_ev` și `roic` (2026-12-15)
+
+Analiză numai cu citire, pe publicația `c8a1f026` (412 companii GENERAL) și pe fișierele companyfacts
+din `local-backups/p4/sec/bundles-20261211`. Scripturile sunt în
+`local-backups/p4/missing-components-20261215`. Modelul nu a fost schimbat.
+
+Formulele cer fiecare componentă raportată explicit (`missing_components: NEVER_ASSUME_ZERO`).
+`ebit_ev` cere 7 componente SEC, iar `roic` cere 8 plus soldurile de acum un an. Au toate componentele
+2 companii din 412, sub minimul unui grup de comparație.
+
+| Componentă | Au valoarea, producție | Cauza principală |
+|---|---|---|
+| `INTEREST_EXPENSE_TTM` | 77 (266 din 417 la 2019-12) | conceptul s-a schimbat |
+| `COMMON_EQUITY` | 148 | depinde de acțiunile preferențiale |
+| `PREFERRED_EQUITY` | 159 | linia este omisă când nu există |
+| `DEBT_CURRENT` | 179 | alt concept, sau nicio datorie curentă |
+| `MINORITY_INTEREST` | 198 | linia este omisă când nu există |
+| `DEBT_NONCURRENT` | 230 | alt concept |
+
+1. **Dobânda (mapare, problemă nouă în producție).** Maparea citește numai `InterestExpense`. Dintre
+   cele 335 de companii fără valoare, 192 raportează la aceeași dată `InterestExpenseNonoperating`,
+   36 `InterestExpenseDebt` și 18 `InterestAndDebtExpense`. În 2019-12, `InterestExpenseNonoperating`
+   nu apare între alternativele frecvente.
+2. **Acțiunile preferențiale și interesele minoritare (derivare).** O companie care nu le are omite
+   linia, iar modelul tratează omisiunea ca lipsă.
+   - Preferențiale: din 253 fără valoare, 207 nu au raportat nicio valoare din 2018 încoace, iar 25
+     raportează zero acțiuni.
+   - Interese minoritare: din 214 fără valoare, la 118 bilanțul se închide fără ele (datorii + capital
+     = total pasiv), la 13 capitalul total este egal cu al părintelui, iar 36 nu au raportat
+     niciodată conceptul. La 14 există dovezi că suma nu este zero.
+3. **Datoria (mapare și definiție).** Multe companii raportează datoria împreună cu leasingul
+   financiar (`LongTermDebtAndCapitalLeaseObligations…`) sau `DebtCurrent`, care include și
+   împrumuturile pe termen scurt. Acestea nu sunt sinonime exacte ale conceptelor actuale.
+
+`book_market` lipsește din cauza punctului 2: capitalul comun se derivă numai când preferențialele sunt
+raportate, deși capitalul părintelui există la 385 de companii.
+
+### Simularea acoperirii
+
+Câte companii au toate inputurile SEC, dacă s-ar rezolva fiecare cauză (producție, 412 companii):
+
+| Cauze rezolvate | `ebit_ev` | `roic` | Capital comun |
+|---|---|---|---|
+| Niciuna | 2 | 2 | 148 |
+| Dobânda | 10 | 10 | 148 |
+| Datoria | 6 | 6 | 148 |
+| Preferențialele | 9 | 8 | 366 |
+| Interesele minoritare | 5 | 4 | 148 |
+| Dobânda, preferențialele și interesele minoritare | 67 | 57 | 366 |
+| Toate patru | 133 | 120 | 366 |
+
+La 2019-12-31, pentru cele 318 companii care există și în universul actual, toate patru ar duce
+`ebit_ev` de la 13 la 136 și `roic` de la 11 la 118.
+
+Simularea numără inputuri. Nu verifică valorile, taxa folosită de `roic` sau celelalte praguri. Nici
+cu toate patru, două treimi dintre companii nu ar avea cele două metrici. Ce rămâne ține mai ales de
+datorie și nu a fost detaliat.

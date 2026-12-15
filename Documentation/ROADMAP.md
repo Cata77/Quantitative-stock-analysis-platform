@@ -341,8 +341,14 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
        0,02, nesemnificativ.
      - **Metrici lipsă:** `ebit_ev` și `roic` nu intră practic în niciun scor GENERAL, nici în pilot,
        nici în publicația `c8a1f026`.
-     - [ ] De urmărit, înainte de variantele din P5: ce componente lipsesc la `ebit_ev` și `roic`
-       (sursă, mapare sau derivare).
+     - [x] Cauza (2026-12-15,
+       [dovezi](evidence/p4/README.md#de-ce-lipsesc-ebit_ev-și-roic-2026-12-15)): conceptul de dobândă
+       s-a schimbat (77 din 412 companii îl mai au), preferențialele și interesele minoritare omise nu
+       sunt tratate ca zero, iar datoria apare sub alte concepte. `book_market` lipsește din aceeași
+       cauză a preferențialelor.
+     - [ ] Decizia utilizatorului: model nou cu mapare extinsă pentru dobândă și reguli de zero dovedit
+       pentru preferențiale și interese minoritare; datoria, separat, pentru că schimbă definiția.
+       Regulile se fixează pe acoperire și corectitudine, înainte de a vedea performanța.
 
      Detalii în [dovezi](evidence/p4/README.md#evaluarea-pilotului-pe-partiția-de-dezvoltare-2026-12-15).
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an
