@@ -3,10 +3,13 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from quant_research.model.flexible import manifest
+from quant_research.model.manifest import checksum
 from quant_research.validation import (
     chronological_partitions,
     evaluate,
     portfolio_series,
+    targets,
     validate_panel,
     walk_forward_windows,
 )
@@ -135,3 +138,30 @@ def test_reconstructed_membership_needs_a_validation_report():
                                               "membership_validation_sha256": "a" * 64})) == []
     licensed = {**evidence(), "universe_mode": "POINT_IN_TIME_LICENSED"}
     assert membership_gate(evaluate(panel(), licensed)) == []
+
+
+def test_missing_capitalization_leaves_only_the_cap_weighted_view():
+    data = panel()
+    data.loc[data.instrument_id == "id-00", "market_cap"] = None
+    result = evaluate(data, evidence())
+    assert result["market_cap_coverage"] == pytest.approx(24 / 25)
+    month = data[data.signal_at == data.signal_at.iloc[0]]
+    assert "id-00" not in targets(month, "cap_weight")
+    assert sum(targets(month, "cap_weight").values()) == pytest.approx(1)
+    assert "id-00" in targets(month, "equal_weight")
+    data.loc[1, "market_cap"] = 0
+    with pytest.raises(ValueError, match="market value"):
+        validate_panel(data)
+
+
+def test_a_flexible_model_is_identified_by_version_and_sec_mapping():
+    model = manifest("1.7.0")
+    flexible = {**evidence(), "model_version": "1.7.0", "model_manifest_sha256": checksum(model),
+                "sec_mapping": model["bank_policy"]["sec_mapping"]}
+    result = evaluate(panel(), flexible)
+    assert result["model_manifest_sha256"] == checksum(model)
+    assert not any("an experiment" in gate for gate in result["unmet_evidence_gates"])
+    result = evaluate(panel(), {**flexible, "sec_mapping": "sec-us-gaap-v4"})
+    assert any("an experiment" in gate for gate in result["unmet_evidence_gates"])
+    with pytest.raises(ValueError, match="frozen model"):
+        evaluate(panel(), {**evidence(), "model_version": "1.7.0"})

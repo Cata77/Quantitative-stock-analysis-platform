@@ -75,7 +75,7 @@ def test_ragged_columns_orphan_facts_and_other_issuers_fail_like_java():
         sec.parse("0000000001", company(value()), [catalog()], START, THROUGH, "", set(),
                   "sec-us-gaap-v3")
     with pytest.raises(sec.SecDataError, match="unknown mapping"):
-        parse(company(value()), mapping="sec-us-gaap-v4")
+        parse(company(value()), mapping="sec-us-gaap-v9")
     with pytest.raises(sec.SecDataError, match="conflicting"):
         parse(company(value()), catalogs=[catalog(), catalog(size=[1])])
 

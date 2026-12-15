@@ -198,6 +198,24 @@ scrie numai `quant_research.sector_history import` ([Research Engine](RESEARCH-E
 - Scrie `quant_scoring` (`SELECT`, `INSERT`), citește `quant_research`. `quant_web` și
   `quant_ingestion` nu au acces.
 
+## Maparea SEC v4 pentru istoric (V040, P4)
+
+V040 adaugă maparea `sec-us-gaap-v4`: copia lui `sec-us-gaap-v3` plus trei concepte us-gaap de
+rezervă, folosite de membri mai ales înainte de 2018.
+- **`PRETAX_INCOME`:**
+  `IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments`,
+  cu prioritatea 2.
+- **`COST_OF_REVENUE`:** `CostOfGoodsSold`, cu prioritatea 3.
+- **`OPERATING_CASH_FLOW`:** `NetCashProvidedByUsedInOperatingActivitiesContinuingOperations`, cu
+  prioritatea 2.
+
+Un concept de rezervă se folosește numai când raportarea nu are, pentru aceeași perioadă,
+conceptul din v3. V040 permite v4 și în `research.sec_collections`.
+
+Maparea v1–v3 rămâne neschimbată. Colectorul nu acceptă v4, iar modelul 1.7.0 cere în continuare
+v3. Faptele v4 există deocamdată numai în colecțiile de cercetare
+([dovezi](evidence/p4/README.md#maparea-sec-v4-pentru-istoric-2026-12-14)).
+
 ## Roluri după P2s (V026, 2026-11-06)
 
 V026 reduce identitățile aplicației la procesele rămase. Drepturile curente sunt în
@@ -287,7 +305,7 @@ Procesul central Flyway deține schema comună a aplicației. Aplică migrările
 3. Aplică versiunile SQL noi și migrările repetabile modificate.
 4. Se oprește cu succes; serviciile dependente pot porni.
 
-Schema sursă ajunge la **V039**. V020 introduce revizuiri imuabile ale inputurilor
+Schema sursă ajunge la **V040**. V020 introduce revizuiri imuabile ale inputurilor
 pentru [P2](P2-DATA-PREPARATION.md). Migrarea centrală folosește rolul `quant_migrator`;
 serviciile obișnuite au permisiuni limitate pe domeniul lor.
 Tabelele sunt rezumate în [Application.md](Application.md).

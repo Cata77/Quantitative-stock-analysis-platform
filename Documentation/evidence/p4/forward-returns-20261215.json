@@ -1,0 +1,6132 @@
+{
+ "builds": {
+  "sec-us-gaap-v3": {
+   "collections": {
+    "headerCollection": "e3a5a8d7-c688-4189-8e08-e9a8fa86ac04",
+    "nasdaq100Reconstruction": "f83c0925-595b-4705-b45a-c31d2c515812",
+    "priceCollection": "e3a8f3fd-fa13-47fc-9370-b7ee35f285f0",
+    "profileMapping": "c0c946ca-2b8f-448b-a2f5-1d58bbef6cd3",
+    "secCollection": "28244023-2462-4f5e-86ec-ce4aaedcf050",
+    "sectorCollection": "7a2163fb-23ac-4e36-b933-556e2c77f44e",
+    "sp500Reconstruction": "0cf7c383-227c-48af-b5d4-2a0c84d3e271"
+   },
+   "exitReviewsSha256": "cae3037aece7b36521022ccf92f8ff53bfd43d6fbf4c25414b78cb4e47f2e163",
+   "generalFamilies": {
+    "2017-01-31": {
+     "momentum": 71,
+     "quality": 1,
+     "quality+momentum": 117,
+     "value": 1,
+     "value+momentum": 32,
+     "value+quality+momentum": 198
+    },
+    "2017-02-28": {
+     "momentum": 58,
+     "quality": 1,
+     "quality+momentum": 109,
+     "value+momentum": 32,
+     "value+quality": 1,
+     "value+quality+momentum": 220
+    },
+    "2017-03-31": {
+     "momentum": 54,
+     "quality": 1,
+     "quality+momentum": 104,
+     "value+momentum": 31,
+     "value+quality": 1,
+     "value+quality+momentum": 225
+    },
+    "2017-04-28": {
+     "momentum": 57,
+     "quality+momentum": 109,
+     "value": 1,
+     "value+momentum": 29,
+     "value+quality+momentum": 218
+    },
+    "2017-05-31": {
+     "momentum": 66,
+     "quality+momentum": 113,
+     "value": 1,
+     "value+momentum": 32,
+     "value+quality+momentum": 202
+    },
+    "2017-06-30": {
+     "momentum": 65,
+     "quality+momentum": 111,
+     "value": 2,
+     "value+momentum": 32,
+     "value+quality+momentum": 204
+    },
+    "2017-07-31": {
+     "momentum": 66,
+     "quality+momentum": 109,
+     "value+momentum": 31,
+     "value+quality+momentum": 205
+    },
+    "2017-08-31": {
+     "momentum": 65,
+     "quality+momentum": 111,
+     "value": 1,
+     "value+momentum": 31,
+     "value+quality+momentum": 202
+    },
+    "2017-09-29": {
+     "momentum": 64,
+     "quality+momentum": 111,
+     "value": 1,
+     "value+momentum": 30,
+     "value+quality+momentum": 204
+    },
+    "2017-10-31": {
+     "momentum": 69,
+     "quality+momentum": 106,
+     "value": 1,
+     "value+momentum": 28,
+     "value+quality+momentum": 204
+    },
+    "2017-11-30": {
+     "momentum": 60,
+     "quality+momentum": 109,
+     "value": 1,
+     "value+momentum": 31,
+     "value+quality+momentum": 208
+    },
+    "2017-12-29": {
+     "momentum": 59,
+     "quality+momentum": 109,
+     "value": 1,
+     "value+momentum": 32,
+     "value+quality+momentum": 209
+    },
+    "2018-01-31": {
+     "momentum": 60,
+     "quality+momentum": 108,
+     "value": 1,
+     "value+momentum": 32,
+     "value+quality+momentum": 210
+    },
+    "2018-02-28": {
+     "momentum": 54,
+     "quality": 2,
+     "quality+momentum": 95,
+     "value": 1,
+     "value+momentum": 21,
+     "value+quality+momentum": 240
+    },
+    "2018-03-29": {
+     "momentum": 48,
+     "quality": 2,
+     "quality+momentum": 96,
+     "value": 1,
+     "value+momentum": 22,
+     "value+quality+momentum": 243
+    },
+    "2018-04-30": {
+     "momentum": 46,
+     "quality": 1,
+     "quality+momentum": 98,
+     "value+momentum": 23,
+     "value+quality+momentum": 242
+    },
+    "2018-05-31": {
+     "momentum": 48,
+     "quality+momentum": 102,
+     "value+momentum": 31,
+     "value+quality+momentum": 228
+    },
+    "2018-06-29": {
+     "momentum": 46,
+     "quality+momentum": 102,
+     "value+momentum": 32,
+     "value+quality+momentum": 230
+    },
+    "2018-07-31": {
+     "momentum": 45,
+     "quality+momentum": 104,
+     "value+momentum": 33,
+     "value+quality+momentum": 228
+    },
+    "2018-08-31": {
+     "momentum": 43,
+     "quality+momentum": 102,
+     "value+momentum": 33,
+     "value+quality+momentum": 234
+    },
+    "2018-09-28": {
+     "momentum": 44,
+     "quality+momentum": 102,
+     "value+momentum": 33,
+     "value+quality+momentum": 233
+    },
+    "2018-10-31": {
+     "momentum": 47,
+     "quality+momentum": 104,
+     "value+momentum": 33,
+     "value+quality+momentum": 229
+    },
+    "2018-11-30": {
+     "momentum": 45,
+     "quality+momentum": 103,
+     "value+momentum": 30,
+     "value+quality+momentum": 234
+    },
+    "2018-12-31": {
+     "momentum": 45,
+     "quality+momentum": 100,
+     "value+momentum": 30,
+     "value+quality+momentum": 236
+    },
+    "2019-01-31": {
+     "momentum": 44,
+     "quality+momentum": 101,
+     "value+momentum": 30,
+     "value+quality+momentum": 236
+    },
+    "2019-02-28": {
+     "momentum": 25,
+     "quality+momentum": 101,
+     "value+momentum": 24,
+     "value+quality": 1,
+     "value+quality+momentum": 261
+    },
+    "2019-03-29": {
+     "momentum": 17,
+     "quality+momentum": 102,
+     "value+momentum": 25,
+     "value+quality": 1,
+     "value+quality+momentum": 264
+    },
+    "2019-04-30": {
+     "momentum": 23,
+     "quality+momentum": 107,
+     "value+momentum": 23,
+     "value+quality": 1,
+     "value+quality+momentum": 254
+    },
+    "2019-05-31": {
+     "momentum": 18,
+     "quality+momentum": 110,
+     "value": 1,
+     "value+momentum": 24,
+     "value+quality+momentum": 256
+    },
+    "2019-06-28": {
+     "momentum": 14,
+     "quality+momentum": 109,
+     "value+momentum": 25,
+     "value+quality+momentum": 258
+    },
+    "2019-07-31": {
+     "momentum": 18,
+     "quality+momentum": 109,
+     "value+momentum": 24,
+     "value+quality+momentum": 254
+    },
+    "2019-08-30": {
+     "momentum": 15,
+     "quality+momentum": 110,
+     "value+momentum": 21,
+     "value+quality+momentum": 259
+    },
+    "2019-09-30": {
+     "momentum": 16,
+     "quality+momentum": 110,
+     "value+momentum": 21,
+     "value+quality": 1,
+     "value+quality+momentum": 259
+    },
+    "2019-10-31": {
+     "momentum": 21,
+     "quality+momentum": 108,
+     "value+momentum": 18,
+     "value+quality": 1,
+     "value+quality+momentum": 260
+    },
+    "2019-11-29": {
+     "momentum": 19,
+     "quality+momentum": 103,
+     "value+momentum": 16,
+     "value+quality+momentum": 269
+    },
+    "2019-12-31": {
+     "momentum": 20,
+     "quality+momentum": 105,
+     "value+momentum": 18,
+     "value+quality+momentum": 269
+    },
+    "2020-01-31": {
+     "momentum": 21,
+     "quality+momentum": 105,
+     "value+momentum": 18,
+     "value+quality+momentum": 269
+    },
+    "2020-02-28": {
+     "momentum": 11,
+     "quality": 1,
+     "quality+momentum": 98,
+     "value+momentum": 18,
+     "value+quality": 1,
+     "value+quality+momentum": 286
+    },
+    "2020-03-31": {
+     "momentum": 10,
+     "quality": 1,
+     "quality+momentum": 96,
+     "value+momentum": 17,
+     "value+quality": 1,
+     "value+quality+momentum": 287
+    },
+    "2020-04-30": {
+     "momentum": 20,
+     "quality+momentum": 99,
+     "value+momentum": 18,
+     "value+quality": 1,
+     "value+quality+momentum": 279
+    },
+    "2020-05-29": {
+     "momentum": 18,
+     "quality": 2,
+     "quality+momentum": 102,
+     "value+momentum": 15,
+     "value+quality+momentum": 279
+    },
+    "2020-06-30": {
+     "momentum": 16,
+     "quality+momentum": 104,
+     "value+momentum": 15,
+     "value+quality+momentum": 282
+    },
+    "2020-07-31": {
+     "momentum": 19,
+     "quality+momentum": 100,
+     "value+momentum": 14,
+     "value+quality+momentum": 283
+    },
+    "2020-08-31": {
+     "momentum": 15,
+     "quality+momentum": 102,
+     "value+momentum": 14,
+     "value+quality+momentum": 286
+    },
+    "2020-09-30": {
+     "momentum": 15,
+     "quality+momentum": 101,
+     "value+momentum": 14,
+     "value+quality+momentum": 287
+    },
+    "2020-10-30": {
+     "momentum": 18,
+     "quality+momentum": 103,
+     "value+momentum": 14,
+     "value+quality+momentum": 283
+    },
+    "2020-11-30": {
+     "momentum": 18,
+     "quality+momentum": 102,
+     "value": 1,
+     "value+momentum": 13,
+     "value+quality+momentum": 285
+    },
+    "2020-12-31": {
+     "momentum": 18,
+     "quality+momentum": 103,
+     "value": 1,
+     "value+momentum": 13,
+     "value+quality": 1,
+     "value+quality+momentum": 285
+    },
+    "2021-01-29": {
+     "momentum": 18,
+     "quality+momentum": 103,
+     "value": 1,
+     "value+momentum": 13,
+     "value+quality": 1,
+     "value+quality+momentum": 285
+    },
+    "2021-02-26": {
+     "momentum": 17,
+     "quality": 1,
+     "quality+momentum": 94,
+     "value+momentum": 10,
+     "value+quality": 2,
+     "value+quality+momentum": 298
+    },
+    "2021-03-31": {
+     "momentum": 12,
+     "quality": 1,
+     "quality+momentum": 92,
+     "value+momentum": 9,
+     "value+quality": 1,
+     "value+quality+momentum": 306
+    },
+    "2021-04-30": {
+     "momentum": 15,
+     "quality+momentum": 96,
+     "value+momentum": 9,
+     "value+quality": 1,
+     "value+quality+momentum": 300
+    },
+    "2021-05-28": {
+     "momentum": 19,
+     "quality+momentum": 96,
+     "value+momentum": 11,
+     "value+quality": 1,
+     "value+quality+momentum": 295
+    },
+    "2021-06-30": {
+     "momentum": 20,
+     "quality+momentum": 96,
+     "value+momentum": 11,
+     "value+quality": 1,
+     "value+quality+momentum": 294
+    },
+    "2021-07-30": {
+     "momentum": 21,
+     "quality+momentum": 97,
+     "value+momentum": 10,
+     "value+quality": 1,
+     "value+quality+momentum": 292
+    },
+    "2021-08-31": {
+     "momentum": 20,
+     "quality+momentum": 98,
+     "value+momentum": 13,
+     "value+quality": 1,
+     "value+quality+momentum": 290
+    },
+    "2021-09-30": {
+     "momentum": 19,
+     "quality+momentum": 99,
+     "value+momentum": 14,
+     "value+quality": 1,
+     "value+quality+momentum": 288
+    },
+    "2021-10-29": {
+     "momentum": 19,
+     "quality+momentum": 102,
+     "value+momentum": 14,
+     "value+quality": 1,
+     "value+quality+momentum": 285
+    },
+    "2021-11-30": {
+     "momentum": 19,
+     "quality+momentum": 101,
+     "value+momentum": 13,
+     "value+quality+momentum": 288
+    },
+    "2021-12-31": {
+     "momentum": 21,
+     "quality+momentum": 103,
+     "value+momentum": 14,
+     "value+quality+momentum": 287
+    }
+   },
+   "lateInformation": {
+    "FACT_AVAILABLE_AFTER_CUTOFF": 0,
+    "FACT_PERIOD_AFTER_SCORE_DATE": 0,
+    "PRICE_AFTER_SCORE_DATE": 0
+   },
+   "membershipValidationSha256": "d4a4ab5c433acdb04de44d7f455d0f341864a2fcf7f88f2de48365bfbac02bd9",
+   "model": "1.7.0",
+   "openingJumps": 2,
+   "panelSha256": "6cd80b56aa601e75906cc8a12f3fb171cccf6a153de08b03b119d972eb077e65",
+   "rows": 29902,
+   "scores": "pilot-v3-20261214",
+   "scoresManifestSha256": "e3d3bc43fbe176241cbeb90ffcb3cad1d2072c79c6ffb7eb563ff61387ea0245",
+   "sourceSha256": "c67d1b597e576f59a1ad366541029fa07daf41cbc149fde2b688ab32cc482ed2"
+  },
+  "sec-us-gaap-v4": {
+   "collections": {
+    "headerCollection": "af151bcb-9670-46c0-bf41-533b523d1ef2",
+    "nasdaq100Reconstruction": "f83c0925-595b-4705-b45a-c31d2c515812",
+    "priceCollection": "e3a8f3fd-fa13-47fc-9370-b7ee35f285f0",
+    "profileMapping": "c0c946ca-2b8f-448b-a2f5-1d58bbef6cd3",
+    "secCollection": "e622a211-aa77-4501-8cd5-c932ec7ecb9b",
+    "sectorCollection": "7a2163fb-23ac-4e36-b933-556e2c77f44e",
+    "sp500Reconstruction": "0cf7c383-227c-48af-b5d4-2a0c84d3e271"
+   },
+   "exitReviewsSha256": "cae3037aece7b36521022ccf92f8ff53bfd43d6fbf4c25414b78cb4e47f2e163",
+   "generalFamilies": {
+    "2017-01-31": {
+     "momentum": 13,
+     "quality": 1,
+     "quality+momentum": 102,
+     "value": 1,
+     "value+momentum": 22,
+     "value+quality+momentum": 281
+    },
+    "2017-02-28": {
+     "momentum": 11,
+     "quality": 1,
+     "quality+momentum": 88,
+     "value+momentum": 18,
+     "value+quality": 1,
+     "value+quality+momentum": 302
+    },
+    "2017-03-31": {
+     "momentum": 9,
+     "quality": 1,
+     "quality+momentum": 87,
+     "value+momentum": 17,
+     "value+quality": 1,
+     "value+quality+momentum": 301
+    },
+    "2017-04-28": {
+     "momentum": 11,
+     "quality+momentum": 95,
+     "value": 1,
+     "value+momentum": 17,
+     "value+quality+momentum": 290
+    },
+    "2017-05-31": {
+     "momentum": 15,
+     "quality+momentum": 98,
+     "value": 1,
+     "value+momentum": 23,
+     "value+quality+momentum": 277
+    },
+    "2017-06-30": {
+     "momentum": 14,
+     "quality+momentum": 97,
+     "value": 2,
+     "value+momentum": 24,
+     "value+quality+momentum": 277
+    },
+    "2017-07-31": {
+     "momentum": 15,
+     "quality+momentum": 94,
+     "value+momentum": 22,
+     "value+quality+momentum": 280
+    },
+    "2017-08-31": {
+     "momentum": 15,
+     "quality+momentum": 96,
+     "value": 1,
+     "value+momentum": 22,
+     "value+quality+momentum": 276
+    },
+    "2017-09-29": {
+     "momentum": 14,
+     "quality+momentum": 96,
+     "value": 1,
+     "value+momentum": 21,
+     "value+quality+momentum": 278
+    },
+    "2017-10-31": {
+     "momentum": 17,
+     "quality+momentum": 96,
+     "value": 1,
+     "value+momentum": 20,
+     "value+quality+momentum": 274
+    },
+    "2017-11-30": {
+     "momentum": 13,
+     "quality+momentum": 96,
+     "value": 1,
+     "value+momentum": 22,
+     "value+quality+momentum": 277
+    },
+    "2017-12-29": {
+     "momentum": 13,
+     "quality+momentum": 96,
+     "value": 1,
+     "value+momentum": 23,
+     "value+quality+momentum": 277
+    },
+    "2018-01-31": {
+     "momentum": 13,
+     "quality+momentum": 97,
+     "value": 1,
+     "value+momentum": 23,
+     "value+quality+momentum": 277
+    },
+    "2018-02-28": {
+     "momentum": 15,
+     "quality": 2,
+     "quality+momentum": 89,
+     "value": 1,
+     "value+momentum": 19,
+     "value+quality+momentum": 287
+    },
+    "2018-03-29": {
+     "momentum": 10,
+     "quality": 2,
+     "quality+momentum": 89,
+     "value": 1,
+     "value+momentum": 18,
+     "value+quality+momentum": 292
+    },
+    "2018-04-30": {
+     "momentum": 10,
+     "quality": 1,
+     "quality+momentum": 91,
+     "value+momentum": 18,
+     "value+quality+momentum": 290
+    },
+    "2018-05-31": {
+     "momentum": 8,
+     "quality+momentum": 97,
+     "value+momentum": 22,
+     "value+quality+momentum": 282
+    },
+    "2018-06-29": {
+     "momentum": 9,
+     "quality+momentum": 97,
+     "value+momentum": 23,
+     "value+quality+momentum": 281
+    },
+    "2018-07-31": {
+     "momentum": 11,
+     "quality+momentum": 99,
+     "value+momentum": 22,
+     "value+quality+momentum": 278
+    },
+    "2018-08-31": {
+     "momentum": 11,
+     "quality+momentum": 96,
+     "value+momentum": 24,
+     "value+quality+momentum": 281
+    },
+    "2018-09-28": {
+     "momentum": 12,
+     "quality+momentum": 96,
+     "value+momentum": 24,
+     "value+quality+momentum": 280
+    },
+    "2018-10-31": {
+     "momentum": 15,
+     "quality+momentum": 97,
+     "value+momentum": 25,
+     "value+quality+momentum": 276
+    },
+    "2018-11-30": {
+     "momentum": 14,
+     "quality+momentum": 98,
+     "value+momentum": 24,
+     "value+quality+momentum": 276
+    },
+    "2018-12-31": {
+     "momentum": 14,
+     "quality+momentum": 97,
+     "value+momentum": 23,
+     "value+quality+momentum": 277
+    },
+    "2019-01-31": {
+     "momentum": 15,
+     "quality+momentum": 96,
+     "value+momentum": 22,
+     "value+quality+momentum": 278
+    },
+    "2019-02-28": {
+     "momentum": 14,
+     "quality+momentum": 90,
+     "value+momentum": 20,
+     "value+quality": 1,
+     "value+quality+momentum": 287
+    },
+    "2019-03-29": {
+     "momentum": 6,
+     "quality+momentum": 91,
+     "value+momentum": 20,
+     "value+quality": 1,
+     "value+quality+momentum": 291
+    },
+    "2019-04-30": {
+     "momentum": 13,
+     "quality+momentum": 97,
+     "value+momentum": 19,
+     "value+quality": 1,
+     "value+quality+momentum": 278
+    },
+    "2019-05-31": {
+     "momentum": 9,
+     "quality+momentum": 102,
+     "value": 1,
+     "value+momentum": 19,
+     "value+quality+momentum": 278
+    },
+    "2019-06-28": {
+     "momentum": 7,
+     "quality+momentum": 101,
+     "value+momentum": 19,
+     "value+quality+momentum": 279
+    },
+    "2019-07-31": {
+     "momentum": 11,
+     "quality+momentum": 101,
+     "value+momentum": 20,
+     "value+quality+momentum": 273
+    },
+    "2019-08-30": {
+     "momentum": 7,
+     "quality+momentum": 102,
+     "value+momentum": 18,
+     "value+quality+momentum": 278
+    },
+    "2019-09-30": {
+     "momentum": 7,
+     "quality+momentum": 102,
+     "value+momentum": 19,
+     "value+quality": 1,
+     "value+quality+momentum": 278
+    },
+    "2019-10-31": {
+     "momentum": 11,
+     "quality+momentum": 101,
+     "value+momentum": 17,
+     "value+quality": 1,
+     "value+quality+momentum": 278
+    },
+    "2019-11-29": {
+     "momentum": 8,
+     "quality+momentum": 99,
+     "value+momentum": 14,
+     "value+quality+momentum": 286
+    },
+    "2019-12-31": {
+     "momentum": 9,
+     "quality+momentum": 101,
+     "value+momentum": 16,
+     "value+quality+momentum": 286
+    },
+    "2020-01-31": {
+     "momentum": 12,
+     "quality+momentum": 100,
+     "value+momentum": 15,
+     "value+quality+momentum": 286
+    },
+    "2020-02-28": {
+     "momentum": 8,
+     "quality": 1,
+     "quality+momentum": 93,
+     "value+momentum": 16,
+     "value+quality": 1,
+     "value+quality+momentum": 296
+    },
+    "2020-03-31": {
+     "momentum": 7,
+     "quality": 1,
+     "quality+momentum": 91,
+     "value+momentum": 15,
+     "value+quality": 1,
+     "value+quality+momentum": 297
+    },
+    "2020-04-30": {
+     "momentum": 17,
+     "quality+momentum": 95,
+     "value+momentum": 16,
+     "value+quality": 1,
+     "value+quality+momentum": 288
+    },
+    "2020-05-29": {
+     "momentum": 14,
+     "quality": 2,
+     "quality+momentum": 99,
+     "value+momentum": 13,
+     "value+quality+momentum": 288
+    },
+    "2020-06-30": {
+     "momentum": 13,
+     "quality+momentum": 101,
+     "value+momentum": 13,
+     "value+quality+momentum": 290
+    },
+    "2020-07-31": {
+     "momentum": 17,
+     "quality+momentum": 97,
+     "value+momentum": 12,
+     "value+quality+momentum": 290
+    },
+    "2020-08-31": {
+     "momentum": 12,
+     "quality+momentum": 100,
+     "value+momentum": 12,
+     "value+quality+momentum": 293
+    },
+    "2020-09-30": {
+     "momentum": 12,
+     "quality+momentum": 99,
+     "value+momentum": 12,
+     "value+quality+momentum": 294
+    },
+    "2020-10-30": {
+     "momentum": 14,
+     "quality+momentum": 102,
+     "value+momentum": 12,
+     "value+quality+momentum": 290
+    },
+    "2020-11-30": {
+     "momentum": 14,
+     "quality+momentum": 101,
+     "value": 1,
+     "value+momentum": 11,
+     "value+quality+momentum": 292
+    },
+    "2020-12-31": {
+     "momentum": 14,
+     "quality+momentum": 101,
+     "value": 1,
+     "value+momentum": 11,
+     "value+quality": 1,
+     "value+quality+momentum": 293
+    },
+    "2021-01-29": {
+     "momentum": 14,
+     "quality+momentum": 101,
+     "value": 1,
+     "value+momentum": 11,
+     "value+quality": 1,
+     "value+quality+momentum": 293
+    },
+    "2021-02-26": {
+     "momentum": 14,
+     "quality": 1,
+     "quality+momentum": 91,
+     "value+momentum": 8,
+     "value+quality": 2,
+     "value+quality+momentum": 306
+    },
+    "2021-03-31": {
+     "momentum": 8,
+     "quality": 1,
+     "quality+momentum": 88,
+     "value+momentum": 7,
+     "value+quality": 1,
+     "value+quality+momentum": 316
+    },
+    "2021-04-30": {
+     "momentum": 10,
+     "quality+momentum": 93,
+     "value+momentum": 7,
+     "value+quality": 1,
+     "value+quality+momentum": 310
+    },
+    "2021-05-28": {
+     "momentum": 14,
+     "quality+momentum": 94,
+     "value+momentum": 8,
+     "value+quality": 1,
+     "value+quality+momentum": 305
+    },
+    "2021-06-30": {
+     "momentum": 15,
+     "quality+momentum": 94,
+     "value+momentum": 8,
+     "value+quality": 1,
+     "value+quality+momentum": 304
+    },
+    "2021-07-30": {
+     "momentum": 17,
+     "quality+momentum": 95,
+     "value+momentum": 7,
+     "value+quality": 1,
+     "value+quality+momentum": 301
+    },
+    "2021-08-31": {
+     "momentum": 16,
+     "quality+momentum": 96,
+     "value+momentum": 10,
+     "value+quality": 1,
+     "value+quality+momentum": 299
+    },
+    "2021-09-30": {
+     "momentum": 15,
+     "quality+momentum": 97,
+     "value+momentum": 11,
+     "value+quality": 1,
+     "value+quality+momentum": 297
+    },
+    "2021-10-29": {
+     "momentum": 15,
+     "quality+momentum": 99,
+     "value+momentum": 11,
+     "value+quality": 1,
+     "value+quality+momentum": 295
+    },
+    "2021-11-30": {
+     "momentum": 15,
+     "quality+momentum": 98,
+     "value+momentum": 10,
+     "value+quality+momentum": 298
+    },
+    "2021-12-31": {
+     "momentum": 17,
+     "quality+momentum": 100,
+     "value+momentum": 11,
+     "value+quality+momentum": 297
+    }
+   },
+   "lateInformation": {
+    "FACT_AVAILABLE_AFTER_CUTOFF": 0,
+    "FACT_PERIOD_AFTER_SCORE_DATE": 0,
+    "PRICE_AFTER_SCORE_DATE": 0
+   },
+   "membershipValidationSha256": "d4a4ab5c433acdb04de44d7f455d0f341864a2fcf7f88f2de48365bfbac02bd9",
+   "model": "1.7.0",
+   "openingJumps": 2,
+   "panelSha256": "6eece05c46b862bd78d8072c36a53c5e51d508dac288906de7b24b1255c90884",
+   "rows": 29902,
+   "scores": "pilot-v4-20261214",
+   "scoresManifestSha256": "170c0ac52719546bd068168040d991f46fbf1d77618edb7d71a9f64adbcb5700",
+   "sourceSha256": "c67d1b597e576f59a1ad366541029fa07daf41cbc149fde2b688ab32cc482ed2"
+  }
+ },
+ "description": "P4 pilot step 6: coverage of the forward-return panels built from the historical scores of 2026-12-14. Counts, dates and reasons; the panels (returns, capitalizations) stay local. No performance was computed on the model's scores.",
+ "exits": [
+  {
+   "kind": "MERGER",
+   "lastSession": "2017-02-24",
+   "source": "REVIEW",
+   "symbol": "SE",
+   "termsCheck": "SUCCESSOR_NOT_IN_COLLECTION"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2017-03-10",
+   "source": "REVIEW",
+   "symbol": "HAR",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2017-03-10",
+   "source": "REVIEW",
+   "symbol": "LLTC",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2017-06-14",
+   "source": "REVIEW",
+   "symbol": "MJN",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "CONTINUES",
+   "lastSession": "2017-06-16",
+   "source": "REVIEW",
+   "symbol": "YHOO",
+   "termsCheck": "CONTINUES_OUTSIDE_LINE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2017-07-03",
+   "source": "REVIEW",
+   "symbol": "BHI",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2017-07-24",
+   "source": "REVIEW",
+   "symbol": "RAI",
+   "termsCheck": "SUCCESSOR_NOT_IN_COLLECTION"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2017-08-25",
+   "source": "REVIEW",
+   "symbol": "WFM",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2017-08-31",
+   "source": "REVIEW",
+   "symbol": "DD",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2017-08-31",
+   "source": "REVIEW",
+   "symbol": "DOW",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2017-09-12",
+   "source": "REVIEW",
+   "symbol": "SPLS",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2017-10-31",
+   "source": "REVIEW",
+   "symbol": "LVLT",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2017-12-28",
+   "source": "REVIEW",
+   "symbol": "BCR",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2018-03-06",
+   "source": "REVIEW",
+   "symbol": "SNI",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2018-04-03",
+   "source": "REVIEW",
+   "symbol": "CSRA",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "CONTINUES",
+   "lastSession": "2018-05-31",
+   "source": "REVIEW",
+   "symbol": "WYN",
+   "termsCheck": "CONTINUES_OUTSIDE_LINE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2018-06-06",
+   "source": "REVIEW",
+   "symbol": "MON",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2018-06-14",
+   "source": "REVIEW",
+   "symbol": "TWX",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "CONTINUES",
+   "lastSession": "2018-07-09",
+   "source": "REVIEW",
+   "symbol": "DPS",
+   "termsCheck": "CONTINUES_OUTSIDE_LINE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2018-08-27",
+   "source": "REVIEW",
+   "symbol": "GGP",
+   "termsCheck": "EXPLAINED_DIFFERENCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2018-09-11",
+   "source": "REVIEW",
+   "symbol": "XL",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2018-09-28",
+   "source": "REVIEW",
+   "symbol": "ANDV",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2018-10-10",
+   "source": "REVIEW",
+   "symbol": "EVHC",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2018-11-02",
+   "source": "REVIEW",
+   "symbol": "CA",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2018-11-26",
+   "source": "REVIEW",
+   "symbol": "COL",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2018-11-28",
+   "source": "REVIEW",
+   "symbol": "AET",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2018-12-20",
+   "source": "REVIEW",
+   "symbol": "ESRX",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2018-12-31",
+   "source": "REVIEW",
+   "symbol": "SCG",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2019-01-04",
+   "source": "REVIEW",
+   "symbol": "SHPG",
+   "termsCheck": "SUCCESSOR_NOT_IN_COLLECTION"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2019-02-13",
+   "source": "REVIEW",
+   "symbol": "NFX",
+   "termsCheck": "SUCCESSOR_NOT_IN_COLLECTION"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2019-03-19",
+   "source": "REVIEW",
+   "symbol": "TFCF",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2019-03-19",
+   "source": "REVIEW",
+   "symbol": "TFCFA",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2019-06-28",
+   "source": "REVIEW",
+   "symbol": "LLL",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2019-07-08",
+   "source": "REVIEW",
+   "symbol": "RHT",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2019-08-08",
+   "source": "REVIEW",
+   "symbol": "APC",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2019-09-17",
+   "source": "REVIEW",
+   "symbol": "TSS",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2019-11-20",
+   "source": "REVIEW",
+   "symbol": "CELG",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2019-12-04",
+   "source": "REVIEW",
+   "symbol": "VIAB",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2020-01-23",
+   "source": "REVIEW",
+   "symbol": "WCG",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2020-04-02",
+   "source": "REVIEW",
+   "symbol": "RTN",
+   "termsCheck": "EXPLAINED_DIFFERENCE"
+  },
+  {
+   "kind": "stock_and_cash_mergers",
+   "lastSession": "2020-05-08",
+   "source": "ALPACA",
+   "symbol": "AGN",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "stock_mergers",
+   "lastSession": "2020-10-01",
+   "source": "ALPACA",
+   "symbol": "ETFC",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "stock_mergers",
+   "lastSession": "2020-10-02",
+   "source": "ALPACA",
+   "symbol": "NBL",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "cash_mergers",
+   "lastSession": "2021-01-06",
+   "source": "ALPACA",
+   "symbol": "TIF",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "stock_mergers",
+   "lastSession": "2021-01-15",
+   "source": "ALPACA",
+   "symbol": "CXO",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "cash_mergers",
+   "lastSession": "2021-04-14",
+   "source": "ALPACA",
+   "symbol": "VAR",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "stock_and_cash_mergers",
+   "lastSession": "2021-05-13",
+   "source": "ALPACA",
+   "symbol": "FLIR",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "stock_and_cash_mergers",
+   "lastSession": "2021-07-20",
+   "source": "ALPACA",
+   "symbol": "ALXN",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "stock_mergers",
+   "lastSession": "2021-08-25",
+   "source": "ALPACA",
+   "symbol": "MXIM",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "stock_and_cash_mergers",
+   "lastSession": "2021-12-13",
+   "source": "ALPACA",
+   "symbol": "KSU",
+   "termsCheck": "SUCCESSOR_NOT_IN_COLLECTION"
+  },
+  {
+   "kind": "stock_mergers",
+   "lastSession": "2022-02-11",
+   "source": "ALPACA",
+   "symbol": "XLNX",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "stock_mergers",
+   "lastSession": "2022-02-25",
+   "source": "ALPACA",
+   "symbol": "INFO",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "stock_mergers",
+   "lastSession": "2022-04-01",
+   "source": "ALPACA",
+   "symbol": "PBCT",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "MERGER",
+   "lastSession": "2022-04-08",
+   "source": "REVIEW",
+   "symbol": "DISCK",
+   "termsCheck": "WITHIN_TOLERANCE"
+  },
+  {
+   "kind": "cash_mergers",
+   "lastSession": "2022-06-07",
+   "source": "ALPACA",
+   "symbol": "CERN",
+   "termsCheck": "WITHIN_TOLERANCE"
+  }
+ ],
+ "months": [
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 28
+    },
+    "FINANCIAL": {
+     "PANEL": 21
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 420
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "NOT_SCORED": 1,
+     "PANEL": 93
+    },
+    "Consumer Staples": {
+     "PANEL": 37
+    },
+    "Energy": {
+     "PANEL": 36
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 42
+    },
+    "Health Care": {
+     "PANEL": 62
+    },
+    "Industrials": {
+     "PANEL": 69
+    },
+    "Information Technology": {
+     "PANEL": 73
+    },
+    "Materials": {
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 30
+    },
+    "Telecommunication Services": {
+     "NOT_SCORED": 1,
+     "PANEL": 6
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.996,
+   "execution": "2017-02-01",
+   "exit": "2017-03-01",
+   "exitedInForward": 7,
+   "exitedInMonth": 1,
+   "expected": 503,
+   "forwardEnd": "2017-08-01",
+   "members": 525,
+   "notScoredReasons": {
+    "PRICE_BELOW_MINIMUM": 2
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 2,
+    "PANEL": 501
+   },
+   "panel": 501,
+   "scoreDate": "2017-01-31",
+   "withoutMarketCap": 45
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 28
+    },
+    "FINANCIAL": {
+     "PANEL": 21
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 421
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 6
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 94
+    },
+    "Consumer Staples": {
+     "PANEL": 37
+    },
+    "Energy": {
+     "PANEL": 35
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 42
+    },
+    "Health Care": {
+     "PANEL": 62
+    },
+    "Industrials": {
+     "PANEL": 69
+    },
+    "Information Technology": {
+     "PANEL": 72
+    },
+    "Materials": {
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 30
+    },
+    "Telecommunication Services": {
+     "NOT_SCORED": 1,
+     "PANEL": 6
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.998,
+   "execution": "2017-03-01",
+   "exit": "2017-04-03",
+   "exitedInForward": 9,
+   "exitedInMonth": 2,
+   "expected": 501,
+   "forwardEnd": "2017-09-01",
+   "members": 523,
+   "notScoredReasons": {
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 1,
+    "PANEL": 500
+   },
+   "panel": 500,
+   "scoreDate": "2017-02-28",
+   "withoutMarketCap": 42
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 30
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "PANEL": 416
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 6
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 93
+    },
+    "Consumer Staples": {
+     "PANEL": 37
+    },
+    "Energy": {
+     "PANEL": 35
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 62
+    },
+    "Industrials": {
+     "PANEL": 66
+    },
+    "Information Technology": {
+     "PANEL": 72
+    },
+    "Materials": {
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 31
+    },
+    "Telecommunication Services": {
+     "PANEL": 6
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 1.0,
+   "execution": "2017-04-03",
+   "exit": "2017-05-01",
+   "exitedInForward": 8,
+   "exitedInMonth": 0,
+   "expected": 499,
+   "forwardEnd": "2017-10-02",
+   "members": 521,
+   "notScoredReasons": {},
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "PANEL": 499
+   },
+   "panel": 499,
+   "scoreDate": "2017-03-31",
+   "withoutMarketCap": 42
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 30
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 414
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 6
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "NOT_SCORED": 1,
+     "PANEL": 92
+    },
+    "Consumer Staples": {
+     "PANEL": 37
+    },
+    "Energy": {
+     "PANEL": 34
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 62
+    },
+    "Industrials": {
+     "PANEL": 65
+    },
+    "Information Technology": {
+     "NOT_SCORED": 1,
+     "PANEL": 73
+    },
+    "Materials": {
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 31
+    },
+    "Telecommunication Services": {
+     "PANEL": 6
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.996,
+   "execution": "2017-05-01",
+   "exit": "2017-06-01",
+   "exitedInForward": 9,
+   "exitedInMonth": 0,
+   "expected": 499,
+   "forwardEnd": "2017-11-01",
+   "members": 521,
+   "notScoredReasons": {
+    "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 2,
+    "PANEL": 497
+   },
+   "panel": 497,
+   "scoreDate": "2017-04-28",
+   "withoutMarketCap": 42
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 30
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 414
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 6
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "NOT_SCORED": 1,
+     "PANEL": 92
+    },
+    "Consumer Staples": {
+     "PANEL": 37
+    },
+    "Energy": {
+     "PANEL": 34
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 62
+    },
+    "Industrials": {
+     "PANEL": 65
+    },
+    "Information Technology": {
+     "NOT_SCORED": 1,
+     "PANEL": 73
+    },
+    "Materials": {
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 31
+    },
+    "Telecommunication Services": {
+     "PANEL": 6
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.996,
+   "execution": "2017-06-01",
+   "exit": "2017-07-03",
+   "exitedInForward": 9,
+   "exitedInMonth": 2,
+   "expected": 499,
+   "forwardEnd": "2017-12-01",
+   "members": 521,
+   "notScoredReasons": {
+    "ILLIQUID": 1,
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 2,
+    "PANEL": 497
+   },
+   "panel": 497,
+   "scoreDate": "2017-05-31",
+   "withoutMarketCap": 41
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 30
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 414
+    },
+    "INSURER": {
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 6
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 93
+    },
+    "Consumer Staples": {
+     "PANEL": 36
+    },
+    "Energy": {
+     "NOT_SCORED": 1,
+     "PANEL": 33
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 65
+    },
+    "Information Technology": {
+     "NOT_SCORED": 1,
+     "PANEL": 73
+    },
+    "Materials": {
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 31
+    },
+    "Telecommunication Services": {
+     "PANEL": 6
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.996,
+   "execution": "2017-07-03",
+   "exit": "2017-08-01",
+   "exitedInForward": 8,
+   "exitedInMonth": 2,
+   "expected": 500,
+   "forwardEnd": "2018-01-02",
+   "members": 522,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 2,
+    "PANEL": 498
+   },
+   "panel": 498,
+   "scoreDate": "2017-06-30",
+   "withoutMarketCap": 42
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 4,
+     "PANEL": 411
+    },
+    "INSURER": {
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 6
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "NOT_SCORED": 1,
+     "PANEL": 92
+    },
+    "Consumer Staples": {
+     "PANEL": 35
+    },
+    "Energy": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 66
+    },
+    "Information Technology": {
+     "NOT_SCORED": 1,
+     "PANEL": 73
+    },
+    "Materials": {
+     "PANEL": 26
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Telecommunication Services": {
+     "PANEL": 6
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.992,
+   "execution": "2017-08-01",
+   "exit": "2017-09-01",
+   "exitedInForward": 6,
+   "exitedInMonth": 3,
+   "expected": 500,
+   "forwardEnd": "2018-02-01",
+   "members": 522,
+   "notScoredReasons": {
+    "ILLIQUID": 1,
+    "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+    "NO_VALID_NORMALIZED_METRICS": 1,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 4,
+    "PANEL": 496
+   },
+   "panel": 496,
+   "scoreDate": "2017-07-31",
+   "withoutMarketCap": 41
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "NOT_TRADABLE_AT_EXECUTION": 2,
+     "PANEL": 410
+    },
+    "INSURER": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 6
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 92
+    },
+    "Consumer Staples": {
+     "PANEL": 34
+    },
+    "Energy": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "NOT_SCORED": 1,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 66
+    },
+    "Information Technology": {
+     "PANEL": 74
+    },
+    "Materials": {
+     "NOT_TRADABLE_AT_EXECUTION": 2,
+     "PANEL": 24
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Telecommunication Services": {
+     "PANEL": 6
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.99,
+   "execution": "2017-09-01",
+   "exit": "2017-10-02",
+   "exitedInForward": 3,
+   "exitedInMonth": 1,
+   "expected": 500,
+   "forwardEnd": "2018-03-01",
+   "members": 522,
+   "notScoredReasons": {
+    "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+    "NO_VALID_NORMALIZED_METRICS": 1,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 3,
+    "NOT_TRADABLE_AT_EXECUTION": 2,
+    "PANEL": 495
+   },
+   "panel": 495,
+   "scoreDate": "2017-08-31",
+   "withoutMarketCap": 42
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 32
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 410
+    },
+    "INSURER": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "NOT_SCORED": 1,
+     "PANEL": 6
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 91
+    },
+    "Consumer Staples": {
+     "PANEL": 34
+    },
+    "Energy": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "NOT_SCORED": 1,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 66
+    },
+    "Information Technology": {
+     "PANEL": 75
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 24
+    },
+    "Real Estate": {
+     "PANEL": 33
+    },
+    "Telecommunication Services": {
+     "PANEL": 6
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.992,
+   "execution": "2017-10-02",
+   "exit": "2017-11-01",
+   "exitedInForward": 3,
+   "exitedInMonth": 1,
+   "expected": 500,
+   "forwardEnd": "2018-04-02",
+   "members": 522,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 3,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 4,
+    "PANEL": 496
+   },
+   "panel": 496,
+   "scoreDate": "2017-09-29",
+   "withoutMarketCap": 42
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 32
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 3,
+     "PANEL": 408
+    },
+    "INSURER": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "NOT_SCORED": 1,
+     "PANEL": 6
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "NOT_SCORED": 1,
+     "PANEL": 90
+    },
+    "Consumer Staples": {
+     "PANEL": 34
+    },
+    "Energy": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "NOT_SCORED": 1,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 66
+    },
+    "Information Technology": {
+     "PANEL": 75
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 24
+    },
+    "Real Estate": {
+     "PANEL": 33
+    },
+    "Telecommunication Services": {
+     "PANEL": 5
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.99,
+   "execution": "2017-11-01",
+   "exit": "2017-12-01",
+   "exitedInForward": 3,
+   "exitedInMonth": 0,
+   "expected": 499,
+   "forwardEnd": "2018-05-01",
+   "members": 521,
+   "notScoredReasons": {
+    "ILLIQUID": 1,
+    "NO_VALID_NORMALIZED_METRICS": 3,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 5,
+    "PANEL": 494
+   },
+   "panel": 494,
+   "scoreDate": "2017-10-31",
+   "withoutMarketCap": 42
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 32
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 3,
+     "PANEL": 409
+    },
+    "INSURER": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 6
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 91
+    },
+    "Consumer Staples": {
+     "PANEL": 34
+    },
+    "Energy": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "NOT_SCORED": 1,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 66
+    },
+    "Information Technology": {
+     "PANEL": 75
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 24
+    },
+    "Real Estate": {
+     "PANEL": 33
+    },
+    "Telecommunication Services": {
+     "PANEL": 5
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.992,
+   "execution": "2017-12-01",
+   "exit": "2018-01-02",
+   "exitedInForward": 4,
+   "exitedInMonth": 1,
+   "expected": 499,
+   "forwardEnd": "2018-06-01",
+   "members": 521,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 3,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 4,
+    "PANEL": 495
+   },
+   "panel": 495,
+   "scoreDate": "2017-11-30",
+   "withoutMarketCap": 43
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 32
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 4,
+     "PANEL": 410
+    },
+    "INSURER": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 91
+    },
+    "Consumer Staples": {
+     "PANEL": 34
+    },
+    "Energy": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "NOT_SCORED": 1,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "NOT_SCORED": 1,
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 66
+    },
+    "Information Technology": {
+     "PANEL": 78
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 24
+    },
+    "Real Estate": {
+     "PANEL": 33
+    },
+    "Telecommunication Services": {
+     "PANEL": 5
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.99,
+   "execution": "2018-01-02",
+   "exit": "2018-02-01",
+   "exitedInForward": 5,
+   "exitedInMonth": 0,
+   "expected": 502,
+   "forwardEnd": "2018-07-02",
+   "members": 524,
+   "notScoredReasons": {
+    "INACTIVE_OR_UNSUPPORTED_SECURITY": 1,
+    "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+    "MISSING_SCORE_DATE_PRICE": 1,
+    "NOT_REPORTED": 1,
+    "NO_VALID_NORMALIZED_METRICS": 3,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 5,
+    "PANEL": 497
+   },
+   "panel": 497,
+   "scoreDate": "2017-12-29",
+   "withoutMarketCap": 44
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 32
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 3,
+     "PANEL": 411
+    },
+    "INSURER": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 91
+    },
+    "Consumer Staples": {
+     "PANEL": 34
+    },
+    "Energy": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "NOT_SCORED": 1,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 67
+    },
+    "Information Technology": {
+     "PANEL": 78
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 24
+    },
+    "Real Estate": {
+     "PANEL": 33
+    },
+    "Telecommunication Services": {
+     "PANEL": 5
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.992,
+   "execution": "2018-02-01",
+   "exit": "2018-03-01",
+   "exitedInForward": 6,
+   "exitedInMonth": 0,
+   "expected": 502,
+   "forwardEnd": "2018-08-01",
+   "members": 524,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 3,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 4,
+    "PANEL": 498
+   },
+   "panel": 498,
+   "scoreDate": "2018-01-31",
+   "withoutMarketCap": 44
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 32
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 413
+    },
+    "INSURER": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 91
+    },
+    "Consumer Staples": {
+     "PANEL": 34
+    },
+    "Energy": {
+     "NOT_SCORED": 1,
+     "PANEL": 31
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "NOT_SCORED": 1,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 67
+    },
+    "Information Technology": {
+     "PANEL": 78
+    },
+    "Materials": {
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 33
+    },
+    "Telecommunication Services": {
+     "PANEL": 5
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.996,
+   "execution": "2018-03-01",
+   "exit": "2018-04-02",
+   "exitedInForward": 7,
+   "exitedInMonth": 1,
+   "expected": 502,
+   "forwardEnd": "2018-09-04",
+   "members": 524,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 2,
+    "PANEL": 500
+   },
+   "panel": 500,
+   "scoreDate": "2018-02-28",
+   "withoutMarketCap": 44
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 32
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "PANEL": 412
+    },
+    "INSURER": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 89
+    },
+    "Consumer Staples": {
+     "PANEL": 34
+    },
+    "Energy": {
+     "PANEL": 31
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "NOT_SCORED": 1,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 67
+    },
+    "Information Technology": {
+     "PANEL": 79
+    },
+    "Materials": {
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 33
+    },
+    "Telecommunication Services": {
+     "PANEL": 5
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.998,
+   "execution": "2018-04-02",
+   "exit": "2018-05-01",
+   "exitedInForward": 8,
+   "exitedInMonth": 1,
+   "expected": 500,
+   "forwardEnd": "2018-10-01",
+   "members": 523,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 1,
+    "PANEL": 499
+   },
+   "panel": 499,
+   "scoreDate": "2018-03-29",
+   "withoutMarketCap": 44
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 32
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 410
+    },
+    "INSURER": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 89
+    },
+    "Consumer Staples": {
+     "PANEL": 34
+    },
+    "Energy": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "NOT_SCORED": 1,
+     "PANEL": 46
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 67
+    },
+    "Information Technology": {
+     "PANEL": 78
+    },
+    "Materials": {
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 33
+    },
+    "Telecommunication Services": {
+     "PANEL": 5
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.996,
+   "execution": "2018-05-01",
+   "exit": "2018-06-01",
+   "exitedInForward": 8,
+   "exitedInMonth": 1,
+   "expected": 500,
+   "forwardEnd": "2018-11-01",
+   "members": 523,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 2
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 2,
+    "PANEL": 498
+   },
+   "panel": 498,
+   "scoreDate": "2018-04-30",
+   "withoutMarketCap": 45
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 32
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 409
+    },
+    "INSURER": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 88
+    },
+    "Consumer Staples": {
+     "PANEL": 34
+    },
+    "Energy": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "NOT_SCORED": 1,
+     "PANEL": 46
+    },
+    "Health Care": {
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 67
+    },
+    "Information Technology": {
+     "PANEL": 78
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 24
+    },
+    "Real Estate": {
+     "PANEL": 33
+    },
+    "Telecommunication Services": {
+     "PANEL": 5
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.994,
+   "execution": "2018-06-01",
+   "exit": "2018-07-02",
+   "exitedInForward": 10,
+   "exitedInMonth": 2,
+   "expected": 500,
+   "forwardEnd": "2018-12-03",
+   "members": 523,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 3
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 3,
+    "PANEL": 497
+   },
+   "panel": 497,
+   "scoreDate": "2018-05-31",
+   "withoutMarketCap": 45
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 32
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 410
+    },
+    "INSURER": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "NOT_SCORED": 1,
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 87
+    },
+    "Consumer Staples": {
+     "PANEL": 34
+    },
+    "Energy": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "NOT_SCORED": 1,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 66
+    },
+    "Information Technology": {
+     "PANEL": 81
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 23
+    },
+    "Real Estate": {
+     "PANEL": 33
+    },
+    "Telecommunication Services": {
+     "PANEL": 5
+    },
+    "Utilities": {
+     "NOT_SCORED": 1,
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.992,
+   "execution": "2018-07-02",
+   "exit": "2018-08-01",
+   "exitedInForward": 10,
+   "exitedInMonth": 1,
+   "expected": 500,
+   "forwardEnd": "2019-01-02",
+   "members": 523,
+   "notScoredReasons": {
+    "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+    "NO_VALID_NORMALIZED_METRICS": 3
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 4,
+    "PANEL": 496
+   },
+   "panel": 496,
+   "scoreDate": "2018-06-29",
+   "withoutMarketCap": 44
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 32
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 410
+    },
+    "INSURER": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "NOT_SCORED": 1,
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "NOT_SCORED": 1,
+     "PANEL": 86
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 31
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "NOT_SCORED": 1,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 67
+    },
+    "Information Technology": {
+     "PANEL": 81
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 23
+    },
+    "Real Estate": {
+     "PANEL": 33
+    },
+    "Telecommunication Services": {
+     "PANEL": 5
+    },
+    "Utilities": {
+     "NOT_SCORED": 1,
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.992,
+   "execution": "2018-08-01",
+   "exit": "2018-09-04",
+   "exitedInForward": 10,
+   "exitedInMonth": 1,
+   "expected": 500,
+   "forwardEnd": "2019-02-01",
+   "members": 523,
+   "notScoredReasons": {
+    "ILLIQUID": 1,
+    "NO_VALID_NORMALIZED_METRICS": 3
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 4,
+    "PANEL": 496
+   },
+   "panel": 496,
+   "scoreDate": "2018-07-31",
+   "withoutMarketCap": 43
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 412
+    },
+    "INSURER": {
+     "PANEL": 26
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Consumer Discretionary": {
+     "PANEL": 87
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 31
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 46
+    },
+    "Health Care": {
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 67
+    },
+    "Information Technology": {
+     "PANEL": 82
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 23
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Telecommunication Services": {
+     "PANEL": 5
+    },
+    "Utilities": {
+     "NOT_SCORED": 1,
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.996,
+   "execution": "2018-09-04",
+   "exit": "2018-10-01",
+   "exitedInForward": 10,
+   "exitedInMonth": 2,
+   "expected": 500,
+   "forwardEnd": "2019-03-01",
+   "members": 523,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 2
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 2,
+    "PANEL": 498
+   },
+   "panel": 498,
+   "scoreDate": "2018-08-31",
+   "withoutMarketCap": 44
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "NOT_TRADABLE_AT_EXECUTION": 1,
+     "PANEL": 412
+    },
+    "INSURER": {
+     "PANEL": 26
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 33
+    },
+    "Consumer Discretionary": {
+     "PANEL": 70
+    },
+    "Consumer Staples": {
+     "PANEL": 32
+    },
+    "Energy": {
+     "NOT_TRADABLE_AT_EXECUTION": 1,
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 66
+    },
+    "Industrials": {
+     "PANEL": 70
+    },
+    "Information Technology": {
+     "PANEL": 69
+    },
+    "Materials": {
+     "PANEL": 24
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "NOT_SCORED": 1,
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.996,
+   "execution": "2018-10-01",
+   "exit": "2018-11-01",
+   "exitedInForward": 10,
+   "exitedInMonth": 1,
+   "expected": 500,
+   "forwardEnd": "2019-04-01",
+   "members": 523,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 1,
+    "NOT_TRADABLE_AT_EXECUTION": 1,
+    "PANEL": 498
+   },
+   "panel": 498,
+   "scoreDate": "2018-09-28",
+   "withoutMarketCap": 44
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 413
+    },
+    "INSURER": {
+     "PANEL": 26
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 33
+    },
+    "Consumer Discretionary": {
+     "PANEL": 70
+    },
+    "Consumer Staples": {
+     "PANEL": 32
+    },
+    "Energy": {
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 65
+    },
+    "Industrials": {
+     "PANEL": 71
+    },
+    "Information Technology": {
+     "PANEL": 70
+    },
+    "Materials": {
+     "PANEL": 24
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "NOT_SCORED": 1,
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.998,
+   "execution": "2018-11-01",
+   "exit": "2018-12-03",
+   "exitedInForward": 9,
+   "exitedInMonth": 3,
+   "expected": 500,
+   "forwardEnd": "2019-05-01",
+   "members": 523,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 1,
+    "PANEL": 499
+   },
+   "panel": 499,
+   "scoreDate": "2018-10-31",
+   "withoutMarketCap": 44
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 412
+    },
+    "INSURER": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 33
+    },
+    "Consumer Discretionary": {
+     "PANEL": 70
+    },
+    "Consumer Staples": {
+     "PANEL": 32
+    },
+    "Energy": {
+     "PANEL": 29
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "NOT_SCORED": 1,
+     "PANEL": 64
+    },
+    "Industrials": {
+     "NOT_SCORED": 1,
+     "PANEL": 70
+    },
+    "Information Technology": {
+     "PANEL": 72
+    },
+    "Materials": {
+     "PANEL": 24
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "NOT_SCORED": 1,
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.994,
+   "execution": "2018-12-03",
+   "exit": "2019-01-02",
+   "exitedInForward": 6,
+   "exitedInMonth": 2,
+   "expected": 501,
+   "forwardEnd": "2019-06-03",
+   "members": 524,
+   "notScoredReasons": {
+    "INACTIVE_OR_UNSUPPORTED_SECURITY": 2,
+    "INCOMPLETE_LIQUIDITY_WINDOW": 2,
+    "MISSING_SCORE_DATE_PRICE": 2,
+    "NOT_REPORTED": 2,
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 3,
+    "PANEL": 498
+   },
+   "panel": 498,
+   "scoreDate": "2018-11-30",
+   "withoutMarketCap": 45
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "NOT_TRADABLE_AT_EXECUTION": 1,
+     "PANEL": 411
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 32
+    },
+    "Consumer Discretionary": {
+     "PANEL": 70
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 62
+    },
+    "Industrials": {
+     "PANEL": 69
+    },
+    "Information Technology": {
+     "PANEL": 72
+    },
+    "Materials": {
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "NOT_SCORED": 1,
+     "NOT_TRADABLE_AT_EXECUTION": 1,
+     "PANEL": 27
+    }
+   },
+   "coverage": 0.996,
+   "execution": "2019-01-02",
+   "exit": "2019-02-01",
+   "exitedInForward": 4,
+   "exitedInMonth": 0,
+   "expected": 498,
+   "forwardEnd": "2019-07-01",
+   "members": 521,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 1,
+    "NOT_TRADABLE_AT_EXECUTION": 1,
+    "PANEL": 496
+   },
+   "panel": 496,
+   "scoreDate": "2018-12-31",
+   "withoutMarketCap": 44
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 411
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 9
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 32
+    },
+    "Consumer Discretionary": {
+     "PANEL": 70
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 30
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 69
+    },
+    "Information Technology": {
+     "PANEL": 72
+    },
+    "Materials": {
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "NOT_SCORED": 1,
+     "PANEL": 26
+    }
+   },
+   "coverage": 0.998,
+   "execution": "2019-02-01",
+   "exit": "2019-03-01",
+   "exitedInForward": 5,
+   "exitedInMonth": 1,
+   "expected": 498,
+   "forwardEnd": "2019-08-01",
+   "members": 521,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 1,
+    "PANEL": 497
+   },
+   "panel": 497,
+   "scoreDate": "2019-01-31",
+   "withoutMarketCap": 45
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "PANEL": 412
+    },
+    "INSURER": {
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 32
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 29
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 70
+    },
+    "Information Technology": {
+     "PANEL": 72
+    },
+    "Materials": {
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 1.0,
+   "execution": "2019-03-01",
+   "exit": "2019-04-01",
+   "exitedInForward": 5,
+   "exitedInMonth": 2,
+   "expected": 498,
+   "forwardEnd": "2019-09-03",
+   "members": 521,
+   "notScoredReasons": {},
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "PANEL": 498
+   },
+   "panel": 498,
+   "scoreDate": "2019-02-28",
+   "withoutMarketCap": 44
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 409
+    },
+    "INSURER": {
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 9
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 29
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 70
+    },
+    "Information Technology": {
+     "PANEL": 72
+    },
+    "Materials": {
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.996,
+   "execution": "2019-04-01",
+   "exit": "2019-05-01",
+   "exitedInForward": 4,
+   "exitedInMonth": 0,
+   "expected": 498,
+   "forwardEnd": "2019-10-01",
+   "members": 521,
+   "notScoredReasons": {
+    "INCOMPLETE_LIQUIDITY_WINDOW": 2
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 2,
+    "PANEL": 496
+   },
+   "panel": 496,
+   "scoreDate": "2019-03-29",
+   "withoutMarketCap": 43
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 408
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "NOT_SCORED": 1,
+     "PANEL": 9
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 29
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 70
+    },
+    "Information Technology": {
+     "PANEL": 72
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.994,
+   "execution": "2019-05-01",
+   "exit": "2019-06-03",
+   "exitedInForward": 4,
+   "exitedInMonth": 0,
+   "expected": 498,
+   "forwardEnd": "2019-11-01",
+   "members": 521,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 3
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 3,
+    "PANEL": 495
+   },
+   "panel": 495,
+   "scoreDate": "2019-04-30",
+   "withoutMarketCap": 43
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 3,
+     "PANEL": 409
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 29
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 70
+    },
+    "Information Technology": {
+     "PANEL": 72
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.994,
+   "execution": "2019-06-03",
+   "exit": "2019-07-01",
+   "exitedInForward": 5,
+   "exitedInMonth": 1,
+   "expected": 498,
+   "forwardEnd": "2019-12-02",
+   "members": 521,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 3
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 3,
+    "PANEL": 495
+   },
+   "panel": 495,
+   "scoreDate": "2019-05-31",
+   "withoutMarketCap": 42
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 5,
+     "NOT_TRADABLE_AT_EXECUTION": 1,
+     "PANEL": 406
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 68
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 29
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "NOT_TRADABLE_AT_EXECUTION": 1,
+     "PANEL": 68
+    },
+    "Information Technology": {
+     "PANEL": 72
+    },
+    "Materials": {
+     "NOT_SCORED": 3,
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.988,
+   "execution": "2019-07-01",
+   "exit": "2019-08-01",
+   "exitedInForward": 5,
+   "exitedInMonth": 1,
+   "expected": 498,
+   "forwardEnd": "2020-01-02",
+   "members": 521,
+   "notScoredReasons": {
+    "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+    "NO_VALID_NORMALIZED_METRICS": 4
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 5,
+    "NOT_TRADABLE_AT_EXECUTION": 1,
+    "PANEL": 492
+   },
+   "panel": 492,
+   "scoreDate": "2019-06-28",
+   "withoutMarketCap": 42
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 24
+    },
+    "GENERAL": {
+     "NOT_SCORED": 5,
+     "PANEL": 405
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 68
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 29
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 68
+    },
+    "Information Technology": {
+     "PANEL": 71
+    },
+    "Materials": {
+     "NOT_SCORED": 3,
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.9899,
+   "execution": "2019-08-01",
+   "exit": "2019-09-03",
+   "exitedInForward": 5,
+   "exitedInMonth": 1,
+   "expected": 497,
+   "forwardEnd": "2020-02-03",
+   "members": 520,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 5
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 5,
+    "PANEL": 492
+   },
+   "panel": 492,
+   "scoreDate": "2019-07-31",
+   "withoutMarketCap": 42
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 24
+    },
+    "GENERAL": {
+     "NOT_SCORED": 5,
+     "PANEL": 405
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 67
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 28
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 69
+    },
+    "Information Technology": {
+     "PANEL": 72
+    },
+    "Materials": {
+     "NOT_SCORED": 3,
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.9899,
+   "execution": "2019-09-03",
+   "exit": "2019-10-01",
+   "exitedInForward": 4,
+   "exitedInMonth": 1,
+   "expected": 497,
+   "forwardEnd": "2020-03-02",
+   "members": 520,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 5
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 5,
+    "PANEL": 492
+   },
+   "panel": 492,
+   "scoreDate": "2019-08-30",
+   "withoutMarketCap": 43
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 4,
+     "PANEL": 407
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 68
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 28
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 69
+    },
+    "Information Technology": {
+     "PANEL": 72
+    },
+    "Materials": {
+     "NOT_SCORED": 2,
+     "PANEL": 26
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.992,
+   "execution": "2019-10-01",
+   "exit": "2019-11-01",
+   "exitedInForward": 3,
+   "exitedInMonth": 0,
+   "expected": 497,
+   "forwardEnd": "2020-04-01",
+   "members": 520,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 4
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 4,
+    "PANEL": 493
+   },
+   "panel": 493,
+   "scoreDate": "2019-09-30",
+   "withoutMarketCap": 43
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "PANEL": 31
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 4,
+     "PANEL": 408
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 28
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 62
+    },
+    "Industrials": {
+     "PANEL": 69
+    },
+    "Information Technology": {
+     "PANEL": 72
+    },
+    "Materials": {
+     "NOT_SCORED": 2,
+     "PANEL": 26
+    },
+    "Real Estate": {
+     "PANEL": 32
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.992,
+   "execution": "2019-11-01",
+   "exit": "2019-12-02",
+   "exitedInForward": 4,
+   "exitedInMonth": 1,
+   "expected": 497,
+   "forwardEnd": "2020-05-01",
+   "members": 520,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 4
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 4,
+    "PANEL": 493
+   },
+   "panel": 493,
+   "scoreDate": "2019-10-31",
+   "withoutMarketCap": 42
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23
+    },
+    "EQUITY_REIT": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "FINANCIAL": {
+     "PANEL": 23
+    },
+    "GENERAL": {
+     "NOT_SCORED": 5,
+     "PANEL": 407
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 2,
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 28
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 61
+    },
+    "Industrials": {
+     "PANEL": 69
+    },
+    "Information Technology": {
+     "PANEL": 73
+    },
+    "Materials": {
+     "NOT_SCORED": 3,
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "NOT_SCORED": 1,
+     "PANEL": 31
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.9879,
+   "execution": "2019-12-02",
+   "exit": "2020-01-02",
+   "exitedInForward": 4,
+   "exitedInMonth": 1,
+   "expected": 497,
+   "forwardEnd": "2020-06-01",
+   "members": 520,
+   "notScoredReasons": {
+    "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+    "NO_VALID_NORMALIZED_METRICS": 5
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 23,
+    "NOT_SCORED": 6,
+    "PANEL": 491
+   },
+   "panel": 491,
+   "scoreDate": "2019-11-29",
+   "withoutMarketCap": 40
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "NOT_SCORED": 1,
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 5,
+     "PANEL": 412
+    },
+    "INSURER": {
+     "PANEL": 25
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 2,
+     "PANEL": 29
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 28
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "PANEL": 71
+    },
+    "Information Technology": {
+     "PANEL": 75
+    },
+    "Materials": {
+     "NOT_SCORED": 3,
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.988,
+   "execution": "2020-01-02",
+   "exit": "2020-02-03",
+   "exitedInForward": 3,
+   "exitedInMonth": 1,
+   "expected": 501,
+   "forwardEnd": "2020-07-01",
+   "members": 523,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 6
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 6,
+    "PANEL": 495
+   },
+   "panel": 495,
+   "scoreDate": "2019-12-31",
+   "withoutMarketCap": 39
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "NOT_SCORED": 1,
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 5,
+     "PANEL": 413
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 2,
+     "PANEL": 29
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 28
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 62
+    },
+    "Industrials": {
+     "PANEL": 71
+    },
+    "Information Technology": {
+     "PANEL": 76
+    },
+    "Materials": {
+     "NOT_SCORED": 3,
+     "PANEL": 25
+    },
+    "Real Estate": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.988,
+   "execution": "2020-02-03",
+   "exit": "2020-03-02",
+   "exitedInForward": 2,
+   "exitedInMonth": 0,
+   "expected": 501,
+   "forwardEnd": "2020-08-03",
+   "members": 523,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 6
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 6,
+    "PANEL": 495
+   },
+   "panel": 495,
+   "scoreDate": "2020-01-31",
+   "withoutMarketCap": 39
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "NOT_SCORED": 1,
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 3,
+     "PANEL": 415
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 2,
+     "PANEL": 29
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 28
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 62
+    },
+    "Industrials": {
+     "PANEL": 71
+    },
+    "Information Technology": {
+     "PANEL": 76
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 27
+    },
+    "Real Estate": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.992,
+   "execution": "2020-03-02",
+   "exit": "2020-04-01",
+   "exitedInForward": 2,
+   "exitedInMonth": 0,
+   "expected": 501,
+   "forwardEnd": "2020-09-01",
+   "members": 523,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 4
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 4,
+    "PANEL": 497
+   },
+   "panel": 497,
+   "scoreDate": "2020-02-28",
+   "withoutMarketCap": 39
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "NOT_SCORED": 1,
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 6,
+     "PANEL": 412
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "NOT_SCORED": 2,
+     "PANEL": 67
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "NOT_SCORED": 2,
+     "PANEL": 25
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 62
+    },
+    "Industrials": {
+     "PANEL": 72
+    },
+    "Information Technology": {
+     "PANEL": 76
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 27
+    },
+    "Real Estate": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.986,
+   "execution": "2020-04-01",
+   "exit": "2020-05-01",
+   "exitedInForward": 2,
+   "exitedInMonth": 1,
+   "expected": 501,
+   "forwardEnd": "2020-10-01",
+   "members": 523,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 2,
+    "PRICE_BELOW_MINIMUM": 5
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 7,
+    "PANEL": 494
+   },
+   "panel": 494,
+   "scoreDate": "2020-03-31",
+   "withoutMarketCap": 40
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "NOT_SCORED": 1,
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 417
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "NOT_SCORED": 2,
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 31
+    },
+    "Consumer Discretionary": {
+     "PANEL": 68
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 27
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "NOT_SCORED": 2,
+     "PANEL": 71
+    },
+    "Information Technology": {
+     "PANEL": 77
+    },
+    "Materials": {
+     "NOT_SCORED": 1,
+     "PANEL": 27
+    },
+    "Real Estate": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.992,
+   "execution": "2020-05-01",
+   "exit": "2020-06-01",
+   "exitedInForward": 3,
+   "exitedInMonth": 1,
+   "expected": 503,
+   "forwardEnd": "2020-11-02",
+   "members": 525,
+   "notScoredReasons": {
+    "INCOMPLETE_LIQUIDITY_WINDOW": 2,
+    "NO_VALID_NORMALIZED_METRICS": 2
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 4,
+    "PANEL": 499
+   },
+   "panel": 499,
+   "scoreDate": "2020-04-30",
+   "withoutMarketCap": 42
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "NOT_SCORED": 1,
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 3,
+     "PANEL": 416
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 31
+    },
+    "Consumer Discretionary": {
+     "PANEL": 68
+    },
+    "Consumer Staples": {
+     "NOT_SCORED": 1,
+     "PANEL": 32
+    },
+    "Energy": {
+     "PANEL": 26
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 63
+    },
+    "Industrials": {
+     "NOT_SCORED": 2,
+     "PANEL": 71
+    },
+    "Information Technology": {
+     "PANEL": 77
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.992,
+   "execution": "2020-06-01",
+   "exit": "2020-07-01",
+   "exitedInForward": 2,
+   "exitedInMonth": 0,
+   "expected": 502,
+   "forwardEnd": "2020-12-01",
+   "members": 524,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 3,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 4,
+    "PANEL": 498
+   },
+   "panel": 498,
+   "scoreDate": "2020-05-29",
+   "withoutMarketCap": 42
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "NOT_SCORED": 1,
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 3,
+     "PANEL": 417
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 31
+    },
+    "Consumer Discretionary": {
+     "PANEL": 66
+    },
+    "Consumer Staples": {
+     "NOT_SCORED": 1,
+     "PANEL": 32
+    },
+    "Energy": {
+     "PANEL": 26
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 64
+    },
+    "Industrials": {
+     "NOT_SCORED": 2,
+     "PANEL": 72
+    },
+    "Information Technology": {
+     "PANEL": 78
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.992,
+   "execution": "2020-07-01",
+   "exit": "2020-08-03",
+   "exitedInForward": 2,
+   "exitedInMonth": 0,
+   "expected": 503,
+   "forwardEnd": "2021-01-04",
+   "members": 525,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 3,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 4,
+    "PANEL": 499
+   },
+   "panel": 499,
+   "scoreDate": "2020-06-30",
+   "withoutMarketCap": 43
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "NOT_SCORED": 1,
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 4,
+     "PANEL": 416
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 7
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 66
+    },
+    "Consumer Staples": {
+     "NOT_SCORED": 1,
+     "PANEL": 32
+    },
+    "Energy": {
+     "PANEL": 26
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 65
+    },
+    "Industrials": {
+     "NOT_SCORED": 2,
+     "PANEL": 71
+    },
+    "Information Technology": {
+     "PANEL": 78
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.9901,
+   "execution": "2020-08-03",
+   "exit": "2020-09-01",
+   "exitedInForward": 4,
+   "exitedInMonth": 0,
+   "expected": 503,
+   "forwardEnd": "2021-02-01",
+   "members": 525,
+   "notScoredReasons": {
+    "ILLIQUID": 1,
+    "NO_VALID_NORMALIZED_METRICS": 3,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 5,
+    "PANEL": 498
+   },
+   "panel": 498,
+   "scoreDate": "2020-07-31",
+   "withoutMarketCap": 43
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "NOT_SCORED": 1,
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 3,
+     "PANEL": 417
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 31
+    },
+    "Consumer Discretionary": {
+     "PANEL": 67
+    },
+    "Consumer Staples": {
+     "NOT_SCORED": 1,
+     "PANEL": 32
+    },
+    "Energy": {
+     "PANEL": 26
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 65
+    },
+    "Industrials": {
+     "NOT_SCORED": 2,
+     "PANEL": 71
+    },
+    "Information Technology": {
+     "PANEL": 78
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.9921,
+   "execution": "2020-09-01",
+   "exit": "2020-10-01",
+   "exitedInForward": 4,
+   "exitedInMonth": 0,
+   "expected": 504,
+   "forwardEnd": "2021-03-01",
+   "members": 526,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 3,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 4,
+    "PANEL": 500
+   },
+   "panel": 500,
+   "scoreDate": "2020-08-31",
+   "withoutMarketCap": 46
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "NOT_SCORED": 1,
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 3,
+     "PANEL": 417
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 31
+    },
+    "Consumer Discretionary": {
+     "PANEL": 66
+    },
+    "Consumer Staples": {
+     "PANEL": 32
+    },
+    "Energy": {
+     "NOT_SCORED": 1,
+     "PANEL": 25
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 44
+    },
+    "Health Care": {
+     "PANEL": 66
+    },
+    "Industrials": {
+     "NOT_SCORED": 2,
+     "PANEL": 71
+    },
+    "Information Technology": {
+     "PANEL": 79
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.9921,
+   "execution": "2020-10-01",
+   "exit": "2020-11-02",
+   "exitedInForward": 4,
+   "exitedInMonth": 2,
+   "expected": 504,
+   "forwardEnd": "2021-04-01",
+   "members": 526,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 3,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 4,
+    "PANEL": 500
+   },
+   "panel": 500,
+   "scoreDate": "2020-09-30",
+   "withoutMarketCap": 46
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "NOT_SCORED": 1,
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 21
+    },
+    "GENERAL": {
+     "NOT_SCORED": 4,
+     "PANEL": 418
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 31
+    },
+    "Consumer Discretionary": {
+     "PANEL": 67
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "NOT_SCORED": 1,
+     "PANEL": 24
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "PANEL": 66
+    },
+    "Industrials": {
+     "NOT_SCORED": 2,
+     "PANEL": 71
+    },
+    "Information Technology": {
+     "NOT_SCORED": 1,
+     "PANEL": 79
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "NOT_SCORED": 1,
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.9901,
+   "execution": "2020-11-02",
+   "exit": "2020-12-01",
+   "exitedInForward": 3,
+   "exitedInMonth": 0,
+   "expected": 505,
+   "forwardEnd": "2021-05-03",
+   "members": 527,
+   "notScoredReasons": {
+    "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+    "NO_VALID_NORMALIZED_METRICS": 3,
+    "PRICE_BELOW_MINIMUM": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 5,
+    "PANEL": 500
+   },
+   "panel": 500,
+   "scoreDate": "2020-10-30",
+   "withoutMarketCap": 46
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 30
+    },
+    "FINANCIAL": {
+     "PANEL": 21
+    },
+    "GENERAL": {
+     "NOT_SCORED": 3,
+     "PANEL": 419
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 31
+    },
+    "Consumer Discretionary": {
+     "PANEL": 67
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 25
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "NOT_SCORED": 1,
+     "PANEL": 65
+    },
+    "Industrials": {
+     "NOT_SCORED": 2,
+     "PANEL": 71
+    },
+    "Information Technology": {
+     "PANEL": 80
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 31
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.9941,
+   "execution": "2020-12-01",
+   "exit": "2021-01-04",
+   "exitedInForward": 4,
+   "exitedInMonth": 0,
+   "expected": 505,
+   "forwardEnd": "2021-06-01",
+   "members": 527,
+   "notScoredReasons": {
+    "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+    "NO_VALID_NORMALIZED_METRICS": 2
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 3,
+    "PANEL": 502
+   },
+   "panel": 502,
+   "scoreDate": "2020-11-30",
+   "withoutMarketCap": 46
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 21
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 421
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 9
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 29
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 25
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "PANEL": 65
+    },
+    "Industrials": {
+     "NOT_SCORED": 2,
+     "PANEL": 71
+    },
+    "Information Technology": {
+     "PANEL": 83
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.996,
+   "execution": "2021-01-04",
+   "exit": "2021-02-01",
+   "exitedInForward": 4,
+   "exitedInMonth": 2,
+   "expected": 506,
+   "forwardEnd": "2021-07-01",
+   "members": 528,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 2
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 2,
+    "PANEL": 504
+   },
+   "panel": 504,
+   "scoreDate": "2020-12-31",
+   "withoutMarketCap": 47
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 21
+    },
+    "GENERAL": {
+     "NOT_SCORED": 2,
+     "PANEL": 421
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 9
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 67
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 24
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "PANEL": 65
+    },
+    "Industrials": {
+     "NOT_SCORED": 2,
+     "PANEL": 71
+    },
+    "Information Technology": {
+     "PANEL": 85
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.996,
+   "execution": "2021-02-01",
+   "exit": "2021-03-01",
+   "exitedInForward": 3,
+   "exitedInMonth": 0,
+   "expected": 506,
+   "forwardEnd": "2021-08-02",
+   "members": 528,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 2
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 2,
+    "PANEL": 504
+   },
+   "panel": 504,
+   "scoreDate": "2021-01-29",
+   "withoutMarketCap": 47
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 29
+    },
+    "FINANCIAL": {
+     "PANEL": 21
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 422
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 9
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 67
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 23
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "PANEL": 65
+    },
+    "Industrials": {
+     "NOT_SCORED": 1,
+     "PANEL": 72
+    },
+    "Information Technology": {
+     "PANEL": 86
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 30
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.998,
+   "execution": "2021-03-01",
+   "exit": "2021-04-01",
+   "exitedInForward": 4,
+   "exitedInMonth": 0,
+   "expected": 506,
+   "forwardEnd": "2021-09-01",
+   "members": 528,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 1,
+    "PANEL": 505
+   },
+   "panel": 505,
+   "scoreDate": "2021-02-26",
+   "withoutMarketCap": 47
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 28
+    },
+    "FINANCIAL": {
+     "PANEL": 21
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 421
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 10
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 23
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "PANEL": 65
+    },
+    "Industrials": {
+     "NOT_SCORED": 1,
+     "PANEL": 73
+    },
+    "Information Technology": {
+     "PANEL": 83
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 29
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.998,
+   "execution": "2021-04-01",
+   "exit": "2021-05-03",
+   "exitedInForward": 4,
+   "exitedInMonth": 1,
+   "expected": 505,
+   "forwardEnd": "2021-10-01",
+   "members": 527,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 1,
+    "PANEL": 504
+   },
+   "panel": 504,
+   "scoreDate": "2021-03-31",
+   "withoutMarketCap": 48
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 28
+    },
+    "FINANCIAL": {
+     "PANEL": 21
+    },
+    "GENERAL": {
+     "PANEL": 421
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 11
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 23
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 74
+    },
+    "Information Technology": {
+     "PANEL": 84
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 29
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 1.0,
+   "execution": "2021-05-03",
+   "exit": "2021-06-01",
+   "exitedInForward": 3,
+   "exitedInMonth": 1,
+   "expected": 505,
+   "forwardEnd": "2021-11-01",
+   "members": 527,
+   "notScoredReasons": {},
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "PANEL": 505
+   },
+   "panel": 505,
+   "scoreDate": "2021-04-30",
+   "withoutMarketCap": 49
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 28
+    },
+    "FINANCIAL": {
+     "PANEL": 21
+    },
+    "GENERAL": {
+     "PANEL": 422
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 10
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 23
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "PANEL": 65
+    },
+    "Industrials": {
+     "PANEL": 74
+    },
+    "Information Technology": {
+     "PANEL": 83
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 29
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 1.0,
+   "execution": "2021-06-01",
+   "exit": "2021-07-01",
+   "exitedInForward": 2,
+   "exitedInMonth": 0,
+   "expected": 505,
+   "forwardEnd": "2021-12-01",
+   "members": 527,
+   "notScoredReasons": {},
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "PANEL": 505
+   },
+   "panel": 505,
+   "scoreDate": "2021-05-28",
+   "withoutMarketCap": 48
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 28
+    },
+    "FINANCIAL": {
+     "PANEL": 21
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 422
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 9
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 22
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "NOT_SCORED": 1,
+     "PANEL": 65
+    },
+    "Industrials": {
+     "PANEL": 74
+    },
+    "Information Technology": {
+     "PANEL": 83
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 29
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.998,
+   "execution": "2021-07-01",
+   "exit": "2021-08-02",
+   "exitedInForward": 3,
+   "exitedInMonth": 1,
+   "expected": 505,
+   "forwardEnd": "2022-01-03",
+   "members": 527,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 1,
+    "PANEL": 504
+   },
+   "panel": 504,
+   "scoreDate": "2021-06-30",
+   "withoutMarketCap": 47
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 28
+    },
+    "FINANCIAL": {
+     "PANEL": 21
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 421
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 9
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 22
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "NOT_SCORED": 1,
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 74
+    },
+    "Information Technology": {
+     "PANEL": 83
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 29
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.998,
+   "execution": "2021-08-02",
+   "exit": "2021-09-01",
+   "exitedInForward": 2,
+   "exitedInMonth": 1,
+   "expected": 504,
+   "forwardEnd": "2022-02-01",
+   "members": 526,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 1,
+    "PANEL": 503
+   },
+   "panel": 503,
+   "scoreDate": "2021-07-30",
+   "withoutMarketCap": 47
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 28
+    },
+    "FINANCIAL": {
+     "PANEL": 21
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 422
+    },
+    "INSURER": {
+     "PANEL": 24
+    },
+    "UNKNOWN": {
+     "PANEL": 9
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 22
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "NOT_SCORED": 1,
+     "PANEL": 65
+    },
+    "Industrials": {
+     "PANEL": 74
+    },
+    "Information Technology": {
+     "PANEL": 83
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 29
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.998,
+   "execution": "2021-09-01",
+   "exit": "2021-10-01",
+   "exitedInForward": 3,
+   "exitedInMonth": 0,
+   "expected": 505,
+   "forwardEnd": "2022-03-01",
+   "members": 527,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 1,
+    "PANEL": 504
+   },
+   "panel": 504,
+   "scoreDate": "2021-08-31",
+   "withoutMarketCap": 49
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 28
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 421
+    },
+    "INSURER": {
+     "PANEL": 23
+    },
+    "UNKNOWN": {
+     "PANEL": 9
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 21
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "NOT_SCORED": 1,
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 74
+    },
+    "Information Technology": {
+     "PANEL": 84
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 29
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.998,
+   "execution": "2021-10-01",
+   "exit": "2021-11-01",
+   "exitedInForward": 3,
+   "exitedInMonth": 0,
+   "expected": 504,
+   "forwardEnd": "2022-04-01",
+   "members": 526,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 1,
+    "PANEL": 503
+   },
+   "panel": 503,
+   "scoreDate": "2021-09-30",
+   "withoutMarketCap": 49
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 28
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 421
+    },
+    "INSURER": {
+     "PANEL": 23
+    },
+    "UNKNOWN": {
+     "PANEL": 9
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 21
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "NOT_SCORED": 1,
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 74
+    },
+    "Information Technology": {
+     "PANEL": 84
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 29
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.998,
+   "execution": "2021-11-01",
+   "exit": "2021-12-01",
+   "exitedInForward": 5,
+   "exitedInMonth": 0,
+   "expected": 504,
+   "forwardEnd": "2022-05-02",
+   "members": 526,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 1,
+    "PANEL": 503
+   },
+   "panel": 503,
+   "scoreDate": "2021-10-29",
+   "withoutMarketCap": 49
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 28
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 421
+    },
+    "INSURER": {
+     "PANEL": 23
+    },
+    "UNKNOWN": {
+     "PANEL": 9
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 69
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 21
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 43
+    },
+    "Health Care": {
+     "NOT_SCORED": 1,
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 74
+    },
+    "Information Technology": {
+     "PANEL": 84
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 29
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.998,
+   "execution": "2021-12-01",
+   "exit": "2022-01-03",
+   "exitedInForward": 5,
+   "exitedInMonth": 1,
+   "expected": 504,
+   "forwardEnd": "2022-06-01",
+   "members": 526,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 1,
+    "PANEL": 503
+   },
+   "panel": 503,
+   "scoreDate": "2021-11-30",
+   "withoutMarketCap": 49
+  },
+  {
+   "byProfile": {
+    "BANK": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22
+    },
+    "EQUITY_REIT": {
+     "PANEL": 28
+    },
+    "FINANCIAL": {
+     "PANEL": 22
+    },
+    "GENERAL": {
+     "NOT_SCORED": 1,
+     "PANEL": 425
+    },
+    "INSURER": {
+     "PANEL": 23
+    },
+    "UNKNOWN": {
+     "PANEL": 8
+    }
+   },
+   "bySector": {
+    "Communication Services": {
+     "PANEL": 30
+    },
+    "Consumer Discretionary": {
+     "PANEL": 68
+    },
+    "Consumer Staples": {
+     "PANEL": 33
+    },
+    "Energy": {
+     "PANEL": 21
+    },
+    "Financials": {
+     "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+     "PANEL": 45
+    },
+    "Health Care": {
+     "NOT_SCORED": 1,
+     "PANEL": 64
+    },
+    "Industrials": {
+     "PANEL": 73
+    },
+    "Information Technology": {
+     "PANEL": 87
+    },
+    "Materials": {
+     "PANEL": 28
+    },
+    "Real Estate": {
+     "PANEL": 29
+    },
+    "Utilities": {
+     "PANEL": 28
+    }
+   },
+   "coverage": 0.998,
+   "execution": "2022-01-03",
+   "exit": "2022-02-01",
+   "exitedInForward": 5,
+   "exitedInMonth": 0,
+   "expected": 507,
+   "forwardEnd": "2022-07-01",
+   "members": 529,
+   "notScoredReasons": {
+    "NO_VALID_NORMALIZED_METRICS": 1
+   },
+   "outcomes": {
+    "BANK_WITHOUT_HISTORICAL_FR_Y9C": 22,
+    "NOT_SCORED": 1,
+    "PANEL": 506
+   },
+   "panel": 506,
+   "scoreDate": "2021-12-31",
+   "withoutMarketCap": 50
+  }
+ ]
+}

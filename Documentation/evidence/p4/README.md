@@ -1530,3 +1530,240 @@ Verificarea datelor scrise, citite cu rolul `quant_research`:
   ulterioare lunii. Ele privesc 1,6% din lunile-membru și 2,6% în pilot (796 din 31.070), aproape
   toate la membri doar din Nasdaq-100 dinainte de 2020-12.
 - Din 2025-10, membrii noi doar din Nasdaq-100 depind de revizuiri, până când apare o sursă GICS.
+
+## Secțiunea transversală istorică (2026-12-14)
+
+Pasul 5 al pilotului construiește, pentru fiecare sfârșit de lună, secțiunea transversală a
+membrilor în contractul `scoring-inputs.sql`. O pregătește cu `canonical-preparation-v6` și o
+scorează cu modelul 1.7.0, prin aceleași funcții ca o publicație.
+
+- **Codul:** `quant_research.historical_scores` și `sql/historical-inputs.sql`, cu teste în
+  `research-engine/tests/test_historical_scores.py` și, cu baza de date,
+  `tests/integration/test_historical_scores_db.py`.
+- **Clasele principale:** clasa principală a celor 9 emitenți cu mai multe titluri este în
+  `infrastructure/reference-data/historical-primary-classes.json`: clasa A, ca în producție.
+- **Dovezile:** documentele au prețuri și rămân în `local-backups/p4/scores/`. Amprentele și
+  numărătorile pe lună sunt în
+  [historical-scores-20261214.json](historical-scores-20261214.json).
+
+Regulile, pe lângă cele din [Research Engine](../../RESEARCH-ENGINE.md):
+
+- **Momentul:** cel din producție pentru o publicație lunară (`NEXT_OPEN_MINUS_30M_V1`), pe
+  sesiunile colecției de prețuri.
+- **Prețurile:** ajustarea la sesiunea următoare înmulțește factorii acțiunilor de după ea în
+  aceeași ordine ca factorii stocați pe bare.
+- **Sectorul:** este cel al ultimului sfârșit de lună cunoscut la cutoff. Pentru o ultimă sesiune
+  într-o vineri 28, este sfârșitul calendaristic al lunii. Un membru ieșit înaintea lui păstrează
+  sectorul ultimei luni în care apare.
+- **Acțiunile în circulație:** se leagă de titlu numai când emitentul are un singur titlu în
+  secțiune, regula colectorului. Un emitent cu mai multe clase rămâne fără capitalizare, ca în
+  modelul 1.5+.
+- **Identificatorii:** sunt UUID-uri deterministe, derivate din linia de preț, CIK și faptul SEC.
+
+### Comparația cu publicația 1.7.0 de producție
+
+`compare --run-id c8a1f026` reconstruiește din colecțiile de cercetare secțiunea publicației din
+2026-12-08, cu momentul ei: cutofful 2026-12-09T10:48Z, sectoarele din 2026-11-30 și raportările
+depuse din 2022, ca în colecția de producție.
+
+| | Cercetare | Producție |
+|---|---|---|
+| Titluri | 518 | 518 |
+| Scorate | 512 | 511 |
+
+Sunt 513 titluri comune, iar 510 sunt scorate în ambele. Pe cele 404 companii GENERAL scorate în
+ambele, corelația rangurilor scorului final este 0,995. Pe familii este 0,9993 la Value, 0,9993 la
+Quality și 0,988 la Momentum. Pe toate cele 510 este 0,960, din cauza băncilor.
+
+Diferențele au toate cauză cunoscută:
+
+- **Componența:** OKTA, RKT, SN, TWLO și VYLR apar numai la cercetare; AES, CTVA, KVUE, TECH și
+  WBD numai în producție. Reconstituirea S&P 500 este ancorată pe 2026-12-07, instantaneul de
+  producție este mai vechi. MRNA apare în Nasdaq-100 numai la cercetare, a cărei reconstituire
+  Nasdaq-100 se oprește la 2026-10-24.
+- **Băncile:** producția le scorează cu FR Y-9C. Pilotul nu are Y-9C istoric, așa că la cercetare
+  au numai Momentum.
+- **Momentum:** 8 titluri diferă cu peste 0,1%.
+  - Spin-off-urile APTV, BDX, CMCSA, FDX, HON, SKYD și SPGI sunt aplicate la cercetare cu factorul
+    verificat la pasul 2, iar producția folosește ajustarea Alpaca.
+  - BNY are și o schimbare de simbol (BK în BNY).
+  - Celelalte diferențe sunt sub 0,1%.
+- **Faptele (12 emitenți):** BBY, CASY, CRM, DELL, DG, HPQ, HRL, LULU, MDT, ULTA, VEEV și BF.B au
+  raportări acceptate în noiembrie–decembrie, înainte de cutoff. Producția le-a colectat după
+  ultima colectare (2026-12-02). Aceleași companii, plus ARES și HOOD, au alte acțiuni în
+  circulație.
+- **Utilitățile (de exemplu AEP și DUK):** ultimele raportări combinate nu au fapte mapate
+  (nici în producție). Cercetarea ia ultima raportare acceptată (`NO_MAPPED_FACTS`). Producția
+  alege între observațiile salvate în același moment după cheia observației. Limitarea e soft,
+  deci rândurile sunt scorate în ambele.
+- **Volumul median:** diferă la 36 de titluri, fără a schimba vreo excludere. Cauza nu a fost
+  investigată.
+- **Titlurile noi (FDXF, HONA, SPCX):** au alt număr de sesiuni, dar sub 252 în ambele.
+
+### Pilotul cu maparea v3
+
+`build` a construit cele 60 de luni ale pilotului, 2017-01 – 2021-12
+(`local-backups/p4/scores/pilot-v3-20261214`, 834 MB, cca. 90 s pe lună). Nu există nicio problemă
+de componență sau de clasă principală.
+
+- **Acoperirea:** sunt 520–529 de titluri pe lună, 31.417 luni-titlu în total. Doar 169 sunt
+  excluse:
+
+  | Motiv | Luni-titlu |
+  |---|---|
+  | `NO_VALID_NORMALIZED_METRICS` | 125 |
+  | `PRICE_BELOW_MINIMUM` | 24 |
+  | `INCOMPLETE_LIQUIDITY_WINDOW` | 15 |
+  | `ILLIQUID` | 5 |
+  | `INACTIVE_OR_UNSUPPORTED_SECURITY` | 3 |
+  | `MISSING_SCORE_DATE_PRICE` | 3 |
+  | `NOT_REPORTED` | 3 |
+- **Băncile:** toate cele 1.341 de luni-titlu BANK sunt eligibile numai cu Momentum, pentru că
+  `MISSING_REGULATORY_ANCHOR` este o limitare soft în modelul 1.7.0. Potrivit deciziei din
+  2026-12-11, evaluarea trebuie să excludă profilul BANK până la importul FR Y-9C istoric.
+- **Rândurile din afara profilului GENERAL:** cca. 105 pe lună: bănci, REIT-uri, asigurători și
+  alte financiare.
+- **Reproducerea:** construcția a rulat înaintea opțiunii `--sec-mapping`. Codul final reproduce
+  luna 2017-01 identic: secțiunea, rândurile pregătite și scorurile. Singura diferență este
+  amprenta codului din cerere.
+
+Ponderea companiilor GENERAL scorate cu toate cele trei familii crește însă în timp. Cauza este
+maparea `sec-us-gaap-v3`, construită pe raportările din 2022:
+
+| An | 3 familii (v3) | 3 familii (v4) | Doar Momentum (v3) | Doar Momentum (v4) |
+|---|---|---|---|---|
+| 2017 | 50,4% | 68,4% | 15,2% | 3,2% |
+| 2018 | 56,5% | 68,4% | 11,6% | 2,9% |
+| 2019 | 63,2% | 68,8% | 5,1% | 2,4% |
+| 2020 | 67,8% | 70,0% | 4,0% | 3,1% |
+| 2021 | 69,3% | 71,6% | 4,3% | 3,4% |
+
+În ambele construcții, ca și în producție, `ebit_ev` și `roic` lipsesc la cca. 95% dintre
+companiile GENERAL. Cauza nu ține de istoric și nu a fost investigată aici.
+
+## Maparea SEC v4 pentru istoric (2026-12-14)
+
+Conceptele care lipsesc din v3 au fost găsite în pachetele companyfacts locale, pe raportările
+10-K/10-Q depuse în 2016 (771 de CIK-uri):
+
+| Metrică | Concept care lipsește din v3 | CIK-uri |
+|---|---|---|
+| `PRETAX_INCOME` | `IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments` | 353 |
+| `OPERATING_CASH_FLOW` | `NetCashProvidedByUsedInOperatingActivitiesContinuingOperations` | 306 |
+| `COST_OF_REVENUE` | `CostOfGoodsSold` | 208 |
+
+Conceptul din v3 pentru profitul înainte de impozit apare la 360 de CIK-uri. V040 adaugă conceptele
+ca rezervă în `sec-us-gaap-v4` ([Database](../../DATABASE-MIGRATIONS.md)).
+
+Aplicarea pe baza locală (2026-12-14):
+
+1. **Backup verificat:** `local-backups/p4-v040-20261214/`. Dump-ul are 4,06 GB și SHA-256
+   `4b85b3d2…213e`, verificat după copierea pe gazdă. `pg_restore --list` are 690 de intrări.
+2. **Migrarea:** cele 44 de fișiere SQL din imagine sunt identice cu cele din depozit. Schema a
+   trecut la v040 (`local-backups/migrate-v040-20261214.log`).
+3. **Colecția SEC v4:** `e622a211-aa77-4501-8cd5-c932ec7ecb9b`, din aceleași pachete ca v3
+   (`sec_history import --mapping sec-us-gaap-v4`). Are aceleași 44.506 raportări și 2.598.590 de
+   fapte, față de 2.497.873 în v3.
+4. **Colecția de antete:** `af151bcb-9670-46c0-bf41-533b523d1ef2`, din arhiva pasului 4
+   reambalată pentru noua colecție. Corpul fiecărui antet și SHA-256 al lui sunt neschimbate;
+   manifestul păstrează originea (`repackagedFrom`).
+5. **Pilotul v4:** `build --sec-mapping sec-us-gaap-v4`
+   (`local-backups/p4/scores/pilot-v4-20261214`, 873 MB), cu același cod, aceleași 31.417 luni-titlu și
+   aceleași 169 de excluderi. Acoperirea pe familii devine aproape constantă în timp (tabelul de
+   mai sus).
+
+Efectul pe o secțiune actuală: pe datele publicației din 2026-12-08, v4 schimbă valorile pregătite
+a 65 de companii.
+- **Profitul înainte de impozit:** schimbarea principală. Conceptul de rezervă este folosit și azi,
+  de exemplu de AKAM, GIS, TMO și UBER.
+- **Fluxul de numerar operațional:** de exemplu, la GD, JCI și T.
+- **Scorurile:** 262 dintre cele 512 scoruri rămân identice. Corelația rangurilor dintre v3 și v4
+  este 0,991.
+
+Modelul 1.7.0 cere în continuare v3. Folosirea v4 în publicații cere un model nou (1.8.0, aceleași
+formule), cu fixture, certificare și acordul utilizatorului. Regula băncilor pentru emisiunea zero
+trebuie atunci extinsă la v4.
+
+## Randamentele ulterioare și panoul (2026-12-15)
+
+Pasul 6 al pilotului calculează ce a urmat după fiecare secțiune lunară și scrie panoul pe care îl
+citește `quant_research.validation`. Regulile sunt în [Research Engine](../../RESEARCH-ENGINE.md).
+
+- **Codul:** `quant_research.historical_returns`, cu teste în
+  `research-engine/tests/test_historical_returns.py` și, cu baza de date,
+  `tests/integration/test_historical_returns_db.py`.
+- **Dovezile:** panourile sunt în `local-backups/p4/returns/pilot-v3-20261215` și
+  `pilot-v4-20261215`. Acoperirea pe lună, profil și sector, ieșirile și amprentele sunt în
+  [forward-returns-20261215.json](forward-returns-20261215.json).
+
+### Acoperirea
+
+Cele două panouri diferă numai prin scoruri și familiile disponibile. Fiecare are 29.902 de
+luni-titlu din cele 31.417 ale pilotului:
+
+| Starea | Luni-titlu |
+|---|---|
+| În panou | 29.902 |
+| BANK, fără FR Y-9C istoric | 1.341 |
+| Nescorate (motivele din pasul 5) | 169 |
+| Fără tranzacție la execuție | 5 |
+
+- **Profilurile din panou:** 24.849 GENERAL, 1.801 EQUITY_REIT, 1.460 INSURER, 1.332 FINANCIAL și
+  460 UNKNOWN. Cele din afara profilului GENERAL au numai Momentum.
+- **Acoperirea lunară:** 98,6–100% din membrii care nu sunt bănci.
+- **Fără tranzacție la execuție:** DOW și DD (2017-08-31), ANDV (2018-09-28), SCG (2018-12-31) și
+  LLL (2019-06-28) au fost preluate chiar la sfârșitul lunii. Nu mai puteau fi cumpărate.
+- **Capitalizarea:** lipsește la 2.644 de luni-titlu (8,8%), mai ales la emitenții cu mai multe
+  clase (Alphabet, Facebook, Visa, Mastercard). Vederea `cap_weight` nu îi conține, deci nu este un
+  benchmark de piață.
+
+### Ieșirile
+
+În intervalele panoului, 55 de titluri ies din tranzacționare: 49 de luni-titlu în prima lună și
+301 în șase luni.
+
+| Dovada | Titluri |
+|---|---|
+| Acțiune terminală Alpaca | 14 |
+| Revizuire cu 8-K: fuziune | 38 |
+| Revizuire cu 8-K: titlul a continuat sub alt ticker (YHOO, WYN, DPS) | 3 |
+
+8-K-urile au fost descărcate de pe EDGAR pe 2026-12-15
+(`local-backups/p4/returns/exits-20261215`, cu SHA-256). Ultima închidere s-a comparat cu termenii:
+
+| Verificarea | Titluri |
+|---|---|
+| Diferență de cel mult 2% | 45 |
+| Diferență explicată în revizuire (GGP, RTN) | 2 |
+| Succesorul nu are prețuri în colecție (SE, RAI, SHPG, NFX, KSU) | 5 |
+| Titlul a continuat, fără termeni | 3 |
+
+Raportul exact nu se publică. Împreună cu suma publică a unei fuziuni în numerar, ar da prețul
+Alpaca. Când schimbul de acțiuni a avut efect abia în sesiunea următoare, succesorul se evaluează la
+prima lui deschidere.
+
+### Verificările
+
+- **Integritatea temporală:** în cele 60 de secțiuni, niciun fapt nu are `availableAt` după cutoff,
+  nicio perioadă nu se termină după data scorului și niciun preț nu este ulterior ei.
+- **Recalcularea:** 6.000 de rânduri alese aleator, cu câte două randamente, au fost recalculate
+  separat din deschiderile brute și din acțiunile corporative aplicate. Nu există nicio diferență
+  peste 1e-9. Recalcularea folosește aceiași factori V037, deci nu îi verifică pe ei.
+- **Deschiderile:** două sunt la peste 25% de închiderea aceleiași zile: CCL 2020-04-01 și MRNA
+  2020-12-01. Au rămas în panou.
+- **Reproducerea:** construcția repetată dă același panou (SHA-256).
+- **Fluxul:** `placebo` trece panoul prin validator pe partiția de dezvoltare. IC-ul mediu al
+  scorurilor aleatoare este −0,009 (t = −1,84, 31 de luni), sub pragul de 2. Starea este
+  `DIAGNOSTIC_ONLY`.
+
+Performanța modelului **nu** a fost calculată. Alegerea între v3 și v4 trebuie făcută pe acoperire,
+înainte ca rezultatele să fie văzute.
+
+### Limitări
+
+- Suma primită la o ieșire stă în numerar fără dobândă. La titlurile care au continuat sub alt
+  ticker, deținătorul real ar fi avut randamentul acelui titlu.
+- Execuția este la prima tranzacție a zilei, fără slippage. Validatorul aplică 5–50 de puncte de
+  bază pe parte.
+- Validatorul împarte pilotul 60/20/20. Tot pilotul este însă în partiția de dezvoltare a istoricului
+  de ~10 ani.

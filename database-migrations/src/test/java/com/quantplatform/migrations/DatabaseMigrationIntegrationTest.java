@@ -36,7 +36,7 @@ class DatabaseMigrationIntegrationTest {
 
         var firstRun = flyway.migrate();
 
-        assertThat(firstRun.migrationsExecuted).isEqualTo(43);
+        assertThat(firstRun.migrationsExecuted).isEqualTo(44);
         assertThat(flyway.validateWithResult().validationSuccessful).isTrue();
         assertThat(flyway.migrate().migrationsExecuted).isZero();
         try (var connection = DriverManager.getConnection(jdbcUrl(database), "postgres", "postgres")) {
@@ -115,6 +115,25 @@ class DatabaseMigrationIntegrationTest {
                         ('sec-us-gaap-v2','FiniteLivedIntangibleAssetsNet',1),
                         ('sec-us-gaap-v2','ProceedsFromStockIssuance',1))
                     """)).isEqualTo(6);
+            // V040: sec-us-gaap-v4 = v3 plus three pre-2018 fallbacks; research collections accept v4.
+            assertThat(queryInt(connection, """
+                    SELECT count(*) FROM fundamentals.source_metric_mappings v4
+                    WHERE v4.mapping_version='sec-us-gaap-v4' AND NOT EXISTS (
+                        SELECT 1 FROM fundamentals.source_metric_mappings v3
+                        WHERE v3.mapping_version='sec-us-gaap-v3' AND v3.taxonomy=v4.taxonomy
+                          AND v3.source_concept=v4.source_concept AND v3.priority=v4.priority)
+                      AND v4.source_concept IN ('CostOfGoodsSold',
+                        'NetCashProvidedByUsedInOperatingActivitiesContinuingOperations',
+                        'IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments')
+                    """)).isEqualTo(3);
+            assertThat(queryInt(connection, """
+                    SELECT (SELECT count(*) FROM fundamentals.source_metric_mappings WHERE mapping_version='sec-us-gaap-v4')
+                         - (SELECT count(*) FROM fundamentals.source_metric_mappings WHERE mapping_version='sec-us-gaap-v3')
+                    """)).isEqualTo(3);
+            assertThat(queryInt(connection, """
+                    SELECT count(*) FROM pg_constraint WHERE conname='ck_research_sec_collection_mapping'
+                      AND pg_get_constraintdef(oid) LIKE '%sec-us-gaap-v4%'
+                    """)).isEqualTo(1);
         }
     }
 
@@ -129,7 +148,7 @@ class DatabaseMigrationIntegrationTest {
         }
 
         var upgraded = flyway(database, null);
-        assertThat(upgraded.migrate().migrationsExecuted).isEqualTo(29);
+        assertThat(upgraded.migrate().migrationsExecuted).isEqualTo(30);
         assertThat(upgraded.validateWithResult().validationSuccessful).isTrue();
         try (var connection = DriverManager.getConnection(jdbcUrl(database), "postgres", "postgres")) {
             assertThat(queryInt(connection, "SELECT count(*) FROM research.model_versions WHERE semantic_version IN ('1.0.0','1.1.0') AND approval_state='FROZEN_RESEARCH_HYPOTHESIS'"))
@@ -153,7 +172,7 @@ class DatabaseMigrationIntegrationTest {
                     """);
         }
         var upgraded = flyway(database, null);
-        assertThat(upgraded.migrate().migrationsExecuted).isEqualTo(25);
+        assertThat(upgraded.migrate().migrationsExecuted).isEqualTo(26);
         assertThat(upgraded.validateWithResult().validationSuccessful).isTrue();
         assertThat(upgraded.migrate().migrationsExecuted).isZero();
         try (var connection = DriverManager.getConnection(jdbcUrl(database), "postgres", "postgres")) {

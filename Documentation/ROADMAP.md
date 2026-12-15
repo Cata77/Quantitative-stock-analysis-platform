@@ -1,6 +1,6 @@
 # Plan de îmbunătățire a platformei
 
-Actualizat: 2026-12-11. Document de lucru, reordonat pe măsură ce discutăm cerințele.
+Actualizat: 2026-12-15. Document de lucru, reordonat pe măsură ce discutăm cerințele.
 Taskurile deschise sunt planificate; documentul nu reprezintă implementarea lor. Detaliile
 etapelor încheiate sunt în rapoartele și dovezile legate din fiecare secțiune.
 
@@ -301,10 +301,39 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
        Rândurile BANK rămân nescorate, cu `MISSING_REGULATORY_ANCHOR`, și apar separat în raportul
        de acoperire.
      - [ ] FR Y-9C istoric, descărcat manual din FFIEC NIC, se adaugă înaintea evaluării pe 10 ani.
-  5. [ ] Secțiunea transversală istorică pentru fiecare lună, în formatul inputurilor de producție,
-     sub politica de disponibilitate, scorată cu pregătirea v6 și modelul 1.7.0.
-  6. [ ] Randamentele ulterioare (execuție la deschiderea următoare, dividende, delistări), panoul
-     pentru `quant_research.validation` și raportul de acoperire.
+  5. [x] Secțiunea transversală istorică pentru fiecare lună, în formatul inputurilor de producție,
+     sub politica de disponibilitate, scorată cu pregătirea v6 și modelul 1.7.0. Gata pe 2026-12-14
+     (`quant_research.historical_scores`). Documentele au prețuri și sunt în `local-backups/p4/scores`.
+     - **Verificarea:** pe 2026-12-08, secțiunea reconstruită din colecțiile de cercetare se potrivește
+       cu publicația 1.7.0 din producție: corelația rangurilor este 0,995 pe companiile GENERAL.
+       Diferențele au cauze cunoscute: componența mai nouă, băncile fără Y-9C, spin-off-urile și
+       raportările colectate după 2026-12-02.
+     - **Pilotul:** 60 de luni, 31.417 luni-titlu, 169 de excluderi. Băncile au doar Momentum
+       (`MISSING_REGULATORY_ANCHOR` e soft), deci evaluarea trebuie să excludă profilul BANK.
+     - **Maparea v4 (V040):** `sec-us-gaap-v3` nu are trei concepte folosite înainte de 2018. În
+       2017, cu v3, doar 50% dintre companiile GENERAL scorate au toate trei familiile.
+       `sec-us-gaap-v4` adaugă conceptele ca rezervă și urcă ponderea la 68% în 2017 (71–72% în
+       2021). Construcția v4 este doar în cercetare.
+     - [ ] Decizia utilizatorului: dacă pilotul se evaluează cu v4, prin modelul 1.8.0 (aceleași
+       formule, maparea v4, fixture, certificare). Atunci trebuie decis și dacă producția trece la
+       v4 după publicația din decembrie.
+
+     Detalii în [dovezi](evidence/p4/README.md#secțiunea-transversală-istorică-2026-12-14).
+  6. [x] Randamentele ulterioare (execuție la deschiderea următoare, dividende, delistări), panoul
+     pentru `quant_research.validation` și raportul de acoperire. Gata pe 2026-12-15
+     (`quant_research.historical_returns`). Panourile v3 și v4 sunt în `local-backups/p4/returns`.
+     - **Panoul:** 29.902 de luni-titlu în 60 de luni. Sunt excluse și numărate 1.341 de luni-titlu
+       BANK, 169 nescorate și 5 care nu se mai tranzacționau la execuție. Acoperirea lunară este
+       98,6–100% din membrii care nu sunt bănci.
+     - **Ieșirile:** 55 de titluri ies din tranzacționare în intervalele panoului. 14 au acțiune
+       terminală la Alpaca, iar 41 au o revizuire cu 8-K-ul emitentului
+       (`infrastructure/reference-data/historical-exit-reviews.json`).
+     - **Integritatea temporală:** niciun fapt și niciun preț de după cutofful lunii lui.
+     - **Fluxul validatorului:** rulează cap-coadă pe scoruri placebo. Performanța modelului nu a
+       fost calculată, ca decizia despre v4 să se ia pe acoperire, nu pe rezultat.
+
+     Detalii în [dovezi](evidence/p4/README.md#randamentele-ulterioare-și-panoul-2026-12-15).
+  7. [ ] Evaluarea pilotului pe partiția de dezvoltare, după decizia de la pasul 5 (v3 sau v4).
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an
   de prețuri pentru Momentum, plus istoricul financiar pentru bilanțurile comparative).
 - [ ] Reconstrucția universului la fiecare dată, inclusiv companiile eliminate sau delistate; nu se
@@ -327,7 +356,8 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
   portofoliu (randament, volatilitate, drawdown, turnover, benchmarkuri compatibile).
 - [ ] Partiționare cronologică 60/20/20, ferestre walk-forward și separarea observațiilor care
   traversează granițele; testul final rămâne închis până la fixarea modelului.
-- [ ] Raport de acoperire pe lună/profil/sector și teste de integritate temporală.
+- [ ] Raport de acoperire pe lună/profil/sector și teste de integritate temporală. Există pentru
+  pilot (pasul 6, 2026-12-15); rămâne istoricul de ~10 ani.
 
 Criteriu de finalizare: pilot reproductibil, inventar de lipsuri și apoi istoric extins cu
 proveniență și evaluare în afara perioadei de dezvoltare. Durata singură nu aprobă modelul; pragul

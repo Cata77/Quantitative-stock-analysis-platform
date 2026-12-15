@@ -51,4 +51,5 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.setuptools.package-data]
 "quant_research.model" = ["*.json", "*.sha256"]
+"quant_research" = ["sql/*.sql"]
 "quant_research.publication" = ["sql/*.sql"]

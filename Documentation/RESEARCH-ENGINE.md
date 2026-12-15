@@ -147,6 +147,11 @@ cu un raport de validare trecut, identificat prin `membership_validation_sha256`
 (`POINT_IN_TIME_RECONSTRUCTED_VALIDATED`). Pragul este o cerință a proiectului, nu o garanție
 statistică.
 
+Dovezile pot numi un model flexibil prin `model_version` (de exemplu 1.7.0). Validatorul îi verifică
+manifestul și raportează ca experiment o altă mapare SEC (`sec_mapping`) decât a lui. În panou poate
+lipsi numai `market_cap`: un emitent cu mai multe clase nu are capitalizare (modelul 1.5+). Doar
+vederea `cap_weight` o folosește, iar raportul dă acoperirea ei (`market_cap_coverage`).
+
 Reconstituirea se face cu `quant_research.membership_history` (`fetch`, `renames`, `build`). Comanda
 lucrează pe revizii Wikipedia fixate, păstrate cu SHA-256, și pe schimbările de simbol Alpaca.
 Corecturile revizuite stau în
@@ -316,6 +321,58 @@ dintr-o revizuire locală.
 
 Numele de sector rămân cele din vremea respectivă: Telecommunication Services până în 2018-09 și
 Real Estate din 2016 ([dovezi](evidence/p4/README.md#sectoarele-istorice-ale-membrilor-2026-12-14)).
+
+`quant_research.historical_scores` construiește, pentru fiecare sfârșit de lună (pasul 5 al
+pilotului), secțiunea transversală a membrilor, în contractul `scoring-inputs.sql`. O pregătește și
+o scorează prin aceleași funcții ca o publicație (pregătirea v6, modelul 1.7.0).
+
+- **Datele:** vin din colecțiile de cercetare V035–V039, prin `sql/historical-inputs.sql`.
+- **Momentul:** regula lunară din producție. Data scorului este ultima sesiune a lunii, iar
+  cutofful de cunoaștere este cu 30 de minute înaintea deschiderii următoare. Prețurile se
+  ajustează la data sesiunii următoare.
+- **Ce se cunoaște la cutoff:** urmează politica de disponibilitate:
+  - o valoare SEC, de la acceptarea raportării;
+  - o bară, de la închidere + 16 minute;
+  - sectorul, din ultimul sfârșit de lună cunoscut.
+- **Profilul:** este SIC-ul din antetul ultimei raportări (V038).
+- **Membrii:** sunt titlurile (liniile de preț) în vigoare la data scorului. Clasa principală a unui
+  emitent cu mai multe titluri este fixată în
+  `infrastructure/reference-data/historical-primary-classes.json`.
+- **Faptele:** vin din raportările depuse în ultimii 5 ani, fereastra efectivă a producției.
+- **Ce nu există în trecut:** revizuirile din producție (`input_reviews`), problemele de calitate și
+  faptele FR Y-9C. O bancă rămâne fără ancoră reglementară.
+- **Comenzi:**
+  - `build` scrie documentele și scorurile în `local-backups` (au prețuri) și un rezumat fără
+    prețuri. Se reia de la ultima lună scrisă.
+  - `compare --run-id` reconstruiește secțiunea unei publicații din colecțiile de cercetare și o
+    compară rând cu rând.
+  - `--sec-mapping` înlocuiește maparea SEC a modelului într-un experiment.
+
+Rezultatele pilotului și comparațiile sunt în
+[dovezi](evidence/p4/README.md#secțiunea-transversală-istorică-2026-12-14).
+
+`quant_research.historical_returns` calculează randamentele ulterioare ale acestor scoruri și scrie
+panoul pentru validator (pasul 6 al pilotului).
+
+- **Intervalele:** semnalul este cutofful de cunoaștere, iar execuția este deschiderea care îi
+  urmează. Poziția se ține până la execuția lunii următoare. `forward_6m` merge până la execuția de
+  peste șase luni.
+- **Randamentul:** este total, din deschiderile brute și factorii V037. Dividendele se reinvestesc la
+  ex-date. Costurile le aplică validatorul.
+- **Ieșirile:** un titlu care dispare se evaluează la ultima închidere tranzacționată. Suma rămâne
+  în numerar, fără dobândă, până la capătul intervalului.
+  - Fiecare ieșire cere o dovadă: o acțiune terminală Alpaca sau o revizuire cu 8-K-ul emitentului,
+    în `infrastructure/reference-data/historical-exit-reviews.json`.
+  - Ultima închidere se compară cu termenii fuziunii. O diferență de peste 2% cere o explicație.
+  - O ieșire fără dovadă oprește construcția.
+- **Cine lipsește din panou:** băncile (fără FR Y-9C istoric), titlurile nescorate și cele fără
+  tranzacție la execuție. Toate sunt numărate în `coverage.json` și în `expected_count`, în afară de
+  bănci, care sunt numai în raport.
+- **Comenzi:**
+  - `build --scores <director> --output <director>` scrie `panel.csv`, `coverage.json` și
+    `evidence.json`. Panoul are randamente și capitalizări, deci rămâne în `local-backups`.
+  - `placebo --panel <director>` rulează validatorul cu scorurile înlocuite de un hash. Verifică
+    fluxul fără să arate rezultatele modelului.
 
 Datele locale și fixture-urile sintetice nu acoperă încă acest istoric.
 Rapoartele de diagnostic nu aprobă modelul; starea rămâne

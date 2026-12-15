@@ -13,6 +13,9 @@ import pandas as pd
 import statsmodels.api as sm
 from scipy.stats import spearmanr
 
+from .model.flexible import manifest
+from .model.manifest import checksum
+
 COSTS = (5, 10, 25, 50)
 # Project gate, not a statistical guarantee (user decision 2026-12-10): about 10 years, since the
 # price source with delisted companies (Alpaca) starts in January 2016.
@@ -22,7 +25,7 @@ MIN_HISTORY_MONTHS = 120
 POINT_IN_TIME_MODES = ("POINT_IN_TIME_LICENSED", "POINT_IN_TIME_RECONSTRUCTED_VALIDATED")
 TIME_COLUMNS = ("signal_at", "knowledge_at", "execution_at", "next_session_open", "exit_at",
                 "forward_end")
-VALUE_COLUMNS = ("score", "total_return", "forward_6m", "market_cap")
+VALUE_COLUMNS = ("score", "total_return", "forward_6m")
 
 
 def aware_timestamps(values: pd.Series) -> pd.Series:
@@ -35,9 +38,11 @@ def aware_timestamps(values: pd.Series) -> pd.Series:
 
 
 def validate_panel(frame: pd.DataFrame) -> pd.DataFrame:
+    """The checked panel. Only market_cap may be missing: an issuer with several share classes
+    has no single-class capitalization (model 1.5+), and only the cap_weight view uses it."""
     required = {*TIME_COLUMNS, *VALUE_COLUMNS, "instrument_id", "sector", "profile",
                 "expected_count"}
-    if missing := required - set(frame.columns):
+    if missing := (required | {"market_cap"}) - set(frame.columns):
         raise ValueError(f"missing panel columns: {sorted(missing)}")
     frame = frame.copy()
     for name in TIME_COLUMNS:
@@ -54,7 +59,8 @@ def validate_panel(frame: pd.DataFrame) -> pd.DataFrame:
             | (frame.exit_at <= frame.execution_at)
             | (frame.forward_end < frame.exit_at)).any():
         raise ValueError("look-ahead or same-bar execution, or invalid return horizon")
-    if ((frame.market_cap <= 0).any() or (frame.total_return < -1).any()
+    caps = frame.market_cap.dropna().astype(float)
+    if ((caps <= 0).any() or not np.isfinite(caps).all() or (frame.total_return < -1).any()
             or (frame.forward_6m < -1).any()):
         raise ValueError("invalid market value or total return")
     for _, group in frame.groupby("signal_at"):
@@ -123,8 +129,10 @@ def targets(group: pd.DataFrame, view: str) -> dict[str, float]:
     elif view.startswith("q"):
         quintile = int(view[1]) - 1
         ranked = ranked.iloc[np.array_split(np.arange(len(ranked)), 5)[quintile]]
+    elif view == "cap_weight":
+        ranked = ranked[ranked.market_cap.notna()]
     if ranked.empty:
-        raise ValueError("each quintile needs at least one instrument")
+        raise ValueError("each view needs at least one instrument")
     weights = ranked.market_cap / ranked.market_cap.sum() if view == "cap_weight" else (
         np.ones(len(ranked)) / len(ranked))
     return dict(zip(ranked.instrument_id, weights, strict=True))
@@ -154,6 +162,15 @@ def portfolio_series(frame: pd.DataFrame, view: str, bps: int) -> list[float]:
     return series
 
 
+def frozen_model(version: str | None) -> tuple[str, str | None]:
+    """The manifest checksum and the SEC mapping of a frozen model; version one by default."""
+    if version is None:
+        path = Path(__file__).with_name("model") / "manifest.sha256"
+        return path.read_text().strip(), None
+    model = manifest(version)
+    return checksum(model), model.get("bank_policy", {}).get("sec_mapping")
+
+
 def evaluate(frame: pd.DataFrame, evidence: dict, partition: str = "validation",
              open_final: bool = False) -> dict:
     frame = frame.copy()
@@ -161,7 +178,7 @@ def evaluate(frame: pd.DataFrame, evidence: dict, partition: str = "validation",
     splits = chronological_partitions(frame.signal_at.tolist())
     if partition == "final" and not open_final:
         raise ValueError("final test is sealed; explicit --open-final-test is required")
-    frozen_hash = Path(__file__).with_name("model").joinpath("manifest.sha256").read_text().strip()
+    frozen_hash, frozen_mapping = frozen_model(evidence.get("model_version"))
     if evidence.get("model_manifest_sha256") != frozen_hash:
         raise ValueError("dataset must identify the frozen model manifest")
     if evidence.get("candidate") != "primary":
@@ -223,6 +240,9 @@ def evaluate(frame: pd.DataFrame, evidence: dict, partition: str = "validation",
             mode == "POINT_IN_TIME_RECONSTRUCTED_VALIDATED" and not validated):
         missing.append("point-in-time membership (licensed, or reconstructed with a passed "
                        "validation report); current constituents are biased")
+    if frozen_mapping is not None and evidence.get("sec_mapping") != frozen_mapping:
+        missing.append(f"scores on the model's SEC mapping {frozen_mapping}; these use "
+                       f"{evidence.get('sec_mapping')}, an experiment")
     if evidence.get("synthetic", True):
         missing.append("real observations; synthetic fixtures cannot establish performance")
     if partition != "final":
@@ -230,6 +250,7 @@ def evaluate(frame: pd.DataFrame, evidence: dict, partition: str = "validation",
     return {"status": "DIAGNOSTIC_ONLY", "production_ready": False,
             "partition": partition, "model_manifest_sha256": frozen_hash,
             "final_test_opened": partition == "final", "rank_ic_6m": ic_report,
+            "market_cap_coverage": float(selected.market_cap.notna().mean()),
             "performance_by_cost_bps_per_side": performance, "computed_checks": checks,
             "unmet_evidence_gates": missing,
             "walk_forward_windows": walk_forward_windows(splits["development"]

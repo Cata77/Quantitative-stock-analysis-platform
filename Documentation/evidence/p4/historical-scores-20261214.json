@@ -1,0 +1,2103 @@
+{
+ "builds": {
+  "sec-us-gaap-v3": {
+   "collections": {
+    "headerCollection": "e3a5a8d7-c688-4189-8e08-e9a8fa86ac04",
+    "nasdaq100Reconstruction": "f83c0925-595b-4705-b45a-c31d2c515812",
+    "priceCollection": "e3a8f3fd-fa13-47fc-9370-b7ee35f285f0",
+    "profileMapping": "c0c946ca-2b8f-448b-a2f5-1d58bbef6cd3",
+    "secCollection": "28244023-2462-4f5e-86ec-ce4aaedcf050",
+    "sectorCollection": "7a2163fb-23ac-4e36-b933-556e2c77f44e",
+    "sp500Reconstruction": "0cf7c383-227c-48af-b5d4-2a0c84d3e271"
+   },
+   "directory": "pilot-v3-20261214",
+   "factYears": 5,
+   "generalCoverageByYear": {
+    "2017": {
+     "generalScored": 4959,
+     "momentumOnly": 754,
+     "months": 12,
+     "threeFamilies": 2500,
+     "twoFamilies": 1705
+    },
+    "2018": {
+     "generalScored": 4937,
+     "momentumOnly": 572,
+     "months": 12,
+     "threeFamilies": 2788,
+     "twoFamilies": 1577
+    },
+    "2019": {
+     "generalScored": 4900,
+     "momentumOnly": 251,
+     "months": 12,
+     "threeFamilies": 3099,
+     "twoFamilies": 1550
+    },
+    "2020": {
+     "generalScored": 4998,
+     "momentumOnly": 199,
+     "months": 12,
+     "threeFamilies": 3391,
+     "twoFamilies": 1408
+    },
+    "2021": {
+     "generalScored": 5060,
+     "momentumOnly": 220,
+     "months": 12,
+     "threeFamilies": 3508,
+     "twoFamilies": 1332
+    }
+   },
+   "model": "1.7.0",
+   "months": [
+    {
+     "eligible": 523,
+     "excluded": 2,
+     "exclusionReasons": {
+      "PRICE_BELOW_MINIMUM": 2
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "d67283927f258e77d1e109ae708f484cafee3c646b0a9bd3ce0ef4a99722131f",
+     "inputSha256": "8b1056a1cd206d0e6b7ab4f2c9f7a2ec6e9a2c33df2bb4d82c8961282b7baeda",
+     "issuers": 519,
+     "knowledgeCutoff": "2017-02-01T14:00:00Z",
+     "scoreDate": "2017-01-31",
+     "scoresSha256": "ef17e48e1da5177fe88232f213806543e54cd78c04dbd3e2a69c4b200e86bdc3",
+     "securities": 525
+    },
+    {
+     "eligible": 522,
+     "excluded": 1,
+     "exclusionReasons": {
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "82a36bd9d572ffe2f851260823e83105f37e74384cfb9de599cd5139411180de",
+     "inputSha256": "12dfd3c7f3b3bcf8239ff88dc8826999e90e6ef005a88000ba74458ef6dacecd",
+     "issuers": 517,
+     "knowledgeCutoff": "2017-03-01T14:00:00Z",
+     "scoreDate": "2017-02-28",
+     "scoresSha256": "3c0e77d6be17a16c6b8b8cd9406955502a1f98484f48eb2f62e02221ff51de07",
+     "securities": 523
+    },
+    {
+     "eligible": 521,
+     "excluded": 0,
+     "exclusionReasons": {},
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "d0e898e3528dc312a8b0eb0cbcbc3b77a8dab07901a5595b9d59bffee06680db",
+     "inputSha256": "7ff5bc184b76f930219b1d8ca053ddab2bcbb807c9e65b2e7ed0b20d199f5cbe",
+     "issuers": 515,
+     "knowledgeCutoff": "2017-04-03T13:00:00Z",
+     "scoreDate": "2017-03-31",
+     "scoresSha256": "6c93e16a49ba9b0c1b0cd1a7a2edd870b912d9d1e037eb4f6902ab0915b44a84",
+     "securities": 521
+    },
+    {
+     "eligible": 519,
+     "excluded": 2,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "63e75d386082d4e3640d3869cc640686cfbb055d41ede1af2697068f8cb84aa1",
+     "inputSha256": "1d3306bc81565e6b8339cf40fe8c5a4f02c65648c485a6eef956098250e48d6a",
+     "issuers": 515,
+     "knowledgeCutoff": "2017-05-01T13:00:00Z",
+     "scoreDate": "2017-04-28",
+     "scoresSha256": "03e45904a46250123e9b1630da7ba97b03c28a9d5d40d20ec7b55d4100e34fb5",
+     "securities": 521
+    },
+    {
+     "eligible": 519,
+     "excluded": 2,
+     "exclusionReasons": {
+      "ILLIQUID": 1,
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "04e218ac8845e1927de89fe7f45d441b85e43d261a93be5ec7cf2a7d4be31c71",
+     "inputSha256": "def5f945164787c4ff754edd3042a298247d9170a8816fdf7557a88e1597aa55",
+     "issuers": 515,
+     "knowledgeCutoff": "2017-06-01T13:00:00Z",
+     "scoreDate": "2017-05-31",
+     "scoresSha256": "28e6468946ed9878273efebe1d83f4613b62fc294e025cb8bbe6406aae28fa65",
+     "securities": 521
+    },
+    {
+     "eligible": 520,
+     "excluded": 2,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "2be0a3cff6f61ba90cfe935bdf3f5438cdfc5d81f34c76977b3ed6dae76c761e",
+     "inputSha256": "3664a38021f6e79cce795cabe88eb45b44deed20b1f5f3d1e99035cbbc27e568",
+     "issuers": 516,
+     "knowledgeCutoff": "2017-07-03T13:00:00Z",
+     "scoreDate": "2017-06-30",
+     "scoresSha256": "eaa13cdcabdcc9d17414563130feb4dad54700054150c6dae32eaa9d7c53ea09",
+     "securities": 522
+    },
+    {
+     "eligible": 518,
+     "excluded": 4,
+     "exclusionReasons": {
+      "ILLIQUID": 1,
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 1,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "0a2a35e0c870159c94ba30e5915b27df05b5164e551a3551573a036cb06317e3",
+     "inputSha256": "b39a08ce576a30b76198f228d2851c0f9598cb85f5605a2a8f7aa68fff6de27f",
+     "issuers": 516,
+     "knowledgeCutoff": "2017-08-01T13:00:00Z",
+     "scoreDate": "2017-07-31",
+     "scoresSha256": "78812c863135ae1e6cd5ebf411e4ee4dd93e8a7fb36e8b2efa7c1b323648f240",
+     "securities": 522
+    },
+    {
+     "eligible": 519,
+     "excluded": 3,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 1,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "23d6ca8d967c67a37f30c8febed77a128093fd12ae3063f7e3f10e4b7e20e5a7",
+     "inputSha256": "ac08824ceb62bbc0b2c8b2e00997d01b0ab40ef9e218183a528ca84bea91030e",
+     "issuers": 516,
+     "knowledgeCutoff": "2017-09-01T13:00:00Z",
+     "scoreDate": "2017-08-31",
+     "scoresSha256": "298ef8901d1955b23e19cefe20c27bf3b7c321f46760e8ab21f0721495bf727a",
+     "securities": 522
+    },
+    {
+     "eligible": 518,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "22c1f5f1c8a73af598403ac58901c2d4fa46a66e288e907fa4723dd893924607",
+     "inputSha256": "6465128073769fc552b571e0034f77317ca90bbfa42398fdb643626306c323e9",
+     "issuers": 516,
+     "knowledgeCutoff": "2017-10-02T13:00:00Z",
+     "scoreDate": "2017-09-29",
+     "scoresSha256": "1062f454dab2a7f6ecd6513117c445e73c44e2d4835ae7f69132701ce6bd31f2",
+     "securities": 522
+    },
+    {
+     "eligible": 516,
+     "excluded": 5,
+     "exclusionReasons": {
+      "ILLIQUID": 1,
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "c8a2eb4a3ff3e60f24d83f2c4cd0cba5359d8d20d45588b0c0f52da28113443d",
+     "inputSha256": "2aa0d0eebb95093dfc246a3141a26745617b8c053cf3c46db3427a868d955200",
+     "issuers": 515,
+     "knowledgeCutoff": "2017-11-01T13:00:00Z",
+     "scoreDate": "2017-10-31",
+     "scoresSha256": "65700db803d5617d5bcf670f24e1a024469ce8994fd2bf945b34d7abb29b22e2",
+     "securities": 521
+    },
+    {
+     "eligible": 517,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "8d484843c4de945ac3ff69a509ad7e0223f95e480fb833a51ab88a6b0fe69c89",
+     "inputSha256": "f86f29f3111ab2e01a0fb6dfad3e50aa6e8a5754b8ab3f78d766949305b65c57",
+     "issuers": 515,
+     "knowledgeCutoff": "2017-12-01T14:00:00Z",
+     "scoreDate": "2017-11-30",
+     "scoresSha256": "0ce11ab42932048caa1c7727e4a0a2e24b7fba763857cbf5d80f48414964169c",
+     "securities": 521
+    },
+    {
+     "eligible": 519,
+     "excluded": 5,
+     "exclusionReasons": {
+      "INACTIVE_OR_UNSUPPORTED_SECURITY": 1,
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "MISSING_SCORE_DATE_PRICE": 1,
+      "NOT_REPORTED": 1,
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "fc20deb826b0168b592b4db25228e3c1a2ba879b2ade1f256238e2c0c4d51ea9",
+     "inputSha256": "83cbf49fd615c4cfc38ce391d548a795d4d7249a46c99a9688c47320baed8115",
+     "issuers": 518,
+     "knowledgeCutoff": "2018-01-02T14:00:00Z",
+     "scoreDate": "2017-12-29",
+     "scoresSha256": "7e13ebb2e42e953badc795c4410734bf63bb137ec63141a4cccd86dd270a10c6",
+     "securities": 524
+    },
+    {
+     "eligible": 520,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "0cf153c815638a6cec1c20d402983d6dc7ca94192e3631a42816c4300c9fd276",
+     "inputSha256": "8ba14bbc4fffafa3e0a5b1ef7fcaadad9a61509e4ec7950990e829d0c167b578",
+     "issuers": 518,
+     "knowledgeCutoff": "2018-02-01T14:00:00Z",
+     "scoreDate": "2018-01-31",
+     "scoresSha256": "1d16334281b690d1a1b4081d8e2685dc69ecf071154057efd4f205c74896f582",
+     "securities": 524
+    },
+    {
+     "eligible": 522,
+     "excluded": 2,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "ad2d5b1133c6cc0bd9fbe295dc96c95dfb99c4e64d677aee2e0f32d20e8001ce",
+     "inputSha256": "7c1c51bbe13c5303d1cb0c56c4ca12fea7cb5f6f0dfc0e74d9d12ceb6780d831",
+     "issuers": 518,
+     "knowledgeCutoff": "2018-03-01T14:00:00Z",
+     "scoreDate": "2018-02-28",
+     "scoresSha256": "1e5d86c9fd132058add9533d98022ca2bbf6f03bc02f3e0765aacf3fbbfeb465",
+     "securities": 524
+    },
+    {
+     "eligible": 522,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "1d00d27e6dec5e4c80a7020ef7d49de53d635c288e7279467e8a390a7cc40545",
+     "inputSha256": "7117c959f8a141e19e9367dd499551574e469914815e66e29885d510574e1932",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-04-02T13:00:00Z",
+     "scoreDate": "2018-03-29",
+     "scoresSha256": "5315b2ad9da8b46fb115111c77b832cb10cdffaa0b632bffff17976a8d9073d9",
+     "securities": 523
+    },
+    {
+     "eligible": 521,
+     "excluded": 2,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 2
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "a5d918b1b2a07f540ae0fc27e4c349c91cac6d7f60af6e4d78e0f65bd52205bd",
+     "inputSha256": "a8fe694bc825b7a76c19d92a57a6a29f366d5de0e2182061bcd890badbc2459a",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-05-01T13:00:00Z",
+     "scoreDate": "2018-04-30",
+     "scoresSha256": "5aba90f79183fda54efb3e1bf2e7e8b621c6ae36ffe6f0f86b16fc73b8c963eb",
+     "securities": 523
+    },
+    {
+     "eligible": 520,
+     "excluded": 3,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "0818d147808e2a9a675d45fc23947f6a093116df56a54c8997e57cb0b20a951a",
+     "inputSha256": "2240a469abb5ae47483a1a8bb651aa16b9e195fe29f1b8dbb275f1e916581b44",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-06-01T13:00:00Z",
+     "scoreDate": "2018-05-31",
+     "scoresSha256": "40bf5e6e9300a8cb92cc88a5b5932450ffd73b2180160682f45c3d4872d5c219",
+     "securities": 523
+    },
+    {
+     "eligible": 519,
+     "excluded": 4,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 3
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "8dd698a2ce2e13c4a167162f8bd1f0fdeba76ba9d4c579e6c08de0cf823d0933",
+     "inputSha256": "3c0f810d303fa90e6c6a2623c4819556d1df1b19ea5762dc0cfcee85882e954a",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-07-02T13:00:00Z",
+     "scoreDate": "2018-06-29",
+     "scoresSha256": "1c1bc2304007ac44363f913972c32b561be8f22eaee4df7f2cc237214f787468",
+     "securities": 523
+    },
+    {
+     "eligible": 519,
+     "excluded": 4,
+     "exclusionReasons": {
+      "ILLIQUID": 1,
+      "NO_VALID_NORMALIZED_METRICS": 3
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "cbeb540ba31c369111e553361b339c9252bfa598e692be4a4dabb586afeae8a1",
+     "inputSha256": "a48720cd7c3da87c395391d8aed25e6aec0afd189a349e27f0a55633db12e7c9",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-08-01T13:00:00Z",
+     "scoreDate": "2018-07-31",
+     "scoresSha256": "96a30be8767e7810bef49dc944077fa916d0096bbe197f9001a8897c2622a7c8",
+     "securities": 523
+    },
+    {
+     "eligible": 521,
+     "excluded": 2,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 2
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "b67a48888799324d6cb7eb70bdfb1b084097bfcba5650f42de8d509d7aa58055",
+     "inputSha256": "7884a5edc032330b663f63874c9f3eafe8ee7593790abd88f326573ef7907fd4",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-09-04T13:00:00Z",
+     "scoreDate": "2018-08-31",
+     "scoresSha256": "db5f1c4ea0b8acb307a40481f1ecf75f419ffce200a94046b9efc0be4dbdeaf0",
+     "securities": 523
+    },
+    {
+     "eligible": 522,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "0ee7328c46571e21d5e31bb3485904655fdd02c2eb8682fb5541a2dd50a7e58d",
+     "inputSha256": "32fa756f0888cb72f11aee324a924b0a5ae1bc066b2fcc606d15100419bc38ad",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-10-01T13:00:00Z",
+     "scoreDate": "2018-09-28",
+     "scoresSha256": "43a6acb5ba0c3b2bcbce7cea00cc97f47fe051b6f3b2e9283511d2caee5a7fc1",
+     "securities": 523
+    },
+    {
+     "eligible": 522,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "e12d6a715df81ce53bb3a8717fe38ca4f44afd366f5710fc5248f53531851b85",
+     "inputSha256": "f3bb6e0322cfe0efffc81f62e030f2abc1dfbc8f5d14b4df0b63cec282f90454",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-11-01T13:00:00Z",
+     "scoreDate": "2018-10-31",
+     "scoresSha256": "c56f03ab1646f137fbcb31a8b2ac97fcad7e797226933aee16de21a815979f1b",
+     "securities": 523
+    },
+    {
+     "eligible": 521,
+     "excluded": 3,
+     "exclusionReasons": {
+      "INACTIVE_OR_UNSUPPORTED_SECURITY": 2,
+      "INCOMPLETE_LIQUIDITY_WINDOW": 2,
+      "MISSING_SCORE_DATE_PRICE": 2,
+      "NOT_REPORTED": 2,
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "67db75a3f1dc0e9c563b66fa7d2208caa89afd7c8572a229de3bdc7ec4091d03",
+     "inputSha256": "6082bc6f7d094baa3a2f89b79f19328e7dc285e371f4b219f5e1774429d43cd9",
+     "issuers": 518,
+     "knowledgeCutoff": "2018-12-03T14:00:00Z",
+     "scoreDate": "2018-11-30",
+     "scoresSha256": "7f9ea965c9c0b9539e2419083c6d90a629894fd815c3e732e3c8445f1d5814a1",
+     "securities": 524
+    },
+    {
+     "eligible": 520,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "5b87881993929aad831aba08f7eab4d43d8dd3f9f0c6254a2ab07841b1ac9d83",
+     "inputSha256": "f9b6d1b41f54ca72a163266e178725cbf990ddbe17728d0471f5674c8e2d589c",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-01-02T14:00:00Z",
+     "scoreDate": "2018-12-31",
+     "scoresSha256": "9bf3cc5a2a2cb6fc63c24375b575060ebe4ca3cf82b10f55999cfddeb69fdd03",
+     "securities": 521
+    },
+    {
+     "eligible": 520,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "4415d6aa0484ccc5baf710686089f0f9e8f12c59f70b9f0755a7a1054163fd6e",
+     "inputSha256": "466c8f604697fb789723c226aa94c9d01df3da37385a47d909822bfe33edcf72",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-02-01T14:00:00Z",
+     "scoreDate": "2019-01-31",
+     "scoresSha256": "34e69eced31add5b6a8f23055f5ce9615369aa63d3a9478b7eee1a0afbac77ce",
+     "securities": 521
+    },
+    {
+     "eligible": 521,
+     "excluded": 0,
+     "exclusionReasons": {},
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "c23d829c0c060e685d9065692523bfaf09ff7612b405dcb71a15ef72bf38a139",
+     "inputSha256": "7b898e2f8b0f3369cb366af9a4e01a0042f2387302a0386078a9ad62948be4b3",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-03-01T14:00:00Z",
+     "scoreDate": "2019-02-28",
+     "scoresSha256": "d78ab792b31382db61bd2ba308a8f3f55e17067f37cb58b139e7b6c44e0171b4",
+     "securities": 521
+    },
+    {
+     "eligible": 519,
+     "excluded": 2,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 2
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "b6f50d12546f602a9cf58416f10e78dfe7cea0ecce1799ca4266ae0933e50e28",
+     "inputSha256": "06cbe16fece8f400d49dbe787d5af1711afe559bd58e4a79053145c33146ac51",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-04-01T13:00:00Z",
+     "scoreDate": "2019-03-29",
+     "scoresSha256": "004cb337ce930b14b2fa294a102a74828bb78a12f232a6a8f82bc8e4694853c1",
+     "securities": 521
+    },
+    {
+     "eligible": 518,
+     "excluded": 3,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "e044be801ba455266f2315abb46222671cc5b4588a0a5c128e224af26fefc894",
+     "inputSha256": "0c520dcf79bc0cd881e8bd0ba48fe1882d4e98eb8c5fda727d51b4050c22b79b",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-05-01T13:00:00Z",
+     "scoreDate": "2019-04-30",
+     "scoresSha256": "a4e1d09b10301dd05a669b9bbb31c131299a3ff80db0ad3c247c73daf0e449bb",
+     "securities": 521
+    },
+    {
+     "eligible": 518,
+     "excluded": 3,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "b7bfd3717a2ac3266382513c4db41566f4d5b6214ff6beece444bdf096a29113",
+     "inputSha256": "0c61a7b89c3004263dec670fe95fc9bc5b11dffd7ebf9d0c81666d4f41840437",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-06-03T13:00:00Z",
+     "scoreDate": "2019-05-31",
+     "scoresSha256": "91756ae70259d1b87f06829ca3b6ca728bd5d5ae93bfbb38fe22b699693c2a81",
+     "securities": 521
+    },
+    {
+     "eligible": 516,
+     "excluded": 5,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 4
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "ea1fe97fb09550cc08e6ffe723658785836569c7e6419e2a0c48ac269ad87932",
+     "inputSha256": "75a9ab29910b7d56f312398ca7432ddf35a33787afe89104c86fc90462b8019b",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-07-01T13:00:00Z",
+     "scoreDate": "2019-06-28",
+     "scoresSha256": "15b5ae17de10a49023f0f01367bd36e57f9ecb5e93a66be6593589f276f8509a",
+     "securities": 521
+    },
+    {
+     "eligible": 515,
+     "excluded": 5,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 5
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "b6d5b33e806ab73ffcefd8464d23918cfb15bdbcc253943d667c05afd27e334a",
+     "inputSha256": "84cb0b3c8d314adfe5378573f58869568d0f1cdd7ce71e3cdd423afaa29d384e",
+     "issuers": 514,
+     "knowledgeCutoff": "2019-08-01T13:00:00Z",
+     "scoreDate": "2019-07-31",
+     "scoresSha256": "4a560f36ec2dc9f282c4bcbc997d6a0a985f1224c315bb253c6687651f1d059c",
+     "securities": 520
+    },
+    {
+     "eligible": 515,
+     "excluded": 5,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 5
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "5d979802fcbb9db135e4bc1b0b04e0dcaa2432fa8ee06c9f175262bd3cfaa13c",
+     "inputSha256": "d06d7b6b764ff65994184efee5081e2922ae5b86c61f3d5f3659e769883a5a88",
+     "issuers": 514,
+     "knowledgeCutoff": "2019-09-03T13:00:00Z",
+     "scoreDate": "2019-08-30",
+     "scoresSha256": "e86fc84c8d9d5a0f78fc0a13d0b276279b316d5dce56aa1e7c9dcd34da8ce417",
+     "securities": 520
+    },
+    {
+     "eligible": 516,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 4
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "a82a29ceb4bdd404fb2e65c943225b3778f3de182a19b1a5a1d295b56e63f1e8",
+     "inputSha256": "c4fb9889e3f8af7100dc9c85210a45ae3cd14c42c037d10af29fd703fa77107f",
+     "issuers": 514,
+     "knowledgeCutoff": "2019-10-01T13:00:00Z",
+     "scoreDate": "2019-09-30",
+     "scoresSha256": "37401d8ced67036be2981e611e9f5f3a906d119d3f871510d4b89aabfea425a2",
+     "securities": 520
+    },
+    {
+     "eligible": 516,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 4
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "77014a77581d12f47f2cbd18dac443892957cdcb13f302c7c50bd0f1ebfa9dd5",
+     "inputSha256": "8829be59cf27957f491e4f81e5a972b0226db56e57ecf4fd80309f6956e85285",
+     "issuers": 514,
+     "knowledgeCutoff": "2019-11-01T13:00:00Z",
+     "scoreDate": "2019-10-31",
+     "scoresSha256": "8f4a486af541103ec48ba0e5d058a5c129e02fd217c8070d0bd8a99676b6676a",
+     "securities": 520
+    },
+    {
+     "eligible": 514,
+     "excluded": 6,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 5
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "d06d04df4482ec136a0ef3f65909ea2a0c4cc00a0b9b2ef1af1a6733d20e8df8",
+     "inputSha256": "41af4d8de8c04bfcb050518265d33ac9aefb3cff0908ece554cb622a4dbf5221",
+     "issuers": 514,
+     "knowledgeCutoff": "2019-12-02T14:00:00Z",
+     "scoreDate": "2019-11-29",
+     "scoresSha256": "22f05a28780cb2c7449dd85d97263c2b7792d9113c444dbe3db813b74019c039",
+     "securities": 520
+    },
+    {
+     "eligible": 517,
+     "excluded": 6,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 6
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "273dc4f1e39008b97385825946d10d352f89c5a406fc17b0cc7dd8d292af934e",
+     "inputSha256": "d7f77be1ac347d8c798b84c048f86913c67f93b66512877cdf16ba022826ef84",
+     "issuers": 517,
+     "knowledgeCutoff": "2020-01-02T14:00:00Z",
+     "scoreDate": "2019-12-31",
+     "scoresSha256": "5107319750c58c77128cfb999a83d835013f6e4c5bd2b32a2164f43416bcccd0",
+     "securities": 523
+    },
+    {
+     "eligible": 517,
+     "excluded": 6,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 6
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "d216678c9c6dc2beb8bc5289c94cbaea4e611fbc4a35f0760dc9c07d7773bfde",
+     "inputSha256": "7013113fe195204d81db22b7960dc1dd522e9308e1c354dcd1fb9f4538917374",
+     "issuers": 517,
+     "knowledgeCutoff": "2020-02-03T14:00:00Z",
+     "scoreDate": "2020-01-31",
+     "scoresSha256": "a5912215350f1029ecb12f4c9b85320d5b34fd448132c25283e1a77e6047bf0e",
+     "securities": 523
+    },
+    {
+     "eligible": 519,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 4
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "774cd9f0fbfa164132a2489297a27fede0e5ecac522d9f763aaa679ddf56da0c",
+     "inputSha256": "fa20f74261364e41ddead69e2a20fa4f0e33200ec1359e45e0849721370997a1",
+     "issuers": 517,
+     "knowledgeCutoff": "2020-03-02T14:00:00Z",
+     "scoreDate": "2020-02-28",
+     "scoresSha256": "d976e40611902bcf8a487106fe01e6e2329a7be4a20f2b0d72094b3588ab4282",
+     "securities": 523
+    },
+    {
+     "eligible": 516,
+     "excluded": 7,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 2,
+      "PRICE_BELOW_MINIMUM": 5
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "cd4d6597d1447eec427f6d5cdca880995b559ffc3c0fccc08b3371bbce858f8e",
+     "inputSha256": "3963aadfd3db189dc1562a744de238edb2765f9399606cb0cf56a6c375430400",
+     "issuers": 517,
+     "knowledgeCutoff": "2020-04-01T13:00:00Z",
+     "scoreDate": "2020-03-31",
+     "scoresSha256": "9af145821e952fadf6d90b812805015cab34a8a0e012e06690cd79814f6ff927",
+     "securities": 523
+    },
+    {
+     "eligible": 521,
+     "excluded": 4,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 2,
+      "NO_VALID_NORMALIZED_METRICS": 2
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "c3cc7394ab87c420d830c279cc8bc0d3c50df384ad49a555ad82661c0023a518",
+     "inputSha256": "246fcd7197ef9c259150f5dcb03333ec4bfe2d9e7011dc14bf1b029b1c8471f2",
+     "issuers": 519,
+     "knowledgeCutoff": "2020-05-01T13:00:00Z",
+     "scoreDate": "2020-04-30",
+     "scoresSha256": "7a7ddeae539bcf5558c024af94202b43f06e1426beebfba12ee0602c60a1aee0",
+     "securities": 525
+    },
+    {
+     "eligible": 520,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "c757071df32c567d8f08ce434bd3e3aa9c0bf90c5c0f2b1031ae86fee47159fc",
+     "inputSha256": "9803351e7465d1acf1c6b2bc2641502de1161fd19b97653991d9033fc5e77b93",
+     "issuers": 518,
+     "knowledgeCutoff": "2020-06-01T13:00:00Z",
+     "scoreDate": "2020-05-29",
+     "scoresSha256": "dad64efba24b93df6743287cd27e4283364ea4c0118fce21a7eca643973d0544",
+     "securities": 524
+    },
+    {
+     "eligible": 521,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "289bc284bb32c704ad690f8817929bc73cfba678a2c86447888aa16981430959",
+     "inputSha256": "f1f9b3ab86abda7fdf1ae77441af509f2ca90addc314e88054880eb209f6f402",
+     "issuers": 519,
+     "knowledgeCutoff": "2020-07-01T13:00:00Z",
+     "scoreDate": "2020-06-30",
+     "scoresSha256": "157d053535e9b636dd0f9b76f2460f17cc1fe7877c7f50c2f5219ad704efd189",
+     "securities": 525
+    },
+    {
+     "eligible": 520,
+     "excluded": 5,
+     "exclusionReasons": {
+      "ILLIQUID": 1,
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "e95d6bb2967a2078b328b49ebbc449f3e109ecf4a03b0360248d1039085da52e",
+     "inputSha256": "c722800ab8248a11a1c5f1f3c09d940a283fdc97571684a2123dbae2187f1507",
+     "issuers": 519,
+     "knowledgeCutoff": "2020-08-03T13:00:00Z",
+     "scoreDate": "2020-07-31",
+     "scoresSha256": "20007e13084283a2a9bc717a9ea2bc81fc14697bd45e61813d1fca1c8442d789",
+     "securities": 525
+    },
+    {
+     "eligible": 522,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "80f64dc0099d21f87ff4894ff4aef2fc858ca2ff6fc5ef7ea6e6b644f419dc67",
+     "inputSha256": "521aa48882778a9773e4b32e64f445fd35f3bc9c872295b505412003cd3ed87f",
+     "issuers": 520,
+     "knowledgeCutoff": "2020-09-01T13:00:00Z",
+     "scoreDate": "2020-08-31",
+     "scoresSha256": "4e476cf0797791de71d550d5e378184fd99dea7fdec814d267665d4fa57d5326",
+     "securities": 526
+    },
+    {
+     "eligible": 522,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "294f202a179c789f6324e750e64e3cdeca3d460b731439a0f6fef5d3b2b33f6e",
+     "inputSha256": "3c0f6acb6a4a42f212c92a3fe130fb588ce48c2ca00079f4e2231e210b538535",
+     "issuers": 520,
+     "knowledgeCutoff": "2020-10-01T13:00:00Z",
+     "scoreDate": "2020-09-30",
+     "scoresSha256": "2354ae6ffa6c83ec177c3da84f1f9c0a34195539eb3b687d6f8ab1086143200f",
+     "securities": 526
+    },
+    {
+     "eligible": 522,
+     "excluded": 5,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "557595957684244cba0414bb711904b2595df38998406230039bfa21850367c4",
+     "inputSha256": "3c4ee5522d55039f415caf52a9500e34d1d49d867dd16376754f9cd239579344",
+     "issuers": 521,
+     "knowledgeCutoff": "2020-11-02T14:00:00Z",
+     "scoreDate": "2020-10-30",
+     "scoresSha256": "013e56472c8154acfd50f02775b05834dc2885d4b1ecb839f3148da0b106fabd",
+     "securities": 527
+    },
+    {
+     "eligible": 524,
+     "excluded": 3,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 2
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "5f39d7ac7aa8c45f9e1fa39c6c444ba00c668806f4fa3331c6d61663d1549809",
+     "inputSha256": "0d759a8e355d0bae3147c0264d7f53c960e12e82e005b3528d5ec4750cbf2dd4",
+     "issuers": 521,
+     "knowledgeCutoff": "2020-12-01T14:00:00Z",
+     "scoreDate": "2020-11-30",
+     "scoresSha256": "fdf5c508694a98b84d4511bc57f030d0637b48010b911c80f12af2e3e604d0df",
+     "securities": 527
+    },
+    {
+     "eligible": 526,
+     "excluded": 2,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 2
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "59154f5de01cb97436a9cc9587a25731a911d7fab4b7ea748e723e1e3fa9461a",
+     "inputSha256": "7e37a8baf94abe4dd104a4b4e62b40a7e935a6e2243a4670ce5032df15ed3c76",
+     "issuers": 523,
+     "knowledgeCutoff": "2021-01-04T14:00:00Z",
+     "scoreDate": "2020-12-31",
+     "scoresSha256": "35e432c46bae10eed3064653888f65e9ecafec4f9a2c29ebb2dbf4425ab226c4",
+     "securities": 528
+    },
+    {
+     "eligible": 526,
+     "excluded": 2,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 2
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "e5488ee54a2ac34221ec3098b382b4a9c5164af8e80a4d369832841434f3c934",
+     "inputSha256": "33874794622f14e73277faabc43093e897f5adde79795a5634ccbf65f200b909",
+     "issuers": 523,
+     "knowledgeCutoff": "2021-02-01T14:00:00Z",
+     "scoreDate": "2021-01-29",
+     "scoresSha256": "0c3743d37df18c8f1b641b64ff0833899bf2c6bee9487cc9e22e964f9bdd5266",
+     "securities": 528
+    },
+    {
+     "eligible": 527,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "b0a16f41af5d53465c462163b39bc346f4ed91506ec7dbdf65b6981f80f43fff",
+     "inputSha256": "ca2d284c755f94ebcc4c02a1ff3e05f4bf2968c2a7b9e230693064a55e2998ac",
+     "issuers": 523,
+     "knowledgeCutoff": "2021-03-01T14:00:00Z",
+     "scoreDate": "2021-02-26",
+     "scoresSha256": "fb2be2059be82a88169fbf5ce430d41abc5b150349c8e88eb865c8fb2c2d4774",
+     "securities": 528
+    },
+    {
+     "eligible": 526,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "abe0596b35b704ef1eb09fb98c2be8fc033767520b39d8a2805e6f3d0393bc71",
+     "inputSha256": "ae7e1b39c21baa798788b45c64610bce08d1ad06933918cb86f48c625f8dbab5",
+     "issuers": 522,
+     "knowledgeCutoff": "2021-04-01T13:00:00Z",
+     "scoreDate": "2021-03-31",
+     "scoresSha256": "f6196a80063e467d79fcb31c8df5ebada71572eac3e1993b48e03eef986dc6b0",
+     "securities": 527
+    },
+    {
+     "eligible": 527,
+     "excluded": 0,
+     "exclusionReasons": {},
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "2c01068da6b186cb51afec88dc26f9b3a64cc10adce28715a6bfe15ac4c60ddf",
+     "inputSha256": "70e383fdbe01437bc2a3c972b84351ba24a070ab93b08782841b3d2208fee83e",
+     "issuers": 522,
+     "knowledgeCutoff": "2021-05-03T13:00:00Z",
+     "scoreDate": "2021-04-30",
+     "scoresSha256": "21bcee0ab823e4a1f9ccd304eb3e0826916489d585f7b77d64ac3d7ca3499242",
+     "securities": 527
+    },
+    {
+     "eligible": 527,
+     "excluded": 0,
+     "exclusionReasons": {},
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "65b5e8f3ae0733066b2bc1e2b79943f7f4c7354169eef1c40b53059789462542",
+     "inputSha256": "45a01c0c578399d4c02bf4b16ed8ea75baeba9f3cf8ffd955b57c8a8fdc84027",
+     "issuers": 522,
+     "knowledgeCutoff": "2021-06-01T13:00:00Z",
+     "scoreDate": "2021-05-28",
+     "scoresSha256": "efcfc5bd7a50f2c52fe9e55eb9cac548a0f326d4cf42c40836d1e2b573e134a1",
+     "securities": 527
+    },
+    {
+     "eligible": 526,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "46dcfb9f74af2de6e6dbfc1b5da2c84ad3223017714dbb9de505b24a10e1521a",
+     "inputSha256": "f325307d8a08f747625317edb87fad8052ae64bf7f0ecb0211fa3e82f8a1a8e6",
+     "issuers": 522,
+     "knowledgeCutoff": "2021-07-01T13:00:00Z",
+     "scoreDate": "2021-06-30",
+     "scoresSha256": "ed3197e10ac8ca1fd7131a866d5d2fb58a0439613da5c31a19bc2aa7f511fcc2",
+     "securities": 527
+    },
+    {
+     "eligible": 525,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "8ab59ff6ff6562bdf44338de0d54de84fbce9efabbf5ba6d9a5436cc0ca4ee0f",
+     "inputSha256": "2efdef24f6d0c664a0ad2cb47f1a8c0150c6c1d31ab766b7d239637450389835",
+     "issuers": 521,
+     "knowledgeCutoff": "2021-08-02T13:00:00Z",
+     "scoreDate": "2021-07-30",
+     "scoresSha256": "0d84c2ec9e02c589103a8e6cbd932d5201b1adb0d989b5c1e39490b939ae5120",
+     "securities": 526
+    },
+    {
+     "eligible": 526,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "f4b6e8d8743f5dbecbf11e444c4d7cdaf7a1b91a213e876bb38dd6118bbc3085",
+     "inputSha256": "d64d8e77943bd6465874fd3506f6e71b36db603fcaad22fc26bfc41dc1924450",
+     "issuers": 522,
+     "knowledgeCutoff": "2021-09-01T13:00:00Z",
+     "scoreDate": "2021-08-31",
+     "scoresSha256": "73c08a2ee39c2cc4e575f39d62f4e8c51fad59e4ac4bfedd8afb907ffb6edd8b",
+     "securities": 527
+    },
+    {
+     "eligible": 525,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "025cd8834bd6c347aa109dce026049839d6058cc0c338db4d1f964b496c74365",
+     "inputSha256": "c872746c40d3f9bec8975d62c975f34637493dec16f10ad7a84ee36edb8b811e",
+     "issuers": 521,
+     "knowledgeCutoff": "2021-10-01T13:00:00Z",
+     "scoreDate": "2021-09-30",
+     "scoresSha256": "033c9c955b849c8450de4e3068a01d23cf9bda80a1e6e0643014778f68e1451b",
+     "securities": 526
+    },
+    {
+     "eligible": 525,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "91014cc1a8b3779e16db2456acabb096d3a68a1dee3f187b138a7c0218e51a5b",
+     "inputSha256": "857fd5e924ebc0983eb9d5c479b87ce80999fa598014cfb14bbbc76a8cd7cb68",
+     "issuers": 521,
+     "knowledgeCutoff": "2021-11-01T13:00:00Z",
+     "scoreDate": "2021-10-29",
+     "scoresSha256": "fa92232c48e0f06a8bc4d0e12e01040df9e7c100ee00c3ec58b83e19ff7c4593",
+     "securities": 526
+    },
+    {
+     "eligible": 525,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "fe58c50d05b7da1c09ea0d7ea9c0ccffa980ca9f4f577b624c04641b7f0cd872",
+     "inputSha256": "1298f2da0fddaa735b57fa2db7681e690d3e502ff0e1504da33220afff57852f",
+     "issuers": 521,
+     "knowledgeCutoff": "2021-12-01T14:00:00Z",
+     "scoreDate": "2021-11-30",
+     "scoresSha256": "d13bdc6b39aca0b7c14a77d74e7433b09cc670a9efc7f6dc66d7f932e0ac78e1",
+     "securities": 526
+    },
+    {
+     "eligible": 528,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 101,
+     "inSp500": 505,
+     "inputFileSha256": "0e0b2d0e0c87a63e432df56e81b667bea6d60d205002a648b4944d14ffff65c0",
+     "inputSha256": "913e39185e34624126629d9e6881d032d04634f76c1c3094e285960aa96e84b9",
+     "issuers": 524,
+     "knowledgeCutoff": "2022-01-03T14:00:00Z",
+     "scoreDate": "2021-12-31",
+     "scoresSha256": "f6dc9882160809224cab1d8b5e5f98e2910d1f97f63781ae42ae02fca1653aa1",
+     "securities": 529
+    }
+   ],
+   "preparation": "canonical-preparation-v6",
+   "primaryClassesSha256": "9f1eb201188818a362ea206d14fc860833664c2912df82b2f39b31c0759bc261",
+   "problems": [],
+   "querySha256": "af5ab339aace776fc3f136a05009186f17558e11143b21da7efd8e190b14a776",
+   "secMapping": "sec-us-gaap-v3",
+   "sourceSha256": "d4b8bf5a1c9f1cbf680548e308e6eabb1d40f4889141ebb06f8ff918db23133b"
+  },
+  "sec-us-gaap-v4": {
+   "collections": {
+    "headerCollection": "af151bcb-9670-46c0-bf41-533b523d1ef2",
+    "nasdaq100Reconstruction": "f83c0925-595b-4705-b45a-c31d2c515812",
+    "priceCollection": "e3a8f3fd-fa13-47fc-9370-b7ee35f285f0",
+    "profileMapping": "c0c946ca-2b8f-448b-a2f5-1d58bbef6cd3",
+    "secCollection": "e622a211-aa77-4501-8cd5-c932ec7ecb9b",
+    "sectorCollection": "7a2163fb-23ac-4e36-b933-556e2c77f44e",
+    "sp500Reconstruction": "0cf7c383-227c-48af-b5d4-2a0c84d3e271"
+   },
+   "directory": "pilot-v4-20261214",
+   "factYears": 5,
+   "generalCoverageByYear": {
+    "2017": {
+     "generalScored": 4959,
+     "momentumOnly": 160,
+     "months": 12,
+     "threeFamilies": 3391,
+     "twoFamilies": 1408
+    },
+    "2018": {
+     "generalScored": 4937,
+     "momentumOnly": 142,
+     "months": 12,
+     "threeFamilies": 3378,
+     "twoFamilies": 1417
+    },
+    "2019": {
+     "generalScored": 4900,
+     "momentumOnly": 117,
+     "months": 12,
+     "threeFamilies": 3371,
+     "twoFamilies": 1412
+    },
+    "2020": {
+     "generalScored": 4998,
+     "momentumOnly": 154,
+     "months": 12,
+     "threeFamilies": 3497,
+     "twoFamilies": 1347
+    },
+    "2021": {
+     "generalScored": 5060,
+     "momentumOnly": 170,
+     "months": 12,
+     "threeFamilies": 3621,
+     "twoFamilies": 1269
+    }
+   },
+   "model": "1.7.0",
+   "months": [
+    {
+     "eligible": 523,
+     "excluded": 2,
+     "exclusionReasons": {
+      "PRICE_BELOW_MINIMUM": 2
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "c1f41cb472e11d6640c9369d2bd4311f7e34854b4b8434ade326d73477bb2c55",
+     "inputSha256": "416a6b9ddb019aae5e44d792cd2bb896b45c1ab3e770831ddd0451c5f21c17ba",
+     "issuers": 519,
+     "knowledgeCutoff": "2017-02-01T14:00:00Z",
+     "scoreDate": "2017-01-31",
+     "scoresSha256": "6353f31188b2cc3d033a5f094e9d1c238de225349ce888e47643622dfb006ee1",
+     "securities": 525
+    },
+    {
+     "eligible": 522,
+     "excluded": 1,
+     "exclusionReasons": {
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "ad503b50d692baad33bdbc1de0665e5525278053f1dc055eb5cc77b7e8571b01",
+     "inputSha256": "2eb6fb70ab6a3bceeb1d5ff1a2215aed02fd3492795bc369016de75682c638a5",
+     "issuers": 517,
+     "knowledgeCutoff": "2017-03-01T14:00:00Z",
+     "scoreDate": "2017-02-28",
+     "scoresSha256": "371946350f7b0dc394158183b949331d6616d6ce40ec91f39861ab50f25b0253",
+     "securities": 523
+    },
+    {
+     "eligible": 521,
+     "excluded": 0,
+     "exclusionReasons": {},
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "1415f96128a98b0ddb7f7b911aa12206786643ab1b1e411e0c8ccd049f71bda6",
+     "inputSha256": "67600084cf88ed77f1b7766bc5179578ab00d356d23b56bdb021214e16496dd0",
+     "issuers": 515,
+     "knowledgeCutoff": "2017-04-03T13:00:00Z",
+     "scoreDate": "2017-03-31",
+     "scoresSha256": "d20d71fc9d3cc739c45a76724a9b1b0f3fa1a34865de890824303f16d004f5a0",
+     "securities": 521
+    },
+    {
+     "eligible": 519,
+     "excluded": 2,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "3e90ca388fd9a808b2ece38c754bc719e28c06781556c62169619e0d2758136b",
+     "inputSha256": "63628a90112274661b05b6c1b72623d7833cbf5eb1ffeee95b4e615a1013755c",
+     "issuers": 515,
+     "knowledgeCutoff": "2017-05-01T13:00:00Z",
+     "scoreDate": "2017-04-28",
+     "scoresSha256": "1b9ae90e936465c7bed45cce836b2a27c23dc2409390d3ace267b99d58d7a8a2",
+     "securities": 521
+    },
+    {
+     "eligible": 519,
+     "excluded": 2,
+     "exclusionReasons": {
+      "ILLIQUID": 1,
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "2c5b17e8fdeaf4814dce10a9ff1238aa99cc4182e5229a4f6a0c54462d7c0a04",
+     "inputSha256": "e896bb2b8df4346ec2abcbdb87b7ed03129403977cbe7cd7dd6c73d5c37de646",
+     "issuers": 515,
+     "knowledgeCutoff": "2017-06-01T13:00:00Z",
+     "scoreDate": "2017-05-31",
+     "scoresSha256": "1b36911c9a35288d3f67a67811e692149da8f315647bb0166ec149d9fea25e9f",
+     "securities": 521
+    },
+    {
+     "eligible": 520,
+     "excluded": 2,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "8847853c2843b898338328650b6dd5267a80d8f5017c53c97bf53470a11a5236",
+     "inputSha256": "390c00e95f8ecb22b104135745f8446510bd634179686f940983351b1c7bb8c2",
+     "issuers": 516,
+     "knowledgeCutoff": "2017-07-03T13:00:00Z",
+     "scoreDate": "2017-06-30",
+     "scoresSha256": "29ca97c91f8c9657ab1d0eece9515517b472ed598eb5b0d2d1d16e53ca55597d",
+     "securities": 522
+    },
+    {
+     "eligible": 518,
+     "excluded": 4,
+     "exclusionReasons": {
+      "ILLIQUID": 1,
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 1,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "219c111e44efa73f85ffe04b7d1e2af6ae73af3b25cb75fb581b71b69ba59ee7",
+     "inputSha256": "d0d0a0574912ef278d978475010fc70c2b0408979e96250ec617abcd012117cd",
+     "issuers": 516,
+     "knowledgeCutoff": "2017-08-01T13:00:00Z",
+     "scoreDate": "2017-07-31",
+     "scoresSha256": "7d7b58af53f3ac55ed5c75bf4b8182ef294ca078fb3d5a3c5ce6b936400b3aca",
+     "securities": 522
+    },
+    {
+     "eligible": 519,
+     "excluded": 3,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 1,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "07ccfa5d2659933c6be07ed9f4310e84a4bb73c60e1b5048af12c4218bca0378",
+     "inputSha256": "92bb83e4b985db3f6cc830163112a70da1aa10212ab1f1677fbf9efcad0e310e",
+     "issuers": 516,
+     "knowledgeCutoff": "2017-09-01T13:00:00Z",
+     "scoreDate": "2017-08-31",
+     "scoresSha256": "a085beacbcceeda8ef9396ceae7eb8bfcf5332b232118655f17ecd99608f5eca",
+     "securities": 522
+    },
+    {
+     "eligible": 518,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "b2d3c48b89f628e84abad59f09ecb9b13a97ef36cd6ad242c74f04bc0288391e",
+     "inputSha256": "d3cc45721c6cd2e6ccbdb5b1ac2268d849baf3434d08f9e11b38c25147b51336",
+     "issuers": 516,
+     "knowledgeCutoff": "2017-10-02T13:00:00Z",
+     "scoreDate": "2017-09-29",
+     "scoresSha256": "4a7a164866f057dbfef94cd6bca3f7b4d4c378ee4dd06467628a317ed7d463d5",
+     "securities": 522
+    },
+    {
+     "eligible": 516,
+     "excluded": 5,
+     "exclusionReasons": {
+      "ILLIQUID": 1,
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "04cc3d04c2a37477acf39b69dfc8fa08000b7a3b4d2fa72ce5f85c0ba490978b",
+     "inputSha256": "57f7aa8d789a0086d580d99dc9ed486c30ae8fada8684b82e96fd38861d798e7",
+     "issuers": 515,
+     "knowledgeCutoff": "2017-11-01T13:00:00Z",
+     "scoreDate": "2017-10-31",
+     "scoresSha256": "e8d0b6242224e132aec3adf9d5e96ae40210806f4d45a14ad9f7d2576c308a1b",
+     "securities": 521
+    },
+    {
+     "eligible": 517,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 104,
+     "inSp500": 505,
+     "inputFileSha256": "bd0275a3a77a509b7b468d5c779c92926f233955099f066b72c55bb238e2da98",
+     "inputSha256": "466ef0e4776f40e4d6ea02225ee2189e50a094efcc0d24d8818f9caa7e61a822",
+     "issuers": 515,
+     "knowledgeCutoff": "2017-12-01T14:00:00Z",
+     "scoreDate": "2017-11-30",
+     "scoresSha256": "dac70608901525cd0790bc380d3276fde2c1e297c251bcb22d5d61e41dc72a78",
+     "securities": 521
+    },
+    {
+     "eligible": 519,
+     "excluded": 5,
+     "exclusionReasons": {
+      "INACTIVE_OR_UNSUPPORTED_SECURITY": 1,
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "MISSING_SCORE_DATE_PRICE": 1,
+      "NOT_REPORTED": 1,
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "72ef19545321b2351b651972e0bed00144beadb5746d153547670c13fa1404bb",
+     "inputSha256": "8abfede86c2a44e0db8c32dc63916e521a288788df0ad2c58bb05d43124d39e4",
+     "issuers": 518,
+     "knowledgeCutoff": "2018-01-02T14:00:00Z",
+     "scoreDate": "2017-12-29",
+     "scoresSha256": "125edaae5fffb13765b4f7e0fc693ac35241bea93f8015941ed600c9275e75bb",
+     "securities": 524
+    },
+    {
+     "eligible": 520,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "606936059107652aa639fea6620d351508b6663568aedcc50a929f76f01da323",
+     "inputSha256": "26d3cc8f31dd6920522ae64b59e1f905fffca3a548f4e1dc32b0c943c8a0f40b",
+     "issuers": 518,
+     "knowledgeCutoff": "2018-02-01T14:00:00Z",
+     "scoreDate": "2018-01-31",
+     "scoresSha256": "d198d0de62c1466c539d8727c5520a0005e04ab1ec9dd43324b1131ca5947857",
+     "securities": 524
+    },
+    {
+     "eligible": 522,
+     "excluded": 2,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "d8be57d5d65e8a5165c480780042d39e12e7dc4e0a4f40207c058429e9b58566",
+     "inputSha256": "9c25c9b1d8809c6705f52fab7746f5b879f53feb691f096322c9274764b0eda8",
+     "issuers": 518,
+     "knowledgeCutoff": "2018-03-01T14:00:00Z",
+     "scoreDate": "2018-02-28",
+     "scoresSha256": "374e91d405e7328d6cee70fd589a75f360c4e6fb55d685bb7475294352536260",
+     "securities": 524
+    },
+    {
+     "eligible": 522,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "c1b5230cd285fcce1aec94a16b80f36380ff04f3d0a9425a7f11cf84b408b043",
+     "inputSha256": "d15f73ad49515dde82653625e902caf2ce163d6ea2e64acd97e8a5ddc7892a6e",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-04-02T13:00:00Z",
+     "scoreDate": "2018-03-29",
+     "scoresSha256": "140a6d588929add158bac64e32f9a2bd1e08e4fbf0b368cb24e86f8905e747d3",
+     "securities": 523
+    },
+    {
+     "eligible": 521,
+     "excluded": 2,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 2
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "722d1203f643eec30e7eedaee7274fd6e97d79cdb86e48a5546adffdad12230a",
+     "inputSha256": "0f8ce544acf6e604c78bcd7b6564223b237c696446912aa155b9d2b0997562c5",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-05-01T13:00:00Z",
+     "scoreDate": "2018-04-30",
+     "scoresSha256": "a62b56d04d29f540389bb29c84f4db9232a461d4f875021f9ac7cec83e3c6df2",
+     "securities": 523
+    },
+    {
+     "eligible": 520,
+     "excluded": 3,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "496542732543b0620c8442e2ecdcd35e099b6ae3622c385b5c2a03d508ca6cbc",
+     "inputSha256": "38eb02cda5758ad3b6909678ff123586b2c371e0c7cb9168af04543d5fead1ba",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-06-01T13:00:00Z",
+     "scoreDate": "2018-05-31",
+     "scoresSha256": "8ef4bae90b746bf72b9bbad3b6b0b1781d22742b569fc5d86ad950d7a3bae8f3",
+     "securities": 523
+    },
+    {
+     "eligible": 519,
+     "excluded": 4,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 3
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "ff2a37357cc50663ea3619c83fb6aff5d2a4091e47a2ee4d5868b7f806269536",
+     "inputSha256": "8c2cb6e32cf3ffd4410f7f361b6f251f702ab5765ece0b138a75032a7f493a01",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-07-02T13:00:00Z",
+     "scoreDate": "2018-06-29",
+     "scoresSha256": "9b56fb2c09b74dff35012e5493b9a3ca8d71f20d3df5f85694b915e99ad96586",
+     "securities": 523
+    },
+    {
+     "eligible": 519,
+     "excluded": 4,
+     "exclusionReasons": {
+      "ILLIQUID": 1,
+      "NO_VALID_NORMALIZED_METRICS": 3
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "46123713f5bce08bbeebb414e9676a1b3efae5aee732d5d37fff5cb8db8e2faf",
+     "inputSha256": "c66786066a3c3aacea752598216c53ff2e88baaddc202324434dee6f43a51ce8",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-08-01T13:00:00Z",
+     "scoreDate": "2018-07-31",
+     "scoresSha256": "b39d54430bcde075f0395c3d950495b62b55f5dfa6245872624d7f64b2be501e",
+     "securities": 523
+    },
+    {
+     "eligible": 521,
+     "excluded": 2,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 2
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "2c7b5f2b7c9b5a4b5562849e41c827a205754f7b22f90b6e6e52a3601e15ec55",
+     "inputSha256": "834dedb183657a5c34a66bad67dd722931f64181f90d619b47244d9b5d30eb46",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-09-04T13:00:00Z",
+     "scoreDate": "2018-08-31",
+     "scoresSha256": "bb6c2579962e7872188e192ecb5736e6afb458d7551609c546f62584da308e69",
+     "securities": 523
+    },
+    {
+     "eligible": 522,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "ec582e5c75bf4702be59094ad9e206a8530ae45fbb9eb716a3139d8a46ce386b",
+     "inputSha256": "c8b23af3d9127e70c8939722e6534701f648b305177b462f4e48fb197b945de5",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-10-01T13:00:00Z",
+     "scoreDate": "2018-09-28",
+     "scoresSha256": "f22229a87abdba63b0b28302b8994678da7abcfca0627fdad64a69574b298947",
+     "securities": 523
+    },
+    {
+     "eligible": 522,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "f5f9c5dacccc202feda4d1e72ad1fdd808d62f94eb26afa078f5f0d7bd3bc395",
+     "inputSha256": "7fef2e6283e4da68b004b6602eb360da984b079c5e03447aa88c292f10d06cf6",
+     "issuers": 517,
+     "knowledgeCutoff": "2018-11-01T13:00:00Z",
+     "scoreDate": "2018-10-31",
+     "scoresSha256": "e33b19f5cb52f82b227642b96e4e64f681d9cfa9b62e572f9decba47c92c3029",
+     "securities": 523
+    },
+    {
+     "eligible": 521,
+     "excluded": 3,
+     "exclusionReasons": {
+      "INACTIVE_OR_UNSUPPORTED_SECURITY": 2,
+      "INCOMPLETE_LIQUIDITY_WINDOW": 2,
+      "MISSING_SCORE_DATE_PRICE": 2,
+      "NOT_REPORTED": 2,
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "d44e34821f2d0b3256959bcb157b99d391461aba772f72eeac04f7385c84e061",
+     "inputSha256": "a469f89a69373a1ee3c5750261f72980307f1225a4206f432a865c57f66dd7f3",
+     "issuers": 518,
+     "knowledgeCutoff": "2018-12-03T14:00:00Z",
+     "scoreDate": "2018-11-30",
+     "scoresSha256": "39273678c0a88f67b5bfd736f32180155e1b73599a48f0d7392f3911b3b69a00",
+     "securities": 524
+    },
+    {
+     "eligible": 520,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "8251cd865fc39b437f4ccd7ea9ff3fd8dd4ed0c4766c17484bdfd9c838f7c9ab",
+     "inputSha256": "b6bf06c5bf7f3d184a73d5c8de8fe1e38b314f2702666abe0c2b05acc5111293",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-01-02T14:00:00Z",
+     "scoreDate": "2018-12-31",
+     "scoresSha256": "40897af6085ea48a2c0c48a2b3441534547c675aa7c82fb06c8c23aa44759472",
+     "securities": 521
+    },
+    {
+     "eligible": 520,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "86982cab9c1db579a7dd3252c498f7bb02596ca45c1533c0f3615b7e18f6b82a",
+     "inputSha256": "3ffbec5d9a86c7ef384cb7464ffc42b97d3b6395c0754bbffefb340c4a19d536",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-02-01T14:00:00Z",
+     "scoreDate": "2019-01-31",
+     "scoresSha256": "8407f1bfc4965af7474e5aea7e13238f7f33f859ebf34b8b706008b27b418213",
+     "securities": 521
+    },
+    {
+     "eligible": 521,
+     "excluded": 0,
+     "exclusionReasons": {},
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "38af2d20e1ed13839f729a2505b60e563e096a2443d125205093219af6dd9276",
+     "inputSha256": "ad0c5a3e7b82477d0f2ba6702d1ef5656070df7daf5552bea82db07b04d3f1a3",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-03-01T14:00:00Z",
+     "scoreDate": "2019-02-28",
+     "scoresSha256": "be66901aa71f42e0a1bf135c1b654f6a939dd82a8b70fe94fc3f4f66bc70b50e",
+     "securities": 521
+    },
+    {
+     "eligible": 519,
+     "excluded": 2,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 2
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "61826497964ae3052acc83bdbcf7c2465058ae82970fdca32099e6e85c7ecc92",
+     "inputSha256": "b4aa5dc957b6c46df5fd9de699830a47a03e3b96f39f38cd7be053669af35b3d",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-04-01T13:00:00Z",
+     "scoreDate": "2019-03-29",
+     "scoresSha256": "81b915276c8f5ae4c3e97190bb757ba1ac66faeffb1a0d6452d6b9d4d2a1b632",
+     "securities": 521
+    },
+    {
+     "eligible": 518,
+     "excluded": 3,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "0aae3fbe214ccee62f9555d3d6f7450984fea6677a401844280a73bd2b32ef55",
+     "inputSha256": "b4d1d184e95e1e07f079acd25f243a0849405e304824cc1f2e42b8af98d7c1b9",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-05-01T13:00:00Z",
+     "scoreDate": "2019-04-30",
+     "scoresSha256": "44d28540f86422b076615130915d45c1d6616237ac94cf53a3075ed04341b486",
+     "securities": 521
+    },
+    {
+     "eligible": 518,
+     "excluded": 3,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "04c620a39e0b62e2b821f2acd74e5e350ba482751f9acfe29106a01a2d7089ad",
+     "inputSha256": "0fd7d57aa0b8ca10726ae209246fc8196672a164d1d4bd00c715700c3fbebaf8",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-06-03T13:00:00Z",
+     "scoreDate": "2019-05-31",
+     "scoresSha256": "443771ce901eb7f1dbfda1b08620eeabcc5d61e0d99e10f039842e16da22e16b",
+     "securities": 521
+    },
+    {
+     "eligible": 516,
+     "excluded": 5,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 4
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "4a41aa728d583471d5dd490c3f9b412c7cf1abb1c7cbe3898d5d8751e232b4e0",
+     "inputSha256": "e38d8b2e1ff0caa22ed4d52c11a04ca168d211451fe8e8441631c40e6a98663d",
+     "issuers": 515,
+     "knowledgeCutoff": "2019-07-01T13:00:00Z",
+     "scoreDate": "2019-06-28",
+     "scoresSha256": "6f0d0c5b298a2f3137eda58dafa335652281217261f87fd9f19c541dbd4f78d1",
+     "securities": 521
+    },
+    {
+     "eligible": 515,
+     "excluded": 5,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 5
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "e30251101bbffc623af3c02ee7e4920c332a8f128434608005725c69bfbca128",
+     "inputSha256": "abc3f5f6d3b69a3a21abdb710e4517ad48d86ae945ab82751c17c2c797a52bc9",
+     "issuers": 514,
+     "knowledgeCutoff": "2019-08-01T13:00:00Z",
+     "scoreDate": "2019-07-31",
+     "scoresSha256": "e2cbb4fae20156204fb0cdf03bd9075c008c40b9e4895814517a9c38fc0d47c5",
+     "securities": 520
+    },
+    {
+     "eligible": 515,
+     "excluded": 5,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 5
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "df4eee6945422a5ec9ce04bceb79849a7050065d6f96aa15fc3895eea05a9930",
+     "inputSha256": "f38145bfda9ff3f332deec085c488a6647e47ad70e61cb3c1d5155679fb56616",
+     "issuers": 514,
+     "knowledgeCutoff": "2019-09-03T13:00:00Z",
+     "scoreDate": "2019-08-30",
+     "scoresSha256": "2ec80b626a82e9d7fcd53c08d5cae8a97f554cad436ba996cd731ae180afbeb6",
+     "securities": 520
+    },
+    {
+     "eligible": 516,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 4
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "25259f8fec96ccd9712ffc1647420a58eae3d6a311ceebef07139730edcd77a8",
+     "inputSha256": "dbb0ce6c51afe3bce9e16a5afde06dee0d8468e5e11702f8d88dc40d288f7cb2",
+     "issuers": 514,
+     "knowledgeCutoff": "2019-10-01T13:00:00Z",
+     "scoreDate": "2019-09-30",
+     "scoresSha256": "006267379ac6979fca30db57f5521af1b8ba22b426edf54d1404293999edb950",
+     "securities": 520
+    },
+    {
+     "eligible": 516,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 4
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "2b1b910a4cd4b76df38f6b5e51f9bfdef43ffffe53c2302a9bae262b326c310b",
+     "inputSha256": "7a1230f3e80cb093ebebd8c57a989f8256027d4104fb93072602fe1656489de9",
+     "issuers": 514,
+     "knowledgeCutoff": "2019-11-01T13:00:00Z",
+     "scoreDate": "2019-10-31",
+     "scoresSha256": "4f9db024ec9e7b8bc89b38f8f0e35732c3054d05d73f7666948f1d0dc0096736",
+     "securities": 520
+    },
+    {
+     "eligible": 514,
+     "excluded": 6,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 5
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "f02288193f7b7722d1c33f134b32990f6e9d325436906b68bd2ce28e4408282c",
+     "inputSha256": "b60d8e0270e313762cc0b59b66b0f3d3153a87c353ee8df9bfd5f0aa13062dfb",
+     "issuers": 514,
+     "knowledgeCutoff": "2019-12-02T14:00:00Z",
+     "scoreDate": "2019-11-29",
+     "scoresSha256": "02aa9779d566be0d638c0719f6f10893b27acfc74182692b80f4bd5f65bc4a15",
+     "securities": 520
+    },
+    {
+     "eligible": 517,
+     "excluded": 6,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 6
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "8785c754f0827b28744cb9ef9f0f599d53a4bbabd7d5a664636fee88b489ba58",
+     "inputSha256": "511b883966e8fe28b72f3f0c8528d01b7d44fb7c950da5ffa561ad346047164d",
+     "issuers": 517,
+     "knowledgeCutoff": "2020-01-02T14:00:00Z",
+     "scoreDate": "2019-12-31",
+     "scoresSha256": "5dc8b909ad0c285ca065204df230045e8dc7d2c4d264af51a0559da4e89c8b9e",
+     "securities": 523
+    },
+    {
+     "eligible": 517,
+     "excluded": 6,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 6
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "f7e6281122650a5d69e116d65ac79d3e3682f334f8cdc4e8829bb5a6086275f5",
+     "inputSha256": "51d571a0cc338bfaad8543d77e4d3e9d8d8e4103ce3c5b339373db092c1d1cf1",
+     "issuers": 517,
+     "knowledgeCutoff": "2020-02-03T14:00:00Z",
+     "scoreDate": "2020-01-31",
+     "scoresSha256": "3fc73b9d6937acd526a46708633bff84bca92a54e7f5e862e0543966b187df23",
+     "securities": 523
+    },
+    {
+     "eligible": 519,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 4
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "efecb8b2b9761b9709ee9dc4167bc9a70f6757f118312f63f2cadc0a81ecf8eb",
+     "inputSha256": "6941597932f80e4996b59667328071a13e0fa9974d72109fbeb875ffbe8a96ec",
+     "issuers": 517,
+     "knowledgeCutoff": "2020-03-02T14:00:00Z",
+     "scoreDate": "2020-02-28",
+     "scoresSha256": "ecbb079436f221b7207af4a8f651fafe64f4b69b66aa29dc0c2625c33d714de5",
+     "securities": 523
+    },
+    {
+     "eligible": 516,
+     "excluded": 7,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 2,
+      "PRICE_BELOW_MINIMUM": 5
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "4e344e05f37811c8640e7a8c1422d9adb3247b142e0c1330ca129b0c15562d76",
+     "inputSha256": "59a69b22afb4676e295ab909d5856d070a663ba1e180e4f7194bfd91c765a6db",
+     "issuers": 517,
+     "knowledgeCutoff": "2020-04-01T13:00:00Z",
+     "scoreDate": "2020-03-31",
+     "scoresSha256": "a175690fb4205f3742222376f15eb507cc46941c064b8868cccbf35493ba1b73",
+     "securities": 523
+    },
+    {
+     "eligible": 521,
+     "excluded": 4,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 2,
+      "NO_VALID_NORMALIZED_METRICS": 2
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "cd86ae02ddf193a43843fc85670d7444364a9ff7f7b40cc56b6e859bf7567626",
+     "inputSha256": "a3d663aea958d6373e126e74134082cb87f2f9b9332aa176fb769feec019b86f",
+     "issuers": 519,
+     "knowledgeCutoff": "2020-05-01T13:00:00Z",
+     "scoreDate": "2020-04-30",
+     "scoresSha256": "d243e7a9948459ec7407f9ff1b5fb971180c48180c0c59f696b7c331ec771518",
+     "securities": 525
+    },
+    {
+     "eligible": 520,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "7b61f3a799e5025c87961818e2d2ae147a8a43ecbbdee95ce2c467704a45edfa",
+     "inputSha256": "d7898a671955333109e34f06a502d4909e3c90850c61eb9bd65643f7b4aa0d65",
+     "issuers": 518,
+     "knowledgeCutoff": "2020-06-01T13:00:00Z",
+     "scoreDate": "2020-05-29",
+     "scoresSha256": "2a5c757ef81ac6030921709bb57eb4724eb29c0db1342d377dc0eb0e79cb128b",
+     "securities": 524
+    },
+    {
+     "eligible": 521,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "777f136f5a511d7a779af5a01364733fb1d9d4e069ff700d843406e185dbdf95",
+     "inputSha256": "19af0cb3403ab0775f31fc347bbed3918c33904b5e69e5211d76e901e22ebc51",
+     "issuers": 519,
+     "knowledgeCutoff": "2020-07-01T13:00:00Z",
+     "scoreDate": "2020-06-30",
+     "scoresSha256": "f6737c6bdd62f3dfb90a8aa8efa0b9800aeb8250be2606e229fa223cac82b140",
+     "securities": 525
+    },
+    {
+     "eligible": 520,
+     "excluded": 5,
+     "exclusionReasons": {
+      "ILLIQUID": 1,
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "faf4b1d3b767498812e0efa31554c195f5b8c4d7aaa2dce0b593f67d3e61ffab",
+     "inputSha256": "47a203681b7ed927884a314b519a15ffca6f70edfae5dd0193b030bcb457a18a",
+     "issuers": 519,
+     "knowledgeCutoff": "2020-08-03T13:00:00Z",
+     "scoreDate": "2020-07-31",
+     "scoresSha256": "aea2dec90047ff40aa6ca453f4111e6ae30fb4fc659f244f013b4b73737fb863",
+     "securities": 525
+    },
+    {
+     "eligible": 522,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "7b780d28bfc97245948f963f8dc90839e57390c5a311ceac5aaaff42516ea670",
+     "inputSha256": "0c6efa0e2cde22fd4f20b92fdd71c1757f13593a5952a0ad859e074ab58bb093",
+     "issuers": 520,
+     "knowledgeCutoff": "2020-09-01T13:00:00Z",
+     "scoreDate": "2020-08-31",
+     "scoresSha256": "cade7abbbee9def9607f605b331d4d7ad0a464f1e2aeb232742868b177b91095",
+     "securities": 526
+    },
+    {
+     "eligible": 522,
+     "excluded": 4,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "12718026175450bdd72d77e07da372940696a1b8997c870e9da9e246a99e7074",
+     "inputSha256": "211b6a85a9adbe3b22eb2cf8d02ff67d4a8b4b0c85f5bdcb795d60b98eae64d7",
+     "issuers": 520,
+     "knowledgeCutoff": "2020-10-01T13:00:00Z",
+     "scoreDate": "2020-09-30",
+     "scoresSha256": "2b307081c0cc11e5e59ee27ead6eef5410b28fcd4e32e2459e30f8ec8846cb0a",
+     "securities": 526
+    },
+    {
+     "eligible": 522,
+     "excluded": 5,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 3,
+      "PRICE_BELOW_MINIMUM": 1
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "23cb594c8fd12cf35b8a7ff193e14e0172b07d617170be442cb17e1081717f52",
+     "inputSha256": "3676101515ba662cdff38077b1f68f244ddc6a2631161e5f61cb2fb86e34b07d",
+     "issuers": 521,
+     "knowledgeCutoff": "2020-11-02T14:00:00Z",
+     "scoreDate": "2020-10-30",
+     "scoresSha256": "766d49ab375b363438f2d1478d96d6f5807e6b169f4a584594288c27dc9908b9",
+     "securities": 527
+    },
+    {
+     "eligible": 524,
+     "excluded": 3,
+     "exclusionReasons": {
+      "INCOMPLETE_LIQUIDITY_WINDOW": 1,
+      "NO_VALID_NORMALIZED_METRICS": 2
+     },
+     "inNasdaq100": 103,
+     "inSp500": 505,
+     "inputFileSha256": "5c44724b1dee6f793b2b4da5de8583cbb7c10bb25f86bd2cba7bf18aa592b84d",
+     "inputSha256": "2ef9589e9f64a69a4795cd090a6b569d20b60a446a3866e5121fa6a0b1f2f261",
+     "issuers": 521,
+     "knowledgeCutoff": "2020-12-01T14:00:00Z",
+     "scoreDate": "2020-11-30",
+     "scoresSha256": "e0ce60bb41847a598b0c4b700700cefc7476b17a5bc50d3e8426e85031a5caa4",
+     "securities": 527
+    },
+    {
+     "eligible": 526,
+     "excluded": 2,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 2
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "e5b070b1898538db8cadb9820b9b88c55ec759e659bc90e99b85f3b7178db844",
+     "inputSha256": "cc8cf1104ccc9f8e7a6cda5ae6d9ab020626c3869f2962fb5397094bd5ef1706",
+     "issuers": 523,
+     "knowledgeCutoff": "2021-01-04T14:00:00Z",
+     "scoreDate": "2020-12-31",
+     "scoresSha256": "0e3f20020df51fb7686b8c82ff5c432966794c698bceff6a2c5484728310ba71",
+     "securities": 528
+    },
+    {
+     "eligible": 526,
+     "excluded": 2,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 2
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "2a9e6ddcd7e4d7f0ba5ca74891520f618b2e197240ac851cba29761c1c0ea34d",
+     "inputSha256": "d2f26a3a022aa5df116c7002e89339e09b06c695793803098d87565479df2159",
+     "issuers": 523,
+     "knowledgeCutoff": "2021-02-01T14:00:00Z",
+     "scoreDate": "2021-01-29",
+     "scoresSha256": "0030dfc7d0355697c6c455116e61036438758f7eec831817dd5114b7979f77bd",
+     "securities": 528
+    },
+    {
+     "eligible": 527,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "880d5b3a8e142295136823cadaf31baf01aa565eaa74e44150024dcad303b5cd",
+     "inputSha256": "7d4f152fdd41fa5dde4b11482892fc44d1a2c732da000333c8eb58e0884afda6",
+     "issuers": 523,
+     "knowledgeCutoff": "2021-03-01T14:00:00Z",
+     "scoreDate": "2021-02-26",
+     "scoresSha256": "94f8eb4c6f4ed48213ccde2358313afabd4c562d9248108ee02b27d12656a99b",
+     "securities": 528
+    },
+    {
+     "eligible": 526,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "dd913183c33a34fc49be0925c92178cd47a580f81b67820d509080d0973be3bf",
+     "inputSha256": "08c7e37ad23556e224dda9289d7fe2046f0a9f44fa314719fe24685e73968e77",
+     "issuers": 522,
+     "knowledgeCutoff": "2021-04-01T13:00:00Z",
+     "scoreDate": "2021-03-31",
+     "scoresSha256": "69249a7a6fb8cd7dac6f363259c3dbaa017a6b103c871bbd473c0dabc2dd032f",
+     "securities": 527
+    },
+    {
+     "eligible": 527,
+     "excluded": 0,
+     "exclusionReasons": {},
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "3fb35bf6fa6c43413a7b51b3588c903245417f57a8fb742fac85b3b17bd41915",
+     "inputSha256": "af997b93d695a8751321d26e197e537180e71ad8428bb73a9a7e71bf5162c912",
+     "issuers": 522,
+     "knowledgeCutoff": "2021-05-03T13:00:00Z",
+     "scoreDate": "2021-04-30",
+     "scoresSha256": "9734c5652949d5dc591f5c3e840aa9aafe118ae68c468e26d55262705d7b8e4f",
+     "securities": 527
+    },
+    {
+     "eligible": 527,
+     "excluded": 0,
+     "exclusionReasons": {},
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "fa53710daefc2fff448ca6a9b47a05be7ee3b349e6060fa62a53c48443d449a1",
+     "inputSha256": "0f4ee6727f61358cd05b87ddabb701d576c79f1bf51a9834bd715aebe4613013",
+     "issuers": 522,
+     "knowledgeCutoff": "2021-06-01T13:00:00Z",
+     "scoreDate": "2021-05-28",
+     "scoresSha256": "c3f90e59021c7aec3ddaec5a223f8b9aaf76ddae9d8977dc3d74b3ccec996125",
+     "securities": 527
+    },
+    {
+     "eligible": 526,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "f9621a71b697e7e89d41c62409e1e11650bf87399b506fc26f5703dad6fecb42",
+     "inputSha256": "84d0ad2454cfd2992e46bcc75c20c1e2a439b03c607818b2570aaa177ef1d7df",
+     "issuers": 522,
+     "knowledgeCutoff": "2021-07-01T13:00:00Z",
+     "scoreDate": "2021-06-30",
+     "scoresSha256": "318fa5c666a9f402bc6193cf7cca2af47c6952884a368b75b82db7f65d739233",
+     "securities": 527
+    },
+    {
+     "eligible": 525,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "c782de15d9c0e54515ecb79bb69b929156ece854134f5add475d23d0dbfad2ed",
+     "inputSha256": "96862fa6a5816566d30d087ae8cbbdb103aa68b49361c9c0c75ff08c4adbfa52",
+     "issuers": 521,
+     "knowledgeCutoff": "2021-08-02T13:00:00Z",
+     "scoreDate": "2021-07-30",
+     "scoresSha256": "26fa4ffcf8c939bbb4e1c75b8cf3f0a78f282fcabcab12447823f2042f5d5090",
+     "securities": 526
+    },
+    {
+     "eligible": 526,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "6d87648bec5d005d1d23c9ff0463f9d14e947e9709517644b66d7ecc7aefae01",
+     "inputSha256": "e3ac9079ce0bb57a8f681b60c0881d4c3acb4c4705779b88f3064da652d3b14a",
+     "issuers": 522,
+     "knowledgeCutoff": "2021-09-01T13:00:00Z",
+     "scoreDate": "2021-08-31",
+     "scoresSha256": "88ebfe2d55a2a33ac85bf115093c654a2431a317b4bc8fb23a5580ecbfbe698f",
+     "securities": 527
+    },
+    {
+     "eligible": 525,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "bbf15a4f348f687a5553040b4e1b63e178550d9bfdb65fcebc41a3431b605f66",
+     "inputSha256": "f7391cb19ede027e3818c7ae17111718bbbe7e6257a49fcfe95dff08ef306423",
+     "issuers": 521,
+     "knowledgeCutoff": "2021-10-01T13:00:00Z",
+     "scoreDate": "2021-09-30",
+     "scoresSha256": "4c10812d11b2346866ea295c787d5e1f43009ef58354e3a2571f4a9a4a1838cb",
+     "securities": 526
+    },
+    {
+     "eligible": 525,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "1586dc8477e9bcb3aa20047116955b6f91b1c68b7a026ccaf699d1e6202d4433",
+     "inputSha256": "64ee81b44ed8d2502e43768dc6516dc8515da88829e1909fd3f2ca89c502c5b8",
+     "issuers": 521,
+     "knowledgeCutoff": "2021-11-01T13:00:00Z",
+     "scoreDate": "2021-10-29",
+     "scoresSha256": "829193354bc2e934087709b52be5dbe338a9414f20bc7e52855af5f8673a0cca",
+     "securities": 526
+    },
+    {
+     "eligible": 525,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 102,
+     "inSp500": 505,
+     "inputFileSha256": "1ed6da672fabbf4734b6c529d0448d68600635cccda2447d185e53143c8122ac",
+     "inputSha256": "00dc9180b92e7e8bb91b2ff259b4d30e430f29c36749496babd24b45f0b773e1",
+     "issuers": 521,
+     "knowledgeCutoff": "2021-12-01T14:00:00Z",
+     "scoreDate": "2021-11-30",
+     "scoresSha256": "0d492792be6773021360e1a8c87797717db3b9e8f24d2fddd2f33400fe30f327",
+     "securities": 526
+    },
+    {
+     "eligible": 528,
+     "excluded": 1,
+     "exclusionReasons": {
+      "NO_VALID_NORMALIZED_METRICS": 1
+     },
+     "inNasdaq100": 101,
+     "inSp500": 505,
+     "inputFileSha256": "c02b62c4d4d0e53504fe726a992646ac753b0f22b580331e44b230ddced867f7",
+     "inputSha256": "d9cade595a0b6cb013bcff230509938a75ca68cc68fd249500dbdff683158d19",
+     "issuers": 524,
+     "knowledgeCutoff": "2022-01-03T14:00:00Z",
+     "scoreDate": "2021-12-31",
+     "scoresSha256": "4052757bc59cb978e28db569011c3a0378f8ec9e4356c4dbfc0b6497286bd692",
+     "securities": 529
+    }
+   ],
+   "preparation": "canonical-preparation-v6",
+   "primaryClassesSha256": "9f1eb201188818a362ea206d14fc860833664c2912df82b2f39b31c0759bc261",
+   "problems": [],
+   "querySha256": "af5ab339aace776fc3f136a05009186f17558e11143b21da7efd8e190b14a776",
+   "secMapping": "sec-us-gaap-v4",
+   "sourceSha256": "ee4b2386a3687c22df29548f1610121ddbc31adcb49a7cc3d16cf7a801dc9804"
+  }
+ },
+ "description": "P4 pilot step 5: historical month-end cross-sections scored with preparation v6 and model 1.7.0 (quant_research.historical_scores). Counts and SHA-256 only; the documents hold prices and stay in local-backups/p4/scores."
+}

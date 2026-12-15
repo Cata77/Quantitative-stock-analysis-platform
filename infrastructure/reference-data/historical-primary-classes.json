@@ -1,0 +1,24 @@
+{
+  "description": "Primary share class of the issuers with several securities in the reconstructed index membership (P4 step 5). Production (prepare-current-snapshots.py) prefers class A, then an unspecified class, then B and C; the Wikipedia names of the past members rarely say the class, so the choice is written here. 'primary' lists source symbols of the membership periods in order of preference: the first one present at a date is the primary class, every other security of the issuer is not.",
+  "reviewed": "2026-12-14",
+  "issuers": [
+    {"cik": "0001652044", "name": "Alphabet", "primary": ["GOOGL"],
+     "basis": "Class A (GOOGL) over class C (GOOG), as production."},
+    {"cik": "0001308161", "name": "21st Century Fox", "primary": ["FOXA", "TFCFA"],
+     "basis": "Class A (FOXA; TFCFA in its last days, 2019-03-19) over class B (FOX, TFCF)."},
+    {"cik": "0001754301", "name": "Fox Corporation", "primary": ["FOXA"],
+     "basis": "Class A (FOXA) over class B (FOX), as production."},
+    {"cik": "0001564708", "name": "News Corp", "primary": ["NWSA"],
+     "basis": "Class A (NWSA) over class B (NWS), as production."},
+    {"cik": "0001336917", "name": "Under Armour", "primary": ["UAA", "UA"],
+     "basis": "Class A: UA until 2016-12-06, UAA from 2016-12-07; class C traded as UA.C, then as UA."},
+    {"cik": "0001437107", "name": "Discovery", "primary": ["DISCA"],
+     "basis": "Series A (DISCA) over series C (DISCK)."},
+    {"cik": "0001570585", "name": "Liberty Global", "primary": ["LBTYA"],
+     "basis": "Class A (LBTYA) over class C (LBTYK)."},
+    {"cik": "0001560385", "name": "Liberty Media", "primary": ["LMCA"],
+     "basis": "Series A of the Liberty Media tracking stock (LMCA) over series C and the Braves group (BATRA, BATRK), 2016 only."},
+    {"cik": "0000896159", "name": "Chubb", "primary": ["CB"],
+     "basis": "ACE Limited renamed Chubb (CB) in January 2016; the two symbols overlap in the reconstruction until 2016-01-19."}
+  ]
+}
