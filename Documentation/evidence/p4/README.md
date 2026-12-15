@@ -2036,3 +2036,63 @@ puțin, dar Q1 − Q5 este mai slab. Scorurile rămân apropiate: corelația med
 - Este a doua evaluare pe aceeași partiție. Fiecare variantă nouă încercată aici crește șansa unui
   rezultat bun din întâmplare, de aceea 2020–2021 rămâne închisă.
 - Rămân valabile limitele evaluării 1.8.0: 36 de luni, fără bănci, stare `DIAGNOSTIC_ONLY`.
+
+## Datoria raportată sub alte concepte (2026-12-15)
+
+Analiză numai cu citire, făcută după evaluarea 1.9.0, fără niciun randament. Modelul nu a fost schimbat.
+Scripturile sunt `debt_concepts.py`, `debt_rules.py` și `debt_rules_strict.py` din
+`local-backups/p4/missing-components-20261215`.
+
+Modelul folosește numai suma `DEBT_CURRENT + DEBT_NONCURRENT`, adică datoria pe termen lung
+(`LongTermDebtCurrent` și `LongTermDebtNoncurrent`). Împrumuturile pe termen scurt nu intră. În producție,
+158 din 412 companii GENERAL au ambele părți, 72 doar partea necurentă, 21 doar pe cea curentă și 161
+niciuna. Dintre cele 161, 93 raportează `LongTermDebtAndCapitalLeaseObligations`, care include leasingul
+financiar.
+
+### Cât de corecte sunt alternativele
+
+Pe perioadele de la 2018-06 în care aceeași companie raportează și alternativa, și conceptele actuale.
+„Apropiat” înseamnă egal (toleranță 0,5%) sau o diferență de cel mult 1% din active.
+
+| Alternativa | Companii | Perioade | Egal | Apropiat | Concluzie |
+|---|---|---|---|---|---|
+| Totalul `LongTermDebt`, când depășește partea necurentă | 186 | 2.655 | 87% | 96% | bună; păstrează definiția |
+| Totalul `LongTermDebt`, când este egal cu partea necurentă | 90 | 449 | 83% | 86% | nu dovedește datorie curentă zero: contrazis în 80 de cazuri |
+| Liniile cu leasing financiar, însumate | 47 | 283 | 71% | 85% | utilizabilă, dar schimbă definiția |
+| Partea necurentă + `DebtCurrent` | 74 | 715 | 56% | 73% | slabă: include împrumuturi pe termen scurt |
+| Scadențele pe 12 luni egale cu zero, ca dovadă de datorie curentă zero | – | 264 | 67% | – | slabă |
+
+- **Leasingul este mic:** în linia necurentă comună are mediana de 1%, iar percentila 90 de 5% (108
+  companii, 1.300 de perioade).
+- **Scăderea leasingului nu ajută:** pe aceleași perioade, egalitatea scade de la 74% la 34%. Unele
+  companii folosesc conceptul comun fără să includă leasingul.
+- **Limita testului:** companiile care raportează ambele concepte pot diferi de cele care îl raportează
+  doar pe cel alternativ.
+
+### Acoperirea simulată
+
+Companii cu toate inputurile SEC. Producția (412) este simulată cu regulile 1.9.0; pentru 2019-12 sunt
+cele 318 companii existente și în universul actual. Ca mai sus, se numără inputuri, nu scoruri.
+
+| Reguli, cumulate | `ebit_ev` producție | `roic` producție | `ebit_ev` 2019-12 | `roic` 2019-12 |
+|---|---|---|---|---|
+| 1.9.0 | 57 | 49 | 53 | 44 |
+| + partea lipsă din totalul `LongTermDebt` | 65 | 57 | 58 | 45 |
+| + liniile cu leasing financiar | 99 | 89 | 84 | 67 |
+| + `LongTermDebt` singur și `DebtCurrent` | 122 | 110 | 107 | 91 |
+| Plafon, cu datoria cunoscută la toate | 154 | 149 | 139 | 123 |
+
+Nici cu datoria rezolvată complet, `ebit_ev` nu ar trece de 37% din companiile de producție. Restul se
+pierde la celelalte componente.
+
+### Recomandarea
+
+Un eventual candidat ar lua primele două reguli: partea lipsă din totalul `LongTermDebt`, numai când
+totalul depășește partea cunoscută, apoi liniile cu leasing financiar. A doua schimbă definiția în
+„datorie pe termen lung, cu leasing financiar acolo unde compania le raportează împreună” și ar cere o
+limitare afișată la scor. `DebtCurrent` și zerourile presupuse ar rămâne afară. Decizia este a
+utilizatorului.
+
+Separat: dintre cele 158 de companii de producție cu datoria completă, 49 au și împrumuturi pe termen scurt
+pe care modelul nu le numără, iar la 18 acestea trec de 10% din datoria totală. Includerea lor este o
+schimbare de formulă.

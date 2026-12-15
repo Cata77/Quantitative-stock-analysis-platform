@@ -357,7 +357,12 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
        prag de performanță:** IC pe 6 luni −0,024 (t = −0,73), iar top 20 este sub ponderarea egală cu
        0,28% pe lună. Diferența de IC față de 1.8.0 nu este semnificativă (t = −0,90), iar Value rămâne
        negativă (t = −3,17). Validarea și testul final nu au fost evaluate.
-     - [ ] Datoria raportată sub alte concepte: decizie separată, pentru că schimbă definiția.
+     - [x] Analiza datoriei raportate sub alte concepte (2026-12-15,
+       [dovezi](evidence/p4/README.md#datoria-raportată-sub-alte-concepte-2026-12-15)), fără model și fără
+       performanță. Cu totalul `LongTermDebt` și liniile cu leasing financiar, `ebit_ev` ar avea
+       inputurile la 99 de companii de producție în loc de 57, iar `roic` la 89 în loc de 49.
+     - [ ] Decizia utilizatorului: dacă se construiește un candidat cu aceste reguli. A doua schimbă
+       definiția datoriei.
 
      Detalii în [dovezi](evidence/p4/README.md#evaluarea-pilotului-pe-partiția-de-dezvoltare-2026-12-15).
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an
