@@ -163,8 +163,8 @@ def test_certification_scores_the_fixture_and_is_stable():
     with pytest.raises(ValueError):
         certify("1.2.0")
 
-def test_1_8_is_not_published_until_the_collector_uses_its_mapping():
+def test_candidates_are_not_published_until_the_collector_uses_their_mapping():
     from quant_research.publication.monthly import default_model
     from quant_research.publication.publish import SUPPORTED
 
-    assert "1.8.0" not in SUPPORTED and default_model() == "1.7.0"
+    assert not {"1.8.0", "1.9.0"} & SUPPORTED and default_model() == "1.7.0"

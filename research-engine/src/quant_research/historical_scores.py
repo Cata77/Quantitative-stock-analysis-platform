@@ -586,7 +586,7 @@ def main(argv: list[str] | None = None) -> int:
     making.add_argument("--output", type=Path, required=True)
     making.add_argument("--from", dest="start", type=date.fromisoformat, default=PILOT[0])
     making.add_argument("--through", type=date.fromisoformat, default=PILOT[1])
-    making.add_argument("--model", default=MODEL_VERSION, choices=("1.7.0", "1.8.0"))
+    making.add_argument("--model", default=MODEL_VERSION, choices=("1.7.0", "1.8.0", "1.9.0"))
     making.add_argument("--sec-mapping", help="replace the model's SEC mapping (experiment)")
     checking = commands.add_parser("compare", help="compare with a production publication")
     checking.add_argument("--run-id", required=True)

@@ -128,6 +128,21 @@ pentru pilotul P4 și **nu se publică**:
 
 Trecerea producției pe 1.8.0 este o decizie separată a utilizatorului.
 
+Modelul 1.9.0 (`flexible_v19`, candidat din 2026-12-15, nici el publicat) are aceleași formule,
+ponderi și praguri. Citește maparea `sec-us-gaap-v5` (V041) și folosește pregătirea
+`canonical-preparation-v8` (`model/balances.py`). Pentru companiile GENERAL, v8 tratează o linie omisă
+din bilanț, la data activelor totale:
+- **Zero dovedit:** toate numerele de acțiuni preferențiale raportate sunt zero; capitalul părintelui
+  este egal cu capitalul total, sau datoriile plus capitalul părintelui închid bilanțul.
+- **Zero presupus:** nicio raportare vizibilă la cutoff nu arată acțiuni preferențiale sau interese
+  minoritare. Scorul primește `LIMITATION:ASSUMED_ZERO_PREFERRED_EQUITY` sau
+  `LIMITATION:ASSUMED_ZERO_MINORITY_INTEREST`.
+- **Rămâne lipsă** dacă există indicii contrare: o sumă, acțiuni, dividende preferențiale, profit al
+  minoritarilor sau un bilanț care nu se închide.
+- **Capitalul comun** este capitalul părintelui când preferențialele sunt zero prin aceste reguli.
+
+Datoria rămâne neschimbată: conceptele alternative includ leasingul sau împrumuturile pe termen scurt.
+
 ## Rulare din rădăcina repo-ului
 
 ```powershell
@@ -334,7 +349,7 @@ Real Estate din 2016 ([dovezi](evidence/p4/README.md#sectoarele-istorice-ale-mem
 
 `quant_research.historical_scores` construiește, pentru fiecare sfârșit de lună (pasul 5 al
 pilotului), secțiunea transversală a membrilor, în contractul `scoring-inputs.sql`. O pregătește și
-o scorează prin aceleași funcții ca o publicație (implicit modelul 1.7.0; `--model 1.8.0` pentru evaluarea
+o scorează prin aceleași funcții ca o publicație (implicit modelul 1.7.0; `--model` pentru evaluarea
 pilotului).
 
 - **Datele:** vin din colecțiile de cercetare V035–V039, prin `sql/historical-inputs.sql`.

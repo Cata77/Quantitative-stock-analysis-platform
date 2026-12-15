@@ -217,6 +217,19 @@ v3. Modelul 1.8.0 citește v4, dar este un candidat neînregistrat în bază
 ([Research Engine](RESEARCH-ENGINE.md)). Faptele v4 există deocamdată numai în colecțiile de cercetare
 ([dovezi](evidence/p4/README.md#maparea-sec-v4-pentru-istoric-2026-12-14)).
 
+## Maparea SEC v5 (V041, P4)
+
+V041 adaugă maparea `sec-us-gaap-v5`: copia lui `sec-us-gaap-v4` plus:
+- **`INTEREST_EXPENSE`:** `InterestExpenseNonoperating`, cu prioritatea 2. Multe companii au trecut la
+  acest concept în locul lui `InterestExpense`.
+- **Metrici de dovadă**, pe care nicio formulă nu le citește: `TOTAL_LIABILITIES`,
+  `LIABILITIES_AND_EQUITY`, `TOTAL_EQUITY`, `REDEEMABLE_MINORITY_INTEREST`, `MINORITY_INCOME`,
+  `PREFERRED_SHARES_ISSUED`, `PREFERRED_SHARES_OUTSTANDING` și `PREFERRED_DIVIDENDS`. Pregătirea v8
+  le folosește ca să decidă dacă o linie omisă din bilanț înseamnă zero.
+
+V041 permite v5 în `research.sec_collections`. Colectorul nu acceptă v5
+([dovezi](evidence/p4/README.md#modelul-190-2026-12-15)).
+
 ## Roluri după P2s (V026, 2026-11-06)
 
 V026 reduce identitățile aplicației la procesele rămase. Drepturile curente sunt în

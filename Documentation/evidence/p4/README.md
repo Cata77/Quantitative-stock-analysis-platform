@@ -1923,3 +1923,45 @@ La 2019-12-31, pentru cele 318 companii care există și în universul actual, t
 Simularea numără inputuri. Nu verifică valorile, taxa folosită de `roic` sau celelalte praguri. Nici
 cu toate patru, două treimi dintre companii nu ar avea cele două metrici. Ce rămâne ține mai ales de
 datorie și nu a fost detaliat.
+
+## Modelul 1.9.0 (2026-12-15)
+
+Candidatul repară trei dintre cauzele de mai sus: dobânda, acțiunile preferențiale și interesele
+minoritare. Datoria nu intră, pentru că ar schimba definiția. Formulele, ponderile și pragurile sunt
+cele din 1.8.0. Amprenta manifestului este `d40c63fd…6d5d`, iar revizia de înghețare `model_1_9_0`.
+Regulile au fost comise înainte de a calcula performanța pe 1.9.0.
+
+### Cum au fost alese regulile
+
+Pe companyfacts ale companiilor GENERAL din universul actual, cu perioade de la 2018-06:
+
+| Verificare | Rezultat | Decizie |
+|---|---|---|
+| `InterestExpenseNonoperating` față de `InterestExpense`, aceeași perioadă în raportări diferite | 1.225 din 1.268 egale | intră |
+| `InterestExpenseDebt` față de `InterestExpense` | diferă cu peste 50% la 8 din 40 de companii | nu intră |
+| `InterestAndDebtExpense` față de `InterestExpense` | doar 5 companii le au pe ambele | nu intră |
+| Zero acțiuni preferențiale, dar valoare raportată nenulă | 2 din 8.476 | regula „dovedit” |
+| Capital părinte = capital total, dar minoritari raportați nenul | 0 din 277 | regula „dovedit” |
+| Bilanțul se închide, dar minoritari raportați nenul | 0 din 194 | regula „dovedit” |
+| Nicio valoare raportată vreodată, dar cu indicii contrare | 14 (preferențiale) și 6 (minoritari) | indiciile blochează „presupus” |
+
+### Datele
+
+- **Backup și migrare:** `local-backups/p4-v041-20261215/`, dump de 4,21 GB cu SHA-256 verificat pe
+  gazdă; V041 este aplicată local.
+- **Colecția SEC v5:** `0e1cb581-8190-4625-9f8b-1c0d40729ffd`, din aceleași pachete ca v4: 44.506
+  raportări și 2.939.178 de fapte.
+- **Antetele:** `5a58780f-9eb1-44d5-92cd-e78b16efa73e`, arhiva existentă reambalată
+  (`local-backups/p4/profiles/repackage-v5-20261215.py`); raportările sunt identice.
+
+### Acoperirea la 2019-12-31
+
+| Companii GENERAL cu metrica în scor | 1.8.0 | 1.9.0 |
+|---|---|---|
+| `ebit_ev` | 0 | 62 |
+| `roic` | 0 | 46 |
+| `book_market` | 139 | 284 |
+| Scoruri COMPLETE | 0 | 23 |
+
+Nicio valoare pregătită în 1.8.0 nu se schimbă și niciuna nu dispare; 1.9.0 doar adaugă. Celelalte
+patru metrici au aceeași acoperire.

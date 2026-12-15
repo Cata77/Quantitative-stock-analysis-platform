@@ -6,6 +6,7 @@ import statistics
 from pathlib import Path
 from uuid import UUID
 
+from .balances import ASSUMED
 from .bank import ASSUMED_ZERO_ISSUANCE, FLOORED_NEGATIVE_ISSUANCE
 from .engine import percentile
 from .engine import score as legacy_score
@@ -29,12 +30,14 @@ SOFT_V15 = {
 }
 DIRECTORIES = {"1.3.0": "flexible", "1.4.0": "flexible_v14", "1.5.0": "flexible_v15",
                "1.6.0": "flexible_v16", "1.7.0": "flexible_v17",
-               "1.8.0": "flexible_v18"}
+               "1.8.0": "flexible_v18", "1.9.0": "flexible_v19"}
 # Version 1.6 = 1.5 plus BANK formulas anchored on FR Y-9C capital (P3). A bank whose CET1
 # anchor or requirement is unavailable keeps price momentum only; a requirement breach blocks.
 # Version 1.7 = 1.6 scored identically, on preparation v6 (bank accounting from the FR Y-9C).
 # Version 1.8 = 1.7 scored identically, on SEC mapping sec-us-gaap-v4 and preparation v7 (P4).
-BANK_MODELS = {"1.6.0", "1.7.0", "1.8.0"}
+# Version 1.9 = 1.8 scored identically, on SEC mapping sec-us-gaap-v5 and preparation v8, which sets
+# omitted preferred equity and minority interest to zero; an assumed zero carries a LIMITATION.
+BANK_MODELS = {"1.6.0", "1.7.0", "1.8.0", "1.9.0"}
 V15_POLICY = {"1.5.0", *BANK_MODELS}
 BANK_ANCHOR = {"MISSING_PROFILE_ANCHOR", "MISSING_CET1_REQUIREMENT"}
 
@@ -114,6 +117,10 @@ def score(rows, *, as_of, candidate="primary", version="1.3.0"):
                 == FLOORED_NEGATIVE_ISSUANCE):
             # Only profiles whose Value family uses the net payout carry the limitation.
             row["warnings"].append("LIMITATION:NEGATIVE_STOCK_ISSUANCE_FLOORED")
+        if version == "1.9.0" and source["profile"] == "GENERAL":
+            row["warnings"] += sorted({"LIMITATION:" + ASSUMED[e["derivation"]]
+                                       for e in source["provenance"].values()
+                                       if e.get("derivation") in ASSUMED})
         row["reasons"] = [r for r in original if not soft(r, version)]
         row["warnings"] = [w for w in row["warnings"] if not w.startswith("PEER_FALLBACK:")]
         row["warnings"] += ["LIMITATION:" + r for r in original if soft(r, version)]

@@ -346,9 +346,13 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
        s-a schimbat (77 din 412 companii îl mai au), preferențialele și interesele minoritare omise nu
        sunt tratate ca zero, iar datoria apare sub alte concepte. `book_market` lipsește din aceeași
        cauză a preferențialelor.
-     - [ ] Decizia utilizatorului: model nou cu mapare extinsă pentru dobândă și reguli de zero dovedit
-       pentru preferențiale și interese minoritare; datoria, separat, pentru că schimbă definiția.
-       Regulile se fixează pe acoperire și corectitudine, înainte de a vedea performanța.
+     - [x] **Modelul candidat 1.9.0** (decizia utilizatorului, 2026-12-15;
+       [dovezi](evidence/p4/README.md#modelul-190-2026-12-15)): maparea v5 (V041) și pregătirea v8, cu
+       dobânda sub conceptul nou și zero pentru preferențialele și interesele minoritare omise. La
+       2019-12, `ebit_ev` trece de la 0 la 62 de companii, `roic` de la 0 la 46, iar `book_market` de
+       la 139 la 284. Nu se publică.
+     - [ ] Evaluarea pilotului pe 1.9.0, pe aceeași partiție de dezvoltare.
+     - [ ] Datoria raportată sub alte concepte: decizie separată, pentru că schimbă definiția.
 
      Detalii în [dovezi](evidence/p4/README.md#evaluarea-pilotului-pe-partiția-de-dezvoltare-2026-12-15).
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an
@@ -427,7 +431,7 @@ Criteriu de finalizare: fiecare profil activat are date, formule și cazuri veri
 
 ### P5 — Evaluarea modelului și a politicii pentru metricile lipsă
 
-Formula flexibilă a fost implementată în P2 (modelele 1.3–1.8). P5 păstrează evaluarea istorică și
+Formula flexibilă a fost implementată în P2 (modelele 1.3–1.9). P5 păstrează evaluarea istorică și
 compararea variantelor; creșterea acoperirii nu demonstrează singură performanța predictivă.
 Depinde de infrastructura din P4.
 

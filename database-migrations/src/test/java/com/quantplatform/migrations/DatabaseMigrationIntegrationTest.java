@@ -36,7 +36,7 @@ class DatabaseMigrationIntegrationTest {
 
         var firstRun = flyway.migrate();
 
-        assertThat(firstRun.migrationsExecuted).isEqualTo(44);
+        assertThat(firstRun.migrationsExecuted).isEqualTo(45);
         assertThat(flyway.validateWithResult().validationSuccessful).isTrue();
         assertThat(flyway.migrate().migrationsExecuted).isZero();
         try (var connection = DriverManager.getConnection(jdbcUrl(database), "postgres", "postgres")) {
@@ -134,6 +134,21 @@ class DatabaseMigrationIntegrationTest {
                     SELECT count(*) FROM pg_constraint WHERE conname='ck_research_sec_collection_mapping'
                       AND pg_get_constraintdef(oid) LIKE '%sec-us-gaap-v4%'
                     """)).isEqualTo(1);
+            // V041: sec-us-gaap-v5 = v4 plus the renamed interest concept and ten evidence concepts.
+            assertThat(queryInt(connection, """
+                    SELECT count(*) FROM fundamentals.source_metric_mappings v4
+                    JOIN fundamentals.source_metric_mappings v5 USING (taxonomy,source_concept,metric_code,priority)
+                    WHERE v4.mapping_version='sec-us-gaap-v4' AND v5.mapping_version='sec-us-gaap-v5'
+                    """)).isEqualTo(queryInt(connection,
+                    "SELECT count(*) FROM fundamentals.source_metric_mappings WHERE mapping_version='sec-us-gaap-v4'"));
+            assertThat(queryInt(connection, """
+                    SELECT (SELECT count(*) FROM fundamentals.source_metric_mappings WHERE mapping_version='sec-us-gaap-v5')
+                         - (SELECT count(*) FROM fundamentals.source_metric_mappings WHERE mapping_version='sec-us-gaap-v4')
+                    """)).isEqualTo(11);
+            assertThat(queryInt(connection, """
+                    SELECT priority FROM fundamentals.source_metric_mappings WHERE mapping_version='sec-us-gaap-v5'
+                      AND source_concept='InterestExpenseNonoperating' AND metric_code='INTEREST_EXPENSE'
+                    """)).isEqualTo(2);
         }
     }
 
@@ -148,7 +163,7 @@ class DatabaseMigrationIntegrationTest {
         }
 
         var upgraded = flyway(database, null);
-        assertThat(upgraded.migrate().migrationsExecuted).isEqualTo(30);
+        assertThat(upgraded.migrate().migrationsExecuted).isEqualTo(31);
         assertThat(upgraded.validateWithResult().validationSuccessful).isTrue();
         try (var connection = DriverManager.getConnection(jdbcUrl(database), "postgres", "postgres")) {
             assertThat(queryInt(connection, "SELECT count(*) FROM research.model_versions WHERE semantic_version IN ('1.0.0','1.1.0') AND approval_state='FROZEN_RESEARCH_HYPOTHESIS'"))
@@ -172,7 +187,7 @@ class DatabaseMigrationIntegrationTest {
                     """);
         }
         var upgraded = flyway(database, null);
-        assertThat(upgraded.migrate().migrationsExecuted).isEqualTo(26);
+        assertThat(upgraded.migrate().migrationsExecuted).isEqualTo(27);
         assertThat(upgraded.validateWithResult().validationSuccessful).isTrue();
         assertThat(upgraded.migrate().migrationsExecuted).isZero();
         try (var connection = DriverManager.getConnection(jdbcUrl(database), "postgres", "postgres")) {

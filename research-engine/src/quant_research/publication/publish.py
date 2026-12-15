@@ -25,9 +25,9 @@ from .persist import ResultRows, result_rows
 
 COLLECTION_POLICY = "CURRENT_COLLECTION_OUTCOMES_V1"
 INPUT_VERSION = "prepared-canonical-v2"
-# The monthly command publishes the newest of these. Model 1.8.0 is certified but not here: it needs
-# SEC mapping v4 from the collector and its registration in research.model_versions, a separate
-# decision of the user.
+# The monthly command publishes the newest of these. Models 1.8.0 and 1.9.0 are certified but not
+# here: they need SEC mapping v4 or v5 from the collector and their registration in
+# research.model_versions, a separate decision of the user.
 SUPPORTED = {"1.5.0", "1.6.0", "1.7.0"}
 BATCH = 100
 
