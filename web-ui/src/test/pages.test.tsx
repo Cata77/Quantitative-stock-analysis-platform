@@ -188,3 +188,14 @@ describe("performance", () => {
     expect(await screen.findByText("Nu există încă publicații de sfârșit de lună")).toBeInTheDocument();
   });
 });
+
+describe("what the scores mean", () => {
+  it("says that the historical test showed no predictive power, next to the publication's status", async () => {
+    login();
+    backend({ "/screener/rankings": () => json(page([row()])) });
+    renderAt("/about");
+    expect(await screen.findByRole("note")).toHaveTextContent(/2017 până în 2022.*nu au avut apoi randamente mai bune/);
+    expect(await screen.findByText("ipoteză de cercetare; testul pe istoric nu a arătat putere predictivă")).toBeInTheDocument();
+    expect(screen.queryByText(/nu a fost încă validat/)).not.toBeInTheDocument();
+  });
+});

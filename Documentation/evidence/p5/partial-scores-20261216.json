@@ -1,0 +1,217 @@
+{
+  "months": 72,
+  "scores": 35986,
+  "bankScoresLeftOut": 1605,
+  "shareByKind": {
+    "partial": 0.743,
+    "momentum_only": 0.184,
+    "complete": 0.072
+  },
+  "effectiveMomentumWeight": {
+    "complete": 0.2,
+    "momentum_only": 1.0
+  },
+  "scoreDeviationByKind": {
+    "published": {
+      "complete": 0.387,
+      "momentum_only": 0.897,
+      "partial": 0.541
+    },
+    "family": {
+      "complete": 0.387,
+      "momentum_only": 0.179,
+      "partial": 0.472
+    },
+    "metric": {
+      "complete": 0.387,
+      "momentum_only": 0.179,
+      "partial": 0.298
+    },
+    "expected": {
+      "complete": 0.387,
+      "momentum_only": 0.121,
+      "partial": 0.334
+    },
+    "proposed": {
+      "complete": 0.387,
+      "momentum_only": 0.179,
+      "partial": 0.342
+    }
+  },
+  "scoreDeviationByMetricCount": {
+    "published": {
+      "1": 0.904,
+      "2": 0.733,
+      "3": 0.616,
+      "4": 0.548,
+      "5": 0.414,
+      "6": 0.402,
+      "7": 0.387
+    },
+    "family": {
+      "1": 0.191,
+      "2": 0.411,
+      "3": 0.492,
+      "4": 0.542,
+      "5": 0.413,
+      "6": 0.402,
+      "7": 0.387
+    },
+    "metric": {
+      "1": 0.18,
+      "2": 0.222,
+      "3": 0.257,
+      "4": 0.306,
+      "5": 0.311,
+      "6": 0.37,
+      "7": 0.387
+    },
+    "expected": {
+      "1": 0.121,
+      "2": 0.204,
+      "3": 0.263,
+      "4": 0.35,
+      "5": 0.377,
+      "6": 0.381,
+      "7": 0.387
+    },
+    "proposed": {
+      "1": 0.182,
+      "2": 0.258,
+      "3": 0.309,
+      "4": 0.364,
+      "5": 0.348,
+      "6": 0.381,
+      "7": 0.387
+    }
+  },
+  "meanMetricCorrelation": {
+    "2017-2022": {
+      "across": -0.047,
+      "within_quality": 0.266,
+      "within_value": 0.264
+    },
+    "2017-2019": {
+      "across": -0.057,
+      "within_quality": 0.292,
+      "within_value": 0.273
+    },
+    "2020-2022": {
+      "across": -0.038,
+      "within_quality": 0.24,
+      "within_value": 0.255
+    }
+  },
+  "proposedFactors": {
+    "1": 0.5,
+    "2": 0.8,
+    "3": 1.0
+  },
+  "extremes": {
+    "published": {
+      "top20ByKind": {
+        "partial": 0.526,
+        "momentum_only": 0.453,
+        "complete": 0.02
+      },
+      "momentumOnlyByFifth": [
+        0.275,
+        0.126,
+        0.094,
+        0.118,
+        0.308
+      ],
+      "top20LargestSectors": {
+        "NONE": 0.41,
+        "Information Technology": 0.131,
+        "Consumer Discretionary": 0.089
+      }
+    },
+    "family": {
+      "top20ByKind": {
+        "partial": 0.93,
+        "complete": 0.07
+      },
+      "momentumOnlyByFifth": [
+        0.057,
+        0.258,
+        0.329,
+        0.24,
+        0.036
+      ],
+      "top20LargestSectors": {
+        "Industrials": 0.194,
+        "Consumer Discretionary": 0.183,
+        "Information Technology": 0.172
+      }
+    },
+    "metric": {
+      "top20ByKind": {
+        "partial": 0.81,
+        "complete": 0.174,
+        "momentum_only": 0.015
+      },
+      "momentumOnlyByFifth": [
+        0.112,
+        0.229,
+        0.253,
+        0.227,
+        0.099
+      ],
+      "top20LargestSectors": {
+        "Consumer Discretionary": 0.191,
+        "Industrials": 0.185,
+        "Health Care": 0.159
+      }
+    },
+    "expected": {
+      "top20ByKind": {
+        "partial": 0.856,
+        "complete": 0.144
+      },
+      "momentumOnlyByFifth": [
+        0.052,
+        0.252,
+        0.344,
+        0.245,
+        0.027
+      ],
+      "top20LargestSectors": {
+        "Industrials": 0.217,
+        "Consumer Discretionary": 0.18,
+        "Health Care": 0.172
+      }
+    },
+    "proposed": {
+      "top20ByKind": {
+        "partial": 0.858,
+        "complete": 0.14,
+        "momentum_only": 0.003
+      },
+      "momentumOnlyByFifth": [
+        0.091,
+        0.243,
+        0.276,
+        0.237,
+        0.074
+      ],
+      "top20LargestSectors": {
+        "Industrials": 0.202,
+        "Consumer Discretionary": 0.189,
+        "Information Technology": 0.162
+      }
+    }
+  },
+  "rankCorrelationWithPublished": {
+    "family": 0.944,
+    "metric": 0.891,
+    "expected": 0.861,
+    "proposed": 0.926
+  },
+  "rankCorrelationWithExpected": {
+    "published": 0.861,
+    "family": 0.908,
+    "metric": 0.937,
+    "proposed": 0.947
+  }
+}

@@ -149,7 +149,7 @@ export function isMomentumOnly(row: { profile: string; eligible: boolean; effect
 
 export function modelStatus(status: string | undefined): string {
   switch (status) {
-    case "FROZEN_RESEARCH_HYPOTHESIS": return "ipoteză de cercetare înghețată, fără validare istorică";
+    case "FROZEN_RESEARCH_HYPOTHESIS": return "ipoteză de cercetare; testul pe istoric nu a arătat putere predictivă";
     default: return status ?? MISSING;
   }
 }

@@ -43,7 +43,8 @@ export function PerformancePage() {
         <strong>O observație, nu o dovadă.</strong> Câteva luni nu arată dacă modelul funcționează: rezultatele unei
         singure luni pot fi noroc, iar o concluzie cere de regulă câțiva ani de luni. Randamentele sunt brute (fără
         costuri de tranzacționare), din prețuri ajustate pentru splituri și dividende. Versiunea modelului poate
-        diferi de la o lună la alta.
+        diferi de la o lună la alta. Nici testul pe istoric (2017–2022) nu a arătat că scorul anticipează
+        randamentul: vezi <Link to="/about">ce înseamnă un scor</Link>.
       </div>
       <div className="panel">
         <div className="panel-section">

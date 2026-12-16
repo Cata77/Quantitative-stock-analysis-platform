@@ -394,10 +394,9 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
        [dovezi](evidence/p4/README.md#evaluarea-pe-2017-2022-cu-1100-2026-12-16)). **1.10.0 nu trece:**
        IC pe 6 luni −0,031 (t = −1,62), iar pe anii noi −0,042 (t = −2,03). Semnele familiilor se
        inversează între 2017–2019 și 2020–2022. Conform protocolului, modelul nu merge la validare.
-    4. [ ] Decizia utilizatorului: direcția după acest rezultat. Recomandare: formula și ponderile nu se
-       ajustează după aceste cifre. Publicațiile lunare continuă, iar aplicația spune clar că modelul a fost
-       testat pe istoric și nu a arătat putere predictivă. Un model nou (P5) pornește de la o ipoteză
-       scrisă înainte, de exemplu comparabilitatea scorurilor parțiale cu cele complete.
+    4. [x] Direcția după acest rezultat (decizia utilizatorului, 2026-12-16): formula și ponderile nu se
+       ajustează după aceste cifre, iar publicațiile lunare continuă. Aplicația spune acum că testul pe
+       istoric nu a arătat putere predictivă. Modelul următor pornește de la o ipoteză scrisă înainte (P5).
     5. [ ] Scorurile pentru 2023–2026-05, numai pentru un model care trece de dezvoltare.
     6. [ ] Validarea pe 2023–2024, o singură dată, numai pentru un model înghețat care trece pragurile pe
        dezvoltare. Testul final, după 2027-07-01, cu deschidere explicită. El nu este complet neatins:
@@ -488,6 +487,11 @@ Formula flexibilă a fost implementată în P2 (modelele 1.3–1.10). P5 păstre
 compararea variantelor; creșterea acoperirii nu demonstrează singură performanța predictivă.
 Depinde de infrastructura din P4.
 
+- [x] **Ipoteza pentru modelul următor** (2026-12-16, [dovezi](evidence/p5/README.md)), scrisă fără
+  randamente: ponderea unei componente lipsă nu se mai redistribuie. Azi, scorurile numai din Momentum sunt
+  18% din total, dar 45% din top 20 pe 2017–2022; în publicația `c8a1f026` sunt 5 din 20.
+- [ ] Decizia utilizatorului: dacă se implementează și se testează candidatul 1.11.0, o singură dată, după
+  protocolul din dovezi.
 - [ ] Compararea modelului actual cu variante explicite: ponderi redistribuite, metrici alternative
   pe profil, scoruri parțiale etichetate separat de cele complete.
 - [ ] Efectul asupra rangurilor, sectoarelor, grupurilor de normalizare și companiilor cu date

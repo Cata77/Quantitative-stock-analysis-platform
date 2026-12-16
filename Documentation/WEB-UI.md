@@ -40,7 +40,7 @@ făcut cu `npx npm@10.9.4 install`. CI și imaginea Docker folosesc Node 20 cu n
 | `/performance` | Randamentul publicațiilor lunare: cumulatul primelor 20%, al tuturor și al ultimelor 20%, graficul cumulat și tabelul pe luni, cu link spre fiecare publicație și avertismentul că lunile puține nu dovedesc nimic |
 | `/sectors`, `/sectors/:sector?runId=` | Comparația P2b.1: populații, mediane, normalizare, rang în sector, avertismente |
 | `/holdings` | Listare, adăugare, editare și ștergere a deținerilor |
-| `/about` | Ce înseamnă scorurile, ponderile, limitele și statutul de cercetare al modelului |
+| `/about` | Ce înseamnă scorurile, ponderile, limitele și rezultatul testului pe istoric (2017–2022, fără putere predictivă) |
 
 Reguli de afișare:
 - Un scor sau o valoare lipsă apare „—”, cu motivul, niciodată 0.

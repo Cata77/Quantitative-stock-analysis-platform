@@ -10,8 +10,14 @@ export function AboutPage() {
     <>
       <PageHeader crumbs={[{ label: "Metodologie" }, { label: "Despre scoruri" }]} title="Ce înseamnă un scor">
         Un scor arată unde se află o companie față de altele la o dată dată, pe baza informațiilor cunoscute atunci.
-        Nu este o recomandare și nu a fost încă validat pe istoric.
+        Nu este o recomandare, iar testul pe istoric nu a arătat că anticipează randamentul.
       </PageHeader>
+      <div className="callout" role="note">
+        <strong>Ce a arătat testul pe istoric.</strong> Formulele și ponderile au fost testate pe 72 de luni, din 2017 până
+        în 2022, numai cu informațiile cunoscute la fiecare dată. Acțiunile cu scor mare nu au avut apoi randamente mai bune
+        decât cele cu scor mic. Testul a folosit o versiune de cercetare cu aceleași formule și ponderi ca modelul publicat,
+        dar cu date mai complete și fără bănci. Folosește scorul ca descriere a companiei, nu ca semnal de cumpărare.
+      </div>
       <div className="grid grid-3">
         <div className="card"><h3>Value · 50%</h3><p className="muted">EBIT / EV, randamentul fluxului de numerar liber și book / market: cât de ieftină este compania față de rezultate și active.</p></div>
         <div className="card"><h3>Quality · 30%</h3><p className="muted">Profit brut / active medii, ROIC și calitatea numerarului: cât de profitabilă și de solidă este activitatea.</p></div>
@@ -24,8 +30,10 @@ export function AboutPage() {
             dacă sectorul este prea mic, tot profilul contabil (minimum 20). Valorile extreme sunt limitate.</p>
           <p className="muted">Compozitul este media ponderată a familiilor disponibile. Când lipsesc componente, scorul este
             „parțial”; o componentă lipsă nu este niciodată zero.</p>
-          <p className="muted">Bănci, asigurători, REIT-uri și profilurile neverificate nu au încă formule contabile validate: sunt
-            scorate numai pe momentum. Vezi <Link to="/sectors">comparația pe sector</Link>.</p>
+          <p className="muted">Asigurătorii, REIT-urile și profilurile neverificate nu au încă formule contabile: sunt scorate
+            numai pe momentum, la fel ca băncile fără date de capital. Un scor din puține componente ajunge mai ușor la
+            extremele clasamentului, deci rangul lui nu se compară direct cu al celorlalte.
+            Vezi <Link to="/sectors">comparația pe sector</Link>.</p>
         </div>
         <div className="card stack">
           <h3>Ce nu face aplicația</h3>
