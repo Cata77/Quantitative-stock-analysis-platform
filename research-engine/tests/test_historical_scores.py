@@ -125,3 +125,53 @@ def test_the_sector_month_is_the_calendar_month_end_known_at_the_cutoff():
     # A mid-month score (a production comparison) only knows the previous month-end.
     assert hs.sector_month(cursor, "s", date(2026, 12, 8),
                            datetime(2026, 12, 9, 10, 48, tzinfo=UTC)) == date(2026, 12, 8)
+
+
+def stored_build(directory, version="1.10.0"):
+    """A build of one month on the golden rows, without prices or facts."""
+    prepared = json.loads((hs.ROOT / "research-engine/fixtures/model-v1.10/prepared.json")
+                          .read_text(encoding="utf-8"))
+    canonical = {"request": {
+        "scoreDate": "2021-01-29", "marketCutoff": "2021-01-29T21:00:00Z",
+        "knowledgeCutoff": "2021-02-01T14:00:00Z", "adjustmentBasis": "2021-02-01",
+        "timingPolicy": hs.PRE_OPEN},
+        "inputs": [{"issuerId": r["issuer_id"], "inSp500": True, "inNasdaq100": False,
+                    "facts": []} for r in prepared["rows"]]}
+    for folder in ("inputs", "scores", "months"):
+        (directory / folder).mkdir(parents=True)
+    document = hs.canonical_json.write({"canonical": canonical, "prepared": prepared})
+    report = hs.flexible_score(json.loads(document)["prepared"]["rows"],
+                               as_of=prepared["as_of"], candidate="primary", version=version)
+    summary = {"scoreDate": "2021-01-29", "problems": [],
+               "inputFileSha256": hs._write_gz(directory / "inputs/2021-01-29.json.gz", document),
+               "scoresSha256": hs._write_gz(directory / "scores/2021-01-29.json.gz",
+                                            hs.canonical_json.write(hs.serialize(report)))}
+    (directory / "manifest.json").write_text(json.dumps({
+        "model": version, "preparation": hs.manifest(version)["preparation_version"],
+        "secMapping": hs.manifest(version)["bank_policy"]["sec_mapping"],
+        "collections": {}, "months": {"2021-01-31": summary}}), encoding="utf-8")
+    return summary
+
+
+def test_rescoring_keeps_the_inputs_and_reproduces_the_same_model(tmp_path):
+    before = stored_build(tmp_path / "old")
+    same = hs.rescore(tmp_path / "old", tmp_path / "same", "1.10.0")["months"]["2021-01-31"]
+    assert same["scoresSha256"] == before["scoresSha256"]
+    result = hs.rescore(tmp_path / "old", tmp_path / "new", "1.11.0")
+    new = result["months"]["2021-01-31"]
+    assert new["scoresSha256"] != before["scoresSha256"]
+    assert new["inputFileSha256"] == before["inputFileSha256"]
+    assert (new["eligible"], new["excluded"]) == (same["eligible"], same["excluded"])
+    assert result["model"] == "1.11.0" and result["rescoredFrom"]["model"] == "1.10.0"
+    assert (tmp_path / "new/inputs/2021-01-29.json.gz").read_bytes() == (
+        tmp_path / "old/inputs/2021-01-29.json.gz").read_bytes()
+
+
+def test_rescoring_needs_the_same_preparation_and_untouched_inputs(tmp_path):
+    stored_build(tmp_path / "old")
+    with pytest.raises(ValueError, match="needs other inputs"):
+        hs.rescore(tmp_path / "old", tmp_path / "new", "1.9.0")
+    path = tmp_path / "old/inputs/2021-01-29.json.gz"
+    path.write_bytes(path.read_bytes() + b"x")
+    with pytest.raises(ValueError, match="differ from their summary"):
+        hs.rescore(tmp_path / "old", tmp_path / "new", "1.11.0")

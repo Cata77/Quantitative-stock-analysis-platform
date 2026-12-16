@@ -2,7 +2,7 @@
 
 ## Ipoteza pentru modelul următor (2026-12-16)
 
-Propunere pentru un candidat **1.11.0**. Nu este aprobată și nu este implementată. A fost scrisă după
+Propunere pentru candidatul **1.11.0**, aprobată de utilizator pe 2026-12-16, după ce a fost scrisă. Vine după
 [evaluarea 1.10.0 pe 2017–2022](../p4/README.md#evaluarea-pe-2017-2022-cu-1100-2026-12-16), care nu a arătat
 putere predictivă. Analiza de mai jos folosește numai scoruri. Niciun randament nu a fost citit și nicio
 variantă nu a fost evaluată.
@@ -95,18 +95,23 @@ extreme.
 Așteptarea onestă: clasamentul devine mai ușor de apărat ca descriere; este mai probabil să nu treacă pragurile de
 performanță decât să le treacă.
 
-### Testul propus
+### Protocolul testului
 
-Se fixează înaintea oricărei rulări. Ar fi a doua evaluare pe 2020–2022 și a cincea pe 2017–2019.
+Aprobat de utilizator pe 2026-12-16 și pus în Git înainte ca vreun randament să fie legat de scorurile 1.11.0.
+Este a doua evaluare pe 2020–2022 și a cincea pe 2017–2019.
 
-1. **Construcția:** 1.11.0 are manifest, fixture-uri și înghețare noi. Scorurile celor 72 de luni se recalculează din
-   inputurile existente. Scorurile complete trebuie să iasă identice cu 1.10.0.
-2. **O singură rulare** pe dezvoltare (`P4_CALENDAR_V1`), cu regula de mai sus, fără alte valori pentru ρ sau `c`.
-3. **Ipoteza este susținută** dacă diferența lunară de IC pe 6 luni față de 1.10.0, pe aceleași titluri, este pozitivă cu
-   t ≥ 2 pe 2017–2022 și are același semn pe 2017–2019 și pe 2020–2022.
-4. **Modelul merge la validare** numai dacă trece și pragurile existente (IC ≥ 0,02, t ≥ 2 și celelalte).
-   O îmbunătățire față de 1.10.0 nu ajunge, pentru că 1.10.0 este sub zero.
+1. **Candidatul:** 1.11.0, cu regula de mai sus, fără alte valori pentru ρ sau `c`. Intrările sunt cele deja
+   înghețate ale lui 1.10.0.
+2. **O singură rulare** a validatorului pe dezvoltare (`P4_CALENDAR_V1`), cu 1.10.0 ca model de referință
+   (`--baseline`). Anii 2023–2026 rămân închiși.
+3. **Ipoteza este susținută** dacă diferența lunară de IC pe 6 luni față de 1.10.0, pe aceleași titluri și aceleași
+   randamente, are media pozitivă cu t ≥ 2 pe 2017–2022 și media pozitivă și pe 2017–2019, și pe 2020–2022. Se
+   folosesc aceleași luni și același t (HAC, 6 decalaje) ca la pragul de IC. Validatorul scrie verdictul în
+   `paired_rank_ic_6m.supported`.
+4. **Modelul merge la validare** numai dacă trece toate pragurile existente (IC ≥ 0,02, t ≥ 2 și celelalte), iar
+   IC-ul pe 2020–2022 este pozitiv. O îmbunătățire față de 1.10.0 nu ajunge, pentru că 1.10.0 este sub zero.
 5. **Dacă nu trece:** nu se mai încearcă variante de combinare pe 2017–2022.
+6. **Descompunerea** pe familii, pe ani și pe tipuri de scor este exploratorie: explică, nu decide.
 
 **Cât poate arăta testul.** Cu zgomotul măsurat la 1.10.0 (eroarea standard a IC-ului de 0,019), pragul t ≥ 2 cere un IC
 observat de cel puțin 0,038:
@@ -122,7 +127,7 @@ ei trebuie discutat înainte de deschidere.
 
 ### Deciziile utilizatorului
 
-- [ ] Se implementează și se testează 1.11.0 după acest protocol?
+- [x] Se implementează și se testează 1.11.0 după acest protocol, o singură dată (2026-12-16).
 - [ ] Dacă testul nu arată performanță, se adoptă totuși regula în producție numai pentru comparabilitate? Recomandare:
   decizia se ia separat, după publicația din decembrie.
 
@@ -134,3 +139,27 @@ ei trebuie discutat înainte de deschidere.
 
 Rezultatul este în [partial-scores-20261216.json](partial-scores-20261216.json). Scriptul refuză luni de după 2022 și nu
 citește panoul de randamente.
+
+## Implementarea 1.11.0 (2026-12-16)
+
+- **Regula** este în manifestul `flexible_v111` (`missing_component_policy`) și o aplică `effective_weights` din
+  `model/flexible.py`. Pregătirea (v9), maparea SEC (v6), formulele și ponderile sunt cele din 1.10.0.
+- **Nu este publicat.** Comanda lunară rămâne pe 1.7.0.
+- **Scorurile** s-au recalculat cu `historical_scores rescore`, care renotează intrările stocate, fără baza de date.
+  Verificare: aceeași comandă cu 1.10.0 reproduce toate cele 72 de fișiere de scoruri, octet cu octet.
+
+Verificarea scorurilor față de ipoteză ([check_scores.py](check_scores.py)), înainte de orice randament:
+
+| Verificare | Rezultat |
+|---|---|
+| Scoruri verificate (cu bănci) | 37.591, în 72 de luni |
+| Luni în care diferă companiile scorate | 0 |
+| Scoruri complete schimbate față de 1.10.0 | 0 din 2.606 |
+| Cea mai mare abatere de la regulă | sub 0,000001 (rotunjirea la stocare) |
+| Top 20: numai Momentum / parțiale / complete | 0,3% / 85,8% / 14,0%, ca în ipoteză |
+
+```powershell
+$env:PYTHONPATH = "research-engine/src"
+.\research-engine\.venv\Scripts\python.exe -m quant_research.historical_scores rescore --scores local-backups/p4/scores/dev-1.10.0-20261216 --output local-backups/p4/scores/dev-1.11.0-20261216 --model 1.11.0
+.\research-engine\.venv\Scripts\python.exe Documentation/evidence/p5/check_scores.py local-backups/p4/scores/dev-1.10.0-20261216 local-backups/p4/scores/dev-1.11.0-20261216
+```

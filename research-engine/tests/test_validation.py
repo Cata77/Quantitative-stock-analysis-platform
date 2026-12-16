@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -233,3 +234,72 @@ def test_development_reports_the_seen_and_the_new_years_apart():
     assert result["rank_ic_6m"]["observations"] == 67
     assert evaluate(calendar_panel(), calendar_evidence())["subperiods"] == {}
     assert "subperiods" not in evaluate(panel(), evidence())
+
+
+def scored(quality, seed):
+    """A calendar panel with noisy outcomes; a higher quality gives a better ranking."""
+    data = calendar_panel()
+    random = np.random.default_rng(1)
+    data["forward_6m"] = random.normal(0, .1, len(data))
+    noise = np.random.default_rng(seed).normal(0, .1, len(data))
+    data["score"] = quality * data.forward_6m + noise
+    return data
+
+
+def flexible_evidence(version):
+    return {**calendar_evidence(), "model_version": version,
+            "model_manifest_sha256": checksum(manifest(version))}
+
+
+def test_the_paired_difference_compares_two_models_month_by_month():
+    better, worse = scored(1, 2), scored(0, 2)
+    new, old = flexible_evidence("1.11.0"), flexible_evidence("1.10.0")
+    result = evaluate(better, new, "development", baseline=worse, baseline_evidence=old)
+    paired = result["paired_rank_ic_6m"]
+    alone = evaluate(worse, old, "development")
+    assert paired["baseline_model"] == "1.10.0" and paired["supported"] is True
+    assert paired["observations"] == 67 and paired["t"] > 2
+    assert paired["mean"] == pytest.approx(
+        result["rank_ic_6m"]["mean"] - alone["rank_ic_6m"]["mean"])
+    for name, part in result["subperiods"].items():
+        assert part["paired_rank_ic_6m"]["observations"] == 31
+        assert part["paired_rank_ic_6m"]["mean"] == pytest.approx(
+            part["rank_ic_6m"]["mean"] - alone["subperiods"][name]["rank_ic_6m"]["mean"])
+    # The gates of the model itself do not depend on the baseline.
+    without = evaluate(better, new, "development")
+    assert without["computed_checks"] == result["computed_checks"]
+    assert "paired_rank_ic_6m" not in without
+    reverse = evaluate(worse, new, "development", baseline=better, baseline_evidence=old)
+    assert reverse["paired_rank_ic_6m"]["supported"] is False
+
+
+def test_the_paired_difference_must_be_positive_in_both_subperiods():
+    base, mixed = scored(0, 2), scored(3, 2)
+    late = mixed.score_date >= "2020"
+    mixed.loc[late, "score"] = base.score[late] - .3 * mixed.forward_6m[late]
+    result = evaluate(mixed, flexible_evidence("1.11.0"), "development", baseline=base,
+                      baseline_evidence=flexible_evidence("1.10.0"))
+    paired = result["paired_rank_ic_6m"]
+    assert paired["mean"] > 0 and paired["supported"] is False
+    assert result["subperiods"]["new_2020_2022"]["paired_rank_ic_6m"]["mean"] < 0
+
+
+def test_the_baseline_must_be_another_frozen_model_on_the_same_returns():
+    data, new, old = scored(1, 2), flexible_evidence("1.11.0"), flexible_evidence("1.10.0")
+
+    def run(baseline=data, baseline_evidence=old, evidence=new):
+        return evaluate(data, evidence, "development", baseline=baseline,
+                        baseline_evidence=baseline_evidence)
+
+    with pytest.raises(ValueError, match="another model"):
+        run(baseline_evidence=new)
+    with pytest.raises(ValueError, match="frozen model manifest"):
+        run(baseline_evidence={**old, "model_manifest_sha256": "wrong"})
+    with pytest.raises(ValueError, match="fixed by date"):
+        run(evidence={k: v for k, v in new.items() if k != "partition_policy"})
+    changed = data.copy()
+    changed.loc[changed.index[0], "forward_6m"] += .01
+    with pytest.raises(ValueError, match="other securities, dates or returns"):
+        run(baseline=changed)
+    with pytest.raises(ValueError, match="other securities, dates or returns"):
+        run(baseline=data[data.instrument_id != "id-00"].assign(expected_count=24))

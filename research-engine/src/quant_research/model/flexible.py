@@ -32,7 +32,7 @@ SOFT_V15 = {
 DIRECTORIES = {"1.3.0": "flexible", "1.4.0": "flexible_v14", "1.5.0": "flexible_v15",
                "1.6.0": "flexible_v16", "1.7.0": "flexible_v17",
                "1.8.0": "flexible_v18", "1.9.0": "flexible_v19",
-               "1.10.0": "flexible_v110"}
+               "1.10.0": "flexible_v110", "1.11.0": "flexible_v111"}
 # Version 1.6 = 1.5 plus BANK formulas anchored on FR Y-9C capital (P3). A bank whose CET1
 # anchor or requirement is unavailable keeps price momentum only; a requirement breach blocks.
 # Version 1.7 = 1.6 scored identically, on preparation v6 (bank accounting from the FR Y-9C).
@@ -42,8 +42,11 @@ DIRECTORIES = {"1.3.0": "flexible", "1.4.0": "flexible_v14", "1.5.0": "flexible_
 # Version 1.10 = 1.9 scored identically, on SEC mapping sec-us-gaap-v6 and preparation v9, which
 # fills a missing part of the long-term debt; a line combined with finance leases carries a
 # LIMITATION.
-BANK_MODELS = {"1.6.0", "1.7.0", "1.8.0", "1.9.0", "1.10.0"}
-DERIVATION_LIMITATIONS = {"1.9.0": ASSUMED, "1.10.0": {**ASSUMED, **LIMITED}}
+# Version 1.11 (P5) = 1.10 on the same prepared rows, but a missing family's weight is no longer
+# redistributed and a family with fewer metrics counts less (missing_component_policy).
+BANK_MODELS = {"1.6.0", "1.7.0", "1.8.0", "1.9.0", "1.10.0", "1.11.0"}
+DERIVATION_LIMITATIONS = {"1.9.0": ASSUMED, "1.10.0": {**ASSUMED, **LIMITED},
+                          "1.11.0": {**ASSUMED, **LIMITED}}
 V15_POLICY = {"1.5.0", *BANK_MODELS}
 BANK_ANCHOR = {"MISSING_PROFILE_ANCHOR", "MISSING_CET1_REQUIREMENT"}
 
@@ -93,6 +96,18 @@ def representatives(rows, inputs):
                if inputs[r["instrument_id"]].get("primary_class")}
     return [r for r in rows if inputs[r["instrument_id"]].get("primary_class")
             or inputs[r["instrument_id"]]["issuer_id"] not in primary]
+
+
+def effective_weights(contract, parts):
+    """The weight of each family's mean in the composite, given its normalized metrics."""
+    weights = dict(zip(FAMILIES, contract["weights"]["primary"], strict=True))
+    policy = contract.get("missing_component_policy")
+    if policy is None:
+        # Up to 1.10 the available families share the weight of the missing ones.
+        denominator = sum(weights[f] for f in FAMILIES if parts[f])
+        return {f: weights[f] / denominator if parts[f] else 0.0 for f in FAMILIES}
+    return {f: weights[f] * policy["family_factors"][f][str(len(parts[f]))] if parts[f] else 0.0
+            for f in FAMILIES}
 
 
 def score(rows, *, as_of, candidate="primary", version="1.3.0"):
@@ -205,18 +220,14 @@ def score(rows, *, as_of, candidate="primary", version="1.3.0"):
                      if m["family"] == f and m["clipped_z"] is not None] for f in FAMILIES}
         families = {f: sum(m["clipped_z"] for m in parts[f]) / len(parts[f])
                     if parts[f] else None for f in FAMILIES}
-        weights = dict(zip(FAMILIES, contract["weights"]["primary"], strict=True))
-        denominator = sum(weights[f] for f in FAMILIES if parts[f])
         row["families"] = families
         row["coverage"] = {"normalized_metrics": sum(map(len, parts.values())),
                            "expected_metrics": 7,
                            "available_families": sum(bool(p) for p in parts.values())}
-        if denominator == 0:
+        if not any(parts.values()):
             row["reasons"].append("NO_VALID_NORMALIZED_METRICS")
             continue
-        row["effective_weights"] = {
-            f: weights[f] / denominator if parts[f] else 0.0 for f in FAMILIES
-        }
+        row["effective_weights"] = effective_weights(contract, parts)
         row["contributions"] = {
             f: families[f] * row["effective_weights"][f] if parts[f] else None for f in FAMILIES
         }

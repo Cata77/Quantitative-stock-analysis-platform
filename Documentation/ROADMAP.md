@@ -483,15 +483,15 @@ Criteriu de finalizare: fiecare profil activat are date, formule și cazuri veri
 
 ### P5 — Evaluarea modelului și a politicii pentru metricile lipsă
 
-Formula flexibilă a fost implementată în P2 (modelele 1.3–1.10). P5 păstrează evaluarea istorică și
+Formula flexibilă a fost implementată în P2 (modelele 1.3–1.11). P5 păstrează evaluarea istorică și
 compararea variantelor; creșterea acoperirii nu demonstrează singură performanța predictivă.
 Depinde de infrastructura din P4.
 
 - [x] **Ipoteza pentru modelul următor** (2026-12-16, [dovezi](evidence/p5/README.md)), scrisă fără
   randamente: ponderea unei componente lipsă nu se mai redistribuie. Azi, scorurile numai din Momentum sunt
   18% din total, dar 45% din top 20 pe 2017–2022; în publicația `c8a1f026` sunt 5 din 20.
-- [ ] Decizia utilizatorului: dacă se implementează și se testează candidatul 1.11.0, o singură dată, după
-  protocolul din dovezi.
+- [x] Candidatul 1.11.0 este implementat (2026-12-16, decizia utilizatorului), fără publicare.
+- [ ] Testul lui 1.11.0 pe 2017–2022, o singură dată, după protocolul din dovezi.
 - [ ] Compararea modelului actual cu variante explicite: ponderi redistribuite, metrici alternative
   pe profil, scoruri parțiale etichetate separat de cele complete.
 - [ ] Efectul asupra rangurilor, sectoarelor, grupurilor de normalizare și companiilor cu date

@@ -26,6 +26,9 @@ so they stay under ``local-backups``; the summary keeps dates, counts and reason
 
 ``compare`` rebuilds one production publication's cross-section from the research collections,
 with its timing, and compares the inputs, the prepared values and the scores row by row.
+
+``rescore`` scores the stored inputs of a build with another model that reads the same SEC mapping
+and preparation (P5: 1.11.0 on the inputs of 1.10.0), without the database.
 """
 
 from __future__ import annotations
@@ -434,6 +437,49 @@ def build(connection, months: list[date], output: Path, primaries_path: Path = P
     return result
 
 
+def rescore(source: Path, output: Path, model_version: str,
+            progress=lambda text: None) -> dict:
+    """Score the stored, unchanged inputs of ``source`` with another model of the same inputs."""
+    built = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
+    contract = manifest(model_version)
+    if (contract["preparation_version"], contract["bank_policy"]["sec_mapping"]) != (
+            built["preparation"], built["secMapping"]):
+        raise ValueError(f"{model_version} needs other inputs than {built['model']}")
+    for folder in ("inputs", "scores", "months"):
+        (output / folder).mkdir(parents=True, exist_ok=True)
+    summaries = {}
+    for month, before in sorted(built["months"].items()):
+        name = before["scoreDate"]
+        stored = (source / "inputs" / f"{name}.json.gz").read_bytes()
+        if hashlib.sha256(stored).hexdigest() != before["inputFileSha256"]:
+            raise ValueError(f"The inputs of {name} differ from their summary")
+        document = gzip.decompress(stored).decode("utf-8")
+        content = json.loads(document)
+        canonical, prepared = content["canonical"], content["prepared"]
+        request = canonical["request"]
+        timing = Timing(date.fromisoformat(request["scoreDate"]),
+                        datetime.fromisoformat(request["marketCutoff"].replace("Z", "+00:00")),
+                        datetime.fromisoformat(request["knowledgeCutoff"].replace("Z", "+00:00")),
+                        date.fromisoformat(request["adjustmentBasis"]), request["timingPolicy"])
+        report = flexible_score(prepared["rows"], as_of=prepared["as_of"], candidate="primary",
+                                version=model_version)
+        summary = summarize(timing, canonical, prepared, report, document, before["problems"])
+        (output / "inputs" / f"{name}.json.gz").write_bytes(stored)
+        summary["inputFileSha256"] = before["inputFileSha256"]
+        summary["scoresSha256"] = _write_gz(output / "scores" / f"{name}.json.gz",
+                                            canonical_json.write(serialize(report)))
+        (output / "months" / f"{month}.json").write_text(
+            json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8")
+        summaries[month] = summary
+        progress(f"{name}: {summary['securities']} securities, {summary['eligible']} scored")
+    result = {**built, "model": model_version, "months": summaries,
+              "rescoredFrom": {"model": built["model"], "manifestSha256": hashlib.sha256(
+                  (source / "manifest.json").read_bytes()).hexdigest()}}
+    (output / "manifest.json").write_text(json.dumps(result, indent=2, sort_keys=True),
+                                          encoding="utf-8")
+    return result
+
+
 # --- Comparison with a production publication -------------------------------------------------
 
 def _close(a, b) -> bool:
@@ -576,9 +622,6 @@ def spearman(a: list[float], b: list[float]) -> float | None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    import psycopg
-
-    from .publication.monthly import dsn, read_env
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -587,12 +630,24 @@ def main(argv: list[str] | None = None) -> int:
     making.add_argument("--from", dest="start", type=date.fromisoformat, default=PILOT[0])
     making.add_argument("--through", type=date.fromisoformat, default=PILOT[1])
     making.add_argument("--model", default=MODEL_VERSION,
-                        choices=("1.7.0", "1.8.0", "1.9.0", "1.10.0"))
+                        choices=("1.7.0", "1.8.0", "1.9.0", "1.10.0", "1.11.0"))
     making.add_argument("--sec-mapping", help="replace the model's SEC mapping (experiment)")
+    again = commands.add_parser("rescore", help="score a build's inputs with another model")
+    again.add_argument("--scores", type=Path, required=True, help="the build's directory")
+    again.add_argument("--output", type=Path, required=True)
+    again.add_argument("--model", required=True)
     checking = commands.add_parser("compare", help="compare with a production publication")
     checking.add_argument("--run-id", required=True)
     checking.add_argument("--report", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.command == "rescore":
+        result = rescore(args.scores, args.output, args.model,
+                         progress=lambda text: print(text, file=sys.stderr, flush=True))
+        print(json.dumps({"months": len(result["months"])}, indent=2))
+        return 0
+    import psycopg
+
+    from .publication.monthly import dsn, read_env
     with psycopg.connect(dsn(read_env())) as connection:
         connection.read_only = True
         if args.command == "build":

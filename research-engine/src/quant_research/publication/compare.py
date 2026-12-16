@@ -43,7 +43,7 @@ def scorer(version: str):
     if version == "1.2.0":
         return frozen_score
     if version in {"1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0", "1.8.0",
-                   "1.9.0", "1.10.0"}:
+                   "1.9.0", "1.10.0", "1.11.0"}:
         return partial(flexible_score, version=version)
     raise ValueError("Unsupported model version")
 

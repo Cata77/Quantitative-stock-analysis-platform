@@ -208,7 +208,10 @@ def frozen_model(version: str | None) -> tuple[str, str | None]:
 
 
 def evaluate(frame: pd.DataFrame, evidence: dict, partition: str = "validation",
-             open_final: bool = False) -> dict:
+             open_final: bool = False, baseline: pd.DataFrame | None = None,
+             baseline_evidence: dict | None = None) -> dict:
+    """``baseline`` is the panel of an already evaluated model on the same securities: the report
+    then holds the paired difference of the monthly rank IC (P5, protocol of 2026-12-16)."""
     frame = frame.copy()
     frame["signal_at"] = aware_timestamps(frame["signal_at"])
     policy = evidence.get("partition_policy", PROPORTIONAL)
@@ -225,6 +228,11 @@ def evaluate(frame: pd.DataFrame, evidence: dict, partition: str = "validation",
         raise ValueError("predeclare a different candidate before opening a final test")
     selected = validate_panel(frame[frame.signal_at.isin(splits[partition])])
     report = performance_report(selected)
+    other = None
+    if baseline is not None:
+        other = baseline_panel(selected, baseline, baseline_evidence or {}, evidence)
+        report["paired_rank_ic_6m"] = {"baseline_model": baseline_evidence["model_version"],
+                                       **paired_rank_ic(selected, other)}
     missing = ["reviewed point-in-time corporate-action and delisting lineage",
                "profile-specific expected membership and coverage evidence",
                "sector/peer/regime concentration and predefined partition robustness",
@@ -257,22 +265,65 @@ def evaluate(frame: pd.DataFrame, evidence: dict, partition: str = "validation",
         result["partition_policy"] = policy
         result["partition_score_dates"] = [str(selected.score_date.min()),
                                            str(selected.score_date.max())]
-        result["subperiods"] = {
-            name: performance_report(selected[selected.signal_at.isin(
-                signals_between(selected, *interval))])
-            for name, interval in declared["subperiods"].get(partition, {}).items()}
+        result["subperiods"] = {}
+        for name, interval in declared["subperiods"].get(partition, {}).items():
+            months = signals_between(selected, *interval)
+            part = performance_report(selected[selected.signal_at.isin(months)])
+            if other is not None:
+                part["paired_rank_ic_6m"] = paired_rank_ic(
+                    selected[selected.signal_at.isin(months)], other[other.signal_at.isin(months)])
+            result["subperiods"][name] = part
+        if other is not None:
+            whole = result["paired_rank_ic_6m"]
+            parts = [p["paired_rank_ic_6m"]["mean"] for p in result["subperiods"].values()]
+            whole["supported"] = bool(
+                parts and whole["t"] is not None and whole["mean"] > 0 and whole["t"] >= 2
+                and all(mean is not None and mean > 0 for mean in parts))
     return result
+
+
+def baseline_panel(selected: pd.DataFrame, baseline: pd.DataFrame, baseline_evidence: dict,
+                   evidence: dict) -> pd.DataFrame:
+    """The baseline's rows of the same months; everything but the score must be the same."""
+    if evidence.get("partition_policy", PROPORTIONAL) == PROPORTIONAL:
+        raise ValueError("a paired comparison needs partitions fixed by date")
+    if baseline_evidence.get("model_manifest_sha256") != frozen_model(
+            baseline_evidence.get("model_version"))[0]:
+        raise ValueError("the baseline must identify its frozen model manifest")
+    if baseline_evidence.get("model_version") == evidence.get("model_version"):
+        raise ValueError("the baseline must be another model")
+    baseline = baseline.copy()
+    baseline["signal_at"] = aware_timestamps(baseline["signal_at"])
+    other = validate_panel(baseline[baseline.signal_at.isin(selected.signal_at.unique())])
+    same = [*TIME_COLUMNS, "score_date", "instrument_id", "total_return", "forward_6m"]
+    if not selected[same].reset_index(drop=True).equals(other[same].reset_index(drop=True)):
+        raise ValueError("the baseline holds other securities, dates or returns")
+    return other
+
+
+def paired_rank_ic(selected: pd.DataFrame, baseline: pd.DataFrame) -> dict:
+    """Mean and HAC t of the monthly difference between two models' rank IC."""
+    ours, theirs = monthly_rank_ic(selected), monthly_rank_ic(baseline)
+    if ours.keys() != theirs.keys():
+        raise ValueError("a month has the rank IC of one model only")
+    return hac_mean([ours[month] - theirs[month] for month in ours])
+
+
+def monthly_rank_ic(selected: pd.DataFrame) -> dict:
+    """The six-month rank IC of each signal whose outcomes end inside the given months."""
+    boundary = selected.exit_at.max()
+    ic = {}
+    for month, group in selected.groupby("signal_at", sort=True):
+        if (group.forward_end > boundary).any():
+            continue  # Purge outcomes crossing into the next chronological partition.
+        if group.score.nunique() > 1 and group.forward_6m.nunique() > 1:
+            ic[month] = float(spearmanr(group.score, group.forward_6m).statistic)
+    return ic
 
 
 def performance_report(selected: pd.DataFrame) -> dict:
     """Rank IC, net portfolios and the project's gates of consecutive validated months."""
-    boundary = selected.exit_at.max()
-    ic = []
-    for _, group in selected.groupby("signal_at", sort=True):
-        if (group.forward_end > boundary).any():
-            continue  # Purge outcomes crossing into the next chronological partition.
-        if group.score.nunique() > 1 and group.forward_6m.nunique() > 1:
-            ic.append(float(spearmanr(group.score, group.forward_6m).statistic))
+    ic = list(monthly_rank_ic(selected).values())
     views = ("top20", "q1", "q2", "q3", "q4", "q5", "equal_weight", "cap_weight",
              "sector_neutral")
     performance = {}
@@ -321,11 +372,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--partition", choices=["development", "validation", "final"],
                         default="validation")
     parser.add_argument("--open-final-test", action="store_true")
+    parser.add_argument("--baseline", type=Path,
+                        help="directory with the panel and evidence of an evaluated model")
     args = parser.parse_args(argv)
     panel = Path(args.panel)
     evidence_path = Path(args.evidence)
+    baseline = baseline_evidence = None
+    if args.baseline:
+        baseline = pd.read_csv(args.baseline / "panel.csv")
+        baseline_evidence = json.loads((args.baseline / "evidence.json").read_text())
     result = evaluate(pd.read_csv(panel), json.loads(evidence_path.read_text()),
-                      args.partition, args.open_final_test)
+                      args.partition, args.open_final_test, baseline, baseline_evidence)
+    if args.baseline:
+        result["baseline_panel_sha256"] = hashlib.sha256(
+            (args.baseline / "panel.csv").read_bytes()).hexdigest()
     result["panel_sha256"] = hashlib.sha256(panel.read_bytes()).hexdigest()
     result["evidence_sha256"] = hashlib.sha256(evidence_path.read_bytes()).hexdigest()
     Path(args.output).write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")

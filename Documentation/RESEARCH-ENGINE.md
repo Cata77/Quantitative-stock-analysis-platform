@@ -161,6 +161,16 @@ datoriei pe termen lung, la data activelor totale, în această ordine:
 O parte raportată nu se înlocuiește și nicio datorie nu se presupune zero. `DebtCurrent` nu intră, pentru
 că include împrumuturi pe termen scurt. Evaluarea lui este în dovezile de mai sus.
 
+Modelul 1.11.0 (`flexible_v111`, candidat din 2026-12-16, nici el publicat) citește aceleași intrări ca 1.10.0 și
+schimbă numai combinarea indicatorilor disponibili (`missing_component_policy` din manifest):
+- **Familie fără indicatori:** nu contribuie, iar ponderea ei nu se mai redistribuie celorlalte.
+- **Value sau Quality incomplete:** ponderea familiei se înmulțește cu 0,5 pentru un indicator și cu 0,8 pentru doi.
+- **Scor complet:** identic cu 1.10.0.
+
+Suma ponderilor efective este deci sub 1 la un scor parțial. Valorile lipsă rămân lipsă, cu motivul lor.
+Motivarea și protocolul testului sunt în [dovezile P5](evidence/p5/README.md). `historical_scores rescore` renotează
+intrările unei construcții existente cu un model care are aceeași pregătire și aceeași mapare.
+
 ## Rulare din rădăcina repo-ului
 
 ```powershell
@@ -181,6 +191,9 @@ Evaluarea istorică are nevoie de componența reală a indicilor, date cunoscute
 momentul respectiv și randamente care includ delistări/acțiuni corporative.
 Se păstrează separarea 60/20/20 între dezvoltare, validare și testul final;
 deschiderea testului final este explicită. Se evaluează și costurile tranzacțiilor.
+
+Cu `--baseline`, validatorul compară lună de lună IC-ul modelului cu al unuia deja evaluat, pe aceleași titluri și
+randamente (`paired_rank_ic_6m`).
 
 Pragurile validatorului (`quant_research.validation`, decizia utilizatorului din 2026-12-10):
 cel puțin 120 de luni complete, adică aproximativ 10 ani, pentru că prețurile Alpaca, inclusiv ale

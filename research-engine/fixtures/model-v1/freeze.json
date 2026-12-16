@@ -7,7 +7,8 @@
     "1.7.0": "7de357ea0ef85a4d8fed526273b19e90fb471a4c9448a61078e3d0e60e22d819",
     "1.8.0": "640612595de3c8a9328f7cacd17b20856991fbde65567c1300e01472a19fe0ac",
     "1.9.0": "d40c63fdd75d0b267e9c96f822f151f9add9e188d02c029868b7ddf2a5d66d5d",
-    "1.10.0": "4fcdffa7faaf60dc0c27f8c925f7164ab32fe4192cb1cd12d235c4dae1bdf450"
+    "1.10.0": "4fcdffa7faaf60dc0c27f8c925f7164ab32fe4192cb1cd12d235c4dae1bdf450",
+    "1.11.0": "881da2fdf8c021bc004810940697b0faa4bcf29ff0e4f93380d808da54b93f36"
   },
   "files": {
     "database-migrations/src/main/resources/db/migration/V020__audited_input_reviews.sql": "8a7b6ca6b81804eda0071aa155e9f56cbffbcd470f3a43d00a92fd72dfec5858",
@@ -18,6 +19,9 @@
     "research-engine/fixtures/model-v1.10/build_fixture.py": "6947b8d536b5736d20fbf167f7fd66947012fd38ca3a96740d608b24a688755b",
     "research-engine/fixtures/model-v1.10/expected.json": "d4df3aad1c03091b3c3022d11c644c04a0810f014120b7deb54651030b581723",
     "research-engine/fixtures/model-v1.10/prepared.json": "42ba8254baba462678aa548d15b262a7e0b44c9335378c99e6d8a53d963b989a",
+    "research-engine/fixtures/model-v1.11/build_fixture.py": "47f5a5830ea1faa73397ac71e65a62de589caa51ee1d564abdecd952d9f390df",
+    "research-engine/fixtures/model-v1.11/expected.json": "a2518116b60037f41a660281532d44423013bc8761f7e41381643b70d95df2b4",
+    "research-engine/fixtures/model-v1.11/prepared.json": "42ba8254baba462678aa548d15b262a7e0b44c9335378c99e6d8a53d963b989a",
     "research-engine/fixtures/model-v1.2-preparation-v3-archive/scoring-service/src/main/java/com/quantplatform/scoring/calculation/MonthEndScoringCoordinator.java": "b96ad3d9124cced33ad63bcce456b84948561ad85443f4914524e8abe083a78f",
     "research-engine/fixtures/model-v1.2-preparation-v3-archive/scoring-service/src/main/java/com/quantplatform/scoring/inputs/ScoringInputRequest.java": "6d6da382c2e6a459d13a4cc4361dd81a80d9ddaa0ee434e50188921b954ce72c",
     "research-engine/fixtures/model-v1.2-preparation-v3-archive/scoring-service/src/main/java/com/quantplatform/scoring/model/FrozenModel.java": "3de7223c423e1aeb1b3e723d17099c038663f86a09f5a88252bea74bcec6a7cf",
@@ -69,12 +73,15 @@
     "research-engine/src/quant_research/model/cli.py": "f3ac4cf8853249f61365885d35164e240094a995a30dce4f7d12fdd9e2796976",
     "research-engine/src/quant_research/model/debt.py": "024ef2b8e33e73907d01107c5eb994a26a9a89420f9899843e705df86a9e302f",
     "research-engine/src/quant_research/model/engine.py": "5d731b6b4e2cd7ba02dd0e437f7eef828a5409aca14ed668bdac3511b4b82a60",
-    "research-engine/src/quant_research/model/flexible.py": "857ce4cecdba32d3bd068e354fd68cf16d5af5ab40807f556b963f45cd71952f",
+    "research-engine/src/quant_research/model/flexible.py": "4b22d81316dd21dca31c6ac6466ab19429ab237c70f49aac2850877808205bde",
     "research-engine/src/quant_research/model/flexible/manifest.canonical.json": "c92776898dc572ffdb8da5310fe247b0d5a29dc169675e7ee132df6194d6e2cf",
     "research-engine/src/quant_research/model/flexible/manifest.json": "13dc6e0f205290a0efa474ec16514247a79aa0e3c83e8660d67ca2807f09630d",
     "research-engine/src/quant_research/model/flexible_v110/manifest.canonical.json": "4fcdffa7faaf60dc0c27f8c925f7164ab32fe4192cb1cd12d235c4dae1bdf450",
     "research-engine/src/quant_research/model/flexible_v110/manifest.json": "1eb774eeb912da8de7b72064c99538da2029db74dc5aa264fb83e6f83642240a",
     "research-engine/src/quant_research/model/flexible_v110/manifest.sha256": "de8da7a544aa5ca922a98035783c0ac7d0fef68eca18be7b9e343ba790a0aeb0",
+    "research-engine/src/quant_research/model/flexible_v111/manifest.canonical.json": "881da2fdf8c021bc004810940697b0faa4bcf29ff0e4f93380d808da54b93f36",
+    "research-engine/src/quant_research/model/flexible_v111/manifest.json": "41e37fd8daa8e7f295bb178df851d017f4eeda7bb3d36e8e60e8ff32c3116e92",
+    "research-engine/src/quant_research/model/flexible_v111/manifest.sha256": "257ff882fb81771427d59941685295f13722c6c7ced1cedef0e23901d15a97c7",
     "research-engine/src/quant_research/model/flexible_v14/manifest.canonical.json": "6eba49f0785ae1fd6d311461e2952cf139dc1f8054042103cea4c23f83fa9c53",
     "research-engine/src/quant_research/model/flexible_v14/manifest.json": "b3f67f509f8d5381810ff6cf189506263347acc130ff059ec26932e198b73515",
     "research-engine/src/quant_research/model/flexible_v14/manifest.sha256": "6ea0e5d57c51a2eb9d2ced9462725d6f43d23681aced056e82082075ca2ef4cf",
@@ -110,6 +117,7 @@
     "research-engine/tests/test_model.py": "b58eec8b619cee722cdb436482aabf2200e8c521284bd4dfcb491d277fbec2c1",
     "research-engine/tests/test_model_periods.py": "ab3d9a39f7c55441b3cb087617b9a98572e47e4ebb0fd7f4d5493293dcfd6ed9",
     "research-engine/tests/test_model_v110.py": "814b8a7ef23b8b7f432b7c5f517c7f8934c2635b07da914c3439676d0d077284",
+    "research-engine/tests/test_model_v111.py": "9850066df5457ef0e09e92275d0a73a617b7cff3736dbe6981b3b8ee11cbbdb9",
     "research-engine/tests/test_model_v18.py": "5a9bd349dbc1545f51d4ddd746b73e41b5df43ff67d80cd5c55ca552316a3401",
     "research-engine/tests/test_model_v19.py": "09a9ad2e3f6e587159db6fee3576a78afcdbee858cafcdd05c50eefd820f7de5",
     "research-engine/tests/test_preparation.py": "4acf13df65b332c62f3f018f4c40539e41f7abf28ed40d962eba4d82ce81ae05",
@@ -520,6 +528,46 @@
           "after": "814b8a7ef23b8b7f432b7c5f517c7f8934c2635b07da914c3439676d0d077284"
         }
       }
+    },
+    "model_1_11_0": {
+      "date": "2026-12-16",
+      "reason": "P5, unpublished candidate 1.11.0 (user decision 2026-12-16): model 1.10.0 on the same SEC mapping and preparation v9, with another combination of the available metrics. A missing family's weight is no longer redistributed, and a family with one or two of its three metrics counts 0.5 or 0.8 of its weight (missing_component_policy). Same formulas, normalization and weights; complete scores are those of 1.10.0. Models 1.2.0-1.10.0 are unchanged. The rule was written from score distributions after the failed evaluation of 1.10.0 (Documentation/evidence/p5/README.md), before any performance of 1.11.0 was computed.",
+      "previous_freeze": "../model-v1.11-freeze-archive/freeze-before-model-1-11.json",
+      "previous_source_tree_sha256": "aadcff2363fd2f8f2c3d5b5b8eaf7f55a51059a2ed318a4586eeb8d7c9153b56",
+      "files": {
+        "research-engine/fixtures/model-v1.11/build_fixture.py": {
+          "before": null,
+          "after": "47f5a5830ea1faa73397ac71e65a62de589caa51ee1d564abdecd952d9f390df"
+        },
+        "research-engine/fixtures/model-v1.11/expected.json": {
+          "before": null,
+          "after": "a2518116b60037f41a660281532d44423013bc8761f7e41381643b70d95df2b4"
+        },
+        "research-engine/fixtures/model-v1.11/prepared.json": {
+          "before": null,
+          "after": "42ba8254baba462678aa548d15b262a7e0b44c9335378c99e6d8a53d963b989a"
+        },
+        "research-engine/src/quant_research/model/flexible.py": {
+          "before": "857ce4cecdba32d3bd068e354fd68cf16d5af5ab40807f556b963f45cd71952f",
+          "after": "4b22d81316dd21dca31c6ac6466ab19429ab237c70f49aac2850877808205bde"
+        },
+        "research-engine/src/quant_research/model/flexible_v111/manifest.canonical.json": {
+          "before": null,
+          "after": "881da2fdf8c021bc004810940697b0faa4bcf29ff0e4f93380d808da54b93f36"
+        },
+        "research-engine/src/quant_research/model/flexible_v111/manifest.json": {
+          "before": null,
+          "after": "41e37fd8daa8e7f295bb178df851d017f4eeda7bb3d36e8e60e8ff32c3116e92"
+        },
+        "research-engine/src/quant_research/model/flexible_v111/manifest.sha256": {
+          "before": null,
+          "after": "257ff882fb81771427d59941685295f13722c6c7ced1cedef0e23901d15a97c7"
+        },
+        "research-engine/tests/test_model_v111.py": {
+          "before": null,
+          "after": "9850066df5457ef0e09e92275d0a73a617b7cff3736dbe6981b3b8ee11cbbdb9"
+        }
+      }
     }
   },
   "manifest_sha256": "b3b36a0a46e97f953652c63a774f34c64b1f4f66076d95e4362f4d4ca0183839",
@@ -528,5 +576,5 @@
   "preprocessing_version": "canonical-preparation-v3",
   "source_base_commit": "45e410955b7483d0f05bab1617692f3413630671",
   "source_commit_note": "P2 preparation revision; legacy source files preserved relative to model-v1.2-profiles-v1-archive. Historical test remains closed.",
-  "source_tree_sha256": "aadcff2363fd2f8f2c3d5b5b8eaf7f55a51059a2ed318a4586eeb8d7c9153b56"
+  "source_tree_sha256": "b8789feded45910b78aa56cab7f24d8071e28043720d634f704c53d1a452165f"
 }
