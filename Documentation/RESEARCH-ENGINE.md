@@ -168,7 +168,8 @@ schimbă numai combinarea indicatorilor disponibili (`missing_component_policy` 
 - **Scor complet:** identic cu 1.10.0.
 
 Suma ponderilor efective este deci sub 1 la un scor parțial. Valorile lipsă rămân lipsă, cu motivul lor.
-Motivarea și protocolul testului sunt în [dovezile P5](evidence/p5/README.md). `historical_scores rescore` renotează
+Testat o singură dată pe 2017–2022, nu prezice mai bine decât 1.10.0 și nu trece pragurile
+([dovezi P5](evidence/p5/README.md)). `historical_scores rescore` renotează
 intrările unei construcții existente cu un model care are aceeași pregătire și aceeași mapare.
 
 ## Rulare din rădăcina repo-ului

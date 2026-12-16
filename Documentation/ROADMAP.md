@@ -491,9 +491,16 @@ Depinde de infrastructura din P4.
   randamente: ponderea unei componente lipsă nu se mai redistribuie. Azi, scorurile numai din Momentum sunt
   18% din total, dar 45% din top 20 pe 2017–2022; în publicația `c8a1f026` sunt 5 din 20.
 - [x] Candidatul 1.11.0 este implementat (2026-12-16, decizia utilizatorului), fără publicare.
-- [ ] Testul lui 1.11.0 pe 2017–2022, o singură dată, după protocolul din dovezi.
-- [ ] Compararea modelului actual cu variante explicite: ponderi redistribuite, metrici alternative
-  pe profil, scoruri parțiale etichetate separat de cele complete.
+- [x] Testul lui 1.11.0 pe 2017–2022, o singură dată (2026-12-16,
+  [dovezi](evidence/p5/README.md#testul-lui-1110-pe-20172022-2026-12-16)). **Ipoteza nu este susținută:**
+  diferența de IC față de 1.10.0 este +0,0016 (t = 0,40), iar 7 din 8 praguri pică. 1.11.0 nu merge la
+  validare, 2023–2026 rămân închiși și nu se mai încearcă variante de combinare pe 2017–2022.
+- [ ] Decizia utilizatorului, după publicația din decembrie: dacă regula din 1.11.0 se adoptă în producție
+  numai pentru comparabilitate, fără pretenția de performanță.
+- [ ] Decizia utilizatorului: direcția următoare. Un model nou are nevoie de informație nouă (alți indicatori
+  sau formule proprii pentru REIT și asigurători), nu de altă combinare a celor șapte.
+- [ ] Compararea modelului actual cu variante explicite: metrici alternative pe profil, scoruri parțiale
+  etichetate separat de cele complete.
 - [ ] Efectul asupra rangurilor, sectoarelor, grupurilor de normalizare și companiilor cu date
   puține; analiză de sensibilitate la lipsuri.
 - [ ] Separarea indicatorului de acoperire de o eventuală măsură de încredere.

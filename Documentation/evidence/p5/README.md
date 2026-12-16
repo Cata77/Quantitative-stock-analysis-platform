@@ -128,7 +128,7 @@ ei trebuie discutat înainte de deschidere.
 ### Deciziile utilizatorului
 
 - [x] Se implementează și se testează 1.11.0 după acest protocol, o singură dată (2026-12-16).
-- [ ] Dacă testul nu arată performanță, se adoptă totuși regula în producție numai pentru comparabilitate? Recomandare:
+- [ ] Testul nu a arătat performanță. Se adoptă totuși regula în producție numai pentru comparabilitate? Recomandare:
   decizia se ia separat, după publicația din decembrie.
 
 ### Reproducere
@@ -163,3 +163,58 @@ $env:PYTHONPATH = "research-engine/src"
 .\research-engine\.venv\Scripts\python.exe -m quant_research.historical_scores rescore --scores local-backups/p4/scores/dev-1.10.0-20261216 --output local-backups/p4/scores/dev-1.11.0-20261216 --model 1.11.0
 .\research-engine\.venv\Scripts\python.exe Documentation/evidence/p5/check_scores.py local-backups/p4/scores/dev-1.10.0-20261216 local-backups/p4/scores/dev-1.11.0-20261216
 ```
+
+## Testul lui 1.11.0 pe 2017–2022 (2026-12-16)
+
+Rulat o singură dată, după [protocolul](#protocolul-testului) din commitul `95a7182`. Anii 2023–2026 rămân închiși.
+Cifrele complete sunt în
+[development-evaluation-1.11.0-20261216.json](development-evaluation-1.11.0-20261216.json).
+
+### Rezultatul
+
+**Ipoteza nu este susținută, iar 1.11.0 nu trece.** Regula schimbă vârful clasamentului, dar nu îl face să anticipeze
+mai bine randamentele.
+
+Diferența lunară de IC pe 6 luni față de 1.10.0, pe aceleași titluri:
+
+| | 2017–2022 | 2017–2019 | 2020–2022 |
+|---|---|---|---|
+| Media diferenței | +0,0016 | −0,0029 | +0,0030 |
+| t | 0,40 | −0,67 | 0,47 |
+| Luni în care 1.11.0 este mai bun | 36 din 67 | 13 din 31 | 18 din 31 |
+| Condiția | t ≥ 2: **nu** | pozitivă: **nu** | pozitivă: da |
+
+Pragurile modelului, unde pică 7 din 8 verificări:
+
+| Verificare | Prag | 1.11.0 | 1.10.0 |
+|---|---|---|---|
+| IC de rang pe 6 luni | ≥ 0,02 | −0,029 | −0,031 |
+| t al IC | ≥ 2 | −1,54 | −1,62 |
+| t al diferenței Q1 − Q5, la 10 bps | ≥ 2 | −0,34 | −1,69 |
+| Quintile în ordine descrescătoare | da | nu | nu |
+| Top 20 față de ponderarea egală, la 10 bps | > 0 | −0,28% pe lună | +0,02% |
+| Information ratio top 20 | > 0 | −0,41 | 0,03 |
+| Câștig la 25 bps (top 20 și Q1 − Q5) | > 0 | nu | nu |
+| Acoperirea membrilor | ≥ 90% | da | da |
+
+### Cum se citește
+
+- **Comparația directă este destul de precisă.** Intervalul de 95% al diferenței este de la −0,006 la +0,009. Chiar la
+  capătul de sus, IC-ul ar rămâne negativ, deci nu lipsa lunilor explică rezultatul.
+- **Mecanismul exista, dar nu era cauza.** Scorurile numai din Momentum au ieșit din top 20 (45% → 0,3%), iar
+  predicția nu s-a schimbat. Nicio familie de indicatori nu are un efect dovedit pe cei șase ani.
+- **Top 20 pare mai slab, dar nu este o dovadă.** Excesul brut este −0,23% pe lună, cu t = −0,69.
+- **Conform protocolului:** 1.11.0 nu merge la validare și nu se mai încearcă variante de combinare pe 2017–2022.
+
+### Verificările
+
+- **Panoul:** 35.980 de rânduri, 72 de luni. Diferă de cel al lui 1.10.0 numai în coloana de scor.
+- **Placebo:** IC −0,001 (t = −0,32).
+- **Recalcularea separată** a IC-ului și a diferenței, cu altă implementare a lui t
+  ([paired_check.py](paired_check.py)), dă aceleași valori.
+
+### Limite
+
+- Perioada a fost folosită de mai multe ori, deci un rezultat pozitiv ar fi cerut oricum confirmare.
+- Fără bănci. Regula li se aplică și lor, dar efectul nu este testat istoric.
+- Stare `DIAGNOSTIC_ONLY`.
