@@ -440,6 +440,18 @@ panoul pentru validator (pasul 6 al pilotului).
   - `placebo --panel <director>` rulează validatorul cu scorurile înlocuite de un hash. Verifică
     fluxul fără să arate rezultatele modelului.
 
+`quant_research.cash_formula` calculează și testează formula de numerar (candidatul 2.0.0 din P5), separat de modelul
+publicat. Citește numai fișiere locale: pachetele SEC, secțiunile stocate de `historical_scores` și panoul de randamente.
+
+- **Scorul:** media a două percentile din interiorul sectorului, numerarul produs și creșterea redusă a capitalului. Se
+  aplică numai companiilor generale, cu clasa principală. O companie căreia îi lipsește un număr nu primește scor.
+- **Comenzi:**
+  - `scores` scrie scorurile, fără să citească vreun randament.
+  - `shuffle` dă fiecare scor altei companii din același sector, pentru verificarea testului.
+  - `test` leagă scorurile de panou și scrie raportul, cu verdictul din protocol. Nu înlocuiește un raport existent.
+
+Ipoteza, protocolul și rezultatul sunt în [formula de numerar](evidence/p5/cash-formula.md).
+
 Datele locale și fixture-urile sintetice nu acoperă încă acest istoric.
 Rapoartele de diagnostic nu aprobă modelul; starea rămâne
 `FROZEN_RESEARCH_HYPOTHESIS` / `NOT_EVALUATED`.

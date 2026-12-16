@@ -44,15 +44,15 @@
   },
   "bestFifth": {
     "companies": 81,
-    "replacedPerMonth": 0.137,
+    "replacedPerMonth": 0.136,
     "companiesPerSector": {
       "Information Technology": 15.0,
       "Consumer Discretionary": 14.0,
       "Industrials": 13.9,
       "Health Care": 11.5,
       "Consumer Staples": 6.8,
-      "Utilities": 5.9,
-      "Energy": 5.4,
+      "Utilities": 5.8,
+      "Energy": 5.5,
       "Materials": 5.3,
       "Communication Services": 3.4,
       "Financials": 0.1,

@@ -28,7 +28,8 @@ Scor     = percentila în sector a mediei dintre percentila Numerar și percenti
 - Băncile, asigurătorii, REIT-urile și celelalte companii financiare rămân în afara formulei, pentru că la ele fluxul din
   exploatare înseamnă altceva.
 
-Definiția exactă, cu conceptele SEC, este în [cash_signals.py](cash_signals.py).
+Definiția exactă, cu conceptele SEC, este în
+[cash_formula.py](../../../research-engine/src/quant_research/cash_formula.py).
 
 ## De ce aceasta
 
@@ -147,6 +148,23 @@ Opțiuni pentru mai târziu, niciuna necesară pentru test:
 
 - [x] Se implementează și se testează formula după acest protocol, o singură dată (2026-12-16).
 
+## Implementarea (2026-12-16, înainte de rulare)
+
+Modulul de cercetare `quant_research.cash_formula` calculează scorurile și testul. Nu atinge baza de date, aplicația sau
+modelul publicat. Verificările de mai jos nu au legat niciun scor real de randamente:
+
+| Verificare | Rezultat |
+|---|---|
+| Definițiile mutate din scriptul protocolului (`41e0189`) în modul | Identice, rând cu rând |
+| Scorurile recalculate de a doua implementare ([cash_formula_check.py](cash_formula_check.py)) | 29.045 din 29.045 identice |
+| Testul pe 1.000 de amestecări ale scorurilor | Media −0,067% pe lună, adică aproape exact costul (0,070%). t ≥ 2 în 1,3% din cazuri |
+| Raportul de probă, recalculat de a doua implementare | Aceleași valori |
+| Testele Python | 959 trecute; 72 sărite, cele ale bazei de date |
+
+**O singură corecție față de scriptul din protocol.** Companiile cu medii egale primesc acum același rang, cum cere definiția.
+Înainte, eroarea de rotunjire a calculatorului le ordona la întâmplare. Se schimbă 18% din scoruri, cu cel mult 0,08, și 0,8%
+din cea mai bună cincime.
+
 ## Limite
 
 - Formula acoperă numai companiile generale. Dacă trece, locul companiilor financiare în clasament se decide separat.
@@ -165,6 +183,20 @@ $env:PYTHONPATH = "research-engine/src"
 .\research-engine\.venv\Scripts\python.exe Documentation/evidence/p5/cash_signals.py local-backups/p4/sec/bundles-20261211 local-backups/p4/scores/dev-1.11.0-20261216
 .\research-engine\.venv\Scripts\python.exe Documentation/evidence/p5/public_factors.py local-backups/p5/public
 .\research-engine\.venv\Scripts\python.exe Documentation/evidence/p5/noise_check.py local-backups/p4/returns/dev-1.11.0-20261216/panel.csv
+```
+
+Scorurile, proba cu scoruri amestecate și testul:
+
+```powershell
+$python = ".\research-engine\.venv\Scripts\python.exe"; $d = "local-backups/p5/cash-formula"
+$panel = "local-backups/p4/returns/dev-1.11.0-20261216/panel.csv"; $market = "local-backups/p5/public/french_market.zip"
+$inputs = "local-backups/p4/scores/dev-1.11.0-20261216/inputs"; $sec = "local-backups/p4/sec/bundles-20261211"
+& $python -m quant_research.cash_formula scores --bundles $sec --inputs $inputs --output $d/scores.csv
+& $python -m quant_research.cash_formula shuffle --scores $d/scores.csv --seed 20261216 --output $d/scores-shuffled.csv
+& $python -m quant_research.cash_formula test --scores $d/scores-shuffled.csv --panel $panel --market $market --output $d/report-shuffled.json
+& $python -m quant_research.cash_formula test --scores $d/scores.csv --panel $panel --market $market --output $d/report.json
+& $python Documentation/evidence/p5/cash_formula_check.py scores $sec $inputs $d/scores.csv
+& $python Documentation/evidence/p5/cash_formula_check.py result $d/scores.csv $panel $d/report.json
 ```
 
 Fișierele publice nu sunt în Git; adresele lor sunt în [public_factors.py](public_factors.py). Randamentele lui Jensen, Kelly și Pedersen
