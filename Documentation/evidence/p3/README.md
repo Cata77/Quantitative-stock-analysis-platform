@@ -802,9 +802,33 @@ Concluzii:
   parteneriatul operațional. Pentru PLD, verificat pe EDGAR: 10-Q-urile din 29.07 și 28.10 au co-registrant
   Prologis, L.P. (CIK 1045610), iar SEC companyfacts atribuie faptele lor acelui CIK (cu `entityName`
   „Prologis, Inc.”), nu CIK-ului 1045609 pe care îl colectăm. Și în publicația 1.7.0 rândurile acestor
-  REIT-uri sunt datate 31.03/30.06. Efectul asupra scorurilor actuale este nul (REIT-urile sunt
-  scorate numai pe momentum), dar orice formulă REIT, și orice alt emitent cu co-registrant, are nevoie
-  întâi de o corectură a colectării.
+  REIT-uri sunt datate 31.03/30.06. Efectul asupra scorurilor actuale ale REIT-urilor este nul (sunt
+  scorate numai pe momentum), dar orice formulă REIT are nevoie întâi de o corectură a colectării. La
+  utilități, defectul schimbă și scorurile publicate (secțiunea următoare).
+
+## Rapoartele combinate lipsesc din fluxul SEC din iulie 2026 (2026-12-16)
+
+Găsit la proba [urmăririi lunare P5](../p5/cash-tracking.md). Unele companii depun un singur raport pentru ele și filialele lor.
+Până în iunie 2026, SEC companyfacts dădea cifrele acestor rapoarte la compania listată. Din iulie, la multe nu le mai dă:
+
+| Rapoarte 10-K și 10-Q ale membrilor: cu cifre / fără cifre | Ianuarie–iunie 2026 | 1 iulie – 8 decembrie 2026 |
+|---|---|---|
+| Combinate (mai mulți emitenți în antet) | 82 / 0 | **28 / 53** |
+| Ale unui singur emitent | 922 / 3 | 906 / 4 |
+
+Numărat pe fișierele SEC și pe antetele descărcate pentru P4 (companyfacts din 2026-12-11). Pentru PLD, cauza este verificată pe
+EDGAR: cifrele apar la CIK-ul celuilalt emitent. Pentru celelalte, este dedusă din numărul de emitenți.
+
+Efectul asupra publicației `c8a1f026` (08.12, 1.7.0):
+
+- **14 utilități sunt clasate numai pe momentum:** AEP, CNP, D, DTE, DUK, ETR, EVRG, EXC, FE, LNT, NEE, PPL, SO și SRE. Ultimele lor
+  cifre sunt din aprilie–mai, mai vechi decât limita de 180 de zile. Trei sunt în top 50: EVRG (26), D (34) și ETR (41).
+- **Alte 7 companii folosesc încă trimestrul II:** AEE, CEG, CMS, ES, PCG, PEG și WMB. Fără o corectură, PCG și CMS trec de limită la
+  publicația din ianuarie, iar celelalte la cea din februarie, dacă le lipsesc și rapoartele anuale.
+- **9 REIT-uri:** cele de mai sus, fără efect pe scor.
+
+După o colectare nouă, [stale_facts.py](stale_facts.py) arată dacă lipsa s-a corectat la sursă. Lista lui include și cazuri cu
+altă cauză (C și LEN).
 
 ## Următorii pași P3 propuși
 

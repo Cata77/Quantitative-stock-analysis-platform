@@ -2,7 +2,8 @@
 
 Candidatul **2.0.0**, aprobat de utilizator și testat o singură dată pe 2026-12-16. Protocolul a intrat în Git înainte ca
 vreun randament să fie legat de indicatorii noi (`41e0189`), iar programul testului înainte de rulare (`45d98c7`).
-Publicația lunară rămâne pe 1.7.0.
+Publicația lunară rămâne pe 1.7.0. Din decembrie 2026, formula este [urmărită lunar](cash-tracking.md), în paralel și fără bani
+reali.
 
 ## Pe scurt
 
@@ -235,7 +236,8 @@ orientative.
 **Recomandarea:** companiile medii, cu formula neschimbată și un protocol nou, scris înainte. Abonamentul [Sharadar][sharadar] cu tot
 istoricul (69 USD pentru o lună) conține companiile americane active și delistate, deci ar acoperi toate cele trei rânduri.
 
-- [ ] Decizia utilizatorului: se testează formula pe companiile medii?
+- [x] Decizia utilizatorului (2026-12-16): deocamdată nu se cumpără date, deci acest test este amânat.
+- [x] Decizia utilizatorului (2026-12-16): formula este urmărită în paralel cu cea publicată ([reguli](cash-tracking.md)).
 
 ## Limite
 

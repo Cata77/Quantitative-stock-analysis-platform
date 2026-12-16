@@ -104,6 +104,9 @@ $env:PYTHONPATH = 'research-engine/src'
 - **Stare și loguri:** `local-backups/monthly/<YYYY-MM>/` (`state.json`, câte un log pe pas). Pentru alt
   vintage al istoricului ajustat, se șterge `steps.publish` din `state.json` numai dacă runul nu a fost
   încă publicat.
+- **După publicare, formula de numerar:** `python -m quant_research.cash_tracking save --month 2026-12` salvează
+  clasamentul ei pentru aceleași companii, numai pentru comparație. Este o comandă separată, care doar citește baza, deci nu
+  poate opri publicația. Are același termen ([reguli](evidence/p5/cash-tracking.md)).
 - **Condiții:** containerul bazei pornit, imaginea colectorului reconstruită după schimbările din
   `market-data-producer`, conexiunea din `QUANT_DB_DSN` sau din `infrastructure/.env`. Pe mașina locală,
   istoricul ajustat se rulează cu alte aplicații închise (limita de memorie). Datele FR Y-9C se importă

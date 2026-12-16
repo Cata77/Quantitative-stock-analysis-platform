@@ -1,7 +1,8 @@
 # P5 — Dovezi
 
 **Ultimul test:** [formula de numerar](cash-formula.md), candidatul 2.0.0 (2026-12-16), cu indicatori noi. Rezultatul este
-**nedecis**: câștig pozitiv, dar t = 0,54, sub pragul de 2. Mai jos sunt ipoteza și testul lui 1.11.0, încheiate.
+**nedecis**: câștig pozitiv, dar t = 0,54, sub pragul de 2. Din decembrie 2026 este
+[urmărită lunar](cash-tracking.md), în paralel cu formula publicată. Mai jos sunt ipoteza și testul lui 1.11.0, încheiate.
 
 ## Ipoteza pentru modelul următor (2026-12-16)
 

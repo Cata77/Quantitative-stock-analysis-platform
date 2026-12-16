@@ -453,6 +453,15 @@ publicat. Citește numai fișiere locale: pachetele SEC, secțiunile stocate de 
 Testată o singură dată pe 2017–2022, formula are un rezultat nedecis și nu este publicată. Ipoteza, protocolul și
 rezultatul sunt în [formula de numerar](evidence/p5/cash-formula.md).
 
+`quant_research.cash_tracking` urmărește aceeași formulă, neschimbată, lună de lună, lângă modelul publicat. Numai citește baza
+și nu face parte din publicarea lunară.
+
+- `save --month <YYYY-MM>` dă scoruri companiilor din publicația lunii și scrie clasamentul o singură dată, înainte de primul
+  preț la care s-ar putea cumpăra. Rulată din nou, verifică numai că se poate reface identic.
+- `preview --run-id <uuid>` arată câte companii ar primi scor, fără să salveze.
+- `report` compară cele două clasamente pe lunile complete și aplică regula de înlocuire la verificările fixate dinainte
+  ([reguli](evidence/p5/cash-tracking.md)).
+
 Datele locale și fixture-urile sintetice nu acoperă încă acest istoric.
 Rapoartele de diagnostic nu aprobă modelul; starea rămâne
 `FROZEN_RESEARCH_HYPOTHESIS` / `NOT_EVALUATED`.

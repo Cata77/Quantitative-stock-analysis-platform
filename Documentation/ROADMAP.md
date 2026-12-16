@@ -93,6 +93,9 @@ ale furnizorului (AES, KVUE, TECH, WBD).
   completă se validează la prima utilizare.
 - [ ] Prima utilizare: decembrie 2026. Fereastra este 31.12 21:16 UTC – 04.01.2027 21:00 UTC;
   recomandat 01–03.01 (fără sesiuni).
+- [ ] Imediat după publicația din decembrie, și apoi în fiecare lună: salvarea clasamentului formulei de numerar, cu o
+  comandă separată care nu atinge publicația ([reguli și comenzi](evidence/p5/cash-tracking.md)). Termenul este același cu
+  al publicației, 04.01.2027 21:00 UTC; după el, luna nu se mai urmărește.
 - [x] Memento până există un server: decizia utilizatorului (2026-12-09) este numai avertizarea
   agentului la începutul sesiunilor de lucru, fără sarcină programată. Rularea rămâne pornită
   manual de utilizator.
@@ -465,10 +468,13 @@ Deschis:
   pentru 30.09. Pentru PLD, verificat pe EDGAR: SEC companyfacts atribuie faptele din 10-Q-urile
   combinate CIK-ului parteneriatului operațional, nu celui colectat
   ([dovezi](evidence/p3/README.md#inventarul-reit-pe-datele-sec-v3-2026-12-09-numai-citire)).
-  Fără efect pe scorurile actuale (REIT-uri numai pe momentum), dar blochează formula REIT și poate
-  afecta și alți emitenți. Necesită decizia utilizatorului asupra corecturii (citirea CIK-ului
-  co-registrantului, păstrând numai faptele din rapoartele emitentului listat), apoi teste și o
-  colectare SEC nouă.
+  - **Afectează și scorurile publicate (constatat 2026-12-16):** din iulie 2026 lipsesc și rapoarte a 21 de companii
+    generale, 20 de utilități și WMB. 14 utilități sunt clasate acum numai pe momentum, trei dintre ele în top 50
+    ([dovezi](evidence/p3/README.md#rapoartele-combinate-lipsesc-din-fluxul-sec-din-iulie-2026-2026-12-16)). Blochează și
+    formula REIT.
+  - **Necesită decizia utilizatorului** asupra corecturii: citirea CIK-ului co-registrantului, păstrând numai faptele din
+    rapoartele emitentului listat, apoi teste și o colectare SEC nouă. Propunere: după publicația din decembrie și
+    înaintea celei din ianuarie, ca să nu riște publicația.
 - [ ] **REIT: formula.** Contractul 1.2 (AFFO, NOI same-store, ocupare, reconcilierea FFO/AFFO) nu se
   poate alimenta din SEC XBRL. Un FFO simplificat (profit comun + D&A − câștiguri + deprecieri) are
   bazele la 27/28, cu limite: D&A total include amortizarea non-imobiliară, absența câștigurilor și
@@ -505,8 +511,15 @@ Depinde de infrastructura din P4.
   (2026-12-16, [rezultat](evidence/p5/cash-formula.md#rezultatul-testului-2026-12-16)). **Rezultat: nedecis.** Cea mai bună
   cincime a depășit-o pe cea mai slabă cu 0,12% pe lună după costuri, dar t = 0,54, sub pragul de 2. Producția nu se
   schimbă, formula rămâne înghețată, iar 2023–2026 rămân închiși.
-- [ ] Decizia utilizatorului: dacă aceeași formulă se testează pe companiile medii, unde efectul publicat este aproape
-  dublu. Cere un protocol nou și date cumpărate (Sharadar, 69 USD pentru o lună) sau colectate separat.
+- [x] Decizia utilizatorului (2026-12-16): deocamdată nu se cumpără date. Testul aceleiași formule pe companiile medii, cu
+  date Sharadar, este amânat.
+- [x] **Urmărirea lunară a formulei de numerar**, în paralel cu formula publicată (decizia utilizatorului, implementată
+  2026-12-16). Clasamentul ei se salvează după fiecare publicație, din date deja colectate, fără să apară în aplicație și
+  fără bani reali. Măsura și regula de înlocuire sunt fixate înainte de prima lună ([reguli](evidence/p5/cash-tracking.md)).
+  Prima lună: decembrie 2026.
+- [ ] Decizia utilizatorului, după publicația din decembrie: testul aceleiași formule pe **companiile medii, 2017–2022, din
+  surse gratuite** (SEC și Alpaca), după o verificare de fezabilitate. Urmărirea singură răspunde încet: 28% șanse în cinci
+  ani, dacă efectul este cel publicat.
 - [ ] Compararea modelului actual cu variante explicite: metrici alternative pe profil, scoruri parțiale
   etichetate separat de cele complete.
 - [ ] Efectul asupra rangurilor, sectoarelor, grupurilor de normalizare și companiilor cu date
