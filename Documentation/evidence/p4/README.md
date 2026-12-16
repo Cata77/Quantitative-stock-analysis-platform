@@ -2101,7 +2101,7 @@ schimbare de formulă.
 
 Candidatul completează datoria pe termen lung cu regulile recomandate mai sus. Formulele, ponderile și
 pragurile sunt cele din 1.9.0. Amprenta manifestului este `4fcdffa7…f450`, iar revizia de înghețare
-`model_1_10_0`. **Performanța lui nu a fost calculată.** Regulile au fost alese pe corectitudine și
+`model_1_10_0`. **Performanța lui nu fusese calculată la acea dată.** Regulile au fost alese pe corectitudine și
 acoperire, dar după ce rezultatul lui 1.9.0 pe partiția de dezvoltare era cunoscut.
 
 ### Regulile
@@ -2140,4 +2140,84 @@ nu raportează totalul, cazul rămâne nedetectat.
 - **Recalcularea separată** (`check_v110.py`), direct din companyfacts: toate cele 388 de valori completate,
   curente și din anul anterior, sunt egale. Datoria completată nu depășește datoriile totale (sau activele,
   când datoriile nu sunt raportate) la nicio companie.
-- A fost construită numai această lună. Celelalte 59 nu au fost verificate.
+- La data certificării era construită numai această lună. Toate cele 60 au fost verificate pe 2026-12-16,
+  în [evaluarea pilotului](#evaluarea-pilotului-pe-1100-2026-12-16).
+
+## Evaluarea pilotului pe 1.10.0 (2026-12-16)
+
+Aceeași partiție de dezvoltare (2017-01 – 2019-12), aceleași praguri și același validator ca la
+[1.9.0](#evaluarea-pilotului-pe-190-2026-12-15). **Este a treia evaluare pe aceiași ani**, aprobată de
+utilizator pe 2026-12-15 și rulată o singură dată. Performanța modelelor pe 2020–2021 nu a fost evaluată.
+Cifrele complete sunt în
+[pilot-evaluation-1.10.0-20261216.json](pilot-evaluation-1.10.0-20261216.json).
+
+### Verificările
+
+- **Scorurile:** 60 de luni, fără probleme. Față de 1.9.0, nicio valoare pregătită nu se schimbă și
+  niciuna nu dispare. Se adaugă numai părți de datorie, numai la profilul GENERAL, iar eligibilitatea
+  este identică în toate lunile.
+- **Panoul:** 29.933 de rânduri, câte are și 1.9.0. În partiția de dezvoltare, titlurile și randamentele
+  sunt identice. Nicio informație de după cutoff.
+- **Placebo:** IC −0,009 (t = −1,96), ca la 1.9.0, pentru că rândurile sunt aceleași.
+- **IC-ul** recalculat separat de validator are aceeași valoare.
+
+### Acoperirea pe cele 36 de luni
+
+Numărul lunar de companii GENERAL, minim–maxim, din 406–421:
+
+| | 1.9.0 | 1.10.0 |
+|---|---|---|
+| Datoria completă | 140–168 | 224–280 |
+| `ebit_ev` | 54–85 | 87–141 |
+| `roic` | 43–75 | 68–121 |
+| `book_market` | 272–290 | 272–290 |
+| Scoruri COMPLETE | 19–39 | 23–53 |
+| Limitarea pentru leasing | 0 | 113–129 |
+
+### Rezultatul
+
+**Nici 1.10.0 nu trece vreun prag de performanță.** Trece doar acoperirea membrilor.
+
+| Verificare | Prag | 1.9.0 | 1.10.0 |
+|---|---|---|---|
+| IC de rang pe 6 luni | ≥ 0,02 | −0,024 | −0,020 |
+| t al IC (HAC, 31 de luni) | ≥ 2 | −0,73 | −0,58 |
+| t al diferenței Q1 − Q5, la 10 bps | ≥ 2 | −0,91 | −0,88 |
+| Quintile în ordine descrescătoare | da | nu | nu |
+| Top 20 față de ponderarea egală, la 10 bps | > 0 | −0,28% pe lună | −0,25% pe lună |
+| Information ratio top 20 | > 0 | −0,55 | −0,51 |
+| Câștig la 25 bps | > 0 | negativ | negativ |
+
+**Diferența dintre cele două modele nu este dovedită.** IC-ul lunar al 1.10.0 minus cel al 1.9.0 este
++0,004 pe 6 luni (t = 1,23) și +0,001 pe o lună (t = 0,66). Scorurile sunt aproape aceleași: 22,5% dintre
+ele se schimbă, corelația medie a rangurilor este 0,98, iar în medie 19 din 20 de titluri sunt comune în
+top 20.
+
+### Descompunerea (exploratorie)
+
+| Familie | IC 6 luni 1.9.0 | t | IC 6 luni 1.10.0 | t |
+|---|---|---|---|---|
+| Value (50%) | −0,079 | −3,17 | −0,077 | −3,05 |
+| Quality (30%) | 0,026 | 0,88 | 0,029 | 0,97 |
+| Momentum (20%) | 0,022 | 1,09 | 0,022 | 1,09 |
+
+- **Value rămâne negativă** și după completarea datoriei. Completarea datelor făcută până acum nu a
+  schimbat semnul ei.
+- **Pe ani**, IC-ul pe 6 luni este 0,059 (2017), −0,099 (2018) și −0,021 (2019, 7 luni).
+- **Scorurile COMPLETE** au IC 0,020 (t = 0,30), în 27 de luni cu cel puțin 30 de asemenea titluri. La
+  1.9.0, grupul avea 0,087 (t = 1,96) în 17 luni. Indiciul de atunci nu s-a păstrat când grupul a crescut.
+
+### Limite
+
+- 92,4% dintre rânduri rămân PARTIAL, deci formula completă este în continuare netestată pe majoritatea
+  companiilor.
+- Regulile lui 1.10.0 au fost alese după ce rezultatul lui 1.9.0 era cunoscut, iar cele trei evaluări
+  folosesc aceiași ani. Un rezultat pozitiv ar fi avut deci valoare redusă.
+- Rămân valabile limitele evaluării 1.8.0: 36 de luni, fără bănci, stare `DIAGNOSTIC_ONLY`. Perioada este
+  prea scurtă și ca să arate că modelul nu funcționează pe termen lung.
+
+### Recomandarea
+
+Nicio altă variantă de model nu ar trebui evaluată pe 2017–2019: fiecare încercare în plus crește șansa
+unui rezultat bun din întâmplare. Următorul pas util este istoricul mai lung, inclusiv FR Y-9C pentru
+bănci. Decizia este a utilizatorului.

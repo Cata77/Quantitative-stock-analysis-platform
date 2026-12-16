@@ -1,0 +1,2076 @@
+{
+  "date": "2026-12-16",
+  "model": "1.10.0",
+  "evaluationNumberOnThisPartition": 3,
+  "scoresManifestSha256": "4952bc302a1c0baecc4a6dfc78d86018fae8f8570094b517ff943e33aa8f83e5",
+  "panelSha256": "6c8c899e426a72c715f21b2fc595b358619de4c627fbd5c774f41ba929d94e8f",
+  "validator": {
+    "status": "DIAGNOSTIC_ONLY",
+    "production_ready": false,
+    "partition": "development",
+    "model_manifest_sha256": "4fcdffa7faaf60dc0c27f8c925f7164ab32fe4192cb1cd12d235c4dae1bdf450",
+    "final_test_opened": false,
+    "rank_ic_6m": {
+      "mean": -0.020019642492718988,
+      "t": -0.5800832118430926,
+      "observations": 31
+    },
+    "market_cap_coverage": 0.9135781765330651,
+    "performance_by_cost_bps_per_side": {
+      "5": {
+        "mean_monthly_return": {
+          "top20": 0.007832255194944043,
+          "q1": 0.007165631705149235,
+          "q2": 0.010987189901392223,
+          "q3": 0.00946221338807505,
+          "q4": 0.011916722189474514,
+          "q5": 0.009399787306966917,
+          "equal_weight": 0.010068903104379153,
+          "cap_weight": 0.014434975024539942,
+          "sector_neutral": 0.007971014034249982
+        },
+        "top20_active_mean": -0.0022366479094351097,
+        "top20_information_ratio": -0.45401444591431345,
+        "top_minus_bottom": {
+          "mean": -0.002234155601817682,
+          "t": -0.8792495624481684,
+          "observations": 36
+        }
+      },
+      "10": {
+        "mean_monthly_return": {
+          "top20": 0.007498992427768898,
+          "q1": 0.006947236449697953,
+          "q2": 0.010586428709591795,
+          "q3": 0.009026710656240293,
+          "q4": 0.011534649428676772,
+          "q5": 0.009186769174818112,
+          "equal_weight": 0.010026029923013038,
+          "cap_weight": 0.014362665812364077,
+          "sector_neutral": 0.00774665051357405
+        },
+        "top20_active_mean": -0.0025270374952441393,
+        "top20_information_ratio": -0.5133787663271813,
+        "top_minus_bottom": {
+          "mean": -0.0022395327251201586,
+          "t": -0.8802101711671741,
+          "observations": 36
+        }
+      },
+      "25": {
+        "mean_monthly_return": {
+          "top20": 0.006499974840437091,
+          "q1": 0.0062923825545517014,
+          "q2": 0.00938512292541693,
+          "q3": 0.007721252688085541,
+          "q4": 0.010389236894800986,
+          "q5": 0.008548036083252867,
+          "equal_weight": 0.00989749504507114,
+          "cap_weight": 0.014146049500321426,
+          "sector_neutral": 0.007073895688565914
+        },
+        "top20_active_mean": -0.00339752020463405,
+        "top20_information_ratio": -0.6917198205147514,
+        "top_minus_bottom": {
+          "mean": -0.0022556535287011656,
+          "t": -0.8829892163587137,
+          "observations": 36
+        }
+      },
+      "50": {
+        "mean_monthly_return": {
+          "top20": 0.004837436258755499,
+          "q1": 0.005202013610244222,
+          "q2": 0.007386070201324905,
+          "q3": 0.00554884186213691,
+          "q4": 0.008482771063374337,
+          "q5": 0.007484513126365315,
+          "equal_weight": 0.009683550426121512,
+          "cap_weight": 0.013786054923785715,
+          "sector_neutral": 0.005953709206360809
+        },
+        "top20_active_mean": -0.004846114167366013,
+        "top20_information_ratio": -0.9893038209103736,
+        "top_minus_bottom": {
+          "mean": -0.002282499516121093,
+          "t": -0.8872916004657825,
+          "observations": 36
+        }
+      }
+    },
+    "computed_checks": {
+      "rank_ic": false,
+      "rank_ic_t": false,
+      "spread_t": false,
+      "quintile_monotonicity": false,
+      "top20_active": false,
+      "information_ratio": false,
+      "cost_25bps": false,
+      "union_coverage": true
+    },
+    "unmet_evidence_gates": [
+      "reviewed point-in-time corporate-action and delisting lineage",
+      "profile-specific expected membership and coverage evidence",
+      "sector/peer/regime concentration and predefined partition robustness",
+      "liquidity/winsorization/peer/REIT/weight sensitivity experiments",
+      "out-of-sample parity evidence and independent bias audit",
+      "at least 120 months (about 10 years) of complete history",
+      "sealed final out-of-sample evaluation"
+    ],
+    "walk_forward_windows": [
+      {
+        "train_start": "2017-02-01 14:00:00+00:00",
+        "train_end": "2018-07-02 13:00:00+00:00",
+        "test_start": "2019-01-02 14:00:00+00:00",
+        "test_end": "2019-12-02 14:00:00+00:00"
+      },
+      {
+        "train_start": "2017-02-01 14:00:00+00:00",
+        "train_end": "2019-07-01 13:00:00+00:00",
+        "test_start": "2020-01-02 14:00:00+00:00",
+        "test_end": "2020-12-01 14:00:00+00:00"
+      },
+      {
+        "train_start": "2017-02-01 14:00:00+00:00",
+        "train_end": "2020-07-01 13:00:00+00:00",
+        "test_start": "2021-01-04 14:00:00+00:00",
+        "test_end": "2021-01-04 14:00:00+00:00"
+      }
+    ],
+    "panel_sha256": "6c8c899e426a72c715f21b2fc595b358619de4c627fbd5c774f41ba929d94e8f",
+    "evidence_sha256": "e3665ac965b0540d7d2a035cc6126345edbd0e69985ccad15a3eaeae0711fb97"
+  },
+  "exploratoryDiagnostics": {
+    "partition": "development",
+    "firstScoreDate": "2017-01-31",
+    "lastScoreDate": "2019-12-31",
+    "rows": 17889,
+    "check": {
+      "ic6m": {
+        "mean": -0.02,
+        "t": -0.58,
+        "months": 31
+      },
+      "panelScoreIsComposite": true,
+      "rank1HasHighestScore": true
+    },
+    "ic1m": {
+      "mean": -0.0095,
+      "t": -0.65,
+      "months": 36
+    },
+    "ic6mByFamily": {
+      "value": {
+        "mean": -0.0765,
+        "t": -3.05,
+        "months": 31
+      },
+      "quality": {
+        "mean": 0.0287,
+        "t": 0.97,
+        "months": 31
+      },
+      "momentum": {
+        "mean": 0.0221,
+        "t": 1.09,
+        "months": 31
+      }
+    },
+    "ic1mByFamily": {
+      "value": {
+        "mean": -0.0332,
+        "t": -2.17,
+        "months": 36
+      },
+      "quality": {
+        "mean": 0.0143,
+        "t": 1.35,
+        "months": 36
+      },
+      "momentum": {
+        "mean": 0.0066,
+        "t": 0.34,
+        "months": 36
+      }
+    },
+    "ic6mByGroup": {
+      "GENERAL": {
+        "mean": -0.0327,
+        "t": -1.05,
+        "months": 31
+      },
+      "COMPLETE": {
+        "mean": 0.0196,
+        "t": 0.3,
+        "months": 27
+      },
+      "PARTIAL": {
+        "mean": -0.0205,
+        "t": -0.62,
+        "months": 31
+      }
+    },
+    "ic6mMeanByYear": {
+      "2017": {
+        "mean": 0.0588,
+        "months": 12
+      },
+      "2018": {
+        "mean": -0.0986,
+        "months": 12
+      },
+      "2019": {
+        "mean": -0.0205,
+        "months": 7
+      }
+    },
+    "grossTopMinusBottomMonthlyByYear": {
+      "2017": 0.0044,
+      "2018": -0.0061,
+      "2019": -0.005
+    },
+    "partialShare": {
+      "top20": 0.994,
+      "all": 0.924
+    }
+  },
+  "comparedWith190": {
+    "partition": "development",
+    "rowsInBoth": 17889,
+    "rowsOnlyInOne": 0,
+    "returnDifferences": 0,
+    "changedScoreShare": 0.225,
+    "meanMonthlyRankCorrelation": 0.9816,
+    "top20OverlapMean": 19.1,
+    "top20OverlapMin": 18,
+    "pairedIc6mDifference": {
+      "mean": 0.0038,
+      "t": 1.23,
+      "months": 31
+    },
+    "pairedIc1mDifference": {
+      "mean": 0.0011,
+      "t": 0.66,
+      "months": 36
+    }
+  },
+  "generalCompanyCounts": {
+    "2017-01-31": {
+      "1.9.0": {
+        "general": 420,
+        "ebit_ev": 64,
+        "fcf_yield": 268,
+        "book_market": 286,
+        "gross_profitability": 248,
+        "roic": 54,
+        "cash_earnings": 354,
+        "momentum": 418,
+        "complete": 32,
+        "eligible": 523,
+        "debtBoth": 150,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 420,
+        "ebit_ev": 102,
+        "fcf_yield": 268,
+        "book_market": 286,
+        "gross_profitability": 248,
+        "roic": 84,
+        "cash_earnings": 354,
+        "momentum": 418,
+        "complete": 41,
+        "eligible": 523,
+        "debtBoth": 251,
+        "leaseLimitation": 123
+      }
+    },
+    "2017-02-28": {
+      "1.9.0": {
+        "general": 421,
+        "ebit_ev": 85,
+        "fcf_yield": 281,
+        "book_market": 290,
+        "gross_profitability": 256,
+        "roic": 74,
+        "cash_earnings": 364,
+        "momentum": 419,
+        "complete": 39,
+        "eligible": 522,
+        "debtBoth": 167,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 421,
+        "ebit_ev": 140,
+        "fcf_yield": 281,
+        "book_market": 290,
+        "gross_profitability": 256,
+        "roic": 120,
+        "cash_earnings": 364,
+        "momentum": 419,
+        "complete": 53,
+        "eligible": 522,
+        "debtBoth": 280,
+        "leaseLimitation": 120
+      }
+    },
+    "2017-03-31": {
+      "1.9.0": {
+        "general": 416,
+        "ebit_ev": 85,
+        "fcf_yield": 278,
+        "book_market": 288,
+        "gross_profitability": 255,
+        "roic": 75,
+        "cash_earnings": 362,
+        "momentum": 414,
+        "complete": 38,
+        "eligible": 521,
+        "debtBoth": 168,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 416,
+        "ebit_ev": 141,
+        "fcf_yield": 278,
+        "book_market": 288,
+        "gross_profitability": 255,
+        "roic": 121,
+        "cash_earnings": 362,
+        "momentum": 414,
+        "complete": 52,
+        "eligible": 521,
+        "debtBoth": 280,
+        "leaseLimitation": 117
+      }
+    },
+    "2017-04-28": {
+      "1.9.0": {
+        "general": 414,
+        "ebit_ev": 80,
+        "fcf_yield": 269,
+        "book_market": 288,
+        "gross_profitability": 250,
+        "roic": 69,
+        "cash_earnings": 357,
+        "momentum": 413,
+        "complete": 35,
+        "eligible": 519,
+        "debtBoth": 161,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 414,
+        "ebit_ev": 129,
+        "fcf_yield": 269,
+        "book_market": 288,
+        "gross_profitability": 250,
+        "roic": 109,
+        "cash_earnings": 357,
+        "momentum": 413,
+        "complete": 48,
+        "eligible": 519,
+        "debtBoth": 268,
+        "leaseLimitation": 119
+      }
+    },
+    "2017-05-31": {
+      "1.9.0": {
+        "general": 415,
+        "ebit_ev": 68,
+        "fcf_yield": 266,
+        "book_market": 282,
+        "gross_profitability": 246,
+        "roic": 54,
+        "cash_earnings": 348,
+        "momentum": 413,
+        "complete": 30,
+        "eligible": 520,
+        "debtBoth": 146,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 415,
+        "ebit_ev": 106,
+        "fcf_yield": 266,
+        "book_market": 282,
+        "gross_profitability": 246,
+        "roic": 81,
+        "cash_earnings": 348,
+        "momentum": 413,
+        "complete": 39,
+        "eligible": 520,
+        "debtBoth": 243,
+        "leaseLimitation": 129
+      }
+    },
+    "2017-06-30": {
+      "1.9.0": {
+        "general": 415,
+        "ebit_ev": 68,
+        "fcf_yield": 268,
+        "book_market": 287,
+        "gross_profitability": 248,
+        "roic": 56,
+        "cash_earnings": 347,
+        "momentum": 412,
+        "complete": 31,
+        "eligible": 521,
+        "debtBoth": 145,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 415,
+        "ebit_ev": 107,
+        "fcf_yield": 268,
+        "book_market": 287,
+        "gross_profitability": 248,
+        "roic": 84,
+        "cash_earnings": 347,
+        "momentum": 412,
+        "complete": 40,
+        "eligible": 521,
+        "debtBoth": 244,
+        "leaseLimitation": 129
+      }
+    },
+    "2017-07-31": {
+      "1.9.0": {
+        "general": 412,
+        "ebit_ev": 68,
+        "fcf_yield": 267,
+        "book_market": 282,
+        "gross_profitability": 250,
+        "roic": 58,
+        "cash_earnings": 346,
+        "momentum": 411,
+        "complete": 32,
+        "eligible": 519,
+        "debtBoth": 149,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 412,
+        "ebit_ev": 106,
+        "fcf_yield": 267,
+        "book_market": 282,
+        "gross_profitability": 250,
+        "roic": 86,
+        "cash_earnings": 346,
+        "momentum": 411,
+        "complete": 41,
+        "eligible": 519,
+        "debtBoth": 244,
+        "leaseLimitation": 123
+      }
+    },
+    "2017-08-31": {
+      "1.9.0": {
+        "general": 412,
+        "ebit_ev": 69,
+        "fcf_yield": 264,
+        "book_market": 282,
+        "gross_profitability": 247,
+        "roic": 57,
+        "cash_earnings": 346,
+        "momentum": 411,
+        "complete": 30,
+        "eligible": 519,
+        "debtBoth": 151,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 412,
+        "ebit_ev": 105,
+        "fcf_yield": 264,
+        "book_market": 282,
+        "gross_profitability": 247,
+        "roic": 85,
+        "cash_earnings": 346,
+        "momentum": 411,
+        "complete": 38,
+        "eligible": 519,
+        "debtBoth": 242,
+        "leaseLimitation": 121
+      }
+    },
+    "2017-09-29": {
+      "1.9.0": {
+        "general": 410,
+        "ebit_ev": 69,
+        "fcf_yield": 264,
+        "book_market": 282,
+        "gross_profitability": 246,
+        "roic": 57,
+        "cash_earnings": 346,
+        "momentum": 409,
+        "complete": 30,
+        "eligible": 518,
+        "debtBoth": 151,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 410,
+        "ebit_ev": 105,
+        "fcf_yield": 264,
+        "book_market": 282,
+        "gross_profitability": 246,
+        "roic": 86,
+        "cash_earnings": 346,
+        "momentum": 409,
+        "complete": 39,
+        "eligible": 518,
+        "debtBoth": 241,
+        "leaseLimitation": 118
+      }
+    },
+    "2017-10-31": {
+      "1.9.0": {
+        "general": 409,
+        "ebit_ev": 65,
+        "fcf_yield": 260,
+        "book_market": 281,
+        "gross_profitability": 242,
+        "roic": 55,
+        "cash_earnings": 343,
+        "momentum": 407,
+        "complete": 29,
+        "eligible": 517,
+        "debtBoth": 148,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 409,
+        "ebit_ev": 104,
+        "fcf_yield": 260,
+        "book_market": 281,
+        "gross_profitability": 242,
+        "roic": 83,
+        "cash_earnings": 343,
+        "momentum": 407,
+        "complete": 38,
+        "eligible": 517,
+        "debtBoth": 242,
+        "leaseLimitation": 122
+      }
+    },
+    "2017-11-30": {
+      "1.9.0": {
+        "general": 410,
+        "ebit_ev": 66,
+        "fcf_yield": 264,
+        "book_market": 283,
+        "gross_profitability": 242,
+        "roic": 55,
+        "cash_earnings": 346,
+        "momentum": 408,
+        "complete": 29,
+        "eligible": 518,
+        "debtBoth": 149,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 410,
+        "ebit_ev": 106,
+        "fcf_yield": 264,
+        "book_market": 283,
+        "gross_profitability": 242,
+        "roic": 88,
+        "cash_earnings": 346,
+        "momentum": 408,
+        "complete": 40,
+        "eligible": 518,
+        "debtBoth": 248,
+        "leaseLimitation": 123
+      }
+    },
+    "2017-12-29": {
+      "1.9.0": {
+        "general": 410,
+        "ebit_ev": 66,
+        "fcf_yield": 265,
+        "book_market": 285,
+        "gross_profitability": 242,
+        "roic": 56,
+        "cash_earnings": 346,
+        "momentum": 409,
+        "complete": 30,
+        "eligible": 519,
+        "debtBoth": 149,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 410,
+        "ebit_ev": 105,
+        "fcf_yield": 265,
+        "book_market": 285,
+        "gross_profitability": 242,
+        "roic": 88,
+        "cash_earnings": 346,
+        "momentum": 409,
+        "complete": 41,
+        "eligible": 519,
+        "debtBoth": 246,
+        "leaseLimitation": 123
+      }
+    },
+    "2018-01-31": {
+      "1.9.0": {
+        "general": 411,
+        "ebit_ev": 65,
+        "fcf_yield": 266,
+        "book_market": 284,
+        "gross_profitability": 243,
+        "roic": 56,
+        "cash_earnings": 347,
+        "momentum": 410,
+        "complete": 30,
+        "eligible": 520,
+        "debtBoth": 148,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 411,
+        "ebit_ev": 103,
+        "fcf_yield": 266,
+        "book_market": 284,
+        "gross_profitability": 243,
+        "roic": 87,
+        "cash_earnings": 347,
+        "momentum": 410,
+        "complete": 41,
+        "eligible": 520,
+        "debtBoth": 244,
+        "leaseLimitation": 124
+      }
+    },
+    "2018-02-28": {
+      "1.9.0": {
+        "general": 413,
+        "ebit_ev": 76,
+        "fcf_yield": 270,
+        "book_market": 283,
+        "gross_profitability": 248,
+        "roic": 72,
+        "cash_earnings": 352,
+        "momentum": 410,
+        "complete": 34,
+        "eligible": 522,
+        "debtBoth": 163,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 413,
+        "ebit_ev": 127,
+        "fcf_yield": 270,
+        "book_market": 283,
+        "gross_profitability": 248,
+        "roic": 114,
+        "cash_earnings": 352,
+        "momentum": 410,
+        "complete": 47,
+        "eligible": 522,
+        "debtBoth": 273,
+        "leaseLimitation": 116
+      }
+    },
+    "2018-03-29": {
+      "1.9.0": {
+        "general": 412,
+        "ebit_ev": 75,
+        "fcf_yield": 272,
+        "book_market": 283,
+        "gross_profitability": 250,
+        "roic": 71,
+        "cash_earnings": 355,
+        "momentum": 409,
+        "complete": 32,
+        "eligible": 522,
+        "debtBoth": 163,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 412,
+        "ebit_ev": 128,
+        "fcf_yield": 272,
+        "book_market": 283,
+        "gross_profitability": 250,
+        "roic": 114,
+        "cash_earnings": 355,
+        "momentum": 409,
+        "complete": 45,
+        "eligible": 522,
+        "debtBoth": 275,
+        "leaseLimitation": 115
+      }
+    },
+    "2018-04-30": {
+      "1.9.0": {
+        "general": 410,
+        "ebit_ev": 71,
+        "fcf_yield": 267,
+        "book_market": 283,
+        "gross_profitability": 250,
+        "roic": 67,
+        "cash_earnings": 355,
+        "momentum": 409,
+        "complete": 31,
+        "eligible": 521,
+        "debtBoth": 163,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 410,
+        "ebit_ev": 118,
+        "fcf_yield": 267,
+        "book_market": 283,
+        "gross_profitability": 250,
+        "roic": 102,
+        "cash_earnings": 355,
+        "momentum": 409,
+        "complete": 42,
+        "eligible": 521,
+        "debtBoth": 266,
+        "leaseLimitation": 113
+      }
+    },
+    "2018-05-31": {
+      "1.9.0": {
+        "general": 409,
+        "ebit_ev": 64,
+        "fcf_yield": 267,
+        "book_market": 281,
+        "gross_profitability": 248,
+        "roic": 56,
+        "cash_earnings": 352,
+        "momentum": 409,
+        "complete": 27,
+        "eligible": 520,
+        "debtBoth": 149,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 409,
+        "ebit_ev": 100,
+        "fcf_yield": 267,
+        "book_market": 281,
+        "gross_profitability": 248,
+        "roic": 85,
+        "cash_earnings": 352,
+        "momentum": 409,
+        "complete": 36,
+        "eligible": 520,
+        "debtBoth": 243,
+        "leaseLimitation": 120
+      }
+    },
+    "2018-06-29": {
+      "1.9.0": {
+        "general": 410,
+        "ebit_ev": 64,
+        "fcf_yield": 267,
+        "book_market": 286,
+        "gross_profitability": 247,
+        "roic": 55,
+        "cash_earnings": 349,
+        "momentum": 410,
+        "complete": 28,
+        "eligible": 519,
+        "debtBoth": 148,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 410,
+        "ebit_ev": 99,
+        "fcf_yield": 267,
+        "book_market": 286,
+        "gross_profitability": 247,
+        "roic": 83,
+        "cash_earnings": 349,
+        "momentum": 410,
+        "complete": 37,
+        "eligible": 519,
+        "debtBoth": 241,
+        "leaseLimitation": 118
+      }
+    },
+    "2018-07-31": {
+      "1.9.0": {
+        "general": 410,
+        "ebit_ev": 63,
+        "fcf_yield": 264,
+        "book_market": 280,
+        "gross_profitability": 241,
+        "roic": 54,
+        "cash_earnings": 348,
+        "momentum": 410,
+        "complete": 27,
+        "eligible": 519,
+        "debtBoth": 149,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 410,
+        "ebit_ev": 99,
+        "fcf_yield": 264,
+        "book_market": 280,
+        "gross_profitability": 241,
+        "roic": 84,
+        "cash_earnings": 348,
+        "momentum": 410,
+        "complete": 36,
+        "eligible": 519,
+        "debtBoth": 244,
+        "leaseLimitation": 118
+      }
+    },
+    "2018-08-31": {
+      "1.9.0": {
+        "general": 413,
+        "ebit_ev": 59,
+        "fcf_yield": 267,
+        "book_market": 284,
+        "gross_profitability": 231,
+        "roic": 51,
+        "cash_earnings": 354,
+        "momentum": 412,
+        "complete": 26,
+        "eligible": 522,
+        "debtBoth": 146,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 413,
+        "ebit_ev": 95,
+        "fcf_yield": 267,
+        "book_market": 284,
+        "gross_profitability": 231,
+        "roic": 79,
+        "cash_earnings": 354,
+        "momentum": 412,
+        "complete": 34,
+        "eligible": 522,
+        "debtBoth": 241,
+        "leaseLimitation": 118
+      }
+    },
+    "2018-09-28": {
+      "1.9.0": {
+        "general": 414,
+        "ebit_ev": 59,
+        "fcf_yield": 267,
+        "book_market": 284,
+        "gross_profitability": 231,
+        "roic": 51,
+        "cash_earnings": 354,
+        "momentum": 413,
+        "complete": 26,
+        "eligible": 523,
+        "debtBoth": 147,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 414,
+        "ebit_ev": 95,
+        "fcf_yield": 267,
+        "book_market": 284,
+        "gross_profitability": 231,
+        "roic": 79,
+        "cash_earnings": 354,
+        "momentum": 413,
+        "complete": 34,
+        "eligible": 523,
+        "debtBoth": 243,
+        "leaseLimitation": 118
+      }
+    },
+    "2018-10-31": {
+      "1.9.0": {
+        "general": 414,
+        "ebit_ev": 54,
+        "fcf_yield": 263,
+        "book_market": 281,
+        "gross_profitability": 223,
+        "roic": 47,
+        "cash_earnings": 349,
+        "momentum": 413,
+        "complete": 21,
+        "eligible": 523,
+        "debtBoth": 141,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 414,
+        "ebit_ev": 88,
+        "fcf_yield": 263,
+        "book_market": 281,
+        "gross_profitability": 223,
+        "roic": 73,
+        "cash_earnings": 349,
+        "momentum": 413,
+        "complete": 27,
+        "eligible": 523,
+        "debtBoth": 234,
+        "leaseLimitation": 119
+      }
+    },
+    "2018-11-30": {
+      "1.9.0": {
+        "general": 413,
+        "ebit_ev": 54,
+        "fcf_yield": 263,
+        "book_market": 284,
+        "gross_profitability": 222,
+        "roic": 47,
+        "cash_earnings": 349,
+        "momentum": 412,
+        "complete": 19,
+        "eligible": 522,
+        "debtBoth": 140,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 413,
+        "ebit_ev": 87,
+        "fcf_yield": 263,
+        "book_market": 284,
+        "gross_profitability": 222,
+        "roic": 72,
+        "cash_earnings": 349,
+        "momentum": 412,
+        "complete": 23,
+        "eligible": 522,
+        "debtBoth": 234,
+        "leaseLimitation": 121
+      }
+    },
+    "2018-12-31": {
+      "1.9.0": {
+        "general": 413,
+        "ebit_ev": 55,
+        "fcf_yield": 266,
+        "book_market": 285,
+        "gross_profitability": 217,
+        "roic": 48,
+        "cash_earnings": 350,
+        "momentum": 412,
+        "complete": 19,
+        "eligible": 521,
+        "debtBoth": 141,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 413,
+        "ebit_ev": 87,
+        "fcf_yield": 266,
+        "book_market": 285,
+        "gross_profitability": 217,
+        "roic": 72,
+        "cash_earnings": 350,
+        "momentum": 412,
+        "complete": 24,
+        "eligible": 521,
+        "debtBoth": 232,
+        "leaseLimitation": 121
+      }
+    },
+    "2019-01-31": {
+      "1.9.0": {
+        "general": 412,
+        "ebit_ev": 54,
+        "fcf_yield": 265,
+        "book_market": 284,
+        "gross_profitability": 217,
+        "roic": 48,
+        "cash_earnings": 348,
+        "momentum": 411,
+        "complete": 19,
+        "eligible": 521,
+        "debtBoth": 140,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 412,
+        "ebit_ev": 88,
+        "fcf_yield": 265,
+        "book_market": 284,
+        "gross_profitability": 217,
+        "roic": 74,
+        "cash_earnings": 348,
+        "momentum": 411,
+        "complete": 26,
+        "eligible": 521,
+        "debtBoth": 230,
+        "leaseLimitation": 122
+      }
+    },
+    "2019-02-28": {
+      "1.9.0": {
+        "general": 412,
+        "ebit_ev": 72,
+        "fcf_yield": 271,
+        "book_market": 289,
+        "gross_profitability": 252,
+        "roic": 69,
+        "cash_earnings": 352,
+        "momentum": 411,
+        "complete": 34,
+        "eligible": 521,
+        "debtBoth": 153,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 412,
+        "ebit_ev": 128,
+        "fcf_yield": 271,
+        "book_market": 289,
+        "gross_profitability": 252,
+        "roic": 105,
+        "cash_earnings": 352,
+        "momentum": 411,
+        "complete": 46,
+        "eligible": 521,
+        "debtBoth": 265,
+        "leaseLimitation": 117
+      }
+    },
+    "2019-03-29": {
+      "1.9.0": {
+        "general": 409,
+        "ebit_ev": 73,
+        "fcf_yield": 274,
+        "book_market": 287,
+        "gross_profitability": 259,
+        "roic": 66,
+        "cash_earnings": 354,
+        "momentum": 408,
+        "complete": 35,
+        "eligible": 519,
+        "debtBoth": 152,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 409,
+        "ebit_ev": 131,
+        "fcf_yield": 274,
+        "book_market": 287,
+        "gross_profitability": 259,
+        "roic": 104,
+        "cash_earnings": 354,
+        "momentum": 408,
+        "complete": 47,
+        "eligible": 519,
+        "debtBoth": 265,
+        "leaseLimitation": 114
+      }
+    },
+    "2019-04-30": {
+      "1.9.0": {
+        "general": 408,
+        "ebit_ev": 64,
+        "fcf_yield": 263,
+        "book_market": 278,
+        "gross_profitability": 253,
+        "roic": 54,
+        "cash_earnings": 348,
+        "momentum": 407,
+        "complete": 30,
+        "eligible": 518,
+        "debtBoth": 146,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 408,
+        "ebit_ev": 111,
+        "fcf_yield": 263,
+        "book_market": 278,
+        "gross_profitability": 253,
+        "roic": 83,
+        "cash_earnings": 348,
+        "momentum": 407,
+        "complete": 39,
+        "eligible": 518,
+        "debtBoth": 249,
+        "leaseLimitation": 118
+      }
+    },
+    "2019-05-31": {
+      "1.9.0": {
+        "general": 410,
+        "ebit_ev": 57,
+        "fcf_yield": 264,
+        "book_market": 277,
+        "gross_profitability": 259,
+        "roic": 45,
+        "cash_earnings": 349,
+        "momentum": 408,
+        "complete": 25,
+        "eligible": 519,
+        "debtBoth": 142,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 410,
+        "ebit_ev": 89,
+        "fcf_yield": 264,
+        "book_market": 277,
+        "gross_profitability": 259,
+        "roic": 68,
+        "cash_earnings": 349,
+        "momentum": 408,
+        "complete": 33,
+        "eligible": 519,
+        "debtBoth": 227,
+        "leaseLimitation": 123
+      }
+    },
+    "2019-06-28": {
+      "1.9.0": {
+        "general": 408,
+        "ebit_ev": 58,
+        "fcf_yield": 265,
+        "book_market": 280,
+        "gross_profitability": 260,
+        "roic": 46,
+        "cash_earnings": 351,
+        "momentum": 407,
+        "complete": 26,
+        "eligible": 517,
+        "debtBoth": 143,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 408,
+        "ebit_ev": 89,
+        "fcf_yield": 265,
+        "book_market": 280,
+        "gross_profitability": 260,
+        "roic": 69,
+        "cash_earnings": 351,
+        "momentum": 407,
+        "complete": 34,
+        "eligible": 517,
+        "debtBoth": 225,
+        "leaseLimitation": 120
+      }
+    },
+    "2019-07-31": {
+      "1.9.0": {
+        "general": 407,
+        "ebit_ev": 60,
+        "fcf_yield": 259,
+        "book_market": 272,
+        "gross_profitability": 257,
+        "roic": 48,
+        "cash_earnings": 344,
+        "momentum": 405,
+        "complete": 25,
+        "eligible": 517,
+        "debtBoth": 144,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 407,
+        "ebit_ev": 90,
+        "fcf_yield": 259,
+        "book_market": 272,
+        "gross_profitability": 257,
+        "roic": 71,
+        "cash_earnings": 344,
+        "momentum": 405,
+        "complete": 33,
+        "eligible": 517,
+        "debtBoth": 224,
+        "leaseLimitation": 117
+      }
+    },
+    "2019-08-30": {
+      "1.9.0": {
+        "general": 406,
+        "ebit_ev": 63,
+        "fcf_yield": 262,
+        "book_market": 274,
+        "gross_profitability": 267,
+        "roic": 48,
+        "cash_earnings": 348,
+        "momentum": 405,
+        "complete": 27,
+        "eligible": 516,
+        "debtBoth": 146,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 406,
+        "ebit_ev": 95,
+        "fcf_yield": 262,
+        "book_market": 274,
+        "gross_profitability": 267,
+        "roic": 72,
+        "cash_earnings": 348,
+        "momentum": 405,
+        "complete": 34,
+        "eligible": 516,
+        "debtBoth": 229,
+        "leaseLimitation": 116
+      }
+    },
+    "2019-09-30": {
+      "1.9.0": {
+        "general": 408,
+        "ebit_ev": 63,
+        "fcf_yield": 264,
+        "book_market": 275,
+        "gross_profitability": 270,
+        "roic": 47,
+        "cash_earnings": 349,
+        "momentum": 406,
+        "complete": 26,
+        "eligible": 517,
+        "debtBoth": 146,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 408,
+        "ebit_ev": 95,
+        "fcf_yield": 264,
+        "book_market": 275,
+        "gross_profitability": 270,
+        "roic": 71,
+        "cash_earnings": 349,
+        "momentum": 406,
+        "complete": 34,
+        "eligible": 517,
+        "debtBoth": 231,
+        "leaseLimitation": 116
+      }
+    },
+    "2019-10-31": {
+      "1.9.0": {
+        "general": 409,
+        "ebit_ev": 62,
+        "fcf_yield": 261,
+        "book_market": 274,
+        "gross_profitability": 268,
+        "roic": 43,
+        "cash_earnings": 346,
+        "momentum": 407,
+        "complete": 24,
+        "eligible": 517,
+        "debtBoth": 145,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 409,
+        "ebit_ev": 96,
+        "fcf_yield": 261,
+        "book_market": 274,
+        "gross_profitability": 268,
+        "roic": 68,
+        "cash_earnings": 346,
+        "momentum": 407,
+        "complete": 32,
+        "eligible": 517,
+        "debtBoth": 236,
+        "leaseLimitation": 121
+      }
+    },
+    "2019-11-29": {
+      "1.9.0": {
+        "general": 409,
+        "ebit_ev": 63,
+        "fcf_yield": 265,
+        "book_market": 279,
+        "gross_profitability": 269,
+        "roic": 44,
+        "cash_earnings": 352,
+        "momentum": 407,
+        "complete": 23,
+        "eligible": 516,
+        "debtBoth": 149,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 409,
+        "ebit_ev": 98,
+        "fcf_yield": 265,
+        "book_market": 279,
+        "gross_profitability": 269,
+        "roic": 68,
+        "cash_earnings": 352,
+        "momentum": 407,
+        "complete": 29,
+        "eligible": 516,
+        "debtBoth": 240,
+        "leaseLimitation": 125
+      }
+    },
+    "2019-12-31": {
+      "1.9.0": {
+        "general": 414,
+        "ebit_ev": 62,
+        "fcf_yield": 267,
+        "book_market": 284,
+        "gross_profitability": 270,
+        "roic": 46,
+        "cash_earnings": 352,
+        "momentum": 412,
+        "complete": 23,
+        "eligible": 519,
+        "debtBoth": 152,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 414,
+        "ebit_ev": 97,
+        "fcf_yield": 267,
+        "book_market": 284,
+        "gross_profitability": 270,
+        "roic": 69,
+        "cash_earnings": 352,
+        "momentum": 412,
+        "complete": 28,
+        "eligible": 519,
+        "debtBoth": 243,
+        "leaseLimitation": 125
+      }
+    },
+    "2020-01-31": {
+      "1.9.0": {
+        "general": 415,
+        "ebit_ev": 64,
+        "fcf_yield": 267,
+        "book_market": 282,
+        "gross_profitability": 270,
+        "roic": 48,
+        "cash_earnings": 351,
+        "momentum": 413,
+        "complete": 24,
+        "eligible": 519,
+        "debtBoth": 156,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 415,
+        "ebit_ev": 98,
+        "fcf_yield": 267,
+        "book_market": 282,
+        "gross_profitability": 270,
+        "roic": 71,
+        "cash_earnings": 351,
+        "momentum": 413,
+        "complete": 30,
+        "eligible": 519,
+        "debtBoth": 246,
+        "leaseLimitation": 126
+      }
+    },
+    "2020-02-28": {
+      "1.9.0": {
+        "general": 416,
+        "ebit_ev": 69,
+        "fcf_yield": 279,
+        "book_market": 289,
+        "gross_profitability": 281,
+        "roic": 62,
+        "cash_earnings": 359,
+        "momentum": 413,
+        "complete": 31,
+        "eligible": 520,
+        "debtBoth": 163,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 416,
+        "ebit_ev": 129,
+        "fcf_yield": 279,
+        "book_market": 289,
+        "gross_profitability": 281,
+        "roic": 107,
+        "cash_earnings": 359,
+        "momentum": 413,
+        "complete": 48,
+        "eligible": 520,
+        "debtBoth": 277,
+        "leaseLimitation": 118
+      }
+    },
+    "2020-03-31": {
+      "1.9.0": {
+        "general": 413,
+        "ebit_ev": 69,
+        "fcf_yield": 278,
+        "book_market": 290,
+        "gross_profitability": 282,
+        "roic": 61,
+        "cash_earnings": 357,
+        "momentum": 410,
+        "complete": 29,
+        "eligible": 517,
+        "debtBoth": 161,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 413,
+        "ebit_ev": 131,
+        "fcf_yield": 278,
+        "book_market": 290,
+        "gross_profitability": 282,
+        "roic": 106,
+        "cash_earnings": 357,
+        "momentum": 410,
+        "complete": 46,
+        "eligible": 517,
+        "debtBoth": 276,
+        "leaseLimitation": 112
+      }
+    },
+    "2020-04-30": {
+      "1.9.0": {
+        "general": 418,
+        "ebit_ev": 61,
+        "fcf_yield": 273,
+        "book_market": 279,
+        "gross_profitability": 276,
+        "roic": 50,
+        "cash_earnings": 351,
+        "momentum": 416,
+        "complete": 23,
+        "eligible": 522,
+        "debtBoth": 157,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 418,
+        "ebit_ev": 113,
+        "fcf_yield": 273,
+        "book_market": 279,
+        "gross_profitability": 276,
+        "roic": 87,
+        "cash_earnings": 351,
+        "momentum": 416,
+        "complete": 38,
+        "eligible": 522,
+        "debtBoth": 264,
+        "leaseLimitation": 115
+      }
+    },
+    "2020-05-29": {
+      "1.9.0": {
+        "general": 417,
+        "ebit_ev": 52,
+        "fcf_yield": 268,
+        "book_market": 282,
+        "gross_profitability": 277,
+        "roic": 44,
+        "cash_earnings": 358,
+        "momentum": 414,
+        "complete": 21,
+        "eligible": 521,
+        "debtBoth": 149,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 417,
+        "ebit_ev": 93,
+        "fcf_yield": 268,
+        "book_market": 282,
+        "gross_profitability": 277,
+        "roic": 76,
+        "cash_earnings": 358,
+        "momentum": 414,
+        "complete": 33,
+        "eligible": 521,
+        "debtBoth": 239,
+        "leaseLimitation": 125
+      }
+    },
+    "2020-06-30": {
+      "1.9.0": {
+        "general": 418,
+        "ebit_ev": 52,
+        "fcf_yield": 271,
+        "book_market": 285,
+        "gross_profitability": 279,
+        "roic": 43,
+        "cash_earnings": 359,
+        "momentum": 417,
+        "complete": 21,
+        "eligible": 522,
+        "debtBoth": 150,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 418,
+        "ebit_ev": 92,
+        "fcf_yield": 271,
+        "book_market": 285,
+        "gross_profitability": 279,
+        "roic": 74,
+        "cash_earnings": 359,
+        "momentum": 417,
+        "complete": 32,
+        "eligible": 522,
+        "debtBoth": 239,
+        "leaseLimitation": 120
+      }
+    },
+    "2020-07-31": {
+      "1.9.0": {
+        "general": 416,
+        "ebit_ev": 53,
+        "fcf_yield": 270,
+        "book_market": 284,
+        "gross_profitability": 279,
+        "roic": 44,
+        "cash_earnings": 354,
+        "momentum": 416,
+        "complete": 22,
+        "eligible": 520,
+        "debtBoth": 148,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 416,
+        "ebit_ev": 94,
+        "fcf_yield": 270,
+        "book_market": 284,
+        "gross_profitability": 279,
+        "roic": 76,
+        "cash_earnings": 354,
+        "momentum": 416,
+        "complete": 33,
+        "eligible": 520,
+        "debtBoth": 242,
+        "leaseLimitation": 122
+      }
+    },
+    "2020-08-31": {
+      "1.9.0": {
+        "general": 417,
+        "ebit_ev": 51,
+        "fcf_yield": 272,
+        "book_market": 288,
+        "gross_profitability": 281,
+        "roic": 45,
+        "cash_earnings": 364,
+        "momentum": 417,
+        "complete": 25,
+        "eligible": 522,
+        "debtBoth": 149,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 417,
+        "ebit_ev": 90,
+        "fcf_yield": 272,
+        "book_market": 288,
+        "gross_profitability": 281,
+        "roic": 75,
+        "cash_earnings": 364,
+        "momentum": 417,
+        "complete": 35,
+        "eligible": 522,
+        "debtBoth": 245,
+        "leaseLimitation": 120
+      }
+    },
+    "2020-09-30": {
+      "1.9.0": {
+        "general": 417,
+        "ebit_ev": 50,
+        "fcf_yield": 273,
+        "book_market": 288,
+        "gross_profitability": 283,
+        "roic": 44,
+        "cash_earnings": 364,
+        "momentum": 417,
+        "complete": 24,
+        "eligible": 522,
+        "debtBoth": 148,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 417,
+        "ebit_ev": 88,
+        "fcf_yield": 273,
+        "book_market": 288,
+        "gross_profitability": 283,
+        "roic": 74,
+        "cash_earnings": 364,
+        "momentum": 417,
+        "complete": 36,
+        "eligible": 522,
+        "debtBoth": 244,
+        "leaseLimitation": 120
+      }
+    },
+    "2020-10-30": {
+      "1.9.0": {
+        "general": 418,
+        "ebit_ev": 50,
+        "fcf_yield": 269,
+        "book_market": 291,
+        "gross_profitability": 282,
+        "roic": 43,
+        "cash_earnings": 362,
+        "momentum": 418,
+        "complete": 21,
+        "eligible": 522,
+        "debtBoth": 149,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 418,
+        "ebit_ev": 88,
+        "fcf_yield": 269,
+        "book_market": 291,
+        "gross_profitability": 282,
+        "roic": 73,
+        "cash_earnings": 362,
+        "momentum": 418,
+        "complete": 33,
+        "eligible": 522,
+        "debtBoth": 245,
+        "leaseLimitation": 120
+      }
+    },
+    "2020-11-30": {
+      "1.9.0": {
+        "general": 419,
+        "ebit_ev": 50,
+        "fcf_yield": 271,
+        "book_market": 293,
+        "gross_profitability": 279,
+        "roic": 42,
+        "cash_earnings": 362,
+        "momentum": 418,
+        "complete": 19,
+        "eligible": 524,
+        "debtBoth": 148,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 419,
+        "ebit_ev": 92,
+        "fcf_yield": 271,
+        "book_market": 293,
+        "gross_profitability": 279,
+        "roic": 75,
+        "cash_earnings": 362,
+        "momentum": 418,
+        "complete": 34,
+        "eligible": 524,
+        "debtBoth": 245,
+        "leaseLimitation": 124
+      }
+    },
+    "2020-12-31": {
+      "1.9.0": {
+        "general": 421,
+        "ebit_ev": 50,
+        "fcf_yield": 273,
+        "book_market": 294,
+        "gross_profitability": 282,
+        "roic": 44,
+        "cash_earnings": 363,
+        "momentum": 419,
+        "complete": 20,
+        "eligible": 526,
+        "debtBoth": 146,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 421,
+        "ebit_ev": 91,
+        "fcf_yield": 273,
+        "book_market": 294,
+        "gross_profitability": 282,
+        "roic": 76,
+        "cash_earnings": 363,
+        "momentum": 419,
+        "complete": 34,
+        "eligible": 526,
+        "debtBoth": 243,
+        "leaseLimitation": 124
+      }
+    },
+    "2021-01-29": {
+      "1.9.0": {
+        "general": 421,
+        "ebit_ev": 51,
+        "fcf_yield": 274,
+        "book_market": 294,
+        "gross_profitability": 283,
+        "roic": 44,
+        "cash_earnings": 364,
+        "momentum": 419,
+        "complete": 19,
+        "eligible": 526,
+        "debtBoth": 146,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 421,
+        "ebit_ev": 91,
+        "fcf_yield": 274,
+        "book_market": 294,
+        "gross_profitability": 283,
+        "roic": 75,
+        "cash_earnings": 364,
+        "momentum": 419,
+        "complete": 33,
+        "eligible": 526,
+        "debtBoth": 241,
+        "leaseLimitation": 124
+      }
+    },
+    "2021-02-26": {
+      "1.9.0": {
+        "general": 422,
+        "ebit_ev": 63,
+        "fcf_yield": 283,
+        "book_market": 296,
+        "gross_profitability": 291,
+        "roic": 58,
+        "cash_earnings": 370,
+        "momentum": 419,
+        "complete": 28,
+        "eligible": 527,
+        "debtBoth": 157,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 422,
+        "ebit_ev": 119,
+        "fcf_yield": 283,
+        "book_market": 296,
+        "gross_profitability": 291,
+        "roic": 97,
+        "cash_earnings": 370,
+        "momentum": 419,
+        "complete": 43,
+        "eligible": 527,
+        "debtBoth": 269,
+        "leaseLimitation": 116
+      }
+    },
+    "2021-03-31": {
+      "1.9.0": {
+        "general": 421,
+        "ebit_ev": 67,
+        "fcf_yield": 291,
+        "book_market": 299,
+        "gross_profitability": 295,
+        "roic": 58,
+        "cash_earnings": 375,
+        "momentum": 419,
+        "complete": 28,
+        "eligible": 526,
+        "debtBoth": 162,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 421,
+        "ebit_ev": 125,
+        "fcf_yield": 291,
+        "book_market": 299,
+        "gross_profitability": 295,
+        "roic": 98,
+        "cash_earnings": 375,
+        "momentum": 419,
+        "complete": 45,
+        "eligible": 526,
+        "debtBoth": 272,
+        "leaseLimitation": 112
+      }
+    },
+    "2021-04-30": {
+      "1.9.0": {
+        "general": 421,
+        "ebit_ev": 63,
+        "fcf_yield": 286,
+        "book_market": 296,
+        "gross_profitability": 293,
+        "roic": 48,
+        "cash_earnings": 372,
+        "momentum": 420,
+        "complete": 21,
+        "eligible": 527,
+        "debtBoth": 156,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 421,
+        "ebit_ev": 114,
+        "fcf_yield": 286,
+        "book_market": 296,
+        "gross_profitability": 293,
+        "roic": 82,
+        "cash_earnings": 372,
+        "momentum": 420,
+        "complete": 38,
+        "eligible": 527,
+        "debtBoth": 262,
+        "leaseLimitation": 117
+      }
+    },
+    "2021-05-28": {
+      "1.9.0": {
+        "general": 422,
+        "ebit_ev": 52,
+        "fcf_yield": 281,
+        "book_market": 293,
+        "gross_profitability": 286,
+        "roic": 34,
+        "cash_earnings": 372,
+        "momentum": 421,
+        "complete": 12,
+        "eligible": 527,
+        "debtBoth": 152,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 422,
+        "ebit_ev": 95,
+        "fcf_yield": 281,
+        "book_market": 293,
+        "gross_profitability": 286,
+        "roic": 64,
+        "cash_earnings": 372,
+        "momentum": 421,
+        "complete": 27,
+        "eligible": 527,
+        "debtBoth": 252,
+        "leaseLimitation": 121
+      }
+    },
+    "2021-06-30": {
+      "1.9.0": {
+        "general": 423,
+        "ebit_ev": 52,
+        "fcf_yield": 280,
+        "book_market": 295,
+        "gross_profitability": 285,
+        "roic": 34,
+        "cash_earnings": 370,
+        "momentum": 421,
+        "complete": 12,
+        "eligible": 527,
+        "debtBoth": 149,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 423,
+        "ebit_ev": 94,
+        "fcf_yield": 280,
+        "book_market": 295,
+        "gross_profitability": 285,
+        "roic": 63,
+        "cash_earnings": 370,
+        "momentum": 421,
+        "complete": 26,
+        "eligible": 527,
+        "debtBoth": 251,
+        "leaseLimitation": 122
+      }
+    },
+    "2021-07-30": {
+      "1.9.0": {
+        "general": 422,
+        "ebit_ev": 53,
+        "fcf_yield": 277,
+        "book_market": 293,
+        "gross_profitability": 285,
+        "roic": 36,
+        "cash_earnings": 368,
+        "momentum": 420,
+        "complete": 15,
+        "eligible": 526,
+        "debtBoth": 150,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 422,
+        "ebit_ev": 96,
+        "fcf_yield": 277,
+        "book_market": 293,
+        "gross_profitability": 285,
+        "roic": 68,
+        "cash_earnings": 368,
+        "momentum": 420,
+        "complete": 29,
+        "eligible": 526,
+        "debtBoth": 251,
+        "leaseLimitation": 120
+      }
+    },
+    "2021-08-31": {
+      "1.9.0": {
+        "general": 422,
+        "ebit_ev": 53,
+        "fcf_yield": 278,
+        "book_market": 290,
+        "gross_profitability": 285,
+        "roic": 36,
+        "cash_earnings": 369,
+        "momentum": 421,
+        "complete": 18,
+        "eligible": 526,
+        "debtBoth": 151,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 422,
+        "ebit_ev": 94,
+        "fcf_yield": 278,
+        "book_market": 290,
+        "gross_profitability": 285,
+        "roic": 69,
+        "cash_earnings": 369,
+        "momentum": 421,
+        "complete": 33,
+        "eligible": 526,
+        "debtBoth": 254,
+        "leaseLimitation": 121
+      }
+    },
+    "2021-09-30": {
+      "1.9.0": {
+        "general": 421,
+        "ebit_ev": 53,
+        "fcf_yield": 277,
+        "book_market": 286,
+        "gross_profitability": 285,
+        "roic": 36,
+        "cash_earnings": 367,
+        "momentum": 420,
+        "complete": 18,
+        "eligible": 525,
+        "debtBoth": 152,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 421,
+        "ebit_ev": 94,
+        "fcf_yield": 277,
+        "book_market": 286,
+        "gross_profitability": 285,
+        "roic": 69,
+        "cash_earnings": 367,
+        "momentum": 420,
+        "complete": 34,
+        "eligible": 525,
+        "debtBoth": 256,
+        "leaseLimitation": 120
+      }
+    },
+    "2021-10-29": {
+      "1.9.0": {
+        "general": 421,
+        "ebit_ev": 52,
+        "fcf_yield": 275,
+        "book_market": 284,
+        "gross_profitability": 284,
+        "roic": 36,
+        "cash_earnings": 367,
+        "momentum": 420,
+        "complete": 17,
+        "eligible": 525,
+        "debtBoth": 151,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 421,
+        "ebit_ev": 94,
+        "fcf_yield": 275,
+        "book_market": 284,
+        "gross_profitability": 284,
+        "roic": 68,
+        "cash_earnings": 367,
+        "momentum": 420,
+        "complete": 33,
+        "eligible": 525,
+        "debtBoth": 257,
+        "leaseLimitation": 122
+      }
+    },
+    "2021-11-30": {
+      "1.9.0": {
+        "general": 421,
+        "ebit_ev": 52,
+        "fcf_yield": 276,
+        "book_market": 284,
+        "gross_profitability": 282,
+        "roic": 37,
+        "cash_earnings": 368,
+        "momentum": 421,
+        "complete": 15,
+        "eligible": 525,
+        "debtBoth": 153,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 421,
+        "ebit_ev": 94,
+        "fcf_yield": 276,
+        "book_market": 284,
+        "gross_profitability": 282,
+        "roic": 69,
+        "cash_earnings": 368,
+        "momentum": 421,
+        "complete": 30,
+        "eligible": 525,
+        "debtBoth": 259,
+        "leaseLimitation": 126
+      }
+    },
+    "2021-12-31": {
+      "1.9.0": {
+        "general": 425,
+        "ebit_ev": 52,
+        "fcf_yield": 275,
+        "book_market": 286,
+        "gross_profitability": 284,
+        "roic": 37,
+        "cash_earnings": 368,
+        "momentum": 425,
+        "complete": 15,
+        "eligible": 528,
+        "debtBoth": 152,
+        "leaseLimitation": 0
+      },
+      "1.10.0": {
+        "general": 425,
+        "ebit_ev": 93,
+        "fcf_yield": 275,
+        "book_market": 286,
+        "gross_profitability": 284,
+        "roic": 68,
+        "cash_earnings": 368,
+        "momentum": 425,
+        "complete": 29,
+        "eligible": 528,
+        "debtBoth": 258,
+        "leaseLimitation": 124
+      }
+    }
+  },
+  "preparedValues": {
+    "changed": {},
+    "lost": {},
+    "added": {
+      "DEBT_CURRENT_PRIOR": 5078,
+      "DEBT_NONCURRENT": 6675,
+      "DEBT_NONCURRENT_PRIOR": 6403,
+      "DEBT_CURRENT": 5305
+    }
+  },
+  "otherDifferences": {},
+  "debtDerivationsGeneralMonths": {
+    "DEBT_CURRENT:LONG_TERM_DEBT_AND_FINANCE_LEASES_LINE_V1": 4575,
+    "DEBT_NONCURRENT:LONG_TERM_DEBT_AND_FINANCE_LEASES_LINE_V1": 6392,
+    "DEBT_CURRENT:LONG_TERM_DEBT_TOTAL_MINUS_REPORTED_PART_SAME_FILING_V1": 730,
+    "DEBT_NONCURRENT:LONG_TERM_DEBT_TOTAL_MINUS_REPORTED_PART_SAME_FILING_V1": 283
+  }
+}

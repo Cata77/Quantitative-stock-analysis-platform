@@ -364,9 +364,15 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
      - [x] **Modelul candidat 1.10.0** (decizia utilizatorului, 2026-12-15;
        [dovezi](evidence/p4/README.md#modelul-1100-2026-12-15)): maparea v6 (V042) și pregătirea v9, cu
        cele două reguli. La 2019-12, `ebit_ev` trece de la 62 la 97 de companii, iar `roic` de la 46 la
-       69. Nu se publică, iar performanța lui nu a fost calculată.
-     - [ ] Decizia utilizatorului: dacă 1.10.0 se evaluează pe pilot. Ar fi a treia evaluare pe aceeași
-       partiție de dezvoltare.
+       69. Nu se publică.
+     - [x] Evaluarea pilotului pe 1.10.0, a treia pe această partiție de dezvoltare
+       (aprobată de utilizator pe 2026-12-15, rulată o singură dată pe 2026-12-16;
+       [dovezi](evidence/p4/README.md#evaluarea-pilotului-pe-1100-2026-12-16)). **Nici 1.10.0 nu trece vreun prag
+       de performanță:** IC pe 6 luni −0,020 (t = −0,58), iar top 20 este sub ponderarea egală cu 0,25%
+       pe lună. Diferența de IC față de 1.9.0 nu este semnificativă (t = 1,23), iar Value rămâne
+       negativă (t = −3,05). Validarea și testul final nu au fost evaluate.
+     - [ ] Decizia utilizatorului: cum continuă P4 după pilot. Recomandare: nicio altă variantă pe
+       2017–2019, ci extinderea istoricului spre ~10 ani (inclusiv FR Y-9C pentru bănci).
 
      Detalii în [dovezi](evidence/p4/README.md#evaluarea-pilotului-pe-partiția-de-dezvoltare-2026-12-15).
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an
