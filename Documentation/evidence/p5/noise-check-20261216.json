@@ -1,0 +1,38 @@
+{
+  "months": 72,
+  "monthsWithCompleteSixMonths": 67,
+  "randomScores": 1000,
+  "randomScoresThatReach2": {
+    "sixMonthRankIc": {
+      "tAtLeast2": 0.068,
+      "tBeyond2EitherWay": 0.144,
+      "standardDeviationOfT": 1.42
+    },
+    "monthlyTopMinusBottom": {
+      "tAtLeast2": 0.032,
+      "tBeyond2EitherWay": 0.076,
+      "standardDeviationOfT": 1.12
+    }
+  },
+  "currentFormulaSpread": {
+    "volatilityPercentPerYear": 5.8,
+    "standardErrorPercentPerMonth": 0.2
+  },
+  "oddsOfTAtLeast2": {
+    "0.15% per month": {
+      "6 years": 0.13,
+      "18 years": 0.27,
+      "24 years": 0.33
+    },
+    "0.31% per month": {
+      "6 years": 0.35,
+      "18 years": 0.73,
+      "24 years": 0.84
+    },
+    "0.40% per month": {
+      "6 years": 0.5,
+      "18 years": 0.91,
+      "24 years": 0.96
+    }
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "lastMonth": "2016-12",
+  "factors": 153,
+  "secondIndicatorNextToCash": {
+    "fcf_me": {
+      "worstSharpe": 0.75,
+      "worstSharpeHedged": 1.09,
+      "inCurrentFormula": true
+    },
+    "noa_gr1a": {
+      "worstSharpe": 0.67,
+      "worstSharpeHedged": 1.07,
+      "inCurrentFormula": false
+    },
+    "noa_at": {
+      "worstSharpe": 0.67,
+      "worstSharpeHedged": 0.98,
+      "inCurrentFormula": false
+    },
+    "capx_gr1": {
+      "worstSharpe": 0.57,
+      "worstSharpeHedged": 0.96,
+      "inCurrentFormula": false
+    },
+    "netis_at": {
+      "worstSharpe": 0.44,
+      "worstSharpeHedged": 0.83,
+      "inCurrentFormula": false
+    },
+    "at_gr1": {
+      "worstSharpe": 0.41,
+      "worstSharpeHedged": 0.78,
+      "inCurrentFormula": false
+    },
+    "ebitda_mev": {
+      "worstSharpe": 0.48,
+      "worstSharpeHedged": 0.76,
+      "inCurrentFormula": true
+    },
+    "eqnetis_at": {
+      "worstSharpe": 0.39,
+      "worstSharpeHedged": 0.74,
+      "inCurrentFormula": false
+    },
+    "chcsho_12m": {
+      "worstSharpe": 0.36,
+      "worstSharpeHedged": 0.73,
+      "inCurrentFormula": false
+    },
+    "rmax1_21d": {
+      "worstSharpe": 0.29,
+      "worstSharpeHedged": 0.71,
+      "inCurrentFormula": false
+    },
+    "prc_highprc_252d": {
+      "worstSharpe": 0.23,
+      "worstSharpeHedged": 0.71,
+      "inCurrentFormula": false
+    },
+    "ebit_bev": {
+      "worstSharpe": 0.48,
+      "worstSharpeHedged": 0.68,
+      "inCurrentFormula": true
+    },
+    "ivol_capm_21d": {
+      "worstSharpe": 0.27,
+      "worstSharpeHedged": 0.66,
+      "inCurrentFormula": false
+    },
+    "sale_gr1": {
+      "worstSharpe": 0.27,
+      "worstSharpeHedged": 0.65,
+      "inCurrentFormula": false
+    },
+    "ret_12_7": {
+      "worstSharpe": 0.43,
+      "worstSharpeHedged": 0.62,
+      "inCurrentFormula": false
+    },
+    "niq_su": {
+      "worstSharpe": 0.32,
+      "worstSharpeHedged": 0.59,
+      "inCurrentFormula": false
+    },
+    "tax_gr1a": {
+      "worstSharpe": 0.37,
+      "worstSharpeHedged": 0.57,
+      "inCurrentFormula": false
+    },
+    "ivol_capm_252d": {
+      "worstSharpe": 0.19,
+      "worstSharpeHedged": 0.57,
+      "inCurrentFormula": false
+    },
+    "ret_12_1": {
+      "worstSharpe": 0.27,
+      "worstSharpeHedged": 0.52,
+      "inCurrentFormula": true
+    },
+    "gp_at": {
+      "worstSharpe": 0.4,
+      "worstSharpeHedged": 0.49,
+      "inCurrentFormula": true
+    },
+    "saleq_su": {
+      "worstSharpe": 0.28,
+      "worstSharpeHedged": 0.35,
+      "inCurrentFormula": false
+    },
+    "taccruals_at": {
+      "worstSharpe": 0.26,
+      "worstSharpeHedged": 0.35,
+      "inCurrentFormula": false
+    }
+  },
+  "combinations": {
+    "valueWeight": {
+      "cash + low growth of net operating assets": {
+        "1990-2004": {
+          "meanPercentPerMonth": 0.43,
+          "t": 2.46,
+          "sharpe": 0.67,
+          "sharpeHedged": 1.07
+        },
+        "2005-2016": {
+          "meanPercentPerMonth": 0.31,
+          "t": 2.09,
+          "sharpe": 0.75,
+          "sharpeHedged": 1.17
+        },
+        "sixYearWindows": {
+          "count": 469,
+          "positive": 1.0,
+          "tAtLeast2": 0.5
+        }
+      },
+      "cash alone": {
+        "1990-2004": {
+          "meanPercentPerMonth": 0.34,
+          "t": 1.86,
+          "sharpe": 0.4,
+          "sharpeHedged": 0.6
+        },
+        "2005-2016": {
+          "meanPercentPerMonth": 0.37,
+          "t": 1.32,
+          "sharpe": 0.43,
+          "sharpeHedged": 0.79
+        },
+        "sixYearWindows": {
+          "count": 469,
+          "positive": 0.96,
+          "tAtLeast2": 0.33
+        }
+      },
+      "cash + low external financing": {
+        "1990-2004": {
+          "meanPercentPerMonth": 0.41,
+          "t": 2.09,
+          "sharpe": 0.51,
+          "sharpeHedged": 0.85
+        },
+        "2005-2016": {
+          "meanPercentPerMonth": 0.25,
+          "t": 1.36,
+          "sharpe": 0.44,
+          "sharpeHedged": 0.86
+        },
+        "sixYearWindows": {
+          "count": 469,
+          "positive": 0.99,
+          "tAtLeast2": 0.46
+        }
+      },
+      "cash + free cash flow yield": {
+        "1990-2004": {
+          "meanPercentPerMonth": 0.62,
+          "t": 3.09,
+          "sharpe": 0.75,
+          "sharpeHedged": 1.09
+        },
+        "2005-2016": {
+          "meanPercentPerMonth": 0.4,
+          "t": 2.35,
+          "sharpe": 0.87,
+          "sharpeHedged": 1.28
+        },
+        "sixYearWindows": {
+          "count": 469,
+          "positive": 0.96,
+          "tAtLeast2": 0.55
+        }
+      },
+      "current formula, approximate": {
+        "1990-2004": {
+          "meanPercentPerMonth": 0.51,
+          "t": 3.79,
+          "sharpe": 1.11,
+          "sharpeHedged": 1.64
+        },
+        "2005-2016": {
+          "meanPercentPerMonth": 0.27,
+          "t": 3.37,
+          "sharpe": 1.01,
+          "sharpeHedged": 1.29
+        },
+        "sixYearWindows": {
+          "count": 469,
+          "positive": 1.0,
+          "tAtLeast2": 0.93
+        }
+      }
+    },
+    "cappedValueWeight": {
+      "cash + low growth of net operating assets": {
+        "1990-2004": {
+          "meanPercentPerMonth": 0.68,
+          "t": 2.97,
+          "sharpe": 0.86,
+          "sharpeHedged": 1.29
+        },
+        "2005-2016": {
+          "meanPercentPerMonth": 0.3,
+          "t": 3.13,
+          "sharpe": 1.04,
+          "sharpeHedged": 1.44
+        },
+        "sixYearWindows": {
+          "count": 469,
+          "positive": 1.0,
+          "tAtLeast2": 0.8
+        }
+      },
+      "cash alone": {
+        "1990-2004": {
+          "meanPercentPerMonth": 0.6,
+          "t": 2.4,
+          "sharpe": 0.64,
+          "sharpeHedged": 0.86
+        },
+        "2005-2016": {
+          "meanPercentPerMonth": 0.31,
+          "t": 1.63,
+          "sharpe": 0.54,
+          "sharpeHedged": 0.84
+        },
+        "sixYearWindows": {
+          "count": 469,
+          "positive": 0.99,
+          "tAtLeast2": 0.55
+        }
+      },
+      "cash + low external financing": {
+        "1990-2004": {
+          "meanPercentPerMonth": 0.57,
+          "t": 1.9,
+          "sharpe": 0.52,
+          "sharpeHedged": 0.83
+        },
+        "2005-2016": {
+          "meanPercentPerMonth": 0.24,
+          "t": 2.18,
+          "sharpe": 0.67,
+          "sharpeHedged": 1.05
+        },
+        "sixYearWindows": {
+          "count": 469,
+          "positive": 1.0,
+          "tAtLeast2": 0.63
+        }
+      },
+      "cash + free cash flow yield": {
+        "1990-2004": {
+          "meanPercentPerMonth": 0.78,
+          "t": 2.77,
+          "sharpe": 0.82,
+          "sharpeHedged": 1.19
+        },
+        "2005-2016": {
+          "meanPercentPerMonth": 0.38,
+          "t": 3.45,
+          "sharpe": 1.12,
+          "sharpeHedged": 1.38
+        },
+        "sixYearWindows": {
+          "count": 469,
+          "positive": 1.0,
+          "tAtLeast2": 0.69
+        }
+      },
+      "current formula, approximate": {
+        "1990-2004": {
+          "meanPercentPerMonth": 0.65,
+          "t": 3.31,
+          "sharpe": 1.02,
+          "sharpeHedged": 1.53
+        },
+        "2005-2016": {
+          "meanPercentPerMonth": 0.26,
+          "t": 4.58,
+          "sharpe": 1.36,
+          "sharpeHedged": 1.52
+        },
+        "sixYearWindows": {
+          "count": 469,
+          "positive": 1.0,
+          "tAtLeast2": 0.88
+        }
+      }
+    }
+  },
+  "againstTheMarket": {
+    "valueWeight": {
+      "bestThird": {
+        "1972-1989": {
+          "percentPerYearOverMarket": 2.5,
+          "trackingPercentPerYear": 5.4
+        },
+        "1990-2004": {
+          "percentPerYearOverMarket": 1.8,
+          "trackingPercentPerYear": 2.6
+        },
+        "2005-2016": {
+          "percentPerYearOverMarket": 1.2,
+          "trackingPercentPerYear": 2.3
+        }
+      },
+      "worstThird": {
+        "1972-1989": {
+          "percentPerYearOverMarket": -3.7,
+          "trackingPercentPerYear": 7.3
+        },
+        "1990-2004": {
+          "percentPerYearOverMarket": -3.3,
+          "trackingPercentPerYear": 6.1
+        },
+        "2005-2016": {
+          "percentPerYearOverMarket": -2.6,
+          "trackingPercentPerYear": 4.0
+        }
+      }
+    },
+    "cappedValueWeight": {
+      "bestThird": {
+        "1972-1989": {
+          "percentPerYearOverMarket": 4.8,
+          "trackingPercentPerYear": 4.2
+        },
+        "1990-2004": {
+          "percentPerYearOverMarket": 4.2,
+          "trackingPercentPerYear": 4.7
+        },
+        "2005-2016": {
+          "percentPerYearOverMarket": 2.2,
+          "trackingPercentPerYear": 4.2
+        }
+      },
+      "worstThird": {
+        "1972-1989": {
+          "percentPerYearOverMarket": -3.2,
+          "trackingPercentPerYear": 6.4
+        },
+        "1990-2004": {
+          "percentPerYearOverMarket": -3.9,
+          "trackingPercentPerYear": 10.1
+        },
+        "2005-2016": {
+          "percentPerYearOverMarket": -1.4,
+          "trackingPercentPerYear": 5.8
+        }
+      }
+    }
+  },
+  "largestFifthOfCompanies2005to2016": {
+    "operating profitability, value weight": {
+      "meanPercentPerMonth": 0.4,
+      "t": 0.97,
+      "sharpe": 0.38,
+      "sharpeHedged": 0.81
+    },
+    "operating profitability, equal weight": {
+      "meanPercentPerMonth": 0.25,
+      "t": 0.78,
+      "sharpe": 0.3,
+      "sharpeHedged": 0.71
+    },
+    "asset growth, value weight": {
+      "meanPercentPerMonth": 0.1,
+      "t": 0.51,
+      "sharpe": 0.15,
+      "sharpeHedged": 0.16
+    },
+    "asset growth, equal weight": {
+      "meanPercentPerMonth": 0.3,
+      "t": 1.76,
+      "sharpe": 0.49,
+      "sharpeHedged": 0.53
+    },
+    "net share issues, value weight": {
+      "meanPercentPerMonth": -0.03,
+      "t": -0.08,
+      "sharpe": -0.03,
+      "sharpeHedged": 0.13
+    },
+    "net share issues, equal weight": {
+      "meanPercentPerMonth": 0.06,
+      "t": 0.22,
+      "sharpe": 0.07,
+      "sharpeHedged": 0.27
+    }
+  },
+  "files": {
+    "french_inv.zip": "4ead310a59ffcae13f9c6edbd098c18f8e71c81bcf6b097beb89349d8e7a9a1e",
+    "french_market.zip": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+    "french_ni.zip": "d6fa93c1183586baefbb6e5db09becffe31bab14f0f0dc6c0a1588b04421a73a",
+    "french_op.zip": "28ee77377182c0592adf9894408247007abcf08dd5c5187e7f786d0d0922b0a7",
+    "jkp_factors_vw.zip": "e9ee9fd69fd138698eaf987c0e7c8058464ef32687f4c272f48757f532517537",
+    "jkp_factors_vw_cap.zip": "f766aa2c7db1f97594f79f9063275161b7038e936db9ea960eac6eb7ec27ca80",
+    "jkp_noa_gr1a_vw.zip": "5425e36ff2823dbb95bb2f16b0f969a7d527bb8befbd28a091b8ed3223743b00",
+    "jkp_noa_gr1a_vw_cap.zip": "8902915642bd86457019c31455e4a8b48819bb21375b0eb9ca306392c95e0ec2",
+    "jkp_ocf_at_vw.zip": "6d189b096e053da2c12504a0e30327cf2a2b57c3f1ab54a64773a513ae44cae3",
+    "jkp_ocf_at_vw_cap.zip": "5263c778113202d9a532a924d964f3ada06641b92587b1b7857dbd2eef8fdab6"
+  }
+}

@@ -497,8 +497,13 @@ Depinde de infrastructura din P4.
   validare, 2023–2026 rămân închiși și nu se mai încearcă variante de combinare pe 2017–2022.
 - [ ] Decizia utilizatorului, după publicația din decembrie: dacă regula din 1.11.0 se adoptă în producție
   numai pentru comparabilitate, fără pretenția de performanță.
-- [ ] Decizia utilizatorului: direcția următoare. Un model nou are nevoie de informație nouă (alți indicatori
-  sau formule proprii pentru REIT și asigurători), nu de altă combinare a celor șapte.
+- [x] Direcția următoare (2026-12-16): cercetare în literatura academică și a fondurilor cantitative, pentru indicatori
+  noi pe care îi putem calcula. A ieșit o singură propunere, **formula de numerar**
+  ([ipoteză și protocol](evidence/p5/cash-formula.md)): numerarul produs și creșterea redusă a capitalului, în interiorul
+  sectorului. Se calculează pentru 98% din companiile generale. Niciun randament nu a fost legat de ea.
+- [ ] Formula de numerar (candidat 2.0.0) se implementează și se testează o singură dată pe 2017–2022 (decizia
+  utilizatorului, 2026-12-16). Șansa de a trece este de 13–35% chiar dacă efectul din literatură există, deci și „nedecis”
+  este un rezultat prevăzut în protocol.
 - [ ] Compararea modelului actual cu variante explicite: metrici alternative pe profil, scoruri parțiale
   etichetate separat de cele complete.
 - [ ] Efectul asupra rangurilor, sectoarelor, grupurilor de normalizare și companiilor cu date

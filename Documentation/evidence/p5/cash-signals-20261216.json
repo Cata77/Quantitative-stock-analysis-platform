@@ -1,0 +1,62 @@
+{
+  "months": 72,
+  "first": "2017-01-31",
+  "last": "2022-12-30",
+  "scoredPerMonth": 403,
+  "coverageOfGeneralCompanies": {
+    "mean": 0.979,
+    "lowest": 0.966,
+    "lowestMonth": "2017-09-29"
+  },
+  "companyMonthsWithoutScore": {
+    "SMALL_SECTOR": 303,
+    "NO_TWELVE_MONTHS_OCF": 273,
+    "NO_TWELVE_MONTHS_INCOME": 12,
+    "NO_BALANCE_SHEET": 11,
+    "OLD_FILING": 9,
+    "NO_TWELVE_MONTHS_CFI": 3
+  },
+  "operatingCashFlowEqualToTheModelInputs": 0.994,
+  "growthFromBalanceSheets": {
+    "companiesWithBoth": 0.384,
+    "rankCorrelation": 0.79
+  },
+  "correlationCashAndLowGrowth": 0.06,
+  "rankPersistence": {
+    "cash": {
+      "1": 0.97,
+      "3": 0.93,
+      "6": 0.86,
+      "12": 0.73
+    },
+    "growth": {
+      "1": 0.92,
+      "3": 0.76,
+      "6": 0.55,
+      "12": 0.17
+    },
+    "score": {
+      "1": 0.93,
+      "3": 0.8,
+      "6": 0.63,
+      "12": 0.34
+    }
+  },
+  "bestFifth": {
+    "companies": 81,
+    "replacedPerMonth": 0.137,
+    "companiesPerSector": {
+      "Information Technology": 15.0,
+      "Consumer Discretionary": 14.0,
+      "Industrials": 13.9,
+      "Health Care": 11.5,
+      "Consumer Staples": 6.8,
+      "Utilities": 5.9,
+      "Energy": 5.4,
+      "Materials": 5.3,
+      "Communication Services": 3.4,
+      "Financials": 0.1,
+      "Telecommunication Services": 0.0
+    }
+  }
+}

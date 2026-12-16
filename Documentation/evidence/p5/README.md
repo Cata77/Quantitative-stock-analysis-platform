@@ -1,5 +1,8 @@
 # P5 — Dovezi
 
+**Ipoteza curentă:** [formula de numerar](cash-formula.md) (2026-12-16), cu indicatori noi, aprobată de utilizator. Mai jos
+sunt ipoteza și testul lui 1.11.0, încheiate.
+
 ## Ipoteza pentru modelul următor (2026-12-16)
 
 Propunere pentru candidatul **1.11.0**, aprobată de utilizator pe 2026-12-16, după ce a fost scrisă. Vine după
