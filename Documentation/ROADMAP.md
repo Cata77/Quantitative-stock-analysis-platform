@@ -500,10 +500,13 @@ Depinde de infrastructura din P4.
 - [x] Direcția următoare (2026-12-16): cercetare în literatura academică și a fondurilor cantitative, pentru indicatori
   noi pe care îi putem calcula. A ieșit o singură propunere, **formula de numerar**
   ([ipoteză și protocol](evidence/p5/cash-formula.md)): numerarul produs și creșterea redusă a capitalului, în interiorul
-  sectorului. Se calculează pentru 98% din companiile generale. Niciun randament nu a fost legat de ea.
-- [ ] Formula de numerar (candidat 2.0.0) se implementează și se testează o singură dată pe 2017–2022 (decizia
-  utilizatorului, 2026-12-16). Șansa de a trece este de 13–35% chiar dacă efectul din literatură există, deci și „nedecis”
-  este un rezultat prevăzut în protocol.
+  sectorului. Se calculează pentru 98% din companiile generale.
+- [x] Formula de numerar (candidat 2.0.0) este implementată ca modul de cercetare și testată o singură dată pe 2017–2022
+  (2026-12-16, [rezultat](evidence/p5/cash-formula.md#rezultatul-testului-2026-12-16)). **Rezultat: nedecis.** Cea mai bună
+  cincime a depășit-o pe cea mai slabă cu 0,12% pe lună după costuri, dar t = 0,54, sub pragul de 2. Producția nu se
+  schimbă, formula rămâne înghețată, iar 2023–2026 rămân închiși.
+- [ ] Decizia utilizatorului: dacă aceeași formulă se testează pe companiile medii, unde efectul publicat este aproape
+  dublu. Cere un protocol nou și date cumpărate (Sharadar, 69 USD pentru o lună) sau colectate separat.
 - [ ] Compararea modelului actual cu variante explicite: metrici alternative pe profil, scoruri parțiale
   etichetate separat de cele complete.
 - [ ] Efectul asupra rangurilor, sectoarelor, grupurilor de normalizare și companiilor cu date

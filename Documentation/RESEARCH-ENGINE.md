@@ -450,7 +450,8 @@ publicat. Citește numai fișiere locale: pachetele SEC, secțiunile stocate de 
   - `shuffle` dă fiecare scor altei companii din același sector, pentru verificarea testului.
   - `test` leagă scorurile de panou și scrie raportul, cu verdictul din protocol. Nu înlocuiește un raport existent.
 
-Ipoteza, protocolul și rezultatul sunt în [formula de numerar](evidence/p5/cash-formula.md).
+Testată o singură dată pe 2017–2022, formula are un rezultat nedecis și nu este publicată. Ipoteza, protocolul și
+rezultatul sunt în [formula de numerar](evidence/p5/cash-formula.md).
 
 Datele locale și fixture-urile sintetice nu acoperă încă acest istoric.
 Rapoartele de diagnostic nu aprobă modelul; starea rămâne

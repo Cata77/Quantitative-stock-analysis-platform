@@ -1,0 +1,230 @@
+{
+  "date": "2026-12-16",
+  "protocolCommit": "41e0189",
+  "codeCommit": "45d98c7",
+  "returns": "aggregates of local returns; monthly series and the panel stay outside Git",
+  "report": {
+    "version": "2.0.0",
+    "months": 72,
+    "first": "2017-01-31",
+    "last": "2022-12-30",
+    "companiesPerMonth": 403,
+    "outcome": "UNDECIDED",
+    "bestMinusWorstFifthAfterCosts": {
+      "meanPercentPerMonth": 0.124,
+      "t": 0.536,
+      "interval95": [
+        -0.3293,
+        0.5773
+      ],
+      "parts": {
+        "2017-2019": 0.0196,
+        "2020-2022": 0.2284
+      }
+    },
+    "bestFifthAfterCostsMinus": {
+      "scoredCompanies": {
+        "meanPercentPerMonth": 0.1439,
+        "t": 1.142,
+        "interval95": [
+          -0.1031,
+          0.3909
+        ],
+        "parts": {
+          "2017-2019": 0.1278,
+          "2020-2022": 0.16
+        }
+      },
+      "usMarket": {
+        "meanPercentPerMonth": 0.1651,
+        "t": 1.089,
+        "interval95": [
+          -0.132,
+          0.4622
+        ],
+        "parts": {
+          "2017-2019": -0.0387,
+          "2020-2022": 0.3689
+        }
+      }
+    },
+    "descriptive": {
+      "bestMinusWorstFifthBeforeCosts": {
+        "meanPercentPerMonth": 0.1914,
+        "t": 0.829,
+        "interval95": [
+          -0.2612,
+          0.6439
+        ],
+        "parts": {
+          "2017-2019": 0.087,
+          "2020-2022": 0.2958
+        }
+      },
+      "costPercentPerMonth": {
+        "best": 0.0332,
+        "worst": 0.0342
+      },
+      "cashAlone": {
+        "meanPercentPerMonth": 0.2285,
+        "t": 0.666,
+        "interval95": [
+          -0.4442,
+          0.9013
+        ],
+        "parts": {
+          "2017-2019": 0.1337,
+          "2020-2022": 0.3234
+        }
+      },
+      "lowGrowthAlone": {
+        "meanPercentPerMonth": -0.0706,
+        "t": -0.279,
+        "interval95": [
+          -0.5677,
+          0.4264
+        ],
+        "parts": {
+          "2017-2019": -0.2815,
+          "2020-2022": 0.1402
+        }
+      },
+      "top20AfterCostsMinusScored": {
+        "meanPercentPerMonth": 0.3086,
+        "t": 1.522,
+        "interval95": [
+          -0.0887,
+          0.7058
+        ],
+        "parts": {
+          "2017-2019": 0.2547,
+          "2020-2022": 0.3624
+        }
+      },
+      "sixMonthRankIc": {
+        "mean": 0.0338,
+        "t": 2.02,
+        "months": 67
+      },
+      "byYearOfTheScore": {
+        "2017": 0.0237,
+        "2018": 0.5199,
+        "2019": -0.4847,
+        "2020": 0.0318,
+        "2021": 0.8774,
+        "2022": -0.2241
+      },
+      "bySectorBeforeCosts": {
+        "Communication Services": {
+          "meanPercentPerMonth": 0.4381,
+          "months": 52
+        },
+        "Consumer Discretionary": {
+          "meanPercentPerMonth": 0.3166,
+          "months": 72
+        },
+        "Consumer Staples": {
+          "meanPercentPerMonth": 0.3029,
+          "months": 72
+        },
+        "Energy": {
+          "meanPercentPerMonth": 0.7748,
+          "months": 72
+        },
+        "Financials": {
+          "meanPercentPerMonth": -2.6254,
+          "months": 2
+        },
+        "Health Care": {
+          "meanPercentPerMonth": 1.0041,
+          "months": 72
+        },
+        "Industrials": {
+          "meanPercentPerMonth": -0.3756,
+          "months": 72
+        },
+        "Information Technology": {
+          "meanPercentPerMonth": 0.1768,
+          "months": 72
+        },
+        "Materials": {
+          "meanPercentPerMonth": -0.6048,
+          "months": 72
+        },
+        "Telecommunication Services": {
+          "meanPercentPerMonth": 4.0981,
+          "months": 1
+        },
+        "Utilities": {
+          "meanPercentPerMonth": -0.3606,
+          "months": 72
+        }
+      },
+      "percentPerYear": {
+        "bestFifthAfterCosts": {
+          "return": 13.9,
+          "volatility": 18.8
+        },
+        "top20AfterCosts": {
+          "return": 16.06,
+          "volatility": 19.2
+        },
+        "scoredCompanies": {
+          "return": 11.57,
+          "volatility": 20.5
+        },
+        "worstFifthBeforeCosts": {
+          "return": 10.92,
+          "volatility": 22.4
+        },
+        "usMarket": {
+          "return": 11.87,
+          "volatility": 17.9
+        }
+      }
+    },
+    "shuffledScores": {
+      "draws": 1000,
+      "meanPercentPerMonth": -0.0736,
+      "standardDeviationOfT": 1.1,
+      "shareWithTAtLeast2": 0.011,
+      "shareAtLeastAsGood": 0.062
+    },
+    "inputs": {
+      "scoresSha256": "533dc644654335a9d88ee55a3284af2838edeb2c839ecae3ea417991f67406f3",
+      "panelSha256": "1c611022053fa45dad7c8e0bd814c6335daca9a23c2718730ce1719e139f7fe6",
+      "sourceSha256": "df7d1cc07db76455c9f02636b902d45ff9c15d6210d77a8badf2da760d50579e"
+    }
+  },
+  "secondImplementation": {
+    "scoresRecomputed": 29045,
+    "scoresThatDiffer": 0,
+    "meanPercentPerMonth": 0.124,
+    "t": 0.5362,
+    "sixMonthRankIc": 0.0338,
+    "largestDifferenceFromTheReport": 0.00017
+  },
+  "trialOnShuffledScores": {
+    "seed": 20261216,
+    "outcome": "REJECTED",
+    "bestMinusWorstFifthAfterCosts": {
+      "meanPercentPerMonth": -0.1695,
+      "t": -1.397,
+      "interval95": [
+        -0.4072,
+        0.0682
+      ],
+      "parts": {
+        "2017-2019": -0.1932,
+        "2020-2022": -0.1457
+      }
+    },
+    "shuffledScores": {
+      "draws": 1000,
+      "meanPercentPerMonth": -0.067,
+      "standardDeviationOfT": 1.1,
+      "shareWithTAtLeast2": 0.013,
+      "shareAtLeastAsGood": 0.781
+    }
+  }
+}

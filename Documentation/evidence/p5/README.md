@@ -1,7 +1,7 @@
 # P5 — Dovezi
 
-**Ipoteza curentă:** [formula de numerar](cash-formula.md) (2026-12-16), cu indicatori noi, aprobată de utilizator. Mai jos
-sunt ipoteza și testul lui 1.11.0, încheiate.
+**Ultimul test:** [formula de numerar](cash-formula.md), candidatul 2.0.0 (2026-12-16), cu indicatori noi. Rezultatul este
+**nedecis**: câștig pozitiv, dar t = 0,54, sub pragul de 2. Mai jos sunt ipoteza și testul lui 1.11.0, încheiate.
 
 ## Ipoteza pentru modelul următor (2026-12-16)
 

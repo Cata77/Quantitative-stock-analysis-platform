@@ -1,9 +1,14 @@
-# Formula de numerar: ipoteză și protocol (2026-12-16)
+# Formula de numerar: ipoteză, protocol și rezultat (2026-12-16)
 
-Propunere pentru un model nou, candidatul **2.0.0**, aprobată de utilizator pe 2026-12-16. Documentul a fost pus în Git
-înainte ca vreun randament să fie legat de indicatorii noi. Publicația lunară rămâne pe 1.7.0.
+Candidatul **2.0.0**, aprobat de utilizator și testat o singură dată pe 2026-12-16. Protocolul a intrat în Git înainte ca
+vreun randament să fie legat de indicatorii noi (`41e0189`), iar programul testului înainte de rulare (`45d98c7`).
+Publicația lunară rămâne pe 1.7.0.
 
 ## Pe scurt
+
+**Rezultatul testului: nedecis.** Pe 2017–2022, cea mai bună cincime a depășit-o pe cea mai slabă cu 0,12% pe lună, după
+costuri. Însă t este 0,54, mult sub pragul de 2, deci câștigul nu se poate deosebi de noroc. Formula nu intră în producție și
+nu este un semnal de cumpărare ([detalii](#rezultatul-testului-2026-12-16)).
 
 Ipoteza: în același sector, companiile care **produc mult numerar** și **cresc fără să blocheze mult capital nou** au
 randamente mai bune decât celelalte.
@@ -165,8 +170,77 @@ modelul publicat. Verificările de mai jos nu au legat niciun scor real de randa
 Înainte, eroarea de rotunjire a calculatorului le ordona la întâmplare. Se schimbă 18% din scoruri, cu cel mult 0,08, și 0,8%
 din cea mai bună cincime.
 
+## Rezultatul testului (2026-12-16)
+
+Rulat o singură dată, din commitul `45d98c7`, pe 72 de luni și 403 companii pe lună. Cifrele complete sunt în
+[cash-formula-test-20261216.json](cash-formula-test-20261216.json).
+
+| Condiția din protocol | Rezultat | Îndeplinită |
+|---|---|---|
+| Cea mai bună minus cea mai slabă cincime, după costuri, pozitivă | +0,124% pe lună | da |
+| t ≥ 2 | 0,54 | **nu** |
+| Pozitivă pe 2017–2019 | +0,020% pe lună | da |
+| Pozitivă pe 2020–2022 | +0,228% pe lună | da |
+| Cea mai bună cincime, după costuri, peste media companiilor scorate | +0,144% pe lună | da |
+
+**Verdict: nedecis.** Lipsește o singură condiție, dar este cea care deosebește un efect de noroc. A doua implementare a
+recalculat valorile din tabel și IC-ul și a obținut același rezultat.
+
+### Cum se citește
+
+- **Testul nu confirmă și nu infirmă.** Intervalul de 95% merge de la −0,33% la +0,58% pe lună. Cuprinde și zero, și efectul
+  din 2005–2016 (0,31%).
+- **A fost mai puțin precis decât am estimat.** Eroarea standard este 0,23% pe lună, nu 0,20%. Șansa de a trece era deci de
+  11–28%, nu de 13–35%.
+- **Numai cu cumpărare,** cea mai bună cincime a adus 13,9% pe an după costuri, față de 11,6% la media companiilor scorate și
+  11,9% la piața americană. Și această diferență poate fi noroc: t = 1,14 și 1,09.
+- **Din 1.000 de amestecări, 6% au ieșit cel puțin la fel de bine.** Comparația este însă prea blândă. Companiile care
+  produc mult numerar tind să se miște împreună, iar un scor amestecat nu are acest risc comun: diferența lui oscilează cu
+  4,0% pe an, față de 6,8% la cel real. De aceea decide t.
+
+### Numai descriptiv
+
+| | Medie pe lună | t |
+|---|---|---|
+| Cea mai bună minus cea mai slabă cincime, înainte de costuri | +0,19% | 0,83 |
+| Numai Numerar, după costuri | +0,23% | 0,67 |
+| Numai Creștere inversată, după costuri | −0,07% | −0,28 |
+| Cea mai bună cincime peste piața americană, după costuri | +0,17% | 1,09 |
+| Top 20 peste media companiilor scorate, după costuri | +0,31% | 1,52 |
+
+- **IC pe 6 luni:** +0,034, cu t = 2,02. Este primul model evaluat al proiectului cu IC pozitiv; pe companiile generale, 1.11.0
+  avea −0,028. Însă 7% din scorurile aleatoare ating t ≥ 2 la această măsură, motiv pentru care protocolul nu o folosea la
+  verdict.
+- **Pe ani,** după data scorului: +0,02% (2017), +0,52%, −0,48%, +0,03%, +0,88% și −0,22% (2022) pe lună.
+- **Pe sectoare,** de la +1,00% (Health Care) la −0,60% (Materials). Cu câteva companii pe sector, diferențele pot fi numai zgomot.
+- **Costul:** 0,4% pe an pentru fiecare cincime, față de 0,3% estimat.
+
+Nicio cifră din tabel nu justifică o altă formulă. „Numai Numerar”, de exemplu, ar fi o variantă aleasă după rezultat.
+
+### Ce urmează
+
+Conform protocolului, nimic nu se schimbă în producție și nu se investesc bani. Formula rămâne înghețată, iar 2023–2026 rămân
+închiși. Opțiunile declarate înainte de test, recalculate cu zgomotul măsurat; limita de jos presupune jumătate din efectul
+publicat:
+
+| Aceeași formulă, pe alte date | Șansa de a trece t ≥ 2 | Observații |
+|---|---|---|
+| Companii mari, 1999–2016 | 22–61% | Al doilea indicator a fost ales pe date publice din 1990–2016, deci acești ani nu sunt independenți |
+| Companii medii (locurile 501–1500), 2017–2022 | 21–56% | Ani care nu au intrat în alegerea formulei |
+| Companii medii, 1999–2022 | 56–98% | Cele mai multe date, cu aceeași rezervă pentru anii până în 2016 |
+
+Cifrele pentru companiile medii folosesc raportul randament/risc din [studiul din 2015][capacity], înainte de costuri, deci sunt
+orientative.
+
+**Recomandarea:** companiile medii, cu formula neschimbată și un protocol nou, scris înainte. Abonamentul [Sharadar][sharadar] cu tot
+istoricul (69 USD pentru o lună) conține companiile americane active și delistate, deci ar acoperi toate cele trei rânduri.
+
+- [ ] Decizia utilizatorului: se testează formula pe companiile medii?
+
 ## Limite
 
+- Costurile nu includ taxele și nici împrumutul titlurilor vândute în lipsă.
+- Piața americană este cea a lui [Ken French][french], pe luni calendaristice. Formula cumpără la prima deschidere din lună.
 - Formula acoperă numai companiile generale. Dacă trece, locul companiilor financiare în clasament se decide separat.
 - Compararea în interiorul sectorului face testul mai precis, dar cine numai cumpără poate pierde din câștig prin ea
   ([Ehsani, Harvey, Li 2023][sector]). Forma portofoliului se discută numai dacă formula trece.
@@ -210,4 +284,5 @@ au licența CC BY-NC 4.0, iar aici apar numai statistici calculate din ele.
 [q]: https://econpapers.repec.org/RePEc:oup:rfinst:v:28:y:2015:i:3:p:650-705.
 [jkp]: https://jkpfactors.com/
 [sector]: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3959116
+[french]: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
 [sharadar]: https://sharadar.com/subscribe
