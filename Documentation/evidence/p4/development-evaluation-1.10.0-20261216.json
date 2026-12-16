@@ -1,0 +1,638 @@
+{
+  "date": "2026-12-16",
+  "model": "1.10.0",
+  "protocolCommit": "0e31e7a",
+  "scoresManifestSha256": "21897fee66ac2bc361d6a6200d3d4e77e9a10b091270c4712410552636deedfb",
+  "panelSha256": "051c4d588c36aef0cd5a3e863ac59440af0ac15e7fd439a8eba600d187c566ef",
+  "panel": {
+    "rows": 35980,
+    "months": 72,
+    "minimumMonthlyCoverage": 0.988,
+    "exits": 62,
+    "outcomes": {
+      "PANEL": 35980,
+      "BANK_WITHOUT_HISTORICAL_FR_Y9C": 1605,
+      "NOT_SCORED": 146,
+      "NOT_TRADABLE_AT_EXECUTION": 6
+    },
+    "pilotMonthsIdentical": true
+  },
+  "placeboRankIc": {
+    "mean": -0.0013912993283192085,
+    "t": -0.3158402593627972,
+    "observations": 67
+  },
+  "validator": {
+    "status": "DIAGNOSTIC_ONLY",
+    "production_ready": false,
+    "partition": "development",
+    "model_manifest_sha256": "4fcdffa7faaf60dc0c27f8c925f7164ab32fe4192cb1cd12d235c4dae1bdf450",
+    "final_test_opened": false,
+    "rank_ic_6m": {
+      "mean": -0.030896447068966514,
+      "t": -1.6243144121031465,
+      "observations": 67
+    },
+    "market_cap_coverage": 0.9105892162312396,
+    "performance_by_cost_bps_per_side": {
+      "5": {
+        "mean_monthly_return": {
+          "top20": 0.011341845105290155,
+          "q1": 0.00876820473268483,
+          "q2": 0.011391544794172197,
+          "q3": 0.009544297646680525,
+          "q4": 0.01124488658114986,
+          "q5": 0.011889290163052312,
+          "equal_weight": 0.01085357624938803,
+          "cap_weight": 0.013016507756134043,
+          "sector_neutral": 0.009064198029683489
+        },
+        "top20_active_mean": 0.00048826885590212547,
+        "top20_information_ratio": 0.07449396099245448,
+        "top_minus_bottom": {
+          "mean": -0.0031210854303674817,
+          "t": -1.691325356436133,
+          "observations": 72
+        }
+      },
+      "10": {
+        "mean_monthly_return": {
+          "top20": 0.01100073935029019,
+          "q1": 0.008549313129008834,
+          "q2": 0.011002715414191448,
+          "q3": 0.009112313307302718,
+          "q4": 0.010857440584749562,
+          "q5": 0.011672487486980136,
+          "equal_weight": 0.01081435642900434,
+          "cap_weight": 0.012935227372862167,
+          "sector_neutral": 0.008838646845349706
+        },
+        "top20_active_mean": 0.00018638292128585044,
+        "top20_information_ratio": 0.02845034517468229,
+        "top_minus_bottom": {
+          "mean": -0.0031231743579712996,
+          "t": -1.6920514383209304,
+          "observations": 72
+        }
+      },
+      "25": {
+        "mean_monthly_return": {
+          "top20": 0.009978217608866621,
+          "q1": 0.00789296222831206,
+          "q2": 0.009837142843990192,
+          "q3": 0.007817433674823068,
+          "q4": 0.009695956097289495,
+          "q5": 0.01102237108214194,
+          "equal_weight": 0.01069674187152571,
+          "cap_weight": 0.012691724928941082,
+          "sector_neutral": 0.008162329803026978
+        },
+        "top20_active_mean": -0.0007185242626590886,
+        "top20_information_ratio": -0.10983033670781576,
+        "top_minus_bottom": {
+          "mean": -0.0031294088538298777,
+          "t": -1.694107449681298,
+          "observations": 72
+        }
+      },
+      "50": {
+        "mean_monthly_return": {
+          "top20": 0.008276549564481145,
+          "q1": 0.006800070159493359,
+          "q2": 0.00789745477813885,
+          "q3": 0.005662730155297181,
+          "q4": 0.007762870532388967,
+          "q5": 0.009939774907114758,
+          "equal_weight": 0.010500865738472608,
+          "cap_weight": 0.01228701054140144,
+          "sector_neutral": 0.007036213228256828
+        },
+        "top20_active_mean": -0.0022243161739914624,
+        "top20_information_ratio": -0.3406286857774602,
+        "top_minus_bottom": {
+          "mean": -0.003139704747621398,
+          "t": -1.6971386477159196,
+          "observations": 72
+        }
+      }
+    },
+    "computed_checks": {
+      "rank_ic": false,
+      "rank_ic_t": false,
+      "spread_t": false,
+      "quintile_monotonicity": false,
+      "top20_active": true,
+      "information_ratio": true,
+      "cost_25bps": false,
+      "union_coverage": true
+    },
+    "unmet_evidence_gates": [
+      "reviewed point-in-time corporate-action and delisting lineage",
+      "profile-specific expected membership and coverage evidence",
+      "sector/peer/regime concentration and predefined partition robustness",
+      "liquidity/winsorization/peer/REIT/weight sensitivity experiments",
+      "out-of-sample parity evidence and independent bias audit",
+      "at least 120 months (about 10 years) of complete history",
+      "sealed final out-of-sample evaluation"
+    ],
+    "walk_forward_windows": [
+      {
+        "train_start": "2017-02-01 14:00:00+00:00",
+        "train_end": "2018-07-02 13:00:00+00:00",
+        "test_start": "2019-01-02 14:00:00+00:00",
+        "test_end": "2019-12-02 14:00:00+00:00"
+      },
+      {
+        "train_start": "2017-02-01 14:00:00+00:00",
+        "train_end": "2019-07-01 13:00:00+00:00",
+        "test_start": "2020-01-02 14:00:00+00:00",
+        "test_end": "2020-12-01 14:00:00+00:00"
+      },
+      {
+        "train_start": "2017-02-01 14:00:00+00:00",
+        "train_end": "2020-07-01 13:00:00+00:00",
+        "test_start": "2021-01-04 14:00:00+00:00",
+        "test_end": "2021-12-01 14:00:00+00:00"
+      },
+      {
+        "train_start": "2017-02-01 14:00:00+00:00",
+        "train_end": "2021-07-01 13:00:00+00:00",
+        "test_start": "2022-01-03 14:00:00+00:00",
+        "test_end": "2022-12-01 14:00:00+00:00"
+      },
+      {
+        "train_start": "2017-02-01 14:00:00+00:00",
+        "train_end": "2022-07-01 13:00:00+00:00",
+        "test_start": "2023-01-03 14:00:00+00:00",
+        "test_end": "2023-01-03 14:00:00+00:00"
+      }
+    ],
+    "partition_policy": "P4_CALENDAR_V1",
+    "partition_score_dates": [
+      "2017-01-31",
+      "2022-12-30"
+    ],
+    "subperiods": {
+      "evaluated_before_2017_2019": {
+        "rank_ic_6m": {
+          "mean": -0.020019642492718988,
+          "t": -0.5800832118430926,
+          "observations": 31
+        },
+        "market_cap_coverage": 0.9135781765330651,
+        "performance_by_cost_bps_per_side": {
+          "5": {
+            "mean_monthly_return": {
+              "top20": 0.007832255194944043,
+              "q1": 0.007165631705149235,
+              "q2": 0.01098718990139222,
+              "q3": 0.00946221338807505,
+              "q4": 0.011916722189474514,
+              "q5": 0.009399787306966917,
+              "equal_weight": 0.010068903104379153,
+              "cap_weight": 0.014434975024539942,
+              "sector_neutral": 0.007971014034249982
+            },
+            "top20_active_mean": -0.0022366479094351097,
+            "top20_information_ratio": -0.45401444591431345,
+            "top_minus_bottom": {
+              "mean": -0.002234155601817682,
+              "t": -0.8792495624481684,
+              "observations": 36
+            }
+          },
+          "10": {
+            "mean_monthly_return": {
+              "top20": 0.007498992427768898,
+              "q1": 0.006947236449697953,
+              "q2": 0.010586428709591795,
+              "q3": 0.009026710656240293,
+              "q4": 0.011534649428676772,
+              "q5": 0.009186769174818112,
+              "equal_weight": 0.010026029923013038,
+              "cap_weight": 0.014362665812364077,
+              "sector_neutral": 0.00774665051357405
+            },
+            "top20_active_mean": -0.0025270374952441393,
+            "top20_information_ratio": -0.5133787663271813,
+            "top_minus_bottom": {
+              "mean": -0.0022395327251201586,
+              "t": -0.8802101711671741,
+              "observations": 36
+            }
+          },
+          "25": {
+            "mean_monthly_return": {
+              "top20": 0.006499974840437091,
+              "q1": 0.0062923825545517014,
+              "q2": 0.00938512292541693,
+              "q3": 0.007721252688085548,
+              "q4": 0.010389236894800986,
+              "q5": 0.008548036083252867,
+              "equal_weight": 0.00989749504507114,
+              "cap_weight": 0.014146049500321426,
+              "sector_neutral": 0.007073895688565914
+            },
+            "top20_active_mean": -0.00339752020463405,
+            "top20_information_ratio": -0.6917198205147514,
+            "top_minus_bottom": {
+              "mean": -0.0022556535287011656,
+              "t": -0.8829892163587137,
+              "observations": 36
+            }
+          },
+          "50": {
+            "mean_monthly_return": {
+              "top20": 0.004837436258755499,
+              "q1": 0.005202013610244218,
+              "q2": 0.007386070201324905,
+              "q3": 0.00554884186213691,
+              "q4": 0.008482771063374342,
+              "q5": 0.007484513126365315,
+              "equal_weight": 0.009683550426121512,
+              "cap_weight": 0.01378605492378571,
+              "sector_neutral": 0.005953709206360809
+            },
+            "top20_active_mean": -0.004846114167366013,
+            "top20_information_ratio": -0.9893038209103736,
+            "top_minus_bottom": {
+              "mean": -0.002282499516121096,
+              "t": -0.8872916004657838,
+              "observations": 36
+            }
+          }
+        },
+        "computed_checks": {
+          "rank_ic": false,
+          "rank_ic_t": false,
+          "spread_t": false,
+          "quintile_monotonicity": false,
+          "top20_active": false,
+          "information_ratio": false,
+          "cost_25bps": false,
+          "union_coverage": true
+        }
+      },
+      "new_2020_2022": {
+        "rank_ic_6m": {
+          "mean": -0.041638057230012425,
+          "t": -2.0337099920747383,
+          "observations": 31
+        },
+        "market_cap_coverage": 0.9076336299817589,
+        "performance_by_cost_bps_per_side": {
+          "5": {
+            "mean_monthly_return": {
+              "top20": 0.014845854937829842,
+              "q1": 0.010363222581703413,
+              "q2": 0.011792660351406766,
+              "q3": 0.00962488035308923,
+              "q4": 0.010570697975087159,
+              "q5": 0.014370817993892568,
+              "equal_weight": 0.011626436384730333,
+              "cap_weight": 0.011585293178861493,
+              "sector_neutral": 0.01014911212427411
+            },
+            "top20_active_mean": 0.0032194185530995093,
+            "top20_information_ratio": 0.4101050178678069,
+            "top_minus_bottom": {
+              "mean": -0.004007595412189155,
+              "t": -1.5464028714327276,
+              "observations": 36
+            }
+          },
+          "10": {
+            "mean_monthly_return": {
+              "top20": 0.0144913361224141,
+              "q1": 0.01013629122260216,
+              "q2": 0.011412532893253178,
+              "q3": 0.009194921828211541,
+              "q4": 0.010175536213454878,
+              "q5": 0.014142267902370073,
+              "equal_weight": 0.011579069611238788,
+              "cap_weight": 0.011482307167588452,
+              "sector_neutral": 0.009914115822626555
+            },
+            "top20_active_mean": 0.002912266511175312,
+            "top20_information_ratio": 0.37103537902045414,
+            "top_minus_bottom": {
+              "mean": -0.004005976679767913,
+              "t": -1.5466635629878431,
+              "observations": 36
+            }
+          },
+          "25": {
+            "mean_monthly_return": {
+              "top20": 0.013428659864197279,
+              "q1": 0.00945588388593447,
+              "q2": 0.010273061162747923,
+              "q3": 0.007906196471414708,
+              "q4": 0.008991014809765892,
+              "q5": 0.013456952604811853,
+              "equal_weight": 0.011437050415746216,
+              "cap_weight": 0.011173792140587387,
+              "sector_neutral": 0.009209538696798707
+            },
+            "top20_active_mean": 0.0019916094484510624,
+            "top20_information_ratio": 0.2538312011855952,
+            "top_minus_bottom": {
+              "mean": -0.004001068718877384,
+              "t": -1.5473963088070553,
+              "observations": 36
+            }
+          },
+          "50": {
+            "mean_monthly_return": {
+              "top20": 0.01166031021775561,
+              "q1": 0.008323105614709855,
+              "q2": 0.008376876974683416,
+              "q3": 0.005762004714040009,
+              "q4": 0.0070199132618221265,
+              "q5": 0.012315835621368558,
+              "equal_weight": 0.011200619984796148,
+              "cap_weight": 0.01066106911955402,
+              "sector_neutral": 0.008036576110628793
+            },
+            "top20_active_mean": 0.0004596902329594637,
+            "top20_information_ratio": 0.058603575260460276,
+            "top_minus_bottom": {
+              "mean": -0.003992730006658704,
+              "t": -1.5484602998556265,
+              "observations": 36
+            }
+          }
+        },
+        "computed_checks": {
+          "rank_ic": false,
+          "rank_ic_t": false,
+          "spread_t": false,
+          "quintile_monotonicity": false,
+          "top20_active": true,
+          "information_ratio": true,
+          "cost_25bps": false,
+          "union_coverage": true
+        }
+      }
+    },
+    "panel_sha256": "051c4d588c36aef0cd5a3e863ac59440af0ac15e7fd439a8eba600d187c566ef",
+    "evidence_sha256": "0e10615185794f06a4b5adf949be53d280580c4fce943fe296cbe5153703856e"
+  },
+  "exploratoryDiagnostics": {
+    "partition": "development",
+    "firstScoreDate": "2017-01-31",
+    "lastScoreDate": "2022-12-30",
+    "rows": 35980,
+    "check": {
+      "ic6m": {
+        "mean": -0.0309,
+        "t": -1.62,
+        "months": 67
+      },
+      "panelScoreIsComposite": true,
+      "rank1HasHighestScore": true
+    },
+    "ic1m": {
+      "mean": -0.0096,
+      "t": -1.07,
+      "months": 72
+    },
+    "ic6mByFamily": {
+      "value": {
+        "mean": -0.0329,
+        "t": -0.9,
+        "months": 67
+      },
+      "quality": {
+        "mean": 0.0174,
+        "t": 0.85,
+        "months": 67
+      },
+      "momentum": {
+        "mean": -0.0166,
+        "t": -0.44,
+        "months": 67
+      }
+    },
+    "ic1mByFamily": {
+      "value": {
+        "mean": -0.0092,
+        "t": -0.47,
+        "months": 72
+      },
+      "quality": {
+        "mean": 0.0094,
+        "t": 0.94,
+        "months": 72
+      },
+      "momentum": {
+        "mean": -0.0103,
+        "t": -0.61,
+        "months": 72
+      }
+    },
+    "ic6mByGroup": {
+      "GENERAL": {
+        "mean": -0.0272,
+        "t": -1.76,
+        "months": 67
+      },
+      "COMPLETE": {
+        "mean": 0.0654,
+        "t": 1.46,
+        "months": 56
+      },
+      "PARTIAL": {
+        "mean": -0.035,
+        "t": -1.82,
+        "months": 67
+      }
+    },
+    "ic6mMeanByYear": {
+      "2017": {
+        "mean": 0.0588,
+        "months": 12
+      },
+      "2018": {
+        "mean": -0.0986,
+        "months": 12
+      },
+      "2019": {
+        "mean": -0.0252,
+        "months": 12
+      },
+      "2020": {
+        "mean": -0.0728,
+        "months": 12
+      },
+      "2021": {
+        "mean": -0.0354,
+        "months": 12
+      },
+      "2022": {
+        "mean": 0.0011,
+        "months": 7
+      }
+    },
+    "grossTopMinusBottomMonthlyByYear": {
+      "2017": 0.0044,
+      "2018": -0.0061,
+      "2019": -0.005,
+      "2020": -0.0052,
+      "2021": -0.0038,
+      "2022": -0.003
+    },
+    "partialShare": {
+      "top20": 0.98,
+      "all": 0.928
+    }
+  },
+  "exploratoryBreakdown": {
+    "2017-2022": {
+      "ic6m": {
+        "mean": -0.0309,
+        "t": -1.62,
+        "months": 67
+      },
+      "ic6mByFamily": {
+        "value": {
+          "mean": -0.0329,
+          "t": -0.9,
+          "months": 67
+        },
+        "quality": {
+          "mean": 0.0174,
+          "t": 0.85,
+          "months": 67
+        },
+        "momentum": {
+          "mean": -0.0166,
+          "t": -0.44,
+          "months": 67
+        }
+      },
+      "ic6mWithoutMomentumOnly": {
+        "mean": -0.0299,
+        "t": -1.85,
+        "months": 67
+      },
+      "momentumOnlyShare": 0.184,
+      "momentumOnlyShareByFifth": [
+        0.275,
+        0.126,
+        0.095,
+        0.118,
+        0.308
+      ],
+      "top20GrossExcess": {
+        "mean": 0.0008,
+        "t": 0.36,
+        "months": 72,
+        "monthsAbove": 36,
+        "meanWithoutBest3": -0.0013,
+        "best3": [
+          "2020-07-31",
+          "2020-02-28",
+          "2017-10-31"
+        ]
+      }
+    },
+    "2017-2019": {
+      "ic6m": {
+        "mean": -0.02,
+        "t": -0.58,
+        "months": 31
+      },
+      "ic6mByFamily": {
+        "value": {
+          "mean": -0.0765,
+          "t": -3.05,
+          "months": 31
+        },
+        "quality": {
+          "mean": 0.0287,
+          "t": 0.97,
+          "months": 31
+        },
+        "momentum": {
+          "mean": 0.0221,
+          "t": 1.09,
+          "months": 31
+        }
+      },
+      "ic6mWithoutMomentumOnly": {
+        "mean": -0.0376,
+        "t": -1.17,
+        "months": 31
+      },
+      "momentumOnlyShare": 0.185,
+      "momentumOnlyShareByFifth": [
+        0.273,
+        0.13,
+        0.096,
+        0.122,
+        0.306
+      ],
+      "top20GrossExcess": {
+        "mean": -0.0019,
+        "t": -0.74,
+        "months": 36,
+        "monthsAbove": 15,
+        "meanWithoutBest3": -0.0053,
+        "best3": [
+          "2017-10-31",
+          "2019-04-30",
+          "2019-07-31"
+        ]
+      }
+    },
+    "2020-2022": {
+      "ic6m": {
+        "mean": -0.0416,
+        "t": -2.03,
+        "months": 31
+      },
+      "ic6mByFamily": {
+        "value": {
+          "mean": 0.0422,
+          "t": 0.85,
+          "months": 31
+        },
+        "quality": {
+          "mean": -0.0038,
+          "t": -0.13,
+          "months": 31
+        },
+        "momentum": {
+          "mean": -0.0801,
+          "t": -1.3,
+          "months": 31
+        }
+      },
+      "ic6mWithoutMomentumOnly": {
+        "mean": -0.0176,
+        "t": -1.73,
+        "months": 31
+      },
+      "momentumOnlyShare": 0.183,
+      "momentumOnlyShareByFifth": [
+        0.277,
+        0.122,
+        0.093,
+        0.114,
+        0.311
+      ],
+      "top20GrossExcess": {
+        "mean": 0.0035,
+        "t": 1.02,
+        "months": 36,
+        "monthsAbove": 21,
+        "meanWithoutBest3": -0.0004,
+        "best3": [
+          "2020-07-31",
+          "2020-02-28",
+          "2022-02-28"
+        ]
+      }
+    }
+  }
+}

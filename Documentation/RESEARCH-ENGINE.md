@@ -145,6 +145,8 @@ din bilanț, la data activelor totale:
 
 Evaluate pe pilotul P4, partiția de dezvoltare, 1.8.0, 1.9.0 și 1.10.0 nu trec niciun prag de performanță
 ([dovezi](evidence/p4/README.md#evaluarea-pilotului-pe-1100-2026-12-16)).
+Nici pe 2017–2022 1.10.0 nu arată putere predictivă
+([dovezi](evidence/p4/README.md#evaluarea-pe-2017-2022-cu-1100-2026-12-16)).
 
 Modelul 1.10.0 (`flexible_v110`, candidat din 2026-12-15, nici el publicat) are aceleași formule, ponderi
 și praguri ca 1.9.0. Citește maparea `sec-us-gaap-v6` (V042) și folosește pregătirea

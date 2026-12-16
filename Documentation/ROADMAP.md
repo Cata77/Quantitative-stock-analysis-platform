@@ -388,10 +388,18 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
   - Pașii:
     1. [x] Protocolul și partițiile fixe în validator (`P4_CALENDAR_V1`), înaintea oricărui rezultat
        (2026-12-16).
-    2. [ ] Scorurile pentru 2022, ieșirile noi din tranzacționare și panoul 2017–2022.
-    3. [ ] O singură evaluare pe dezvoltare, cu 2020–2022 raportat separat.
-    4. [ ] Scorurile pentru 2023–2026-05 și acoperirea lor, fără performanță.
-    5. [ ] Validarea pe 2023–2024, o singură dată, numai pentru un model înghețat care trece pragurile pe
+    2. [x] Scorurile pentru 2022, ieșirile noi din tranzacționare și panoul 2017–2022 (2026-12-16): 72 de
+       luni, 35.980 de rânduri, 62 de ieșiri dovedite.
+    3. [x] O singură evaluare pe dezvoltare, cu 2020–2022 raportat separat (2026-12-16,
+       [dovezi](evidence/p4/README.md#evaluarea-pe-2017-2022-cu-1100-2026-12-16)). **1.10.0 nu trece:**
+       IC pe 6 luni −0,031 (t = −1,62), iar pe anii noi −0,042 (t = −2,03). Semnele familiilor se
+       inversează între 2017–2019 și 2020–2022. Conform protocolului, modelul nu merge la validare.
+    4. [ ] Decizia utilizatorului: direcția după acest rezultat. Recomandare: formula și ponderile nu se
+       ajustează după aceste cifre. Publicațiile lunare continuă, iar aplicația spune clar că modelul a fost
+       testat pe istoric și nu a arătat putere predictivă. Un model nou (P5) pornește de la o ipoteză
+       scrisă înainte, de exemplu comparabilitatea scorurilor parțiale cu cele complete.
+    5. [ ] Scorurile pentru 2023–2026-05, numai pentru un model care trece de dezvoltare.
+    6. [ ] Validarea pe 2023–2024, o singură dată, numai pentru un model înghețat care trece pragurile pe
        dezvoltare. Testul final, după 2027-07-01, cu deschidere explicită. El nu este complet neatins:
        lunile publicate din 2026 au randamentele afișate în pagina Randament.
   - [ ] **FR Y-9C istoric pentru bănci** (opțional, după evaluare): 23 de holdinguri BANK din 2017 încoace,

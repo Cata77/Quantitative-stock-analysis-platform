@@ -2268,3 +2268,70 @@ nu se folosesc în IC-ul pe dezvoltare. Vor conta la validare.
 
 Abiomed (ABMD) este singura fuziune nouă fără acțiune la Alpaca. Termenii ei și datele despre First Republic au
 fost citite în rezultatele unei căutări web, fără descărcarea documentelor. Revizuirile o spun explicit.
+
+## Evaluarea pe 2017-2022 cu 1.10.0 (2026-12-16)
+
+Rulată o singură dată, după [protocolul](#protocolul-evaluării-pe-2017-2022-2026-12-16) din commitul
+`0e31e7a`. Anii 2023–2026 rămân închiși. Cifrele complete sunt în
+[development-evaluation-1.10.0-20261216.json](development-evaluation-1.10.0-20261216.json).
+
+### Verificările
+
+- **Scorurile:** 72 de luni, fără probleme, din aceleași colecții și același cod ca în pilot.
+- **Panoul:** 35.980 de rânduri; cele 29.933 ale lunilor din pilot sunt identice. Acoperirea lunară este de cel
+  puțin 98,8% din membrii care nu sunt bănci. Nicio informație de după cutoff.
+- **Ieșirile:** 62, toate dovedite. Șapte sunt noi: CTXS, DRE, NLSN și TWTR cu acțiune Alpaca, ABMD, SBNY și
+  FRC cu revizuire.
+- **Placebo:** IC −0,001 (t = −0,32).
+- **IC-ul** recalculat separat de validator are aceleași valori, și pe total, și pe subperioade.
+
+### Rezultatul
+
+**1.10.0 nu trece.** Din 8 verificări, 5 pică, inclusiv toate cele care măsoară clasamentul.
+
+| Verificare | Prag | 2017–2022 | 2017–2019 (văzut) | 2020–2022 (nou) |
+|---|---|---|---|---|
+| IC de rang pe 6 luni | ≥ 0,02 | −0,031 | −0,020 | −0,042 |
+| t al IC | ≥ 2 | −1,62 | −0,58 | −2,03 |
+| t al diferenței Q1 − Q5, la 10 bps | ≥ 2 | −1,69 | −0,88 | −1,55 |
+| Quintile în ordine descrescătoare | da | nu | nu | nu |
+| Top 20 față de ponderarea egală, la 10 bps | > 0 | +0,02% pe lună | −0,25% | +0,29% |
+| Information ratio top 20 | > 0 | 0,03 | −0,51 | 0,37 |
+| Câștig la 25 bps (top 20 și Q1 − Q5) | > 0 | nu | nu | nu |
+| Acoperirea membrilor | ≥ 90% | da | da | da |
+
+- **Anii noi nu confirmă modelul.** Pe 2020–2022, IC-ul este negativ, cu t = −2,03: scorurile mari au avut în
+  medie randamente ceva mai slabe. Corelația este însă mică.
+- **Avantajul din top 20 nu este o dovadă.** Pe toată perioada este practic zero și dispare la 25 bps. Pe
+  2020–2022, excesul brut are t = 1,02 și vine din trei luni (scorurile din 2020-02, 2020-07 și 2022-02);
+  fără ele este −0,04% pe lună.
+- **Conform protocolului**, 1.10.0 nu merge la validare.
+
+### Descompunerea (exploratorie)
+
+IC pe 6 luni, cu t în paranteză:
+
+| Familie | 2017–2019 | 2020–2022 | 2017–2022 |
+|---|---|---|---|
+| Value (50%) | −0,077 (−3,05) | +0,042 (0,85) | −0,033 (−0,90) |
+| Quality (30%) | +0,029 (0,97) | −0,004 (−0,13) | +0,017 (0,85) |
+| Momentum (20%) | +0,022 (1,09) | −0,080 (−1,30) | −0,017 (−0,44) |
+
+- **Semnele se inversează între perioade.** Value, cea mai slabă familie în 2017–2019, este cea mai bună în
+  2020–2022. Reducerea ponderii ei după pilot ar fi fost o greșeală. Nicio familie nu are un efect
+  dovedit pe toți cei șase ani.
+- **Scorurile numai din Momentum** (REIT, asigurători, profil necunoscut) sunt 18% din total, dar 28% din cea mai
+  bună cincime și 31% din cea mai slabă: un singur indicator dă scoruri mai extreme decât o medie de trei.
+  Fără ele, IC-ul rămâne negativ (−0,030), deci nu explică singure rezultatul.
+- **Scorurile COMPLETE** au IC +0,065 (t = 1,46), în 56 de luni cu cel puțin 30 de asemenea titluri. Este o
+  ipoteză, nu un rezultat: grupul este mic, iar tăietura a fost văzută în pilot.
+
+[development_breakdown.py](development_breakdown.py) produce descompunerea.
+
+### Limite
+
+- 92,8% dintre scoruri sunt PARTIAL, deci evaluarea măsoară modelul așa cum poate fi calculat, nu formula
+  completă.
+- Șase ani, fără bănci, cu o criză (2020) și o schimbare bruscă a dobânzilor (2022). Stare `DIAGNOSTIC_ONLY`.
+- Producția publică 1.7.0, cu aceleași formule și ponderi, dar cu mai puține date. Versiunea ei nu a fost
+  evaluată separat, însă nu există motiv să fie considerată mai bună.
