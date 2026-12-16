@@ -2221,3 +2221,50 @@ top 20.
 Nicio altă variantă de model nu ar trebui evaluată pe 2017–2019: fiecare încercare în plus crește șansa
 unui rezultat bun din întâmplare. Următorul pas util este istoricul mai lung, inclusiv FR Y-9C pentru
 bănci. Decizia este a utilizatorului.
+
+## Protocolul evaluării pe 2017-2022 (2026-12-16)
+
+Scris și pus în Git înainte ca performanța vreunui model pe 2020–2022 să fie calculată. Utilizatorul a
+aprobat partițiile, candidatul și excluderea băncilor pe 2026-12-16.
+
+### Ce se evaluează
+
+- **Modelul:** 1.10.0, neschimbat. Un singur candidat, o singură rulare.
+- **Datele:** aceleași colecții ca în pilot; 2022 se adaugă la cele 60 de luni deja construite.
+- **Universul:** S&P 500 și Nasdaq-100 la fiecare dată, fără profilul BANK (lipsește FR Y-9C istoric).
+
+### Partițiile
+
+Politica `P4_CALENDAR_V1` din `quant_research.validation` le fixează după data scorului. Împărțirea veche,
+60/20/20 din lunile existente în panou, s-ar fi mutat la fiecare extindere.
+
+| Partiție | Data scorului | Luni | Starea |
+|---|---|---|---|
+| Dezvoltare | 2017–2022 | 72 | se evaluează acum |
+| Validare | 2023–2024 | 24 | închisă |
+| Test final | 2025–2026 | 24 | închis |
+
+Randamentele care trec de sfârșitul partiției se elimină din IC-ul pe 6 luni, ca în pilot. Rămân deci 67 de
+luni, ultima fiind 2022-07.
+
+### Cum se citește rezultatul
+
+1. **Rezultatul principal:** pragurile existente ale validatorului, pe toate cele 72 de luni.
+2. **Dovada nouă:** aceleași cifre separat pe 2020–2022, ani în care nu a fost evaluat niciun model. Anii
+   2017–2019 au fost deja evaluați de trei ori și se raportează separat.
+3. **Dacă trece:** 1.10.0 merge la validarea pe 2023–2024 numai dacă IC-ul pe 2020–2022 este și el
+   pozitiv. Altfel rezultatul vine din anii deja văzuți și nu este confirmat.
+4. **Dacă nu trece:** 1.10.0 nu merge la validare, iar 2023–2026 rămân închiși. O schimbare de model cere o
+   ipoteză scrisă și o versiune nouă, nu ajustarea ponderilor după aceste cifre.
+5. **Descompunerea** pe familii și pe ani este exploratorie: explică, nu decide.
+
+### Ieșirile noi din tranzacționare
+
+Regula nouă `FAILURE`: o companie închisă de autorități se evaluează la zero, nu la ultima închidere de la
+bursă, care este dinaintea falimentului. Se aplică la Signature (SBNY) și First Republic (FRC). Ele au profil
+necunoscut, pentru că nu raportează la SEC, și sunt în panou cu scor numai din Momentum. SVB are profilul BANK
+și este exclusă. Falimentele intră doar în randamentele pe 6 luni ale scorurilor din 2022-09 – 2022-12, care
+nu se folosesc în IC-ul pe dezvoltare. Vor conta la validare.
+
+Abiomed (ABMD) este singura fuziune nouă fără acțiune la Alpaca. Termenii ei și datele despre First Republic au
+fost citite în rezultatele unei căutări web, fără descărcarea documentelor. Revizuirile o spun explicit.

@@ -188,6 +188,12 @@ cu un raport de validare trecut, identificat prin `membership_validation_sha256`
 (`POINT_IN_TIME_RECONSTRUCTED_VALIDATED`). Pragul este o cerință a proiectului, nu o garanție
 statistică.
 
+Implicit, panoul se împarte 60/20/20 după lunile pe care le conține. Cu `partition_policy` =
+`P4_CALENDAR_V1` în dovezi (`historical_returns build --partition-policy P4_CALENDAR_V1`), partițiile sunt
+fixate după data scorului: dezvoltare 2017–2022, validare 2023–2024, test final 2025–2026. Raportul dă atunci
+și subperioadele declarate: 2017–2019, deja evaluată în pilot, și 2020–2022
+([protocolul](evidence/p4/README.md#protocolul-evaluării-pe-2017-2022-2026-12-16)).
+
 Dovezile pot numi un model flexibil prin `model_version` (de exemplu 1.7.0). Validatorul îi verifică
 manifestul și raportează ca experiment o altă mapare SEC (`sec_mapping`) decât a lui. În panou poate
 lipsi numai `market_cap`: un emitent cu mai multe clase nu are capitalizare (modelul 1.5+). Doar
@@ -406,6 +412,8 @@ panoul pentru validator (pasul 6 al pilotului).
   - Fiecare ieșire cere o dovadă: o acțiune terminală Alpaca sau o revizuire cu 8-K-ul emitentului,
     în `infrastructure/reference-data/historical-exit-reviews.json`.
   - Ultima închidere se compară cu termenii fuziunii. O diferență de peste 2% cere o explicație.
+  - O companie închisă de autorități (revizuire `FAILURE`, cu declarația autorității) se evaluează la
+    zero, nu la ultima închidere de la bursă.
   - O ieșire fără dovadă oprește construcția.
 - **Cine lipsește din panou:** băncile (fără FR Y-9C istoric), titlurile nescorate și cele fără
   tranzacție la execuție. Toate sunt numărate în `coverage.json` și în `expected_count`, în afară de

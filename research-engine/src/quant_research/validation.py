@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import re
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -23,6 +24,19 @@ MIN_HISTORY_MONTHS = 120
 # Point-in-time membership: licensed, or reconstructed from dated public changes (Wikipedia,
 # user decision 2026-12-10) with a passed quantitative validation identified by its SHA-256.
 POINT_IN_TIME_MODES = ("POINT_IN_TIME_LICENSED", "POINT_IN_TIME_RECONSTRUCTED_VALIDATED")
+# Partitions fixed by score date before any result (user decision 2026-12-16), instead of shares of
+# the months a panel happens to hold. The subperiods are reported next to their partition, with
+# their own purging: 2017-2019 was already evaluated three times, 2020-2022 never.
+PARTITION_POLICIES = {
+    "P4_CALENDAR_V1": {
+        "partitions": {"development": (date(2017, 1, 1), date(2022, 12, 31)),
+                       "validation": (date(2023, 1, 1), date(2024, 12, 31)),
+                       "final": (date(2025, 1, 1), date(2026, 12, 31))},
+        "subperiods": {"development": {
+            "evaluated_before_2017_2019": (date(2017, 1, 1), date(2019, 12, 31)),
+            "new_2020_2022": (date(2020, 1, 1), date(2022, 12, 31))}}},
+}
+PROPORTIONAL = "PROPORTIONAL_60_20_20"
 TIME_COLUMNS = ("signal_at", "knowledge_at", "execution_at", "next_session_open", "exit_at",
                 "forward_end")
 VALUE_COLUMNS = ("score", "total_return", "forward_6m")
@@ -88,6 +102,28 @@ def chronological_partitions(dates: list) -> dict[str, list]:
     first, second = int(len(dates) * .6), int(len(dates) * .8)
     return {"development": dates[:first], "validation": dates[first:second],
             "final": dates[second:]}
+
+
+def signals_between(frame: pd.DataFrame, start: date, end: date) -> list:
+    """The signals of the score dates in the interval. The signal of a December month-end is in
+    January, so a calendar partition must never be cut by the signal's own date."""
+    inside = [start <= date.fromisoformat(str(day)) <= end for day in frame.score_date]
+    return sorted(frame.signal_at[inside].unique())
+
+
+def calendar_partitions(frame: pd.DataFrame, policy: str) -> dict[str, list]:
+    if policy not in PARTITION_POLICIES:
+        raise ValueError(f"unknown partition policy {policy}")
+    if "score_date" not in frame.columns:
+        raise ValueError("calendar partitions need the score date of every signal")
+    if (frame.groupby("signal_at").score_date.nunique() != 1).any() or (
+            frame.groupby("score_date").signal_at.nunique() != 1).any():
+        raise ValueError("each signal needs exactly one score date")
+    splits = {name: signals_between(frame, *interval)
+              for name, interval in PARTITION_POLICIES[policy]["partitions"].items()}
+    if sum(map(len, splits.values())) != frame.signal_at.nunique():
+        raise ValueError("a score date is outside the declared partitions")
+    return splits
 
 
 def walk_forward_windows(dates: list) -> list[dict]:
@@ -175,15 +211,61 @@ def evaluate(frame: pd.DataFrame, evidence: dict, partition: str = "validation",
              open_final: bool = False) -> dict:
     frame = frame.copy()
     frame["signal_at"] = aware_timestamps(frame["signal_at"])
-    splits = chronological_partitions(frame.signal_at.tolist())
+    policy = evidence.get("partition_policy", PROPORTIONAL)
+    splits = (chronological_partitions(frame.signal_at.tolist()) if policy == PROPORTIONAL
+              else calendar_partitions(frame, policy))
     if partition == "final" and not open_final:
         raise ValueError("final test is sealed; explicit --open-final-test is required")
+    if not splits[partition]:
+        raise ValueError(f"the panel has no months of the {partition} partition")
     frozen_hash, frozen_mapping = frozen_model(evidence.get("model_version"))
     if evidence.get("model_manifest_sha256") != frozen_hash:
         raise ValueError("dataset must identify the frozen model manifest")
     if evidence.get("candidate") != "primary":
         raise ValueError("predeclare a different candidate before opening a final test")
     selected = validate_panel(frame[frame.signal_at.isin(splits[partition])])
+    report = performance_report(selected)
+    missing = ["reviewed point-in-time corporate-action and delisting lineage",
+               "profile-specific expected membership and coverage evidence",
+               "sector/peer/regime concentration and predefined partition robustness",
+               "liquidity/winsorization/peer/REIT/weight sensitivity experiments",
+               "out-of-sample parity evidence and independent bias audit"]
+    if len(splits["development"] + splits["validation"] + splits["final"]) < MIN_HISTORY_MONTHS:
+        missing.append(f"at least {MIN_HISTORY_MONTHS} months (about 10 years) of complete "
+                       "history")
+    mode = evidence.get("universe_mode")
+    validated = re.fullmatch(r"[0-9a-f]{64}", str(evidence.get("membership_validation_sha256")))
+    if mode not in POINT_IN_TIME_MODES or (
+            mode == "POINT_IN_TIME_RECONSTRUCTED_VALIDATED" and not validated):
+        missing.append("point-in-time membership (licensed, or reconstructed with a passed "
+                       "validation report); current constituents are biased")
+    if frozen_mapping is not None and evidence.get("sec_mapping") != frozen_mapping:
+        missing.append(f"scores on the model's SEC mapping {frozen_mapping}; these use "
+                       f"{evidence.get('sec_mapping')}, an experiment")
+    if evidence.get("synthetic", True):
+        missing.append("real observations; synthetic fixtures cannot establish performance")
+    if partition != "final":
+        missing.append("sealed final out-of-sample evaluation")
+    result = {"status": "DIAGNOSTIC_ONLY", "production_ready": False,
+              "partition": partition, "model_manifest_sha256": frozen_hash,
+              "final_test_opened": partition == "final", **report,
+              "unmet_evidence_gates": missing,
+              "walk_forward_windows": walk_forward_windows(splits["development"]
+                                                           + splits["validation"])}
+    if policy != PROPORTIONAL:
+        declared = PARTITION_POLICIES[policy]
+        result["partition_policy"] = policy
+        result["partition_score_dates"] = [str(selected.score_date.min()),
+                                           str(selected.score_date.max())]
+        result["subperiods"] = {
+            name: performance_report(selected[selected.signal_at.isin(
+                signals_between(selected, *interval))])
+            for name, interval in declared["subperiods"].get(partition, {}).items()}
+    return result
+
+
+def performance_report(selected: pd.DataFrame) -> dict:
+    """Rank IC, net portfolios and the project's gates of consecutive validated months."""
     boundary = selected.exit_at.max()
     ic = []
     for _, group in selected.groupby("signal_at", sort=True):
@@ -226,35 +308,9 @@ def evaluate(frame: pd.DataFrame, evidence: dict, partition: str = "validation",
         "union_coverage": all(len(g) / g.expected_count.iloc[0] >= .9
                               for _, g in selected.groupby("signal_at")),
     }
-    missing = ["reviewed point-in-time corporate-action and delisting lineage",
-               "profile-specific expected membership and coverage evidence",
-               "sector/peer/regime concentration and predefined partition robustness",
-               "liquidity/winsorization/peer/REIT/weight sensitivity experiments",
-               "out-of-sample parity evidence and independent bias audit"]
-    if len(splits["development"] + splits["validation"] + splits["final"]) < MIN_HISTORY_MONTHS:
-        missing.append(f"at least {MIN_HISTORY_MONTHS} months (about 10 years) of complete "
-                       "history")
-    mode = evidence.get("universe_mode")
-    validated = re.fullmatch(r"[0-9a-f]{64}", str(evidence.get("membership_validation_sha256")))
-    if mode not in POINT_IN_TIME_MODES or (
-            mode == "POINT_IN_TIME_RECONSTRUCTED_VALIDATED" and not validated):
-        missing.append("point-in-time membership (licensed, or reconstructed with a passed "
-                       "validation report); current constituents are biased")
-    if frozen_mapping is not None and evidence.get("sec_mapping") != frozen_mapping:
-        missing.append(f"scores on the model's SEC mapping {frozen_mapping}; these use "
-                       f"{evidence.get('sec_mapping')}, an experiment")
-    if evidence.get("synthetic", True):
-        missing.append("real observations; synthetic fixtures cannot establish performance")
-    if partition != "final":
-        missing.append("sealed final out-of-sample evaluation")
-    return {"status": "DIAGNOSTIC_ONLY", "production_ready": False,
-            "partition": partition, "model_manifest_sha256": frozen_hash,
-            "final_test_opened": partition == "final", "rank_ic_6m": ic_report,
+    return {"rank_ic_6m": ic_report,
             "market_cap_coverage": float(selected.market_cap.notna().mean()),
-            "performance_by_cost_bps_per_side": performance, "computed_checks": checks,
-            "unmet_evidence_gates": missing,
-            "walk_forward_windows": walk_forward_windows(splits["development"]
-                                                         + splits["validation"])}
+            "performance_by_cost_bps_per_side": performance, "computed_checks": checks}
 
 
 def main(argv: list[str] | None = None) -> int:

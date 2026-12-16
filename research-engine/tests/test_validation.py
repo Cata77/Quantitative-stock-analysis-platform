@@ -6,6 +6,7 @@ import pytest
 from quant_research.model.flexible import manifest
 from quant_research.model.manifest import checksum
 from quant_research.validation import (
+    calendar_partitions,
     chronological_partitions,
     evaluate,
     portfolio_series,
@@ -165,3 +166,70 @@ def test_a_flexible_model_is_identified_by_version_and_sec_mapping():
     assert any("an experiment" in gate for gate in result["unmet_evidence_gates"])
     with pytest.raises(ValueError, match="frozen model"):
         evaluate(panel(), {**evidence(), "model_version": "1.7.0"})
+
+
+def calendar_panel():
+    """Month-ends 2017-01 to 2026-12 whose signal is on the first day of the next month."""
+    data = panel()
+    score = {old: new for old, new in zip(
+        sorted(data.signal_at.unique()),
+        pd.date_range("2017-01-31", periods=120, freq="ME", tz="UTC"), strict=True)}
+    end = data.signal_at.map(score)
+    data["score_date"] = end.dt.strftime("%Y-%m-%d")
+    start = end + pd.Timedelta(days=1)
+    data["signal_at"] = data["knowledge_at"] = start
+    data["execution_at"] = data["next_session_open"] = start + pd.Timedelta(minutes=30)
+    for column, months in (("exit_at", 1), ("forward_end", 6)):
+        data[column] = start + pd.DateOffset(months=months) + pd.Timedelta(minutes=30)
+    return data
+
+
+def calendar_evidence():
+    return {**evidence(), "partition_policy": "P4_CALENDAR_V1"}
+
+
+def test_calendar_partitions_follow_the_score_date_not_the_signal():
+    data = calendar_panel()
+    splits = calendar_partitions(data, "P4_CALENDAR_V1")
+    assert {k: len(v) for k, v in splits.items()} == {
+        "development": 72, "validation": 24, "final": 24}
+    # The signal of December 2022 is in January 2023, and stays in development.
+    assert pd.Timestamp(splits["development"][-1]).year == 2023
+    with pytest.raises(ValueError, match="unknown partition policy"):
+        calendar_partitions(data, "OTHER")
+    with pytest.raises(ValueError, match="need the score date"):
+        calendar_partitions(data.drop(columns="score_date"), "P4_CALENDAR_V1")
+    data.loc[0, "score_date"] = "2017-02-28"
+    with pytest.raises(ValueError, match="exactly one score date"):
+        calendar_partitions(data, "P4_CALENDAR_V1")
+
+
+def test_calendar_partitions_do_not_move_with_the_length_of_the_panel():
+    data = calendar_panel()
+    short = data[data.score_date <= "2022-12-31"]
+    result = evaluate(short, calendar_evidence(), "development")
+    assert result["partition_score_dates"] == ["2017-01-31", "2022-12-31"]
+    whole = evaluate(data, calendar_evidence(), "development")
+    assert result["rank_ic_6m"] == whole["rank_ic_6m"]
+    assert result["performance_by_cost_bps_per_side"] == whole["performance_by_cost_bps_per_side"]
+    with pytest.raises(ValueError, match="no months of the validation partition"):
+        evaluate(short, calendar_evidence(), "validation")
+    with pytest.raises(ValueError, match="sealed"):
+        evaluate(data, calendar_evidence(), "final")
+    early = data.assign(score_date=data.score_date.str.replace("2017-", "2016-"))
+    with pytest.raises(ValueError, match="outside the declared partitions"):
+        evaluate(early, calendar_evidence(), "development")
+
+
+def test_development_reports_the_seen_and_the_new_years_apart():
+    result = evaluate(calendar_panel(), calendar_evidence(), "development")
+    parts = result["subperiods"]
+    assert list(parts) == ["evaluated_before_2017_2019", "new_2020_2022"]
+    for part in parts.values():
+        # 36 months; the last five outcomes cross the end of the subperiod and are purged.
+        assert part["performance_by_cost_bps_per_side"]["10"]["top_minus_bottom"][
+            "observations"] == 36
+        assert part["rank_ic_6m"]["observations"] == 31
+    assert result["rank_ic_6m"]["observations"] == 67
+    assert evaluate(calendar_panel(), calendar_evidence())["subperiods"] == {}
+    assert "subperiods" not in evaluate(panel(), evidence())

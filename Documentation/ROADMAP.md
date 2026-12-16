@@ -371,10 +371,35 @@ de a evalua modelul fără a aștepta ani de publicații lunare.
        de performanță:** IC pe 6 luni −0,020 (t = −0,58), iar top 20 este sub ponderarea egală cu 0,25%
        pe lună. Diferența de IC față de 1.9.0 nu este semnificativă (t = 1,23), iar Value rămâne
        negativă (t = −3,05). Validarea și testul final nu au fost evaluate.
-     - [ ] Decizia utilizatorului: cum continuă P4 după pilot. Recomandare: nicio altă variantă pe
-       2017–2019, ci extinderea istoricului spre ~10 ani (inclusiv FR Y-9C pentru bănci).
+     - [x] Decizia utilizatorului (2026-12-16): P4 continuă cu extinderea istoricului spre ~10 ani (mai
+       jos), nu cu alte variante pe 2017–2019.
 
      Detalii în [dovezi](evidence/p4/README.md#evaluarea-pilotului-pe-partiția-de-dezvoltare-2026-12-15).
+- [ ] **Extinderea la ~10 ani** (aprobată de utilizator pe 2026-12-16;
+  [protocolul](evidence/p4/README.md#protocolul-evaluării-pe-2017-2022-2026-12-16)).
+  Prețurile, raportările SEC, componența și sectoarele sunt colectate din 2016 până în 2026-12.
+  - **Partițiile, fixate pe data scorului:** dezvoltare 2017–2022 (72 de luni), validare 2023–2024 (24),
+    test final 2025–2026 (24). Anii 2020–2021, neevaluați în pilot, intră în dezvoltare.
+  - **Candidatul:** 1.10.0, neschimbat. **Băncile** rămân excluse, ca în pilot: sunt circa 4% din
+    lunile-membru, iar FR Y-9C istoric cere 42 de descărcări manuale.
+  - **Calendarul:** prima lună posibilă este 2017-01 (Momentum cere 253 de sesiuni, iar prețurile încep la
+    2016-01-04). Randamentul pe 6 luni al lunii 2026-12 există abia după 2027-07-01; cu prețurile de
+    azi, seria completă se oprește la 2026-05 (113 luni).
+  - Pașii:
+    1. [x] Protocolul și partițiile fixe în validator (`P4_CALENDAR_V1`), înaintea oricărui rezultat
+       (2026-12-16).
+    2. [ ] Scorurile pentru 2022, ieșirile noi din tranzacționare și panoul 2017–2022.
+    3. [ ] O singură evaluare pe dezvoltare, cu 2020–2022 raportat separat.
+    4. [ ] Scorurile pentru 2023–2026-05 și acoperirea lor, fără performanță.
+    5. [ ] Validarea pe 2023–2024, o singură dată, numai pentru un model înghețat care trece pragurile pe
+       dezvoltare. Testul final, după 2027-07-01, cu deschidere explicită. El nu este complet neatins:
+       lunile publicate din 2026 au randamentele afișate în pagina Randament.
+  - [ ] **FR Y-9C istoric pentru bănci** (opțional, după evaluare): 23 de holdinguri BANK din 2017 încoace,
+    adică cele 19 actuale plus Comerica, SunTrust, SVB și Zions. Cere fișierele `BHCFaaaallzz.ZIP` de pe
+    [NIC](https://www.ffiec.gov/npw/FinancialReport/FinancialDataDownload) pentru fiecare trimestru
+    2015-09-30 – 2026-06-30, fără 2025-09-30 și 2025-12-31, care există (42 de fișiere); o regulă pentru
+    momentul în care un raport devine cunoscut (propus: termenul oficial plus 15 zile) și verificarea codurilor
+    în formularele vechi. Fișierele pot conține valori corectate ulterior.
 - [ ] Date anterioare începutului evaluării pentru inițializarea indicatorilor (aproximativ un an
   de prețuri pentru Momentum, plus istoricul financiar pentru bilanțurile comparative).
 - [ ] Reconstrucția universului la fiecare dată, inclusiv companiile eliminate sau delistate; nu se

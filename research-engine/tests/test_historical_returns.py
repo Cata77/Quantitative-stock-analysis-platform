@@ -48,6 +48,13 @@ def test_an_exit_is_valued_at_the_last_close_and_held_in_cash():
     assert returns.used == {1}
 
 
+def test_a_failed_issuer_is_worth_nothing_whatever_its_last_close():
+    failed = hr.Exit("OLD", date(2020, 2, 15), "REVIEW", "FAILURE", None, "FAILED_VALUED_AT_ZERO")
+    returns = hr.Returns(prices({(1, ENTRY): 10.0}, {1: (date(2020, 2, 15), 12.0)}), {1: failed})
+    assert returns.between(1, ENTRY, LEAVE) == (-1.0, True)
+    assert returns.between(1, ENTRY, HORIZON) == (-1.0, True)
+
+
 def test_an_unproven_exit_or_a_missing_trade_stops_the_build():
     with pytest.raises(ValueError, match="without a proven exit"):
         hr.Returns(prices({(1, ENTRY): 10.0}, {1: (date(2020, 2, 15), 12.0)}),
@@ -115,6 +122,8 @@ def test_explained_differences_and_exits_without_a_priced_successor():
     assert (found.terms_ratio, found.note) == (None, "SUCCESSOR_NOT_IN_COLLECTION")
     found, _ = prove(10.0, review={"kind": "CONTINUES"})
     assert found.check == "CONTINUES_OUTSIDE_LINE"
+    found, _ = prove(10.0, review={"kind": "FAILURE"})
+    assert (found.kind, found.check) == ("FAILURE", "FAILED_VALUED_AT_ZERO")
 
 
 def test_the_committed_reviews_are_valid(tmp_path):
@@ -126,6 +135,12 @@ def test_the_committed_reviews_are_valid(tmp_path):
     path.write_text(json.dumps({"exits": [entry]}), encoding="utf-8")
     with pytest.raises(ValueError, match="Invalid or duplicate"):      # a merger without terms
         hr.load_reviews(path)
+    failure = {**entry, "kind": "FAILURE"}
+    path.write_text(json.dumps({"exits": [failure]}), encoding="utf-8")
+    with pytest.raises(ValueError, match="Invalid or duplicate"):      # no regulator's statement
+        hr.load_reviews(path)
+    path.write_text(json.dumps({"exits": [{**failure, "source": "https://x"}]}), encoding="utf-8")
+    assert len(hr.load_reviews(path)[1]) == 1
 
 
 def member(name, profile="GENERAL", eligible=True, cap=100.0):

@@ -16,6 +16,8 @@ Rules:
   ``infrastructure/reference-data/historical-exit-reviews.json`` with the issuer's 8-K. The last
   close is compared with the merger's terms; a difference above the tolerance needs an
   explanation;
+- a failed issuer (a reviewed FAILURE, with the authority's statement) is valued at zero, not at
+  its last close on the exchange, which came before the failure;
 - a security without an opening trade at the execution cannot be bought: it is left out of the
   panel and counted;
 - banks are left out (user decision 2026-12-11: no historical FR Y-9C) and counted.
@@ -56,7 +58,7 @@ OPEN_JUMP = 1.25                    # opening against the same day's close, repo
 EXCLUDED_PROFILES = {"BANK": "BANK_WITHOUT_HISTORICAL_FR_Y9C"}
 NOT_TRADABLE = "NOT_TRADABLE_AT_EXECUTION"
 FAMILIES = ("value", "quality", "momentum")
-KINDS = {"MERGER", "CONTINUES"}
+KINDS = {"MERGER", "CONTINUES", "FAILURE"}
 PANEL_COLUMNS = (
     "signal_at", "knowledge_at", "execution_at", "next_session_open", "exit_at", "forward_end",
     "score_date", "instrument_id", "issuer_id", "symbol", "sector", "profile", "score",
@@ -106,6 +108,8 @@ class Returns:
         if line not in self.exits:
             raise ValueError(f"Line {line} stops on {last} without a proven exit")
         self.used.add(line)
+        if self.exits[line].kind == "FAILURE":
+            return -1.0, True
         return close / bought - 1, True
 
 
@@ -127,7 +131,9 @@ def load_reviews(path: Path = REVIEWS) -> tuple[str, dict[tuple[str, date], dict
     reviews = {}
     for entry in json.loads(raw)["exits"]:
         key = (entry["symbol"], date.fromisoformat(entry["lastSession"]))
-        valid = (entry["kind"] in KINDS and entry["accession"] and entry["evidence"]
+        # A failed bank reports to its regulator, not to EDGAR: its proof is a source address.
+        proof = "source" if entry["kind"] == "FAILURE" else "accession"
+        valid = (entry["kind"] in KINDS and entry.get(proof) and entry["evidence"]
                  and entry["reviewed"] and (entry["kind"] == "MERGER") == ("terms" in entry))
         if key in reviews or not valid:
             raise ValueError(f"Invalid or duplicate exit review for {key}")
@@ -179,7 +185,8 @@ def prove_exit(symbol: str, last: date, close: float, actions: list[tuple[str, d
         source, kind, terms = "REVIEW", review["kind"], review.get("terms")
     note, unpriced = review.get("difference"), review.get("unpriced")
     if terms is None:
-        return Exit(symbol, last, source, kind, None, "CONTINUES_OUTSIDE_LINE"), None
+        note = "FAILED_VALUED_AT_ZERO" if kind == "FAILURE" else "CONTINUES_OUTSIDE_LINE"
+        return Exit(symbol, last, source, kind, None, note), None
     day, field = (following, "open") if terms.get("valued") == "NEXT_SESSION" else (last, "close")
     value = terms_value(terms, lambda successor: price_on(successor, day, field))
     if value is None:
@@ -414,8 +421,11 @@ def write_panel(path: Path, rows: list[dict]) -> str:
 
 
 def build(connection, scores: Path, output: Path, reviews_path: Path = REVIEWS,
-          progress=lambda text: None) -> dict:
-    """Write panel.csv, coverage.json and evidence.json; nothing while an exit is unproven."""
+          progress=lambda text: None, partition_policy: str | None = None) -> dict:
+    """Write panel.csv, coverage.json and evidence.json; nothing while an exit is unproven.
+
+    ``partition_policy`` names the validator's partitions fixed by date; without it the validator
+    cuts the panel 60/20/20."""
     source = json.loads((scores / "manifest.json").read_text(encoding="utf-8"))
     found = source["collections"]
     collection = found["priceCollection"]
@@ -474,6 +484,8 @@ def build(connection, scores: Path, output: Path, reviews_path: Path = REVIEWS,
         "membership_validation_sha256": membership_sha,
         "membership_reconstructions": reconstructions, "collections": found,
         "excluded_profiles": EXCLUDED_PROFILES, "panel_sha256": panel_sha}
+    if partition_policy:
+        evidence["partition_policy"] = partition_policy
     for name, document in (("coverage.json", report), ("evidence.json", evidence)):
         (output / name).write_text(json.dumps(document, indent=2, sort_keys=True) + "\n",
                                    encoding="utf-8")
@@ -506,6 +518,8 @@ def main(argv: list[str] | None = None) -> int:
     making = commands.add_parser("build", help="write the panel and its coverage report")
     making.add_argument("--scores", type=Path, required=True)
     making.add_argument("--output", type=Path, required=True)
+    making.add_argument("--partition-policy", choices=("P4_CALENDAR_V1",),
+                        help="the validator's partitions fixed by date; default 60/20/20")
     proving = commands.add_parser("placebo", help="run the validator on hashed scores")
     proving.add_argument("--panel", type=Path, required=True, help="a build's directory")
     args = parser.parse_args(argv)
@@ -518,7 +532,8 @@ def main(argv: list[str] | None = None) -> int:
     with psycopg.connect(dsn(read_env())) as connection:
         connection.read_only = True
         result = build(connection, args.scores, args.output,
-                       progress=lambda text: print(text, file=sys.stderr, flush=True))
+                       progress=lambda text: print(text, file=sys.stderr, flush=True),
+                       partition_policy=args.partition_policy)
     print(json.dumps({k: result[k] for k in ("rows", "lateInformation", "openingJumps",
                                              "unusedReviews", "problems") if k in result},
                      indent=2))
