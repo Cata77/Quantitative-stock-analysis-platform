@@ -1610,6 +1610,13 @@ Diferențele au toate cauză cunoscută:
 (`local-backups/p4/scores/pilot-v3-20261214`, 834 MB, cca. 90 s pe lună). Nu există nicio problemă
 de componență sau de clasă principală.
 
+**Spațiul local (2026-12-16):** pentru a elibera spațiu, s-au șters intrările (`inputs`, 3,3 GB) piloților v3, v4,
+1.8.0 și 1.9.0. Scorurile, rezumatele lunare și manifestele lor au rămas. Intrările se refac cu `build`, din
+colecțiile din bază. Verificarea pe câte o lună din fiecare pilot a dat aceleași scoruri și aceleași intrări, octet cu
+octet, în afară de amprenta codului (`sourceSha256`), care s-a schimbat de atunci. Pilotul 1.10.0 era inclus, fișier cu
+fișier, în `dev-1.10.0-20261216`, deci i-a rămas doar manifestul. Intrările din `dev-1.11.0-20261216` sunt legături
+(hard links) către cele din `dev-1.10.0-20261216`: nu se modifică pe loc.
+
 - **Acoperirea:** sunt 520–529 de titluri pe lună, 31.417 luni-titlu în total. Doar 169 sunt
   excluse:
 

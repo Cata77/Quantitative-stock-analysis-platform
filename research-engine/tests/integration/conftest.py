@@ -92,7 +92,8 @@ def postgres_server():
                       (TEMPLATE,))
         yield base
     finally:
-        subprocess.run(["docker", "rm", "-f", name], capture_output=True)
+        # -v: a forced removal otherwise leaves the image's anonymous data volume behind.
+        subprocess.run(["docker", "rm", "-f", "-v", name], capture_output=True)
 
 
 @pytest.fixture
