@@ -63,6 +63,12 @@ class ScreenerApplicationTest {
             .andExpect(jsonPath("$.totalElements").value(2)).andExpect(jsonPath("$.totalPages").value(2))
             .andExpect(jsonPath("$.content[0].symbol").value("OLD1"))
             .andExpect(jsonPath("$.content[0].rank").value(1)).andExpect(jsonPath("$.content[0].factors.length()").value(7))
+            .andExpect(jsonPath("$.content[0].factors[0].cohort_count").value(10))
+            .andExpect(jsonPath("$.content[0].scoreStatus").value("PARTIAL"))
+            .andExpect(jsonPath("$.content[0].scoreCoverage.normalized_metrics").value(5))
+            .andExpect(jsonPath("$.content[0].scoreCoverage.available_families").value(3))
+            .andExpect(jsonPath("$.content[0].effectiveWeights.quality").value(0.4))
+            .andExpect(jsonPath("$.run.publishedAt").isString())
             .andExpect(content().string(org.hamcrest.Matchers.containsString("12345678901234567890.123456789")));
         mvc.perform(get("/screener/rankings").header("Authorization",READER_TOKEN).param("asOf","2026-08-31").param("size","1").param("page","1").param("runId",RUN))
             .andExpect(status().isOk()).andExpect(jsonPath("$.content[0].symbol").value("OLD2"))
@@ -259,12 +265,15 @@ class ScreenerApplicationTest {
         assertThat(results.content()).extracting(CompanySearchItem::instrumentId).doesNotHaveDuplicates();
         assertThat(results.content()).filteredOn(d->d.symbol().equals("NEW1")).singleElement().satisfies(d->{
             assertThat(d.instrumentId()).isEqualTo("30000000-0000-0000-0000-000000000001");
-            assertThat(d.score().get("symbolAtScore")).isEqualTo("OLD1");
-            assertThat(d.score().get("runId")).isEqualTo(RUN);
+            assertThat(d.score().symbolAtScore()).isEqualTo("OLD1");
+            assertThat(d.score().runId()).hasToString(RUN);
+            assertThat(d.score().asOfDate()).isEqualTo(LocalDate.parse("2026-07-31"));
         });
         mvc.perform(get("/screener/search").header("Authorization",READER_TOKEN).param("q","Fixture"))
             .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(3))
-            .andExpect(jsonPath("$.content[0].schemaVersion").value(1));
+            .andExpect(jsonPath("$.content[0].schemaVersion").value(1))
+            .andExpect(jsonPath("$.content[?(@.symbol=='NEW1')].score.asOfDate").value("2026-07-31"))
+            .andExpect(jsonPath("$.content[?(@.symbol=='NEW1')].score.percentile").value(50.0));
         mvc.perform(get("/screener/search/status").header("Authorization",READER_TOKEN)).andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("LIVE")).andExpect(jsonPath("$.backend").value("POSTGRESQL"));
     }

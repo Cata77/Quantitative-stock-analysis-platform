@@ -1,6 +1,6 @@
 # Plan de îmbunătățire a platformei
 
-Actualizat: 2026-12-15. Document de lucru, reordonat pe măsură ce discutăm cerințele.
+Actualizat: 2026-12-17. Document de lucru, reordonat pe măsură ce discutăm cerințele.
 Taskurile deschise sunt planificate; documentul nu reprezintă implementarea lor. Detaliile
 etapelor încheiate sunt în rapoartele și dovezile legate din fiecare secțiune.
 
@@ -597,8 +597,15 @@ Etapă transversală, executată incremental împreună cu taskurile funcțional
 păstrează comportamentul, contractele și rezultatele numerice; schimbările de reguli se fac
 separat, cu versionare. Câștigurile de performanță se raportează numai după măsurare.
 
-- [ ] DTO-uri/record-uri în locul `Map<String, Object>` în `web-backend`, începând cu `RankingPage`
-  și `RankingQueryRepository`, păstrând numele JSON, precizia și semantica valorilor lipsă.
+- [x] DTO-uri/record-uri în locul `Map<String, Object>` în `web-backend`, începând cu `RankingPage`
+  și `RankingQueryRepository`, păstrând numele JSON, precizia și semantica valorilor lipsă (2026-12-17).
+  Clasamentul (`RankingRun`, `RankingRow`, cu factorii și excluderile) și căutarea (`CompanySearchItem.Score`) au
+  acum record-uri explicite. Factorii și excluderile se construiesc din coloane numite, nu cu `to_jsonb`, ca o coloană
+  nouă să nu apară singură în API. Verificat: răspunsurile vechi și noi sunt identice ca nume, valori și text numeric
+  pe fixture-ul de test (9 cereri), pe toate cele 10 publicații locale (5.180 de rânduri) și pe 48 de pagini de
+  căutare. Se schimbă numai ordinea cheilor în obiecte, fără efect pentru clienții JSON. Timestampurile rămân textul
+  ISO-8601 generat de PostgreSQL. `FinancialsService` citește încă documentele stocate ale modelului (contract,
+  perioade) ca `Map`, intern; răspunsul lui era deja tipizat.
 - [ ] Separarea planificării, execuției colectorilor și verificării acoperirii din
   `IngestionCoordinator`; extragerea identității, simbolurilor și clasificărilor din
   `UniverseSnapshotImporter`, păstrând tranzacțiile și idempotența.

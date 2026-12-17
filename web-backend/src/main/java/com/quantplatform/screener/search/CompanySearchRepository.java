@@ -3,7 +3,6 @@ package com.quantplatform.screener.search;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -24,7 +23,10 @@ public class CompanySearchRepository {
         this.jdbc = jdbc;
     }
 
-    public Map<String, Object> search(List<String> tokens, int page, int size, Instant now) {
+    /** One page of matches, best first, and the total number of matches. */
+    public record Result(long total, List<CompanySearchItem> content) {}
+
+    public Result search(List<String> tokens, int page, int size, Instant now) {
         return jdbc.sql("""
             WITH latest AS (
                 SELECT * FROM research.scoring_runs WHERE state='PUBLISHED' AND candidate='primary'
@@ -88,7 +90,7 @@ public class CompanySearchRepository {
                 HAVING bool_and(p.points>0)
             )
             SELECT jsonb_build_object('total',(SELECT count(*) FROM matched),
-                'content',coalesce((SELECT jsonb_agg(jsonb_build_object('document',document,'relevance',relevance)
+                'content',coalesce((SELECT jsonb_agg(document||jsonb_build_object('relevance',relevance)
                         ORDER BY relevance DESC,instrument_id)
                     FROM (SELECT * FROM matched ORDER BY relevance DESC,instrument_id
                           LIMIT :size OFFSET :offset) pageRows),'[]'::jsonb))::text
@@ -96,6 +98,6 @@ public class CompanySearchRepository {
             .param("day", now.atOffset(ZoneOffset.UTC).toLocalDate()).param("now", now.atOffset(ZoneOffset.UTC))
             .param("tokens", RankingQueryRepository.toJson(tokens)).param("size", size)
             .param("offset", (long) page * size)
-            .query((rs, n) -> RankingQueryRepository.json(rs.getString(1))).single();
+            .query((rs, n) -> RankingQueryRepository.read(rs.getString(1), Result.class)).single();
     }
 }

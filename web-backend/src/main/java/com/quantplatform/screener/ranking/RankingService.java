@@ -19,9 +19,9 @@ public class RankingService {
         if(selected.isEmpty()) return new RankingPage(asOf,null,"UNAVAILABLE",null,35,"Highest-ranked candidates",
                 page,size,0,0,List.of());
         var run=selected.orElseThrow();
-        UUID id=UUID.fromString(run.get("id").toString());
+        UUID id=run.id();
         long count=repository.count(id,filter);
-        LocalDate date=LocalDate.parse(run.get("asOfDate").toString());
+        LocalDate date=run.asOfDate();
         // Explicit age policy accommodates month length and market holidays; it is not data completeness.
         long ageDays=java.time.temporal.ChronoUnit.DAYS.between(date,asOf);
         String freshness=ageDays>35?"STALE":"CURRENT";

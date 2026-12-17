@@ -130,6 +130,8 @@ SELECT score_run_id,instrument_id,'10000000-0000-0000-0000-000000000003' FROM re
 INSERT INTO operations.datasets(dataset_id,provider_id,code,version,license_notes)
 VALUES('10000000-0000-0000-0000-000000000004','10000000-0000-0000-0000-000000000001','fixture-other','1','Fixture');
 UPDATE research.stock_scores SET output=jsonb_build_object('score_status','PARTIAL',
+    'coverage',jsonb_build_object('normalized_metrics',5,'expected_metrics',7,'available_families',3),
+    'effective_weights',jsonb_build_object('value',0.35,'quality',0.4,'momentum',0.25),
     'derived',jsonb_build_object('market_cap',456.4,'ev',NULL,'REVENUE_TTM',1000,'metric1',0.5),
     'input_reasons',jsonb_build_object('ev','NOT_REPORTED','COMMON_EQUITY','NOT_REPORTED','TOTAL_ASSETS_PRIOR','INSUFFICIENT_HISTORY'))
 WHERE score_run_id='50000000-0000-0000-0000-000000000002' AND instrument_id='30000000-0000-0000-0000-000000000001';

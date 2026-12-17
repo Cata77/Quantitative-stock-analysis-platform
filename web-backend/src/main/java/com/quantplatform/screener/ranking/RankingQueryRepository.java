@@ -2,20 +2,36 @@ package com.quantplatform.screener.ranking;
 
 import java.time.LocalDate;
 import java.util.*;
+import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.module.SimpleModule;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 @Repository
 public class RankingQueryRepository {
     private final JdbcClient jdbc;
+    // Jackson 2 without the java.time module: dates of the read models are ISO text.
     private static final ObjectMapper JSON = new ObjectMapper()
-            .enable(com.fasterxml.jackson.databind.DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS);
+            .enable(com.fasterxml.jackson.databind.DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS)
+            .registerModule(new SimpleModule().addDeserializer(LocalDate.class, new JsonDeserializer<>() {
+                @Override public LocalDate deserialize(JsonParser p, DeserializationContext c) throws java.io.IOException {
+                    return LocalDate.parse(p.getValueAsString());
+                }
+            }));
     public RankingQueryRepository(JdbcClient jdbc) { this.jdbc = jdbc; }
 
     public static Map<String,Object> json(String value) {
         try { return JSON.readValue(value, new TypeReference<LinkedHashMap<String,Object>>() {}); }
+        catch (java.io.IOException e) { throw new IllegalStateException("Invalid stored read model", e); }
+    }
+
+    /** Reads a JSON document built by this repository's SQL into its DTO; unknown fields fail. */
+    public static <T> T read(String value, Class<T> type) {
+        try { return JSON.readValue(value, type); }
         catch (java.io.IOException e) { throw new IllegalStateException("Invalid stored read model", e); }
     }
 
@@ -24,7 +40,7 @@ public class RankingQueryRepository {
         catch (java.io.IOException e) { throw new IllegalStateException("Unserializable query parameter", e); }
     }
 
-    public Optional<Map<String,Object>> latest(LocalDate asOf, UUID model, UUID runId) {
+    public Optional<RankingRun> latest(LocalDate asOf, UUID model, UUID runId) {
         return jdbc.sql("""
             SELECT jsonb_build_object('id',r.score_run_id,'asOfDate',r.as_of_date,
                 'marketCutoff',r.market_cutoff,'knowledgeCutoff',r.knowledge_cutoff,
@@ -55,7 +71,7 @@ public class RankingQueryRepository {
               AND (CAST(:run AS uuid) IS NULL OR r.score_run_id=CAST(:run AS uuid))
             ORDER BY r.as_of_date DESC,r.published_at DESC,r.score_run_id LIMIT 1
             """).param("asOf",asOf).param("model",model).param("run",runId)
-            .query((rs,n)->json(rs.getString(1))).optional();
+            .query((rs,n)->read(rs.getString(1),RankingRun.class)).optional();
     }
 
     private static final String FROM = """
@@ -79,7 +95,7 @@ public class RankingQueryRepository {
     public long count(UUID run, RankingFilter f) {
         return bind("SELECT count(*) " + FROM,run,f).query(Long.class).single();
     }
-    public List<Map<String,Object>> page(UUID run, RankingFilter f, int size, long offset) {
+    public List<RankingRow> page(UUID run, RankingFilter f, int size, long offset) {
         String sort = switch(f.sort()) {
             case COMPOSITE -> "s.ordinal_rank"; // Original unrounded model ordering, including UUID ties.
             case VALUE -> "s.value_score";
@@ -102,13 +118,18 @@ public class RankingQueryRepository {
                 'inSp500',l.canonical_input->'inSp500','inNasdaq100',l.canonical_input->'inNasdaq100',
                 'availableMetricCount',s.available_metric_count,'missingMetricCount',s.missing_metric_count,
                 'warnings',s.warnings,
-                'factors',COALESCE((SELECT jsonb_agg(to_jsonb(f)-'score_run_id'-'instrument_id' ORDER BY metric)
+                'factors',COALESCE((SELECT jsonb_agg(jsonb_build_object('metric',f.metric,'family',f.family,
+                        'raw_value',f.raw_value,'transformed_value',f.transformed_value,'winsorized_value',f.winsorized_value,
+                        'cohort',f.cohort,'cohort_count',f.cohort_count,'lower_bound',f.lower_bound,'upper_bound',f.upper_bound,
+                        'cohort_mean',f.cohort_mean,'cohort_deviation',f.cohort_deviation,'z_score',f.z_score,
+                        'clipped_score',f.clipped_score,'weight',f.weight,'contribution',f.contribution,'reason',f.reason) ORDER BY metric)
                     FROM research.factor_observations f WHERE f.score_run_id=s.score_run_id AND f.instrument_id=s.instrument_id),'[]'),
-                'exclusions',COALESCE((SELECT jsonb_agg(to_jsonb(e)-'score_run_id'-'instrument_id' ORDER BY stage,reason_code,affected_metric)
+                'exclusions',COALESCE((SELECT jsonb_agg(jsonb_build_object('stage',e.stage,'reason_code',e.reason_code,
+                        'affected_metric',e.affected_metric,'detail',e.detail) ORDER BY stage,reason_code,affected_metric)
                     FROM research.score_exclusions e WHERE e.score_run_id=s.score_run_id AND e.instrument_id=s.instrument_id),'[]'))::text
             """ + FROM + " ORDER BY " + sort + " " + direction + " NULLS LAST,s.instrument_id LIMIT :size OFFSET :offset";
         var query=bind(sql,run,f).param("size",size).param("offset",offset);
         if(f.sort()==RankingFilter.Sort.CONTRIBUTION) query=query.param("metric",f.metric());
-        return query.query((rs,n)->json(rs.getString(1))).list();
+        return query.query((rs,n)->read(rs.getString(1),RankingRow.class)).list();
     }
 }
