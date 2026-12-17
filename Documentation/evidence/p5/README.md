@@ -4,6 +4,9 @@
 **nedecis**: câștig pozitiv, dar t = 0,54, sub pragul de 2. Din decembrie 2026 este
 [urmărită lunar](cash-tracking.md), în paralel cu formula publicată. Mai jos sunt ipoteza și testul lui 1.11.0, încheiate.
 
+**Fezabilitatea testului pe companiile medii** (2026-12-17): posibil numai pe S&P 400, cu reconstituirea componenței
+([raport](midcap-feasibility.md)).
+
 ## Ipoteza pentru modelul următor (2026-12-16)
 
 Propunere pentru candidatul **1.11.0**, aprobată de utilizator pe 2026-12-16, după ce a fost scrisă. Vine după

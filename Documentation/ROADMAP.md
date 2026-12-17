@@ -517,9 +517,15 @@ Depinde de infrastructura din P4.
   2026-12-16). Clasamentul ei se salvează după fiecare publicație, din date deja colectate, fără să apară în aplicație și
   fără bani reali. Măsura și regula de înlocuire sunt fixate înainte de prima lună ([reguli](evidence/p5/cash-tracking.md)).
   Prima lună: decembrie 2026.
-- [ ] Decizia utilizatorului, după publicația din decembrie: testul aceleiași formule pe **companiile medii, 2017–2022, din
-  surse gratuite** (SEC și Alpaca), după o verificare de fezabilitate. Urmărirea singură răspunde încet: 28% șanse în cinci
-  ani, dacă efectul este cel publicat.
+- [x] Verificarea de fezabilitate pentru testul pe **companiile medii, 2017–2022, din surse gratuite** (2026-12-17,
+  [raport](evidence/p5/midcap-feasibility.md)). Testul este posibil numai pe S&P 400, cu ~300 de companii generale pe lună.
+  Locurile 501–1500 nu se pot reconstitui gratuit, iar lista S&P 600 de pe Wikipedia este greșită înainte de 2021-03.
+  Componența S&P 400 de pe Wikipedia nu este point-in-time: lista a rămas în urmă luni întregi, iar din tabelul schimbărilor
+  lipsesc ieșiri. Ea cere o reconstituire cu revizuiri, ca în P4, pentru ~570 de emitenți noi. Prețurile Alpaca există pentru
+  toate cele 40 de titluri ieșite din eșantion; 3 au identitatea de verificat. Șansa de a trece t ≥ 2: ~10–50% înainte de
+  costuri, după mărimea efectului.
+- [ ] Decizia utilizatorului, după publicația din decembrie: testul pe S&P 400, cu protocol scris înainte și efort comparabil
+  cu pilotul P4, sau numai urmărirea lunară (28% șanse în cinci ani, dacă efectul este cel publicat).
 - [ ] Compararea modelului actual cu variante explicite: metrici alternative pe profil, scoruri parțiale
   etichetate separat de cele complete.
 - [ ] Efectul asupra rangurilor, sectoarelor, grupurilor de normalizare și companiilor cu date
